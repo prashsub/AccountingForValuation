@@ -41,3 +41,5 @@ Start with [HANDOFF.md](HANDOFF.md). See [milestones](SPRINT.md) for the earlier
 ## Roadmap experiments
 
 M1-01 through M1-04 add opt-in observations, three vintage modes, claim checks and an interim snapshot. Run `python -m pytest -q tests/test_observations.py tests/test_selection.py tests/test_claims.py tests/test_snapshot.py`. See [implementation](IMPLEMENTATION.md#incremental-roadmap-interfaces) and [methodology](METHODOLOGY.md#opt-in-interim-normalization-m1-04). Production classification and study defaults remain unchanged. Independent review M1-05 is open.
+
+M2-01 through M2-03 cover typed judgments, sidecar verification and a public [two-date example](METHODOLOGY.md#two-date-research-example-m2-03). M3-01 supplies the offline provider comparison. M3-02 still needs real inline evidence. M4-01 through M4-03 separate the annual interfaces and add [operating methods](METHODOLOGY.md#unlevered-annual-experiment-m4-02). Review gates remain open. See [progress](PROGRESS.md) for exact tests and [backlog](../BACKLOG.md) for current dependencies.

@@ -142,3 +142,11 @@ Require positive capital, a positive discount rate, g greater than −1 and a sp
 ### Independent control
 
 Start with 100. Profits of 20 and 21 less taxes of 5 and 4.2 give NOPAT of 15 and 16.8. Invest 20 and 2.4. At r = 10%, g = 2%, R = 14%, cash is −5 and 14.4, then 122.4 × 12% = 14.688. The cash terminal is 183.6. The reference is −5 / 1.1 + (14.4 + 183.6) / 1.1² = 1750 / 11. Separately the residuals are 5 and 4.8. The continuation premium is 61.2. Adding discounted residuals and premium to 100 produces the same enterprise value. The difference between the two terminal components equals the closing capital of 122.4. Run `python -m pytest -q tests/test_cashflow.py` for an exact rational control and an independent flat case.
+
+## Enterprise to common and tail diagnostic (M4-03)
+
+`reconciliation.reconcile` compares both methods on one unlevered path and one dated claim. Require matching issuer, anchor and currency. Supply debt, excess cash, preferred, minority, ending shares and a diluted share scenario explicitly. Use positive claim magnitudes and reviewed values at the valuation date. The experiment treats all adjustments as incremental to the operating assets. Exclude cash needed in operations and avoid double counting financing tax effects. Subtract debt, preferred and minority once, add excess cash once and divide by the applicable share count. The diluted calculation assumes no conversion proceeds or numerator relief. It is a sensitivity, with no instrument-specific option valuation.
+
+With debt 30, excess cash 5, preferred 4 and minority 2, common equals 1750/11 − 31. With 10 ending and 12 diluted shares the two bases yield 12.809091 and 10.674242 per share respectively. Raising first-year operating tax by 1 reduces both values before division by 1/1.1.
+
+The operating return consistent with residual continuation is r plus the next residual divided by closing capital. In this case it is 14%. Set only the FCFF terminal return to 15%. Discounting the additional 1% × 122.4 / (10% − 2%) for two years and dividing by 12 explains +1.053719 per diluted share. The signed difference is FCFF less residual value. The report retains the unallocated remainder and flags differences over 1e-9 per share. It never averages. See `test_tail_diagnostic` in `tests/test_reconciliation.py`.

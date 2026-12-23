@@ -81,3 +81,7 @@ Implementation runs use the [acceptance commands](../ACCEPTANCE.md) with Python 
 ## M4-02 attempt 1
 
 2026-12-23 · Implementation · done. `test_separate_terminals`, `test_flat_cash_and_residual` and `test_unsupported_economic_path` passed after the missing interface failure. Fraction arithmetic before implementation gave 1750/11. Separate cash and operating residual calculations both returned 159.090909 within 1e-10. Closing capital 122.4 bridges terminal 183.6 to premium 61.2. Full gate passed 160 source and 160 installed, no failures or skips.  Next · M4-03.
+
+## M4-03 attempt 1
+
+2026-12-23 · Implementation · done. `test_common_bridge`, `test_tail_diagnostic`, `test_tax_is_an_operating_flow` and `test_wrong_basis` passed after missing module failure. Equal claims give 10.674242 diluted. Raising the FCFF terminal return by 1 point explains +1.053719 a share, within 1e-10 of the independent control. Unsupported claims fail, missing return retains operating residuals. Base a9d07bd for independent M4 review. Full gate passed 170 source and 170 installed, no failures or skips.  Next · M5-01, M4-04 remains dependent on M2 review.
