@@ -108,3 +108,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M2-03** · `comparison.assess_date` reconstructs the two-date synthetic case with selected fact IDs and a pinned decision basis. `compare` attributes premium changes in a fixed order and reports isolated effects separately. Stipulated single-class evidence and elapsed time before the first distribution only. No automatic research default.
 
 **M3-01** · `providers.company_facts` wraps prefiltered direct documents. `providers.fixture` maps original dictionaries to `Batch` with indexed extension and unmapped reasons. Both use `selection.select`. Direct documents lack context details filtered upstream. A fixture dimension is preserved and the direct adapter rejects unexpected dimensional input. No inline reader or default change.
+
+**M3-02** · Optional reader trial remains isolated and incomplete. The [reuse notes](REUSE.md) explain why real context and eligibility comparisons are pending. No change to runtime or financial methods.

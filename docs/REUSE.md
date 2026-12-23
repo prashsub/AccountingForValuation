@@ -25,3 +25,11 @@ Retain common-claim validation, explicit annual paths, numerical guards, separat
 The repository retains its existing [LICENSE](../LICENSE). The identifiers above describe the materials examined during evaluation. A dependency's source license does not determine rights to data, examples, branding or bundled binaries. No third-party repository, private correspondence, cached dataset, login or model output is included here. No proposed contribution was submitted.
 
 Before reuse, verify the exact revision, dependency and provider terms, attribution and notices. Prefer independently authored reproductions with neutral fixtures. Any future permissive extraction needs documented provenance, permissions and a consumer that justifies an independent interface. A different license has not been selected.
+
+## M3-02 · Offline follow-up
+
+The isolated EdgarTools 6.7.0 distribution declares MIT. Keep attribution and the accompanying notice with any redistributed implementation. Data access and redistribution rights remain separate. The core imports no EdgarTools code. The local trial disabled outbound connections and used a private temporary cache.
+
+Using `EntityFactsParser.parse_company_facts` on two previously saved feeds, the parsed set contained all 138 and 185 distinct USD Assets tuples from 10-K, 10-Q and their amendments in the direct samples. Keys included accession, end date, filing date and amount. These are inclusion checks on one concept. The private fixtures are excluded. An original XBRL instance read with `XBRL.from_files` preserved two contexts and values 100, 40 and 5. A consolidated fact and a segment remained distinguishable. See `tests/test_providers.py` for public synthetic controls.
+
+**Blocked.** The permitted offline inputs lack a real inline filing and related amendment with identifiable dimensions. Company Facts omits the evidence needed for that comparison. Resume with a permitted, locally staged filing pair, including related taxonomy files and acceptance metadata. Check real context selection, extension treatment, unit normalization, share basis, cutoff and abstentions against independently reviewed statements. Leave adoption and upstream decisions open.

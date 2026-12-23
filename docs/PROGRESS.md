@@ -69,3 +69,7 @@ Implementation runs use the [acceptance commands](../ACCEPTANCE.md) with Python 
 ## M3-01 attempt 1
 
 2026-12-23 · Implementation · done. `test_provider_contract` passed after a missing interface failure. The SEC-shaped cache and fixture independently give 215 through May 1 and 220 on May 2, matching economic IDs and differing provenance. EUR, a segment, unknown consolidated dimensions and an extension cannot replace USD totals. No live access or new dependency. Full gate passed 150 source and 150 installed, no failures or skips.  Next · M3-02.
+
+## M3-02 attempt 1
+
+2026-12-23 · Implementation · blocked. Isolated EdgarTools 6.7.0 (MIT) reproduced 138 and 185 Assets tuples and two synthetic contexts after redirecting its cache to a temporary directory. [Trial details](REUSE.md#m3-02--offline-follow-up). No permitted real inline filing pair with dimensions is staged. Resume with the original and amended filing bundles plus reviewed context evidence. No adoption or live requests. Public controls at e3fb60b passed 150 source and installed, 12 planner. Documentation only here.  Next · M4-01.
