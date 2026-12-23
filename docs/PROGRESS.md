@@ -57,3 +57,7 @@ Implementation runs use the [acceptance commands](../ACCEPTANCE.md) with Python 
 ## M2-01 attempt 1
 
 2026-12-23 · Implementation · done. `test_synthetic_event_reversal`, `test_mixed_tax_and_effect_identity` and `test_historical_event_path` passed after a missing module failure. The historical example takes EPS from 16 to 15.1 and back. A pre-tax reduction of 2500 at 20% on 1000 shares gives a reduction of 2 once. Missing share basis and duplicate effects fail. Existing reports unchanged. Full gate passed 142 source and 142 installed, no failures or skips.  Next · M2-02.
+
+## M2-02 attempt 1
+
+2026-12-23 · Implementation · done. `test_legacy_migration_rollback`, `test_inspect_previous_code`, `test_file_store_manifest` and `test_legacy_unhashed_labels_need_strict_replay` passed after a missing interface failure. A separate v1 manifest supports repeat export and rollback with the original database byte-identical. Strict replay reproduced both synthetic paths. Unsupported schemas, changed rows or code cannot silently pass strict replay. Full gate passed 146 source and 146 installed, no failures or skips.  Next · M2-03.
