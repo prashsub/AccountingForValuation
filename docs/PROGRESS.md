@@ -65,3 +65,7 @@ Implementation runs use the [acceptance commands](../ACCEPTANCE.md) with Python 
 ## M2-03 attempt 1
 
 2026-12-23 · Implementation · done. `test_reconstruct_both_dates`, `test_signed_ordered_changes` and `test_future_amendment_and_recorded_event` passed after the missing interface failure. The [worked command](METHODOLOGY.md#two-date-research-example-m2-03) gives 150.392198 then 129.521215. Undo gives 137.850554. Ordered premium change 50.870983 includes interaction 0.469134 once. Reordering dates leaves the change unallocated. See base 21680e5 for independent M2 review. Full gate passed 149 source and 149 installed, no failures or skips.  Next · M3-01, independent M1 and M2 decisions outstanding.
+
+## M3-01 attempt 1
+
+2026-12-23 · Implementation · done. `test_provider_contract` passed after a missing interface failure. The SEC-shaped cache and fixture independently give 215 through May 1 and 220 on May 2, matching economic IDs and differing provenance. EUR, a segment, unknown consolidated dimensions and an extension cannot replace USD totals. No live access or new dependency. Full gate passed 150 source and 150 installed, no failures or skips.  Next · M3-02.
