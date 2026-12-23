@@ -1,0 +1,77 @@
+{
+  "security": "DEMO",
+  "anchor": "2024-12-31",
+  "start": "2024-01-01",
+  "filings": [
+    {
+      "id": "A",
+      "filed": "2025-01-08",
+      "book": 1000,
+      "income": 150,
+      "shares": 10
+    },
+    {
+      "id": "B",
+      "filed": "2025-02-10",
+      "book": 1100,
+      "income": 160,
+      "shares": 11
+    },
+    {
+      "id": "B/A",
+      "filed": "2025-02-20",
+      "income": 165
+    }
+  ],
+  "dates": {
+    "2025-01-10": {
+      "price": 125,
+      "rate": 0.1,
+      "increment": 10,
+      "events": 0
+    },
+    "2025-02-28": {
+      "price": 155,
+      "rate": 0.11,
+      "increment": 11,
+      "events": 1,
+      "decision_evidence": "7d5881ebf0276ded6e3a47b3a940fdc6ab571ee2174c71a9530d1edb291aea0c"
+    }
+  },
+  "decisions": [
+    {
+      "id": "D1",
+      "security": "DEMO",
+      "claim": "common",
+      "source_id": "B+B/A",
+      "effective": "2025-02-28",
+      "recorded": "2025-02-28",
+      "author_role": "researcher",
+      "field": "e2",
+      "unit": "USD/share",
+      "before": 16,
+      "amount": -1,
+      "after": 15,
+      "tax_basis": "after-tax",
+      "supersedes": null,
+      "rationale": "Exclude a nonrecurring dollar of forecast earnings per share."
+    },
+    {
+      "id": "D2",
+      "security": "DEMO",
+      "claim": "common",
+      "source_id": "B+B/A",
+      "effective": "2025-02-28",
+      "recorded": "2025-02-28",
+      "author_role": "researcher",
+      "field": "e2",
+      "unit": "USD/share",
+      "before": 15,
+      "amount": 1,
+      "after": 16,
+      "tax_basis": "after-tax",
+      "supersedes": "D1",
+      "rationale": "Restore the unadjusted forecast for comparison."
+    }
+  ]
+}

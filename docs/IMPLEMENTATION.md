@@ -104,3 +104,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M2-01** · `judgments.synthetic` maps a validated single-security v1 ledger. `historical` maps retrospective steps including undo, retaining tax descriptions with already net USD millions. Supply actual shares and a versioned target. `apply` replays a single field in order with one supersession chain per explicit effect ID. Before and after are per share. Links are descriptive. The caller must identify overlapping effects. No inference of a historical recording date or store migration.
 
 **M2-02** · `manifests.inspect_run`, `verify` and `migrate_copy` wrap both stores read-only. See [ADR 003](ADR-003.md) for downgrade, strict replay limits and unprotected legacy labels. No financial output or storage default changed.
+
+**M2-03** · `comparison.assess_date` reconstructs the two-date synthetic case with selected fact IDs and a pinned decision basis. `compare` attributes premium changes in a fixed order and reports isolated effects separately. Stipulated single-class evidence and elapsed time before the first distribution only. No automatic research default.

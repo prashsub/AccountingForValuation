@@ -113,3 +113,19 @@ Call `valuation.snapshot.snapshot` on reviewed observations with an explicit fis
 Use the latest eligible annual common income plus current cumulative income less comparable prior cumulative income from the same intervening filing version. First-quarter income is cumulative. For Q2 and Q3 subtract preceding YTD from current YTD to isolate the quarter. In `tests/test_snapshot.py` the original comparison gives 100 + 50 − 40 = 110, and Q2 alone gives 50 − 24 = 26. Amendment A2 revises the comparative to 45, giving 105. It is public by November 3 but locally observed on November 7. A saved reference list still selects the original 110.
 
 These are strict demonstration windows. Calendar quarters allow small day-count differences across leap years. Weekly periods must span integral weeks, with up to one extra week in the cumulative period. No automatic annualization, inferred splits or day-count rescaling. An extra week can affect comparability even when the arithmetic passes. The caller must review calendar boundaries, restatement consistency across filings, operating classification, share basis and scope. This prototype does not lift the existing study restrictions.
+
+## Two-date research example (M2-03)
+
+Run this from the root after installation.
+
+```powershell
+python -c "import json; from valuation.comparison import assess_date, compare; d=json.load(open('examples/two_dates.json')); a,b=[assess_date(d,k) for k in d['dates']]; print(a.value,b.value,assess_date(d,b.date,undo=True).value,compare(a,b))"
+```
+
+[The fixture](../examples/two_dates.json) stipulates a single common class with unchanged rights, USD, raw closes and no intervening cash distribution. A is a preliminary filing, B supersedes it and B/A amends only income. These are invented disclosures. The per-share arithmetic assumes the selected share count represents the same claim on both dates. Disjoint claims or anchors cannot be attributed. No split, tax, issuance proceeds or operating effects are inferred from the change in shares.
+
+At the December 31 anchor, divide aggregate book and income by ending shares. Year one repeats income. Year two adds an assumed dollar increment to aggregate income before division. Use net payouts of 5 and 6 per share and the flat residual tail. D1 removes 1 after tax from year-two EPS. D2 undoes it in a separate counterfactual. The source observation IDs are pinned in the second scenario. For elapsed days before the first payout only, compound the reference at the hurdle on ACT/365. This explicit research convention does not change the scanner's matching-date requirement.
+
+On January 10, A gives earnings 150 on 10 shares. At 10%, (5 + 16 / 0.10) / 1.10 × 1.10^(10/365) gives 150.392198. On February 28, B gives 11 shares and B/A gives income 165. The new increment 11 and D1 yield EPS 15. At 11%, (5 + 15 / 0.11) / 1.11 × 1.11^(59/365) gives 129.521215.
+
+Price less value increases by 50.870983. Replacing quote, evidence, shares, assumptions, judgment and elapsed time in that order contributes +30, −13.672018, +14.500625, +13.630854, +8.213458 and −1.801937. Full precision leaves zero unexplained here. The alternative isolated changes require a signed interaction of +0.469134. That interaction is already included in the ordered path. The fixed order describes counterfactuals, without establishing causality. Differences from stored endpoint values stay unexplained.

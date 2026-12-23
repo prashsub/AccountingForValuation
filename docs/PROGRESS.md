@@ -61,3 +61,7 @@ Implementation runs use the [acceptance commands](../ACCEPTANCE.md) with Python 
 ## M2-02 attempt 1
 
 2026-12-23 · Implementation · done. `test_legacy_migration_rollback`, `test_inspect_previous_code`, `test_file_store_manifest` and `test_legacy_unhashed_labels_need_strict_replay` passed after a missing interface failure. A separate v1 manifest supports repeat export and rollback with the original database byte-identical. Strict replay reproduced both synthetic paths. Unsupported schemas, changed rows or code cannot silently pass strict replay. Full gate passed 146 source and 146 installed, no failures or skips.  Next · M2-03.
+
+## M2-03 attempt 1
+
+2026-12-23 · Implementation · done. `test_reconstruct_both_dates`, `test_signed_ordered_changes` and `test_future_amendment_and_recorded_event` passed after the missing interface failure. The [worked command](METHODOLOGY.md#two-date-research-example-m2-03) gives 150.392198 then 129.521215. Undo gives 137.850554. Ordered premium change 50.870983 includes interaction 0.469134 once. Reordering dates leaves the change unallocated. See base 21680e5 for independent M2 review. Full gate passed 149 source and 149 installed, no failures or skips.  Next · M3-01, independent M1 and M2 decisions outstanding.
