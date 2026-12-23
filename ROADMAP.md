@@ -12,8 +12,11 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 | M5 · Periodic watchlist | A local user can refresh only affected cases and see why the view changed | Rehearse no change, amendment, quote-only, missing quote and failed provider in an offline multi-issuer run. |
 | M6 · Portable execution | The identical research example can run through a thin optional deployment adapter | Validate packaging offline. Keep actual Free Edition parity pending until an authorized run succeeds. |
 | M7 · Contributor preview | A new contributor can install, reproduce and extend a worked example | Verify empty-directory installation, an extension guide and release evidence. Publication is a separate owner decision. |
+| M8 · Real-company validation | Trace what changed between two filings for one operating company | [Issue #1](https://github.com/prashsub/AccountingForValuation/issues/1) · Reproduce both dated valuations, explain the difference and show when to withhold. |
 
 ## Priorities
+
+**Next after the current repairs** · M8 is an opt-in local experiment. It can start before release or cloud work. Reuse the existing independent review gates for changes to defaults or broader coverage.
 
 Protect historical trust first. Establish observation and judgment semantics before migrating stores. Prototype models on synthetic economic paths while optional provider access is pending. Use the first two-filing example as the product demonstration. Keep deployment outside the local release prerequisites.
 

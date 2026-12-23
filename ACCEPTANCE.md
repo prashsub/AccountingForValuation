@@ -60,6 +60,21 @@ For the public model use existing tolerances and an independent calculation. On 
 | M6 | Match local and staged bundle results, identity, warnings and abstentions. Record environment and actual run evidence separately. | Without authorized deployment label remote parity unverified. Exercise rerun and partial-write handling locally. |
 | M7 | Clean installation, empty-directory demo, documented external extension, artifact inspection, environment matrix and explicit release limits. | No private data, unreviewed redistribution, implied license change or unsupported public claim. |
 
+## M8 Real-company validation
+
+[Issue #1](https://github.com/prashsub/AccountingForValuation/issues/1) tracks one local experiment. Reuse the existing readers, snapshots, decision history, engines and reports. Keep the production defaults unchanged.
+
+**M8-01 · First filing.** Choose one US operating company with a supported common claim and two consecutive filings. Start with permitted local evidence for COST or MSFT if adequate. Choose another eligible issuer if needed. Use a real raw USD close for each eligible date, identify the price basis and separate public availability from local receipt. Do not substitute a later close, silently fill missing fields or suppress a disclosure difference.
+
+- Run a repeatable local command from source filings and dated quotes to a stored assessment. Record accession, period, source references, context, units, selections and any reviewed mappings. Distinguish reported facts, analyst adjustments and forecast assumptions. Reconcile the common equity roll, share basis and operating versus financing balances.
+- Run residual operating income and independent FCFF on one explicit economic path. Reconcile enterprise to common per share. Require agreement within $0.01 for matched assumptions. Explain any deliberate mismatch separately. Show the market comparison, implied expectations where identifiable and uncertainty. Cross-check at least one result independently of engine output.
+
+**M8-02 · Next filing.** Repeat at the second cutoff. Compare the reports in HTML and JSON. Explain the change per share from new evidence, share count, time, forecast and judgment. Show quote movement separately from intrinsic value. Disclose interactions and any unexplained remainder. Reverse an evidence-backed judgment, then restore the original economic result. Replay the first frozen assessment after ingesting the second filing and prove no later facts or decisions leaked into it.
+
+Retain the [Reading International trial](docs/PROVIDER-TRIAL.md) as a negative control. Withhold a per-share result when class or share proof is missing. Add an original, offline synthetic regression for the same path. Only the actual two-date company run satisfies the sprint.
+
+**Evidence** · Use one concise progress entry for both rows if convenient. Include the command with placeholder paths, public accessions, dates, test results and reconciliation or withholding outcomes. Keep contact details, raw data, private judgments, quotes and generated reports outside Git. If real evidence is unavailable, finish the independent tests, record the precise gap and leave the relevant task and issue open.
+
 ## Independent review
 
 The implementer supplies an exact commit, comparison base, changed paths, commands, results, unresolved assumptions and migration steps. An independent reviewer rechecks the published revision and records clearance or scoped findings. Findings become new tasks or reopen the affected task with dependent state reconciled. Approval of one gate does not authorize external actions. Preserve the existing GPL license and separate data permissions.
