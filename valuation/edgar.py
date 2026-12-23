@@ -165,6 +165,46 @@ def extract(raw, meta, cik):
     return facts
 
 
+def observations(document, *, claim=None):
+    """Adapt one selected Company Facts payload without changing its storage format."""
+    from decimal import Decimal
+
+    from .observations import Observation, Provenance
+
+    m = document["metadata"]
+    src = Provenance(
+        "sec-companyfacts",
+        m["acc"],
+        m["filed"],
+        m.get("accepted"),
+        m["available"],
+        None if document.get("legacy_order_unknown") else document["retrieved"],
+        document["mapping"],
+        document["payload_id"],
+        document["selection_seq"],
+        m["url"],
+        m["form"],
+    )
+    rows = [
+        Observation(
+            src,
+            document["cik"],
+            claim,
+            document["taxonomy"],
+            f["tag"],
+            f["field"],
+            f["unit"],
+            "USD" if f["unit"] in ("USD", "USD/shares") else None,
+            document["scope"],
+            f["end"],
+            f["start"],
+            raw=Decimal(str(f["val"])),
+        )
+        for f in document["facts"]
+    ]
+    return tuple(sorted(rows, key=lambda item: item.id))
+
+
 # The first empty network observation plus two automatic follow-ups.
 AMENDMENT_LIMIT = 3
 

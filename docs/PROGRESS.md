@@ -33,3 +33,11 @@ On Linux with Python 3.12.16, `python -m pytest -q -ra tests` passed 112 cases f
 Ran the [public command sequence](HANDOFF.md) using fresh temporary outputs. The demo and earlier cutoff behaved as expected. The four flat values were 150 → 150 → 131.818182 → 150. Replaying the earlier exclusion retained the final current pointer. Compared HTML card identities, statuses and applicable reference values with JSON across the demo, earlier cutoff, current review and stored replay.
 
 **Limits.** Single-writer behavior only. Database publication and filesystem reports still have separate failure boundaries. The old selection sequence cannot be recovered from first-seen timestamps. Preserve prior wheels and histories for exact replay and test migrations on disposable copies. Private studies and live infrastructure were outside this verification. Next work begins at M1-01.
+
+## Windows roadmap verification
+
+Implementation runs use the [acceptance commands](../ACCEPTANCE.md) with Python 3.12.16, pytest 9.2.0, DuckDB 2.0.1, tzdata 2026.6 and Ruff 0.17.8. Each full gate runs the planner and its 12 tests, Ruff, source tests, pip check, builds with local dependencies using `python -m pip wheel . --no-deps --no-build-isolation`, checks wheel members, installs in a fresh environment and runs the isolated suite and 16 evidence cases outside the checkout. Demo, earlier cutoff, four-step review, replay, HTML/JSON reasons, closing books, residuals and both inverse repricings use the public fixtures. Counts below exclude repeated runs. The first source baseline at c535ae7 passed 112 application and 12 planner cases. M0 credit stays with the verified repair and independent clearance.
+
+## M1-01 attempt 1
+
+2026-12-23 · Implementation · done. `test_direct_observations` and `test_context_scale_and_absence` failed before the adapter and passed after it. Five synthetic facts retain accession, order and availability. A scaled 1.2 and 1200 match economically, distinct contexts remain traceable and missing differs from zero. Full gate passed 114 source and 114 installed, no failures or skips. Defaults and storage unchanged.  Next · M1-02.

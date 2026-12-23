@@ -90,3 +90,7 @@ The ordinary history and decision store have different identity rules. Snapshot 
 ## Extension pressure
 
 The grid and review cushion are configurable through `[policy]`. Source tags, annual timing, normalization rule families, the quote format and session closures are code-defined. Adding a provider today affects extraction, fact shape, statement matching and evidence links. A second engine would encounter `Projection` fields embedded in rendering, cache keys, attribution and inverse routines. Separate the contracts for observations, economic assumptions, results and policy before expanding coverage. [Readiness assessment](HANDOFF.md) lists specific gaps.
+
+## Incremental roadmap interfaces
+
+**M1-01** · `edgar.observations(document, claim=...)` adapts a selected cache document to frozen v1 `observations.Observation` records. Source IDs include mapping, payload and selection. Economic IDs use exact decimal scaling and sorted dimensions. The caller supplies claim scope. Company Facts omits full context and dimensions, retained as unknown. This interface is opt-in and requires no migration.
