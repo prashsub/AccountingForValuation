@@ -12,7 +12,7 @@ from uuid import uuid4
 
 from . import __version__
 from .attribution import explain_change
-from .decisions import assess, day, validate_ledger, validate_sources
+from .decisions import assess, day, source_fingerprint, validate_ledger, validate_sources
 from .history import digest, encode, revision
 from .report import render
 from .screen import DEFAULT
@@ -90,12 +90,27 @@ def inputs(manifest):
     return watch, quotes, ledger
 
 
+def bindings(watch, prior):
+    """Carry earlier identities forward even if a security leaves the watchlist."""
+    seen = dict(prior["manifest"]["source_bindings"]) if prior else {}
+    for row in watch:
+        key = encode([row["security"], row["claim"], row["source_id"]])
+        fingerprint = source_fingerprint(row)
+        if seen.setdefault(key, fingerprint) != fingerprint:
+            raise ValueError(
+                "Source ID reused with different evidence. Review a new source version."
+            )
+    return seen
+
+
 def calculate(manifest, prior):
     watch, quotes, document = inputs(manifest)
     cutoff = day(manifest["cutoff"])
     policy = manifest["policy"]
     index = validate_sources(watch, cutoff)
-    latest = validate_ledger(document, index, cutoff)
+    old_records = []
+    if bindings(watch, prior) != manifest["source_bindings"]:
+        raise ValueError("source bindings mismatch")
     previous = {}
     if prior:
         prev = prior["manifest"]
@@ -105,6 +120,7 @@ def calculate(manifest, prior):
         if document["decisions"][: len(old_records)] != old_records:
             raise ValueError("decision log is append-only. Supersede existing IDs explicitly.")
         previous = {r["security"]: r for r in prior["rows"]}
+    latest = validate_ledger(document, index, cutoff, verified_prefix=len(old_records))
     rows = []
     for sym, item in index.items():
         active = {k: d for (security, k), d in latest.items() if security == sym}
@@ -120,6 +136,7 @@ def calculate(manifest, prior):
             dict(
                 d,
                 rule_version=VERSION,
+                source_fingerprint=r["source_fingerprint"],
                 period="Forecast year " + d["field"][1],
                 statements=["forward common earnings", "forecast retained equity"],
             )
@@ -136,7 +153,7 @@ def calculate(manifest, prior):
                 name
                 for k, name in (
                     ("quote", "Price"),
-                    ("reported", "Reported source"),
+                    ("source_fingerprint", "Reported source"),
                     ("decisions", "Decision"),
                     ("policy", "Policy"),
                     ("cutoff", "Cutoff"),
@@ -165,7 +182,8 @@ def assumptions(rows):
     }
 
 
-def load_run(store, uid):
+def read_snapshot(store, uid):
+    """Inspect a verified stored result without executing it under a different revision."""
     if not re.fullmatch(r"[0-9a-f]{64}", uid):
         raise ValueError("expected a complete stored run ID")
     path = store / (uid + ".json")
@@ -177,13 +195,19 @@ def load_run(store, uid):
     m = run["manifest"]
     if m["schema"] != VERSION or m["package"] != PACKAGE or m["scenario"] != SCENARIO:
         raise ValueError("unsupported assessment format")
-    if m["code"] != revision() or m["package_version"] != __version__:
-        raise ValueError("package or code mismatch. Restore the matching wheel and snapshots.")
     if assumptions(run["rows"]) != m["assumptions"]:
         raise ValueError("snapshot assumptions mismatch")
     for s in m["sources"].values():
         if hashlib.sha256(s["text"].encode()).hexdigest() != s["sha256"]:
             raise ValueError("source hash mismatch")
+    return run
+
+
+def load_run(store, uid):
+    run = read_snapshot(store, uid)
+    m = run["manifest"]
+    if m["code"] != revision() or m["package_version"] != __version__:
+        raise ValueError("package or code mismatch. Restore the matching wheel and snapshots.")
     return run
 
 
@@ -241,6 +265,11 @@ def review(args, folder):
         prior = load_run(store, prior_id) if prior_id is not None else None
         m = capture(args)
         m["prior_id"] = prior_id
+        watch, _, _ = inputs(m)
+        if args.as_of and head.exists():
+            # Reject a conflicting ID without copying later observations into the cutoff run.
+            bindings(watch, load_run(store, head.read_text(encoding="ascii").strip()))
+        m["source_bindings"] = bindings(watch, prior)
         rows = calculate(m, prior)
         m["assumptions"] = assumptions(rows)
         run = dict(manifest=m, rows=rows)

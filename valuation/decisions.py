@@ -1,7 +1,7 @@
 """Validation and application for synthetic, after-tax per-share decisions."""
 
 from datetime import date
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 
 from .history import digest
 from .model import numbers
@@ -49,7 +49,26 @@ def validate_sources(watch, cutoff):
     return index
 
 
-def validate_ledger(document, index, cutoff):
+def source_fingerprint(item):
+    """Canonical decimal values, with no float conversion or precision rounding."""
+    fields = dict(item)
+    for k in ("book", "e1", "d1", "e2", "d2", "ending_shares", "diluted_shares", "other_claim"):
+        if fields.get(k) in ("", None):
+            fields[k] = None
+            continue
+        try:
+            value = Decimal(str(fields[k]))
+        except InvalidOperation as exc:
+            raise ValueError(f"invalid source amount for {k}") from exc
+        if not value.is_finite():
+            raise ValueError("nonfinite source evidence")
+        sign, digits, exponent = value.as_tuple()
+        coefficient = "".join(map(str, digits)).rstrip("0")
+        fields[k] = [sign, coefficient, exponent + len(digits) - len(coefficient)] if value else 0
+    return digest(["common-source-v1", "USD/share", "shares", fields])
+
+
+def validate_ledger(document, index, cutoff, *, verified_prefix=0):
     if (
         set(document) != {"version", "decisions"}
         or type(document["version"]) is not int
@@ -59,7 +78,7 @@ def validate_ledger(document, index, cutoff):
         raise ValueError("expected version 1 decision list")
     seen = set()
     latest = {}
-    for d in document["decisions"]:
+    for position, d in enumerate(document["decisions"]):
         if (
             not isinstance(d, dict)
             or set(d) != REQUIRED
@@ -73,6 +92,9 @@ def validate_ledger(document, index, cutoff):
         seen.add(d["id"])
         sym, field = d["security"], d["field"]
         item = index.get(sym)
+        if not item and position < verified_prefix:
+            # A previously validated decision stays dormant while its issuer is absent.
+            continue
         if not item or d["claim"] != item["claim"] or d["source_id"] != item["source_id"]:
             raise ValueError("decision source, security or claim mismatch")
         if field not in FIELDS or d["unit"] != "USD/share" or d["tax_basis"] != "after-tax":
@@ -138,7 +160,14 @@ def assess(item, quotes, policy, cutoff, active):
         )
     else:
         row = screen(adjusted, quotes, cutoff, policy)
-    row.update(reported=dict(item), active=active, claim_state=state)
+    row.update(
+        reported=dict(item),
+        active=active,
+        claim_state=state,
+        source_fingerprint=source_fingerprint(item),
+    )
     # Identity concerns effective economics. Ledger and observation timestamps belong to run ID.
-    row["input_id"] = digest([adjusted, row.get("quote"), policy, row["cutoff"], state])
+    row["input_id"] = digest(
+        [source_fingerprint(adjusted), row.get("quote"), policy, row["cutoff"], state]
+    )
     return row

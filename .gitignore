@@ -12,6 +12,9 @@ cache/
 **/watchlist*.html
 **/replay*.json
 **/replay*.html
+**/failed.html
+**/failed.json
+**/failed-diff.json
 **/review.html
 **/review.json
 **/stored-*.html

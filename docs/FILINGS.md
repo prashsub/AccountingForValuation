@@ -26,6 +26,12 @@ These commands require your own inputs. No financial data comes with this guide.
 5. The general annual reference needs a reporting increment in dollars, four reconciled consecutive years, `stable = true`, the exact `reviewed_through` accession and three signed equity bridges. Changes above 5% in share count, ROE dispersion above ten percentage points or ROE above 50% require review. A qualifying median ROE gives an illustrative annual amount. The reference alone does not authorize a price comparison.
 6. Historical comparison additionally needs the reviewed annual and first-quarter statements, exact event set, dates, ordinary dividend, claim and normalization choices. `valuation/research.py` checks totals, EPS, equity movements, comprehensive income, and comparable periods. The study estimate allows up to 45 elapsed days. The optional private checks expect the specific two studies and bank exclusion in their original order. See [methodology](METHODOLOGY.md).
 
+## Delayed and legacy evidence
+
+An empty 10-K/A or 10-Q/A remains pending. The client requests Company Facts on the next ordinary online refresh even with unchanged submission metadata. After three empty online observations in total the amendment becomes unresolved. This state survives a restart. A deliberate forced refresh or a new filing can supply the missing facts. Check amendment scope manually. Earlier eligible periods remain available at their own cutoff.
+
+The local cache records selection changes independently of stored payloads. An older database may lack an observed order. Such cache-only results carry a warning until a full observation establishes the selected version. Keep a private backup before upgrading. [ADR 001](ADR-001.md) explains the limits.
+
 ## Interpretation
 
 `watchlist-diff.json` is produced when statement references are configured. Its rows include derived checks and overlapping observations. Count by accession and economic field when distinguishing unique evidence. A load failure and an economically ineligible issuer are different states. Inspect the run status and warnings even after a zero exit code. A failed filing or study check can return exit code 2 with a report.

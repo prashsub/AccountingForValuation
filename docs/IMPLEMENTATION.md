@@ -66,7 +66,7 @@ Run `valuation --help` for syntax. Paths resolve from the current directory. `--
 |---|---|---|
 | `demo` or `scan` | Synthetic watchlist and quote CSV, optional policy TOML | Forecast cache, ordinary run and `watchlist.html/json` under `private/demo` by default |
 | `refresh` | Required TOML issuers, SEC network or offline inputs, optional private prices and statement references | Fiscal evidence or conditional historical study under `private/live`. Can also write a statement difference file. |
-| `explain SECURITY` | Matching output directory and latest lookup key | Stored ordinary row printed as JSON |
+| `explain SECURITY` | Matching output directory and latest lookup key | Outstanding failed attempt if present, otherwise the last completed ordinary row, printed as JSON |
 | `scan --decisions FILE` | Extended synthetic CSV and append-only decision JSON | `review.html/json`, snapshot directory and pointer under `private/reviewed` by default |
 | `replay RUN_ID` | Stored synthetic assessment and matching code | `stored-<id>.html/json` without replacing latest |
 | `--as-of YYYY-MM-DD` on scan or refresh | Supplied inputs and current policy at the requested cutoff | Ordinary `replay.html/json` or decision `historical.html/json`. No new latest assessment. Imports and forecast caching can still write. |
@@ -80,6 +80,8 @@ Run `valuation --help` for syntax. Paths resolve from the current directory. `--
 ## Persistence and replay
 
 `history.duckdb` stores JSON strings and keys. `filings(cik, acc, version, stamp, body)` retains versions by issuer and accession with UTC ingestion time. A conflicting populated fact set for the same mapping and accession triggers review. `forecasts(id, body)` caches projections separately from prices. `runs(id, body)` holds prior ordinary assessments. `latest(key, id)` is mutable. A changed row hashes its economic and contextual inputs plus model revision, then derives its run ID with the previous run ID. Unchanged input reuses the prior row. A synthetic and SEC run can share a symbol key, so use distinct directories.
+
+[ADR 001](ADR-001.md) describes the additive `filing_selections`, `amendment_checks` and `last_failure` tables. Ordinary runs preflight every key before ingestion and again before moving assessment pointers together. Backward cutoffs require an explicit reconstruction. A failed SEC batch writes `failed.html` and `failed.json` instead of overwriting the current reports. Inspect the command exit status and the failing symbol with `explain`. A later successful attempt clears its failure pointer. Files from earlier attempts may remain on disk.
 
 The decision path snapshots file text, hashes, read times, scenario, policy, cutoff, assumptions, package and source revision. It hashes the manifest and results together. Ordered supersession preserves earlier rows. Replay checks the selected snapshot and immediate predecessor, recalculates and compares the encoded rows. A fresh cutoff recalculates from supplied files. These modes answer different questions. See [the decision contract](REVIEW.md).
 

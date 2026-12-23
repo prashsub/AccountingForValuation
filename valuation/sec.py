@@ -8,7 +8,7 @@ from statistics import median
 
 from .accounting import roll_forward
 from .edgar import available, ingest, link
-from .history import record
+from .history import preflight, record_batch
 from .interim import trailing_common
 from .model import numbers
 from .research import conditional
@@ -158,6 +158,29 @@ def analyze(row, docs, issuer, cutoff):
         key=lambda d: (d["metadata"]["available"], d["metadata"]["acc"]),
     )
     row["inputs"]["accessions"] = [d["metadata"] for d in known]
+    row["inputs"]["selections"] = {
+        d["metadata"]["acc"]: {
+            k: d[k]
+            for k in (
+                "payload_id",
+                "selection_seq",
+                "retrieved",
+                "legacy_order_unknown",
+                "amendment_state",
+                "amendment_checks",
+            )
+            if k in d
+        }
+        for d in known
+    }
+    if any(d.get("legacy_order_unknown") for d in known):
+        row["warnings"].append("Legacy filing selection order unknown. Reimport reviewed inputs.")
+    for d in known:
+        if "amendment_state" in d:
+            row["warnings"].append(
+                f"{d['metadata']['acc']} amendment facts {d['amendment_state']} "
+                f"after {d['amendment_checks']} network checks. Review or force refresh."
+            )
     row["inputs"]["bridges"] = {
         m["acc"]: issuer["bridges"][m["acc"]]
         for m in row["inputs"]["accessions"]
@@ -249,19 +272,26 @@ def refresh(db, cfg, args, policy, rev):
         raise ValueError("future cutoff")
     pricefile = Path(cfg.get("prices", "private/prices.csv"))
     quotes = read(pricefile) if pricefile.is_file() else []
-    rows = []
+    batch = []
     identities = [(i["cik"], i["class"]) for i in cfg["issuers"]]
     if len(set(identities)) != len(identities) or len(
         set(i["security"] for i in cfg["issuers"])
     ) != len(identities):
         raise ValueError("duplicate security or CIK/class")
     requested = cutoff
+    plans = []
     for issuer in cfg["issuers"]:
         cutoff = (
             requested
             if args.as_of
             else min(requested, date.fromisoformat(issuer.get("study_date", requested.isoformat())))
         )
+        keys = (issuer["cik"] + "/" + issuer["class"], issuer["security"])
+        plans.append((keys, cutoff.isoformat()))
+    if not args.as_of:
+        preflight(db, plans)
+    for issuer, (keys, day) in zip(cfg["issuers"], plans, strict=True):
+        cutoff = date.fromisoformat(day)
         sym, cik = issuer["security"], issuer["cik"]
         row = dict(
             security=sym,
@@ -345,9 +375,5 @@ def refresh(db, cfg, args, policy, rev):
             )
         if "price_error" in row:
             row["warnings"].append(row["price_error"])
-        key = cik + "/" + issuer["class"]
-        saved = record(db, key, row, rev, bool(args.as_of))
-        if not args.as_of:
-            db.execute("INSERT OR REPLACE INTO latest VALUES (?,?)", [sym, saved["id"]])
-        rows.append(saved)
-    return rows
+        batch.append((keys, row))
+    return record_batch(db, batch, rev, bool(args.as_of))

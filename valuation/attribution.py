@@ -39,7 +39,7 @@ def explain_change(old, new):
 
     if a is None or b is None:
         return unavailable("No matched inference on both sides. See evidence warnings.")
-    if any(old[k] != new[k] for k in ("reported", "cutoff", "policy")):
+    if any(old[k] != new[k] for k in ("source_fingerprint", "cutoff", "policy")):
         result["steps"] = [
             impact(
                 "Basis changed",

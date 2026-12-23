@@ -1,6 +1,6 @@
 # Implementation status
 
-This branch contains the 0.1.1.dev0 Python implementation. **Implemented** means a callable path exists. **Partial** identifies a narrower contract than the long-term objective. **Tested** refers to automated synthetic cases. **Experimental** marks an observed result with separately supplied inputs or a limited trial. **Planned** and **blocked** are outside the current runtime.
+This branch contains the 0.1.1.dev1 Python implementation. **Implemented** means a callable path exists. **Partial** identifies a narrower contract than the long-term objective. **Tested** refers to automated synthetic cases. **Experimental** marks an observed result with separately supplied inputs or a limited trial. **Planned** and **blocked** are outside the current runtime.
 
 ## Capability ledger
 
@@ -26,9 +26,13 @@ All source paths below are relative to `valuation/` and test modules to `tests/`
 | Other engines, storage adapters and deployment | Planned for review only | No supported Python package path | No Databricks, Delta, Unity Catalog or scheduled execution |
 | Permissive extraction or third-party redistribution | Blocked pending rights review | [License](../LICENSE) and [reuse boundaries](REUSE.md) | No licensing change on this branch |
 
+## Evidence and history repair
+
+The 96 original cases passed on the reviewed base. With the five independent cases added, the base wheel passed 97 and failed four. All four findings now have passing regressions in [test_afv_review.py](../tests/test_afv_review.py). The [boundary tests](../tests/test_evidence_history.py) exercise recovery and rejected input. See [ADR 001](ADR-001.md) for version selection, alias preflight, retries and remaining limits.
+
 ## Verification baseline
 
-The previously reported 52 cases remain intact. `test_decisions.py` adds 37 cases and `test_bridge.py` adds seven. The resulting suite has **96 passed, zero skipped** on Windows with Python 3.12.16, DuckDB 2.0.1, tzdata 2026.6 and pytest 9.2.0. Ruff also passed on application, tests and tools. This is one tested environment. A supported version range is not a compatibility matrix.
+The previously reported 52 cases remain intact. `test_decisions.py` adds 37 cases and `test_bridge.py` adds seven. The independent review added five acceptance cases, including a seeded 1,000-path arithmetic control. Eleven more tests cover rollback, version ties, older data, amendment retries, pointer safety, failures and source binding. The resulting suite has **112 passed, zero skipped** on Windows with Python 3.12.16, DuckDB 2.0.1, tzdata 2026.6 and pytest 9.2.0. Ruff also passed on application, tests and tools. This is one tested environment. A supported version range is not a compatibility matrix.
 
 The private checks separately reproduced both operating-company studies, kept the bank out of the model, and reconciled 48 comparison rows across four statements. No dataset is needed for the public suite. The handoff describes evidence limits, the independent calculation, unresolved dividend disclosure difference and review priorities.
 

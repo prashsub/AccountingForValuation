@@ -1,6 +1,6 @@
 # Reviewer handoff · AccountingForValuation
 
-**Review target** · `codex/penman-v2` · Python package `accounting-for-valuation` 0.1.1.dev0 · [Architecture](IMPLEMENTATION.md) · [Equations](METHODOLOGY.md) · [Test map](STATUS.md) · [Reuse decisions](REUSE.md)
+**Review target** · `codex/penman-v2` · Python package `accounting-for-valuation` 0.1.1.dev1 · [Architecture](IMPLEMENTATION.md) · [Equations](METHODOLOGY.md) · [Test map](STATUS.md) · [Reuse decisions](REUSE.md)
 
 The objective is to explain what a share price assumes, which observations support an earnings forecast and how a changed judgment affects value. This branch gives the reviewer a small working application to examine before selecting broader architecture. The main review question is whether the evidence and assumption boundaries can support a second provider and model without duplicating the decision history.
 
@@ -52,6 +52,8 @@ The original and final economic input IDs match. Run IDs differ because the deci
 3. A [reuse evaluation](REUSE.md) favored keeping the direct SEC reader and DuckDB. Filing contexts are an optional adapter candidate. None of the evaluated external valuation frameworks was integrated. Keep source identity, claim selection, eligibility and scenario accounting under project control.
 4. The review sprint added an optional synthetic decision ledger with frozen source text, a historical earnings bridge with linked counterfactual reversals, finite persistence sensitivity, independent Decimal checks and ordered attribution. It also fixed a source-only package version lookup issue. The review and legacy run stores intentionally remain separate for compatibility.
 
+5. The evidence repair separates filing payloads from ordered selections, preflights ordinary assessment cutoffs across all aliases, binds decisions to their original economic source and limits delayed amendment checks. Review [ADR 001](ADR-001.md) before reusing old caches. The earlier ledger remains readable. Recomputing an earlier snapshot still requires its compatible package.
+
 ### Inspect these files first
 
 | Order | Files | Question to answer |
@@ -64,7 +66,7 @@ The original and final economic input IDs match. Run IDs differ because the deci
 
 ## Verification and evidence boundary
 
-The historical baseline of 52 tests is intact. The decision suite adds 37 and the bridge suite seven. **96 passed, zero failed, zero skipped** on Windows with Python 3.12.16, pytest 9.2.0, DuckDB 2.0.1 and tzdata 2026.6. The public suite uses synthetic records, including an amendment introduced after the initial cutoff, a stale prior-year fact, supported zero versus missing evidence, unsupported quotes, reversals, duplicate decisions, damaged snapshots and numerical edge cases. Installation and external import checks use the built distribution. No operating-system matrix has been established.
+The historical baseline of 52 tests is intact. The decision suite adds 37 and the bridge suite seven. The subsequent review contributed five independent tests and eleven additional boundary cases. **112 passed, zero failed, zero skipped** on Windows with Python 3.12.16, pytest 9.2.0, DuckDB 2.0.1 and tzdata 2026.6. The public suite uses synthetic records, including an amendment introduced after the initial cutoff, a stale prior-year fact, supported zero versus missing evidence, unsupported quotes, reversals, duplicate decisions, damaged snapshots and numerical edge cases. Installation and external import checks use the built distribution. No operating-system matrix has been established.
 
 The following are separate local observations from retained study inputs. They cannot be independently reconstructed from this repository alone.
 
@@ -83,7 +85,7 @@ An independent standard-library Decimal audit reconstructed annual flows, the tw
 |---|---|---|
 | Interchangeable providers | Direct SEC reader and offline import share extraction | `sec.py` expects SEC-shaped dictionaries. Define a minimal observation boundary and compare one alternate adapter. |
 | Canonical normalized statements | Native units, fields, provenance and period gates | No complete schema for dimensions, scope, currency, classification and competing claims |
-| Immutable observations | Versioned filing bodies and frozen synthetic files | Ordinary runs omit raw file snapshots. Latest-version selection and local file mutability limit historical assurance. |
+| Immutable observations | Versioned filing bodies and frozen synthetic files | Ordinary runs omit raw file snapshots. The selection journal starts at first observation under this version. Earlier selection order and raw inputs cannot be reconstructed from unique payloads alone. |
 | Reversible adjustments | Synthetic supersession and two configured historical bridges | Separate semantics, no general multi-claim or journal-level ledger |
 | Versioned financial snapshots | DuckDB runs and hash-checked review manifests | No shared identity, schema migration path, full dependency capture or authentication |
 | Interchangeable engines | Pure valuation functions | CLI, grid, cache, inversions and report all assume the same projection structure |
@@ -91,7 +93,7 @@ An independent standard-library Decimal audit reconstructed annual flows, the tw
 | Model reconciliation | Residual versus distributions, operating versus matched cash flows | No independent second forecast model or real-company cross-model attribution |
 | Historical attribution | Synthetic ordered counterfactuals and matched historical decomposition | Cannot generally separate filing revisions, share changes and simultaneous assumptions. Preserve unexplained effects. |
 | Independent assessment policy | Configurable grid, hurdle and cushion | Eligibility and inference remain coupled in `screen.py`. A valid forward value can coexist with unavailable inference. |
-| Local DuckDB | Tested single-process storage | SQL and JSON serialization are coupled to orchestration. No transaction for an entire multi-issuer refresh. |
+| Local DuckDB | Tested single-process storage | SQL and JSON serialization are coupled to orchestration. Assessment pointers move together, but filing imports and filesystem output have separate commit boundaries. |
 | Databricks Free Edition | No runtime support in the package | Establish a justified workload, dependency, private data and cost boundary before any trial. |
 | Declarative Automation Bundles | No bundle or deployment | Defer until an execution target and explicit operational approval exist. |
 | Delta and Unity Catalog | No adapters | Define snapshot identity, write semantics, access control, lineage and parity tests first. |

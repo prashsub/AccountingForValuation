@@ -6,7 +6,16 @@ import tomllib
 from datetime import date
 from pathlib import Path
 
-from .history import connect, digest, encode, previous, record, revision
+from .history import (
+    connect,
+    digest,
+    encode,
+    last_failure,
+    preflight,
+    previous,
+    record_batch,
+    revision,
+)
 from .report import render
 from .screen import DEFAULT, screen
 
@@ -27,7 +36,7 @@ def run(args):
     rev = revision()
     with connect(folder) as db:
         if args.command == "explain":
-            row = previous(db, args.security)
+            row = last_failure(db, args.security) or previous(db, args.security)
             if not row:
                 raise ValueError("no stored result for this security")
             print(json.dumps(row, indent=2, ensure_ascii=True))
@@ -47,7 +56,9 @@ def run(args):
             if len({r["security"] for r in watch}) != len(watch):
                 raise ValueError("duplicate watchlist security")
             cutoff = date.fromisoformat(args.as_of or cfg.get("cutoff", "2025-12-31"))
-            rows = []
+            if not args.as_of:
+                preflight(db, [((item["security"],), cutoff.isoformat()) for item in watch])
+            batch = []
             for item in watch:
                 key = digest([item, policy, rev])
                 cache = db.execute("SELECT body FROM forecasts WHERE id=?", [key]).fetchone()
@@ -65,11 +76,15 @@ def run(args):
                         )
                     }
                     db.execute("INSERT INTO forecasts VALUES (?,?)", [key, encode(data)])
-                rows.append(record(db, item["security"], row, rev, bool(args.as_of)))
+                batch.append(((item["security"],), row))
+            rows = record_batch(db, batch, rev, bool(args.as_of))
             title = "Synthetic · Fiscal anchor"
         if not rows:
             raise ValueError("empty watchlist")
         stem = "replay" if args.as_of else "watchlist"
+        if not args.as_of and any(r.get("failed") for r in rows):
+            stem = "failed"
+            title += " · Failed attempt · current assessment unchanged"
         html = folder / (stem + ".html")
         html.write_text(render(rows, title), encoding="utf8")
         (folder / (stem + ".json")).write_text(encode(rows), encoding="utf8")

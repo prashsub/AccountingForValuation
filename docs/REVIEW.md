@@ -1,6 +1,6 @@
 # Local decision review
 
-The optional review path adds an append-only record of synthetic common-share judgments to the existing annual model. All commands below run offline with an installed wheel in PowerShell. Start in a directory containing the packaged examples copied from the source checkpoint. Choose a new output directory per independent ledger. Run one writer at a time.
+The optional review path adds an append-only record of synthetic common-share judgments to the existing annual model. All commands below run offline with an installed wheel in PowerShell. Start in the repository root with the installed environment active. Choose a new output directory per independent ledger. Run one writer at a time.
 
 ```powershell
 $cli = (Get-Command valuation.exe).Source
@@ -23,6 +23,14 @@ $run = (Get-Content -Raw "$out/assessments/latest").Trim()
 4. Require explicit zero evidence at the anchor for the synthetic other-claim field. Prior-year zero, missing data and nonzero unresolved claims withhold inference. Ending shares and diluted weighted shares have different roles. Require a raw session close and eligible operating business. A sector change or unavailable inference cannot justify a dollar attribution.
 5. Read review.html and review.json for changes since the prior assessment and since the original reported scenario. Apply price, year-one earnings and year-two earnings in that order. JSON includes reverse order, standalone effects, combined interaction already included in the ordered effects, display rounding and residual. A simultaneous source, cutoff or policy change outside this controlled comparison stays unallocated.
 6. The SHA-256 run ID covers captured file text, hashes and local read times, policy, prior ID, assumptions, quote basis, version, method and results. Source capture time records local reading only. The input ID tracks the effective scenario. Keep the whole assessments directory private and backed up. The stored replay verifies the selected snapshot and its immediate predecessor, checks code and package, recalculates from stored text and writes stored-ID reports. Missing or mismatched snapshots fail. An as-of scan uses supplied files, validates eligibility at that date and writes historical reports without moving latest. Hashes detect drift and do not authenticate an author.
+
+## Source identity and older ledgers
+
+Every ordinary ledger retains all previous source bindings by security, claim and source ID, including issuers removed from the watchlist. Economic changes under the same identity are rejected before publication. Give a revised row a new source ID. If prior decisions still reference its previous version, begin a new output directory and review those decisions again. Never rewrite the old records. Existing decisions can remain dormant when an issuer is absent. New entries require a present source.
+
+Equivalent decimal spellings and reordered columns or rows do not invalidate the binding. The original file bytes still contribute to run identity. Prices belong in the separate CSV. An unrelated issuer can be added, withdrawn or revised under its own new source ID. Extra watchlist columns are included in the evidence fingerprint.
+
+For read-only access to a schema-compatible older result use `valuation.review.read_snapshot(Path("private/reviewed/assessments"), run_id)` with a full ID and `pathlib.Path`. This verifies stored data and returns the original manifest and rows. Strict CLI replay and extending the chain require the matching code and package. No automatic migration is performed. See [ADR 001](ADR-001.md).
 
 ## Historical studies
 

@@ -91,6 +91,8 @@ def evidence(row, money, pct, table):
     research = row.get("research")
     issuer = row["inputs"].get("issuer", {})
     if "exclusion" in issuer:
+        if not issuer.get("source"):
+            return "<p>No industry source link supplied.</p>"
         return link(issuer["source"], "SEC industry classification")
     parts = []
     q = row.get("quote", {})

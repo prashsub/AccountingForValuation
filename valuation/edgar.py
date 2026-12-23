@@ -165,6 +165,61 @@ def extract(raw, meta, cik):
     return facts
 
 
+# The first empty network observation plus two automatic follow-ups.
+AMENDMENT_LIMIT = 3
+
+
+def _cache(db, cik):
+    """Read the last selected payload, or a labeled fallback for pre-journal databases."""
+    db.execute("""CREATE TABLE IF NOT EXISTS filing_selections (
+        cik VARCHAR, acc VARCHAR, seq BIGINT, version VARCHAR, observed VARCHAR,
+        PRIMARY KEY(cik, acc, seq))""")
+    db.execute("""CREATE TABLE IF NOT EXISTS amendment_checks (
+        cik VARCHAR, acc VARCHAR, version VARCHAR, attempts INTEGER,
+        PRIMARY KEY(cik, acc, version))""")
+    rows = db.execute(
+        """
+        SELECT f.acc, f.body, f.version, coalesce(s.observed, f.stamp), s.seq,
+               coalesce(a.attempts, 0)
+        FROM filings f
+        LEFT JOIN filing_selections s USING (cik, acc, version)
+        LEFT JOIN amendment_checks a USING (cik, acc, version)
+        WHERE f.cik = ?
+        QUALIFY row_number() OVER (
+            PARTITION BY f.acc
+            ORDER BY s.seq DESC NULLS LAST, f.stamp DESC, f.version DESC
+        ) = 1
+        ORDER BY f.acc
+    """,
+        [cik],
+    ).fetchall()
+    stored = {}
+    for acc, body, version, stamp, seq, attempts in rows:
+        doc = json.loads(body)
+        doc.update(retrieved=stamp, payload_id=version, selection_seq=seq)
+        if seq is None:
+            doc["legacy_order_unknown"] = True
+        if not doc["facts"] and doc["metadata"]["form"] in ("10-K/A", "10-Q/A"):
+            doc["amendment_state"] = "pending" if attempts < AMENDMENT_LIMIT else "unresolved"
+            doc["amendment_checks"] = attempts
+        stored[acc] = doc
+    return stored
+
+
+def _save(db, payloads, selections, retries):
+    db.begin()
+    try:
+        if payloads:
+            db.executemany("INSERT OR IGNORE INTO filings VALUES (?,?,?,?,?)", payloads)
+            db.executemany("INSERT INTO filing_selections VALUES (?,?,?,?,?)", selections)
+        if retries:
+            db.executemany("INSERT OR REPLACE INTO amendment_checks VALUES (?,?,?,?)", retries)
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+
+
 def ingest(db, cik, folder, offline, agent, force=False):
     """Cache accessions separately. Quarantine conflicting same-accession facts."""
     if not re.fullmatch("[0-9]{10}", cik):
@@ -183,11 +238,7 @@ def ingest(db, cik, folder, offline, agent, force=False):
             return json.loads((root / f"{cik}-{kind}.json").read_text(encoding="utf-8-sig"))
         return download(urls[kind], agent)
 
-    stored = {}
-    for acc, body, stamp in db.execute(
-        "SELECT acc,body,stamp FROM filings WHERE cik=? ORDER BY stamp", [cik]
-    ).fetchall():
-        stored[acc] = dict(json.loads(body), retrieved=stamp)
+    stored = _cache(db, cik)
     if offline and stored and not (root / f"{cik}-submissions.json").exists():
         if any(d["mapping"] != MAPPING for d in stored.values()):
             raise ValueError("mapping version changed – refresh original SEC pair")
@@ -200,14 +251,15 @@ def ingest(db, cik, folder, offline, agent, force=False):
         and not offline
         and all(
             acc in stored
+            and not stored[acc].get("legacy_order_unknown")
             and stored[acc]["metadata"] == m
             and stored[acc]["mapping"] == MAPPING
             and stored[acc]["sic"] == sic
             and (
                 stored[acc]["facts"]
                 or m["form"].startswith("8")
-                or m["form"].endswith("/A")
-                or m["filed"] < "2011-01-01"
+                or stored[acc].get("amendment_state") == "unresolved"
+                or (m["filed"] < "2011-01-01" and not m["form"].endswith("/A"))
             )
             for acc, m in meta.items()
         )
@@ -215,7 +267,7 @@ def ingest(db, cik, folder, offline, agent, force=False):
         return stored, "unchanged"
     facts = extract(source("facts"), meta, cik)
     stamp = datetime.now(UTC).isoformat()
-    inserts = []
+    inserts, selections, retries = [], [], []
     for acc, m in meta.items():
         doc = dict(
             cik=cik,
@@ -237,21 +289,19 @@ def ingest(db, cik, folder, offline, agent, force=False):
                 "changed facts under existing accession – review SEC correction separately"
             )
         version = digest(doc)
-        if acc not in stored or version != digest(
-            {k: v for k, v in stored[acc].items() if k != "retrieved"}
-        ):
+        old = stored.get(acc, {})
+        seq = old.get("selection_seq")
+        if seq is None or old["payload_id"] != version:
             inserts.append((cik, acc, version, stamp, encode(doc)))
-    if inserts:
-        db.begin()
-        try:
-            db.executemany("INSERT OR IGNORE INTO filings VALUES (?,?,?,?,?)", inserts)
-            db.commit()
-        except Exception:
-            db.rollback()
-            raise
-        for _, acc, _, ts, body in inserts:
-            stored[acc] = dict(json.loads(body), retrieved=ts)
-    return stored, "updated" if inserts else "unchanged"
+            selections.append((cik, acc, (seq or 0) + 1, version, stamp))
+        if not offline and not facts[acc] and m["form"] in ("10-K/A", "10-Q/A"):
+            attempts = old.get("amendment_checks", 0) if old.get("payload_id") == version else 0
+            if attempts < AMENDMENT_LIMIT:
+                retries.append((cik, acc, version, attempts + 1))
+    if inserts or retries:
+        _save(db, inserts, selections, retries)
+        stored = _cache(db, cik)
+    return stored, "updated" if inserts or retries else "unchanged"
 
 
 def trailing(annual, current, prior):
