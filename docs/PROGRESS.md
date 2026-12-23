@@ -1,0 +1,35 @@
+# Implementation checkpoints
+
+[Backlog](../BACKLOG.md) holds the current state. Append short, public, reproducible entries here. Keep the [original handoff](HANDOFF.md) as historical evidence. Do not paste raw research data, paths from personal machines or private logs.
+
+## Starting point
+
+The implementation at `e38018f` passed 96 public tests. Commit `d5e2b07` archived the [independent review](reviews/e38018f/AFV-Independent-Review.md) and [external tests](reviews/e38018f/README.md). At that baseline four additional checks failed and the Decimal control passed. The original demo expects a checkout with examples. These observations describe the baseline only.
+
+## Entry format
+
+Use a unique heading such as `## M1-01 attempt 1`. In the queue, link to the heading using the path `docs/PROGRESS.md` and its anchor `#m1-01-attempt-1`. Use plain ASCII letters, digits, spaces and hyphens in checkpoint headings.
+
+- Record the task ID, date, outcome, author role and implementation SHA or uniquely named tests alongside a task-tagged commit.
+- State what changed, the previous behavior, commands, observed pass/fail/skip counts, fixture type and any difference in economic output.
+- Record compatibility, migration and rollback implications, unresolved risks and next eligible work. For blocked work give a concrete condition to resume.
+- For review or owner gates record who made the decision, scope, exact revision, evidence and disposition. A request for review leaves the gate open.
+
+## M0 repair review
+
+**2026-12-23 · Independent reviewer · M0-01 through M0-06 cleared for the local research preview.** Reviewed [implementation 287373d](https://github.com/prashsub/AccountingForValuation/commit/287373df3ed0bd4d681bccfe749ed7bc72dccfa7) and [published revision 74e7324](https://github.com/prashsub/AccountingForValuation/commit/74e7324ed29cd4f145847a9ecd054462fdcb2af2). The maintained [five checks](../tests/test_afv_review.py) have the original review blob ID. [Eleven boundary cases](../tests/test_evidence_history.py) cover the repair decisions in [ADR 001](ADR-001.md).
+
+| Task | Verified evidence |
+|---|---|
+| M0-01 | Selection sequence survives A → B → A, tied times and reopen. Failed inserts roll back. Old payloads keep unknown observation order. |
+| M0-02 | Older configured dates cannot replace current assessment pointers or reports. Alias preflight and failed batch behavior pass. |
+| M0-03 | An altered share basis under S2 is rejected. Equivalent inputs, withdrawal, reappearance, reversal and inspection of an older snapshot pass. |
+| M0-04 | A normal refresh recovers the five delayed facts. Bounds and forced retry are covered for both annual and interim amendments. |
+| M0-05 | One executable copy of the regressions. Rebuilt the wheel. Verified replay and the restored economic identity. |
+| M0-06 | All four previously failing cases now pass independently. Proceed to observation contracts. No gate for release, deployment or wider method coverage is implied. |
+
+On Linux with Python 3.12.16, `python -m pytest -q -ra tests` passed 112 cases from source. The 0.1.1.dev1 wheel passed the same 112 cases with `python -I -m pytest -q -ra --import-mode=importlib tests` outside the source tree with copied public examples and tests. Zero failures or skips. The two focused modules passed 16 cases, included in the 112. Ruff and pip check passed. Wheel contents were limited to the application and distribution metadata.
+
+Ran the [public command sequence](HANDOFF.md) using fresh temporary outputs. The demo and earlier cutoff behaved as expected. The four flat values were 150 → 150 → 131.818182 → 150. Replaying the earlier exclusion retained the final current pointer. Compared HTML card identities, statuses and applicable reference values with JSON across the demo, earlier cutoff, current review and stored replay.
+
+**Limits.** Single-writer behavior only. Database publication and filesystem reports still have separate failure boundaries. The old selection sequence cannot be recovered from first-seen timestamps. Preserve prior wheels and histories for exact replay and test migrations on disposable copies. Private studies and live infrastructure were outside this verification. Next work begins at M1-01.
