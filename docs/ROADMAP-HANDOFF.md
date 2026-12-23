@@ -4,7 +4,20 @@
 
 ## Reproduce and challenge
 
-The installed, offline Windows suite passed 182 cases with no skips, including the five independent and eleven boundary cases. Source also passed 182. The 12 planner checks are separate. The previous 112 are retained. Seventy new cases cover evidence, judgments, read-only histories, attribution, operating methods, incremental reports, wheel packaging and the contributor adapter. No live study refresh or cloud test was performed. See [environment matrix](../CONTRIBUTING.md#environment-and-failure-reports).
+The Windows suite passed 216 application cases in source and again from an isolated wheel with no skips. The 12 planner tests and seven [archived review cases](reviews/a2b4d59/acceptance_cases.py) ran separately. The 16 earlier historical and boundary cases remain part of the application suite. No live valuation refresh or cloud test was performed. See [environment matrix](../CONTRIBUTING.md#environment-and-failure-reports).
+
+### Review follow-up from `fd0e0d1` on 2026-12-23
+
+The baseline passed 182 application tests. Five of seven additional cases failed. The repairs add 34 maintained cases. All seven independent cases now pass. Find the final repair with `git log -1 --format=%H -- valuation/watchlist.py` on this checkpoint. See the [task evidence](PROGRESS.md#follow-up-to-fd0e0d1).
+
+| Tasks and implementation | What to challenge |
+|---|---|
+| M1-06 `d36a09a` and M1-07 `f170251` | Vary caller precision and inject a one-dollar mismatch. Check share products, exact cumulative flows, UTC rollover, embargoes, genuine ties, local and frozen cutoffs. |
+| M2-05 `585a931` | Try an E1 adjustment when earnings match across years. The narrow E2 example must reject it. Check undo and the original 50.870983 premium change. |
+| M3-04 `d5ca2cc` and M3-02 `d4cc4a0` | [Reproduce the pair](PROVIDER-TRIAL.md) with permitted private inputs. Both optional readers matched the 12 scoped facts. The amendment has no effect on the inferred earlier quarter. No common-class conclusion follows. |
+| M5-04 `4faf4b6` and M5-05 | Run `tests/test_watchlist.py` with the malformed issuer first and last. Rejected shares allow a first valid retry. A missing close cannot release an accepted binding. Preserve earlier batches as evidence. |
+
+The reviewer observed a setuptools package discovery warning for `valuation.examples`. The wheel includes both CSVs and the empty-directory demo passes. Revisit package discovery before release.
 
 After installing with the test extra, run from the checkout.
 
@@ -14,6 +27,7 @@ python tools/check_plan.py --next
 python -m pytest -q tools/test_check_plan.py
 python -m pytest -q -ra tests
 python -I -m pytest -q -ra --import-mode=importlib tests
+python -I -m pytest -q --tb=short docs/reviews/a2b4d59/acceptance_cases.py
 python -m pip check
 python -I examples/adapter.py
 valuation demo
@@ -28,14 +42,14 @@ Use a new directory for the demo if a previous run exists. For full isolation, b
 | M0 through `c535ae7` | Credit fixes at `287373d`, test consolidation at `74e7324` and independent M0 clearance. Keep the archive immutable. |
 | M1-01 to M1-04 · `c535ae7..21680e5` | Trace the two Q2 comparisons in `tests/test_snapshot.py`. A2 changes prior YTD from 40 to 45. Trailing income changes from 110 to 105. Frozen and earlier local evidence remain at 110. Verify share proof, calendars, local chronology and missing contexts. |
 | M2-01 to M2-03 · `21680e5..957bff2` | Run the [two-date example](METHODOLOGY.md#two-date-research-example-m2-03). Check the 50.870983 premium change, counterfactual undo, and the signed interaction. Verify fallback and rollback on copies only. |
-| M3-01 · `957bff2..e3fb60b` | Compare cutoff, unit and context handling with `tests/test_providers.py`. M3-02 at `a9d07bd` remains blocked pending permitted real inline evidence. See [reuse](REUSE.md). |
+| M3-01 · `957bff2..e3fb60b` | Compare cutoff, unit and context handling with `tests/test_providers.py`. M3-02 initially lacked real evidence at `a9d07bd`. The follow-up above closes that gap. See [reuse](REUSE.md). |
 | M4-01 to M4-03 · `a9d07bd..db963c4` | Independently verify 1750/11 before the common bridge. A one-point tail return change explains 1.053719 per diluted share. Review financing, tax, dilution and terminal alignment. |
 | M5-01 and M5-02 · `db963c4..ef45554` | Review the second date for eight synthetic issuers. HOLD moves by 30 with unchanged forward value. The AMEND terminal difference and five withheld results remain visible. |
 | M6-01 · `ef45554..332db06` | Check local [staged parity and failure handling](../examples/serverless/README.md). No actual workspace run, CLI validation or Delta adapter. |
-| M7-01 and M7-02 · `332db06` through this checkpoint | Test the wheel from an empty directory, explicit CSV overrides and [contributor example](../examples/adapter.py). |
+| M7-01 and M7-02 · `332db06..a2b4d59` | Test the wheel from an empty directory, explicit CSV overrides and [contributor example](../examples/adapter.py). |
 
 ## Decision queue
 
-The first actionable decision is **M1-05**. Assess the available-date rule, current and prior periods and competing claims before adopting any new defaults. M2-04 depends on that review, then M4-04 depends on M2-04. Independently, a permitted real filing and amendment with context data would allow M3-02 to be reopened and later reviewed under M3-03. M5-03 needs both the method and provider decisions. M7-03 is a later local checklist contingent on M5-03. The owner retains M6-02 and M7-04.
+Independent reviewers can now assess **M1-05** and **M3-03**. Assess the available-date rule, current and prior periods and competing claims before adopting any new defaults. M2-04 depends on that review, then M4-04 depends on M2-04. For M3-03 decide whether to adopt, defer or propose a synthetic upstream fixture after assessing the reader limitations and rights. M5-03 needs both the method and provider decisions. M7-03 is a later local checklist contingent on M5-03. The owner retains M6-02 and M7-04.
 
 The examples are deliberately bounded. The existing SEC scanner has no new broad classification authority. The adapters require complete supplied evidence and explicit mappings. The new calculation paths are independently testable, with no automatic end-to-end conversion from a live filing to a reviewed classification. The two-date attribution and periodic comparison use different timing assumptions. The staged harness establishes local equivalence only. Older strict snapshots require their matching implementation. No stored data migration is required.

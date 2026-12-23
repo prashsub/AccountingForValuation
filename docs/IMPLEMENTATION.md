@@ -117,7 +117,7 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 
 **M3-01** · `providers.company_facts` wraps prefiltered direct documents. `providers.fixture` maps original dictionaries to `Batch` with indexed extension and unmapped reasons. Both use `selection.select`. Direct documents lack context details filtered upstream. A fixture dimension is preserved and the direct adapter rejects unexpected dimensional input. No inline reader or default change.
 
-**M3-02** · Optional reader trial remains isolated and incomplete. The [reuse notes](REUSE.md) explain why real context and eligibility comparisons are pending. No change to runtime or financial methods.
+**M3-02 initial attempt** · Missing real contexts prevented an eligibility comparison at this checkpoint. The [second attempt](PROVIDER-TRIAL.md) completed the isolated trial. No change to the default provider or financial methods.
 
 **M4-01** · `engines.Forecast` captures annual book and two earnings/payout pairs. `forward`, `inverse` and `policy` separate the scenario grid, solver and classification. `screen` preserves legacy wrappers. Synthetic scan caches the grid by row, rates, shocks and revision. It recomputes threshold and price diagnostics. The historical study cache still keys the full policy. Old cache entries are left intact.
 
@@ -146,3 +146,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M3-02** · `examples/edgar_pair.py` runs the optional reader and comparison in separate interpreters. The direct pair supplies context selection and provenance. The trial does not install a provider. See [results](PROVIDER-TRIAL.md).
 
 **M5-04** · `screen.quotes_for` validates canonical dates, provider, currency, basis and close before using the selected quote. Invalid quote values stay out of watchlist reasons. The latest eligible quote must still be unique.
+
+**M5-05** · `watchlist.calculate` validates filing identifiers, finite operating inputs, positive shares and positive opening and closing capital before accepting a source. A rejected candidate with a computable fingerprint retains `rejected_id` and a reason in its own batch. Forecast and quote failures leave accepted bindings intact. Preserve earlier batches separately. Old bindings are never erased automatically, including those created by earlier builds. Rebuild from inputs in a separate history if an earlier build accepted invalid data.

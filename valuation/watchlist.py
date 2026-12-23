@@ -31,7 +31,7 @@ def calculate(item, cutoff, cushion, old, bindings, row):
         raise ValueError("unavailable filing at cutoff")
     if (cutoff - end).days > 365:
         raise ValueError("stale filing for demonstration window")
-    if not item["filing"]:
+    if not isinstance(item["filing"], str) or not item["filing"].strip():
         raise ValueError("missing filing ID")
     evidence = {
         k: item[k]
@@ -50,14 +50,26 @@ def calculate(item, cutoff, cushion, old, bindings, row):
     }
     version = digest(evidence)
     key = digest([issuer, item["claim"], item["filing"]])
-    if bindings.setdefault(key, version) != version:
+    # Retain a diagnostic fingerprint on rejection, never an accepted source ID.
+    row["rejected_id"] = version
+    if key in bindings and bindings[key] != version:
         raise ValueError("conflicting filing version")
-    row.update(evidence=evidence, source_id=version, observed=item["observed"])
     shares = item["shares"]
-    numbers(shares, item["increment"], item["profit"])
+    capital = item["capital"]
+    a = Period(item["profit"], item["tax"], item["investment"])
+    numbers(shares, capital, a.operating_profit, a.operating_tax, a.net_investment)
     if shares <= 0:
         raise ValueError("invalid common shares")
-    a = Period(item["profit"], item["tax"], item["investment"])
+    closing = capital + a.net_investment
+    numbers(closing, a.nopat)
+    if capital <= 0 or closing <= 0:
+        raise ValueError("nonpositive operating capital")
+
+    # Forecast inputs and quotes can fail independently of accepted evidence.
+    bindings[key] = version
+    del row["rejected_id"]
+    row.update(evidence=evidence, source_id=version, observed=item["observed"])
+    numbers(item["increment"])
     b = Period(a.operating_profit + item["increment"], a.operating_tax, a.net_investment)
     path = Operations(
         issuer,

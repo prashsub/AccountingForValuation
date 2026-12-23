@@ -142,3 +142,45 @@ def test_quote_failure_is_local_and_bounded(bad_first):
         row = rows["BAD"]
         assert row["status"] == "withheld" and "policy" not in row and "quote" not in row
         assert row["reason"] and len(row["reason"]) < 100 and "private" not in str(row)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [dict(shares=0), dict(shares=True), dict(capital=0), dict(tax="bad"), dict(investment=-1000)],
+)
+def test_first_valid_filing_after_rejection(change):
+    good = sample()
+    bad = dict(good, **change)
+    first = run([bad])
+    row = first["rows"]["DEMO"]
+    assert row["status"] == "withheld" and row["reason"]
+    assert not first["bindings"] and "source_id" not in row
+    assert row["rejected_id"] and run([bad], first) == first
+    retry = run([good], first)
+    assert retry == run([good]) and retry["rows"]["DEMO"]["reason"] is None
+    conflict = run([dict(good, shares=12)], retry)
+    assert "conflict" in conflict["rows"]["DEMO"]["reason"]
+    assert run([good], conflict) == retry
+    assert not first["bindings"]
+
+
+@pytest.mark.parametrize(
+    "change", [dict(quote=None), dict(increment="bad"), dict(terminal_return="bad")]
+)
+def test_valid_filing_bound_before_downstream_failure(change):
+    good = sample()
+    first = run([dict(good, **change)])
+    row = first["rows"]["DEMO"]
+    assert row["status"] == "withheld" and row["reason"]
+    assert list(first["bindings"].values()) == [row["source_id"]]
+    conflict = run([dict(good, profit=250)], first)
+    assert "conflict" in conflict["rows"]["DEMO"]["reason"]
+    assert conflict["bindings"] == first["bindings"]
+    assert run([good], conflict) == run([good])
+
+
+def test_unusable_filing_keys_never_bind():
+    for key in ("   ", 1, None):
+        rejected = run([dict(sample(), filing=key)])
+        assert not rejected["bindings"]
+        assert rejected["rows"]["DEMO"]["reason"] == "missing filing ID"

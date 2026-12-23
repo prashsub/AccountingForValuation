@@ -149,3 +149,7 @@ No store migration or new financial default. Preserve old wheels for strict repl
 ## M5-04 attempt 1
 
 2026-12-23 · Implementation · done. `test_quote_failure_is_local_and_bounded` reproduced AttributeError in both orders. Invalid metadata, dates, close types and overflow now withhold only the affected issuer. Healthy row equals a standalone run. Six focused checks passed. Archive 6 passed, 1 failed (M5-05). Full gate passed 207 source and 207 installed, no failures or skips.  Next · M5-05.
+
+## M5-05 attempt 1
+
+2026-12-23 · Implementation · done. `test_first_valid_filing_after_rejection` exposed five premature bindings. Corrected inputs now match a fresh batch. `test_valid_filing_bound_before_downstream_failure` protects accepted inputs without a close or usable forecast. Fourteen watchlist tests passed. Archive 7 passed, zero failures. See [review handoff](ROADMAP-HANDOFF.md). Full gate passed 216 source and 216 installed, no failures or skips.  Next · no eligible automatic work. Independent M1-05 and M3-03 decisions pending.
