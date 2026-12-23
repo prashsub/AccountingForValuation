@@ -1,0 +1,35 @@
+# Implementation status
+
+This branch contains the 0.1.1.dev0 Python implementation. **Implemented** means a callable path exists. **Partial** identifies a narrower contract than the long-term objective. **Tested** refers to automated synthetic cases. **Experimental** marks an observed result with separately supplied inputs or a limited trial. **Planned** and **blocked** are outside the current runtime.
+
+## Capability ledger
+
+All source paths below are relative to `valuation/` and test modules to `tests/`.
+
+| Capability | Status | Source and verification | Remaining work |
+|---|---|---|---|
+| Annual equity residuals and distribution identity | Implemented, tested | `model.py` · `test_model.py`, `test_review.py` | Explicit reinvestment constraints beyond the forecast |
+| Flat, growth and expiry continuation | Implemented, tested | `model.py`, `screen.py` · `test_review.py` | CLI grid only includes flat and expiry |
+| Growth and required return inversions | Implemented, tested | `model.py`, `returns.py` · `test_model.py`, `test_extra.py`, `test_review.py` | Return solver is two-year only. Narrow spread and root limits apply. |
+| Equity changes and operating/financing analysis | Implemented functions, partial issuer coverage | `accounting.py` · `test_accounting.py` | Real balance sheet classifications and consistent financing values |
+| Direct SEC transport, extraction and lineage | Implemented for selected tags, tested and experimental | `edgar.py`, `sec.py` · `test_edgar.py`, `test_periods.py` | Recent submissions, no complete dimensional or custom taxonomy support |
+| Accessions, amendments and dates | Partial, tested | `edgar.py`, `sec.py`, `sessions.py` · `test_edgar.py`, `test_session.py`, `test_periods.py` | Complete correction history, acceptance ordering within a day and post-2027 calendars |
+| Interim normalization and annual reference | Partial, tested | `interim.py`, `sec.py` · `test_extra.py`, `test_periods.py`, `test_edgar.py` | Broader fiscal patterns, uncommon claims and disruption cases |
+| Reviewed statements and conditional forecasts | Experimental, tested on synthetic data | `research.py` · `test_research.py` and private `tools/check_research.py` | Issuer-specific references, events and forecast assumptions need human validation |
+| Quote validation and price-only refresh | Implemented, tested | `screen.py`, `history.py` · `test_scan.py`, `test_decisions.py` | US raw USD basis is user-declared. No automated split reconciliation. |
+| Sector, evidence and abstention | Partial, tested | `decisions.py`, `sec.py`, `screen.py` · `test_decisions.py`, `test_bridge.py` | General SEC path cannot establish absent claims as zero. No bank method. |
+| Synthetic ledger and stored replay | Implemented, tested | `decisions.py`, `review.py` · `test_decisions.py` | Source-specific chains, local writer and immediate predecessor verification |
+| Historical adjustment paths and finite fade | Experimental, tested | `bridge.py`, `research.py` · `test_bridge.py`, `test_research.py` | Two rule families. Counterfactual undo differs from editing a general ledger. |
+| Change explanations | Partial, tested | `attribution.py`, `bridge.py`, `history.py` · `test_decisions.py`, `test_bridge.py` | Mixed dates, methods and some source changes are unallocated |
+| Persistence and report views | Implemented, tested | `cli.py`, `history.py`, `report.py`, `evidence.py` · `test_scan.py`, `test_review.py`, `test_decisions.py` | Separate snapshot formats, mutable latest pointers, no schema migration system |
+| Alternate provider and reusable assessment boundaries | Planned | See [architecture](IMPLEMENTATION.md) and [reuse](REUSE.md) | Require a matched real filing trial and review of normalized contracts |
+| Other engines, storage adapters and deployment | Planned for review only | No supported Python package path | No Databricks, Delta, Unity Catalog or scheduled execution |
+| Permissive extraction or third-party redistribution | Blocked pending rights review | [License](../LICENSE) and [reuse boundaries](REUSE.md) | No licensing change on this branch |
+
+## Verification baseline
+
+The previously reported 52 cases remain intact. `test_decisions.py` adds 37 cases and `test_bridge.py` adds seven. The resulting suite has **96 passed, zero skipped** on Windows with Python 3.12.16, DuckDB 2.0.1, tzdata 2026.6 and pytest 9.2.0. Ruff also passed on application, tests and tools. This is one tested environment. A supported version range is not a compatibility matrix.
+
+The private checks separately reproduced both operating-company studies, kept the bank out of the model, and reconciled 48 comparison rows across four statements. No dataset is needed for the public suite. The handoff describes evidence limits, the independent calculation, unresolved dividend disclosure difference and review priorities.
+
+Start with [HANDOFF.md](HANDOFF.md). See [milestones](SPRINT.md) for the earlier progression and [execution boundaries](AUTOMATION.md) for operational scope.

@@ -1,2 +1,56 @@
 # AccountingForValuation
-Valuation of Stocks using Accounting - As Highlighted in Stephen Penman's book - Accounting for Valuation
+
+What earnings would justify a share price? This local Python application starts from common equity and explicit forecasts, calculates a residual earnings value, then solves for the growth or return consistent with a dated price. A report shows which assumptions changed and when the model lacks enough evidence to draw a comparison.
+
+[Reviewer handoff](docs/HANDOFF.md) · [Architecture](docs/IMPLEMENTATION.md) · [Financial methodology](docs/METHODOLOGY.md) · [Status and tests](docs/STATUS.md)
+
+## Run the offline demonstration
+
+Use Python 3.11 or newer. From the repository root in PowerShell, create an environment and install the package with the test dependencies. Installation requires a package index or a local wheel cache. After installation the demo and tests work without a network connection, credentials, private data or a running database server.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install ".[test]"
+```
+
+Run one command from the repository root.
+
+```powershell
+.\.venv\Scripts\valuation.exe demo
+```
+
+On macOS or Linux use `.venv/bin/python` and `.venv/bin/valuation`. With the environment active the command is `valuation demo`. Input examples are in the checkout. Open `private/demo/watchlist.html` in a browser, expand DEMO and compare the projection with `private/demo/watchlist.json`. The local DuckDB file retains prior runs.
+
+| Synthetic example | What to expect |
+|---|---|
+| DEMO | Book $100, annual earnings $15 and $16, net payouts $5 and $6. At 10% the flat residual value is $150. Expiry gives $108.68. |
+| DEMO at $125 | Price less flat value is −$25. The implied annual residual growth rate is −12.22%. The separate flat-growth return is 11.87%. |
+| PAR | Earning exactly the required charge gives zero residuals. Growth is unidentified at book value. |
+| BANK | Operating-company analysis is withheld because the funding model requires a separate review. |
+
+## Inspect and reproduce a result
+
+```powershell
+$v = ".\.venv\Scripts\valuation.exe"
+& $v explain DEMO
+& $v scan --offline --config examples/settings.toml --out private/scan
+& $v scan --offline --as-of 2025-12-30 --out private/scan
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+The earlier cutoff excludes the later anchor. See [decision review](docs/REVIEW.md) to move the price, exclude a one-time gain, supersede the decision and replay an exact stored assessment. Keep each ledger in its own output directory.
+
+## Scope
+
+- The equity engine handles annual clean-surplus paths, growing or flat residuals, expiry, a distribution cross-check and separate growth and return inversions. The CLI uses two forecast years and a limited rate and earnings grid.
+- Operating profitability, financing effects, residual operating income and cash-flow reconciliation are available as Python functions for independently classified inputs. The filing path does not classify a complete operating balance sheet.
+- [Filing import](docs/FILINGS.md) supports recent SEC submissions, selected US GAAP Company Facts, local raw USD quotes, dated evidence checks and two analyst-reviewed historical case types. General imports can stop at a fiscal reference. The public example contains no real quotes or private research files.
+- There is no automatic forecast service, intraday trading model, general bank valuation, universal restatement resolver, full XBRL parser, interchangeable engine framework or hosted service. The session calendar covers 2025–2027. A scenario range does not bound all possible outcomes.
+
+## Contributing and review
+
+Run the synthetic tests before proposing changes. Include original minimal fixtures, units, opening balances, dates and expected failure behavior. Keep all real data, contacts, credentials, databases and generated reports outside commits. [Reuse decisions](docs/REUSE.md) explain the upstream candidates. [Milestones](docs/SPRINT.md) and [execution boundaries](docs/AUTOMATION.md) describe what was validated locally. The earlier notebook and Spark scripts remain historical material and are unnecessary for the package.
+
+The repository [license](LICENSE) remains unchanged. Data providers and reference works have separate terms.
+
+**Research only.** Estimates depend on uncertain forecasts, accounting judgments and discount rates. This software provides no investment advice or trading recommendation. Verify source statements, claim rights and assumptions before relying on a result.

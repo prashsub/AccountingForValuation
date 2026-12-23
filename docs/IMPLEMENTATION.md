@@ -1,0 +1,90 @@
+# Current implementation
+
+This is one Python distribution, `accounting-for-valuation`, with a `valuation` console command. Its entry point is `valuation.cli:main`. Python 3.11 or newer supplies TOML parsing. The runtime adds DuckDB and tzdata. Setuptools builds the package and pytest runs the synthetic suite. Input examples, tests, docs and diagnostic scripts are repository resources outside the installed module.
+
+## Execution paths
+
+```mermaid
+flowchart TD
+    CLI["cli.py · parse arguments, TOML and CSV"]
+    CLI -->|demo or scan| Screen["screen.py · scenarios, eligibility and comparison"]
+    CLI -->|refresh| SEC["sec.py · issuer and date selection"]
+    CLI -->|explain| DB[("DuckDB history")]
+    CLI -->|scan with decisions or replay| Review["review.py · capture or validate snapshot"]
+    SEC --> Edgar["edgar.py · submissions and Company Facts"]
+    Edgar --> DB
+    SEC --> Interim["interim.py · comparable flows"]
+    SEC --> Research["research.py · statement checks and dated forecast"]
+    SEC --> Accounting["accounting.py · roll-forward and operating calculations"]
+    Research --> Bridge["bridge.py · earnings scenarios, reversals and fade"]
+    Research --> Screen
+    Bridge --> Screen
+    Review --> Decisions["decisions.py · source and ledger checks"]
+    Review --> Attribution["attribution.py · ordered changes"]
+    Decisions --> Screen
+    Attribution --> Screen
+    Review --> Store[("JSON snapshots and latest pointer")]
+    Screen --> Sessions["sessions.py · eligible closes"]
+    Screen --> Model["model.py · annual projection and inverse growth"]
+    Screen --> Returns["returns.py · inverse return"]
+    Returns --> Model
+    Accounting --> Model
+    CLI --> History["history.py · run and forecast identity"]
+    SEC --> History
+    History --> DB
+    CLI --> Report["report.py and evidence.py · HTML"]
+    Review --> Report
+    CLI --> JSON["JSON exports"]
+    Review --> JSON
+```
+
+Arrows show calls or data access. The diagram omits helper imports. For example, `review.py` uses hashing from `history.py` but never opens the legacy database. `sec.refresh` imports the CLI CSV reader locally. `history.record` locally imports `bridge.since_previous` for an eligible historical comparison. These reverse dependencies matter when extracting interfaces.
+
+## Repository map
+
+| Location | Responsibility |
+|---|---|
+| `pyproject.toml`, `valuation/__init__.py` | Packaging, version, CLI entry point, runtime and test extras |
+| `valuation/cli.py` | Arguments, mode selection, input files, output directory, report export and exit status |
+| `valuation/edgar.py`, `interim.py`, `sec.py` | Transport and cache, mapping, period matching, fiscal reference, SEC eligibility and per-issuer orchestration |
+| `valuation/research.py`, `bridge.py` | Private study evidence checks, dated earnings proxy, scenario steps, undo records and historical comparison |
+| `valuation/model.py`, `returns.py`, `accounting.py` | Immutable projection results, inverse calculations, financing identities, operating values and common-equity reconciliation |
+| `valuation/screen.py`, `sessions.py` | Policy grid, quote selection, eligibility, review flags and bounded calendar |
+| `valuation/history.py` | Connection, tables, JSON encoding, fingerprints, run changes and latest pointers |
+| `valuation/decisions.py`, `review.py`, `attribution.py` | Synthetic decision validation, frozen assessments, stored replay and counterfactual comparison |
+| `valuation/report.py`, `evidence.py` | Local HTML, filtering, sorting, report tables, evidence links and explanations |
+| `examples/`, `tests/` | Input contracts and synthetic regressions. Tests read examples relative to the working directory. |
+| `tools/` | Manual pilot fetch and check, private research checks, independent Decimal audit and optional Playwright layout check |
+| `docs/` | Review, operational boundaries, methodology and design evidence |
+| `Valuation.ipynb`, `spark_based/` | Legacy work. No dependency from the Python application. |
+
+## Interfaces and data flow
+
+Run `valuation --help` for syntax. Paths resolve from the current directory. `--out` selects an isolated workspace. There is no server, provider registry, migration service or job scheduler.
+
+| Interface | Inputs | Result and behavior |
+|---|---|---|
+| `demo` or `scan` | Synthetic watchlist and quote CSV, optional policy TOML | Forecast cache, ordinary run and `watchlist.html/json` under `private/demo` by default |
+| `refresh` | Required TOML issuers, SEC network or offline inputs, optional private prices and statement references | Fiscal evidence or conditional historical study under `private/live`. Can also write a statement difference file. |
+| `explain SECURITY` | Matching output directory and latest lookup key | Stored ordinary row printed as JSON |
+| `scan --decisions FILE` | Extended synthetic CSV and append-only decision JSON | `review.html/json`, snapshot directory and pointer under `private/reviewed` by default |
+| `replay RUN_ID` | Stored synthetic assessment and matching code | `stored-<id>.html/json` without replacing latest |
+| `--as-of YYYY-MM-DD` on scan or refresh | Supplied inputs and current policy at the requested cutoff | Ordinary `replay.html/json` or decision `historical.html/json`. No new latest assessment. Imports and forecast caching can still write. |
+
+1. **Inputs.** Ordinary synthetic rows provide book and two annual earnings and payout pairs. Decision rows add availability, source, common claim, ending and diluted shares, and dated other-claim evidence. [Filing rules](FILINGS.md) describe the separate SEC path.
+2. **Normalization.** The direct SEC adapter constructs accession dictionaries and fact lists. Each observation retains native units, dates and tag. The annual selector creates a field map with provenance. Interim matching builds trailing income. Private statement references cross-check source values and carry reviewed movements. These dictionaries do not form a universal statement schema.
+3. **Forecast.** Synthetic paths are explicit. An eligible annual issuer can receive a three-ROE median reference. Configured historical studies use a constant two-year run rate, dated equity estimate and ordinary distributions. Price is outside the forward projection inputs.
+4. **Valuation.** `model.project(book, flows, rate, growth=0, expire=False)` returns a frozen Projection with Year records and both value identities. `model.implied` solves growth from that projection. `returns.implied_return` takes exactly two pairs. `accounting.operations`, `operating_value` and `bridge` are callable helpers for classified inputs. See [equations](METHODOLOGY.md).
+5. **Assessment and reporting.** `screen.scenarios` builds the grid, central flat projection and expiry comparison. `price_result` attaches inverse results and classification. Reports render the same row dictionaries exported to JSON with display rounding. The synthetic decision JSON wraps rows with the manifest and run ID. HTML is a selected view of that data.
+
+## Persistence and replay
+
+`history.duckdb` stores JSON strings and keys. `filings(cik, acc, version, stamp, body)` retains versions by issuer and accession with UTC ingestion time. A conflicting populated fact set for the same mapping and accession triggers review. `forecasts(id, body)` caches projections separately from prices. `runs(id, body)` holds prior ordinary assessments. `latest(key, id)` is mutable. A changed row hashes its economic and contextual inputs plus model revision, then derives its run ID with the previous run ID. Unchanged input reuses the prior row. A synthetic and SEC run can share a symbol key, so use distinct directories.
+
+The decision path snapshots file text, hashes, read times, scenario, policy, cutoff, assumptions, package and source revision. It hashes the manifest and results together. Ordered supersession preserves earlier rows. Replay checks the selected snapshot and immediate predecessor, recalculates and compares the encoded rows. A fresh cutoff recalculates from supplied files. These modes answer different questions. See [the decision contract](REVIEW.md).
+
+The ordinary history and decision store have different identity rules. Snapshot timestamps can yield different run IDs despite identical economics. A local single-writer lock and atomic replacements protect individual review files. They do not provide transactional publication across the whole directory. A crash can leave a stale lock. Local hashes detect change but cannot authenticate a reviewer.
+
+## Extension pressure
+
+The grid and review cushion are configurable through `[policy]`. Source tags, annual timing, normalization rule families, the quote format and session closures are code-defined. Adding a provider today affects extraction, fact shape, statement matching and evidence links. A second engine would encounter `Projection` fields embedded in rendering, cache keys, attribution and inverse routines. Separate the contracts for observations, economic assumptions, results and policy before expanding coverage. [Readiness assessment](HANDOFF.md) lists specific gaps.

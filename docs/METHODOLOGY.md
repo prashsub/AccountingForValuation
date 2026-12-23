@@ -1,0 +1,101 @@
+# Accounting and valuation methodology
+
+All examples below are synthetic. The implementation uses annual, nominal rates expressed as decimal fractions, end-of-period flows and a single consistent claim and currency scale. A required return is a user assumption. The program does not estimate an appropriate hurdle for a company.
+
+## Sources and scope
+
+- **Accounting identities** govern changes in common equity, net investment, financing and per-share units. Clean surplus is an additional forecast assumption. Reported statements can contain other equity movements.
+- **Valuation framework.** Stephen H. Penman, *Accounting for Value*, Columbia University Press, 2011, chapters 2–3, motivates the book anchor, residual earnings and reverse question. Chapters 4–5 motivate separating operations from financing and testing sensitivity to accounting choices. Chapters 6–7 discuss growth and return. These are references for concepts. The calculations here use original examples. The repository contains no book extracts or exhibits.
+- **Project choices** include the two-year CLI, algebraic solvers and numerical guards, policy grid, eligibility rules, timing conventions, normalization alternatives, finite fade and audit records. These are conditional research assumptions. Source inputs are described in [filing checks](FILINGS.md) and the [SEC data API description](https://www.sec.gov/search-filings/edgar-application-programming-interfaces).
+
+## 1. Reconcile the common claim first
+
+Let B be common equity. For positive dividend, issue and buyback magnitudes, the historical bridge is
+
+```text
+closing B = opening B + common income + OCI − dividends
+            + issues − buybacks + other signed direct movements
+```
+
+For example, `80 + 20 − 1 − 3 + 1 − 6 + 2 = 93`. A nonzero discrepancy outside the supplied tolerance fails. The private statement check uses signed movements, verifies assets less liabilities, and matches comprehensive income less income to OCI. Do not mix the two sign conventions. The general annual path allows a balance gap of 1.5 reporting increments and an equity movement gap of four increments. Reviewed study balances and signed movements have tighter checks.
+
+Use ending shares for book and a fixed-share forward scenario. Use weighted average shares for historical EPS checks. Annual common income plus current cumulative income less matching prior-year cumulative income produces a trailing flow. For example, `100 + 30 − 20 = 110`. Require compatible issuer, claim, units, duration and period boundaries. Never difference EPS or sum point-in-time balances. No automatic split or multiple-class reconciliation is implied. See `accounting.roll_forward`, `edgar.trailing`, `interim.trailing_common` and `research.verify`. Evidence tests live in `test_accounting.py`, `test_periods.py`, `test_extra.py` and `test_research.py`.
+
+## 2. Value a forecast of common equity
+
+For opening book B₀, earnings Eₜ, net distribution dₜ, positive hurdle r and explicit horizon T, assume a constant share basis and no unmodeled direct equity movements. Net distribution is cash paid to the claim net of contributions. The low-level engine permits signed earnings and payouts. The screen requires positive earnings and covered nonnegative payouts.
+
+```text
+Bₜ = Bₜ₋₁ + Eₜ − dₜ
+REₜ = Eₜ − r Bₜ₋₁
+CVₜ at horizon T = RE_T (1+g)/(r−g)     for a perpetuity
+V₀ = B₀ + Σ[t=1..T] REₜ/(1+r)^t + CV_T/(1+r)^T
+   = Σ[t=1..T] dₜ/(1+r)^t + (B_T+CV_T)/(1+r)^T
+```
+
+Continuation is the premium **after** the last explicit residual. Growth starts in T+1. With g = 0, residual earnings continue at their last level. Expiry sets CV_T to zero and records no growth parameter. End book still belongs to the claim. No explicit closing book may be negative. Zero is allowed only on the final expiry date. The model requires finite inputs and −1 < g < r for a perpetuity. Close proximity of growth to r can amplify small forecast errors. A positive growth solution alone does not prove the implied reinvestment is feasible.
+
+| DEMO at 10% | Opening | Earnings | Payout | Closing | Charge | Residual | PV residual |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Year 1 | 100 | 15 | 5 | 110 | 10 | 5 | 4.545455 |
+| Year 2 | 110 | 16 | 6 | 120 | 11 | 5 | 4.132231 |
+
+Expiry gives 108.677686. A perpetuity at zero growth adds 50/1.1², yielding 150. Discounting distributions and terminal equity gives `5/1.1 + (6+120+50)/1.1² = 150`. At two years the equivalent expression is `B₀ + [RE₁ + RE₂/(r−g)]/(1+r)`. At g = 0 it simplifies to `(E₂/r + d₁)/(1+r)`. Opening book and first-year earnings cancel **only for this flat two-year value**. They still affect residuals, expiry and inverse growth.
+
+`model.project` checks the two identities within relative 1e−10 or absolute 1e−9. `model.chapter3` provides the two-year form. See `test_model.py` and `test_review.py`. The distribution identity is a cross-check with shared economics, not an independent cash-flow forecast.
+
+## 3. Infer growth or return from price
+
+**Hold r and the explicit path fixed.** Combine the final explicit residual and its tail. Write A for opening book plus the discounted residuals before T, and C for RE_T/(1+r)^(T−1).
+
+```text
+P = A + C/(r−g)
+g = r − C/(P−A)
+```
+
+For DEMO at 125, A is 104.545455 and C is 4.545455. The implied annual change in residual earnings is −12.222222%. If P−A and C both vanish, growth is unidentified. Exactly one zero gives no solution. Price equal to opening book is not itself a failure. Expiry has no inverse growth. The screen withholds a negative terminal residual. The pure forward model can still test signed scenarios.
+
+`model.implied` rejects magnitudes within 1e−8 times max(P, B₀, |A|), nonpositive spreads and a spread at or below 1e−6 including a relative 1e−12 boundary check. Default growth lies between −50% and 20%. These guards apply to inverse growth. They do not cap all forward sensitivities.
+
+**Hold growth fixed instead.** For two years, recalculate both charges at each candidate return. Multiplying out the value identity gives
+
+```text
+r² + (1 − g − d₁/P)r + [g(B₀ + E₁ − P) − E₂]/P = 0
+```
+
+`returns.implied_return` uses a cancellation-resistant quadratic calculation. It rejects a negative discriminant or discriminant below 1e−12 and requires exactly one real root in the default 1%–40% interval with r−g > 1e−6. At g = 0 the DEMO return is 11.866518%. Both inversions must reproduce price within the forward identity tolerances. The two percentages answer separate questions. See `test_extra.py` and `test_review.py`.
+
+## 4. Separate operations and financing
+
+These functions require independently classified opening balances and after-tax flows. Use positive obligations and costs. Let OA and OL be operating assets and liabilities, FA financial assets, OI after-tax operating income, NFE net financial expense, H the operating hurdle, X other claims and Iₓ their attributed income.
+
+```text
+NOA = OA − OL = common book + NFO + X
+NFO = financial debt − FA
+RNOA = OI/NOA = (OI/sales) × (sales/NOA)
+ROE = (OI − NFE − Iₓ)/common book
+    = RNOA + (NFO × RNOA − NFE)/common book + (X × RNOA − Iₓ)/common book
+Residual OI = OI − H × opening NOA
+Free cash flow = OI − net investment
+Common value per share = (operating value − NFO − X)/ending shares
+```
+
+`accounting.operations` checks the capital bridge and positive operating capital, common equity, sales and hurdle. No borrowing rate is inferred at zero net obligations. `operating_value` applies the residual and distribution identities to operating capital with the operating hurdle and the same terminal choices. `accounting.bridge` requires positive share count. Supply explicit noncommon claims and justify their valuation. Book financing amounts may differ from settlement values.
+
+Example from `test_accounting.py`. OA 210 less OL 60 gives NOA 150. Debt 60 less FA 10 gives NFO 50 against common book 100. OI 18, NFE 3 and sales 300 yield RNOA 12%, ROE 15% and residual OI 6 at 8%. Investing 5 then zero and earning 18 then 18.4 preserves residual OI of 6. Flat operating value is 225. The liquidation test separately changes starting carrying value while preserving terminal cash. These are synthetic examples. Real-company operating classifications and a reconciled capital-cost model remain open.
+
+## 5. Forecast selection and adjustments
+
+The synthetic path reads explicit inputs. The annual reference uses the median of three beginning-equity ROEs times latest book under the gates in [FILINGS.md](FILINGS.md). It has no automatic continuation or price verdict.
+
+The historical study requires matched first-quarter evidence, a reviewed common claim, intervening event checks and 0–45 elapsed days. It starts with reported trailing income. A persistence case either substitutes management-adjusted annual plus current less prior comparative income or separately removes a net tax benefit, after-tax temporary refunds and a midpoint interest adjustment. For instance, reported 110 less a net benefit of 1 and pretax amounts of 6 and 4 at a 20% proxy tax gives 101. Management disclosures and an analyst's choice to extrapolate them have different roles.
+
+Divide annual income by ending shares, repeat EPS twice, and pay four ordinary quarterly amounts at each modeled year-end. Estimate opening book per share as reported book per share plus normalized EPS × elapsed days/365 plus any already charged dividend right still attached to the share. An already detached special payout is not deducted again. The reported and adjusted comparisons hold this estimated anchor fixed. Assume no new repurchases, issuance, special distributions or direct equity changes. Lumpy accruals, tax proxies and intra-year timing can invalidate this approximation.
+
+The separate finite sensitivity holds year-two residuals in years 3–5, then uses 80%, 60%, 40%, 20% and zero in years 6–10. Full payout from year 3 keeps capital fixed. The last explicit period expires. See `bridge.fade`, `test_bridge.py` and the independent Decimal arithmetic in `tools/audit_history.py`.
+
+## 6. Interpret the assessment
+
+The default grid combines 8%, 10% and 12% hurdles with −10%, zero and +10% proportional changes to earnings **and payouts**. Both expiry and flat continuation contribute to minima and maxima. Review starts at 80% of the minimum. The additional fade and perpetual growth cases are outside this range. Thresholds are illustrative policy.
+
+Premium equals price less reference. Margin equals one less price divided by reference. Upside equals reference divided by price less one. At a fixed 155 quote, reducing second-year DEMO earnings by 2 with fixed payouts lowers flat value by 18.181818 and raises premium by the same amount. The synthetic bridge evaluates price, then earnings changes. Its interaction compares the combined change with standalone effects and is already included in ordered steps. Historical changes use a separate same-date decomposition with policy last. See [decision behavior](REVIEW.md), `test_decisions.py` and `test_scan.py`. Overall coverage remains limited to supported annual paths and eligible claims.
