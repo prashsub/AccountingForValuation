@@ -53,3 +53,7 @@ Implementation runs use the [acceptance commands](../ACCEPTANCE.md) with Python 
 ## M1-04 attempt 1
 
 2026-12-23 · Implementation · done. `test_normalized_flows`, `test_withheld_snapshot` and `test_correction_frozen_snapshot` passed after the missing interface failure. Q1–Q3 and 52/53-week examples reconcile. A2 changes prior cumulative income 40 to 45 and trailing 110 to 105. Local and frozen selections preserve 110. A broken roll, incompatible comparative or bank withholds results. Review dates and periods in `tests/test_snapshot.py` from base c535ae7. No default or database change. Full gate passed 139 source and 139 installed, no failures or skips.  Next · M2-01 independently, M1-05 awaits reviewer.
+
+## M2-01 attempt 1
+
+2026-12-23 · Implementation · done. `test_synthetic_event_reversal`, `test_mixed_tax_and_effect_identity` and `test_historical_event_path` passed after a missing module failure. The historical example takes EPS from 16 to 15.1 and back. A pre-tax reduction of 2500 at 20% on 1000 shares gives a reduction of 2 once. Missing share basis and duplicate effects fail. Existing reports unchanged. Full gate passed 142 source and 142 installed, no failures or skips.  Next · M2-02.
