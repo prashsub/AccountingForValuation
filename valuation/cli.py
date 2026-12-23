@@ -60,7 +60,7 @@ def run(args):
                 preflight(db, [((item["security"],), cutoff.isoformat()) for item in watch])
             batch = []
             for item in watch:
-                key = digest([item, policy, rev])
+                key = digest([item, policy["rates"], policy["shocks"], rev])
                 cache = db.execute("SELECT body FROM forecasts WHERE id=?", [key]).fetchone()
                 row = screen(item, quotes, cutoff, policy, json.loads(cache[0]) if cache else None)
                 if "projection" in row and not cache:
@@ -72,7 +72,6 @@ def run(args):
                             "expiry_projection",
                             "low",
                             "high",
-                            "review",
                         )
                     }
                     db.execute("INSERT INTO forecasts VALUES (?,?)", [key, encode(data)])

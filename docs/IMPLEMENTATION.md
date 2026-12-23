@@ -110,3 +110,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M3-01** · `providers.company_facts` wraps prefiltered direct documents. `providers.fixture` maps original dictionaries to `Batch` with indexed extension and unmapped reasons. Both use `selection.select`. Direct documents lack context details filtered upstream. A fixture dimension is preserved and the direct adapter rejects unexpected dimensional input. No inline reader or default change.
 
 **M3-02** · Optional reader trial remains isolated and incomplete. The [reuse notes](REUSE.md) explain why real context and eligibility comparisons are pending. No change to runtime or financial methods.
+
+**M4-01** · `engines.Forecast` captures annual book and two earnings/payout pairs. `forward`, `inverse` and `policy` separate the scenario grid, solver and classification. `screen` preserves legacy wrappers. Synthetic scan caches the grid by row, rates, shocks and revision. It recomputes threshold and price diagnostics. The historical study cache still keys the full policy. Old cache entries are left intact.

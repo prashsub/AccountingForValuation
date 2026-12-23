@@ -73,3 +73,7 @@ Implementation runs use the [acceptance commands](../ACCEPTANCE.md) with Python 
 ## M3-02 attempt 1
 
 2026-12-23 · Implementation · blocked. Isolated EdgarTools 6.7.0 (MIT) reproduced 138 and 185 Assets tuples and two synthetic contexts after redirecting its cache to a temporary directory. [Trial details](REUSE.md#m3-02--offline-follow-up). No permitted real inline filing pair with dimensions is staged. Resume with the original and amended filing bundles plus reviewed context evidence. No adoption or live requests. Public controls at e3fb60b passed 150 source and installed, 12 planner. Documentation only here.  Next · M4-01.
+
+## M4-01 attempt 1
+
+2026-12-23 · Implementation · done. `test_quote_and_policy_are_separate` and `test_cli_reuses_grid_when_cushion_changes` passed after import failure. Quote 125 to 155 changes inversion while forward stays 150. At price 90 the cushion change from 20% to 10% changes classification without a new grid. Failed inversion preserves forward output. Existing decision and study gates unchanged. Full gate passed 152 source and 152 installed, no failures or skips.  Next · M4-02.
