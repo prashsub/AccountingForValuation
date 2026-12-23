@@ -1,0 +1,63 @@
+{
+  "bundle": {
+    "name": "afv-offline-trial"
+  },
+  "variables": {
+    "catalog": {
+      "description": "Staged data catalog"
+    },
+    "schema": {
+      "description": "Staged data schema"
+    },
+    "volume": {
+      "description": "Staged fixture volume"
+    },
+    "input_file": {
+      "description": "Fixture path relative to volume"
+    },
+    "output_dir": {
+      "description": "Results directory relative to volume"
+    },
+    "wheel_path": {
+      "description": "Full path to the staged project wheel"
+    },
+    "environment_version": {
+      "description": "Serverless environment version to verify"
+    }
+  },
+  "resources": {
+    "jobs": {
+      "offline_parity": {
+        "name": "AFV offline parity",
+        "max_concurrent_runs": 1,
+        "tasks": [
+          {
+            "task_key": "staged_comparison",
+            "environment_key": "wheel",
+            "python_wheel_task": {
+              "package_name": "accounting-for-valuation",
+              "entry_point": "afv_stage",
+              "parameters": [
+                "--input",
+                "/Volumes/${var.catalog}/${var.schema}/${var.volume}/${var.input_file}",
+                "--output",
+                "/Volumes/${var.catalog}/${var.schema}/${var.volume}/${var.output_dir}"
+              ]
+            }
+          }
+        ],
+        "environments": [
+          {
+            "environment_key": "wheel",
+            "spec": {
+              "environment_version": "${var.environment_version}",
+              "dependencies": [
+                "${var.wheel_path}"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

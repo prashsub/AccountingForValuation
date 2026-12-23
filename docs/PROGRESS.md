@@ -93,3 +93,7 @@ Implementation runs use the [acceptance commands](../ACCEPTANCE.md) with Python 
 ## M5-02 attempt 1
 
 2026-12-23 · Implementation · done. `test_periodic_outputs` and `test_escape_and_cutoff` caught missing implementation and a tuple/list mismatch. Standardized flow lists and retained exact equality. The installed [compare command](../README.md#two-date-comparison) produced two dates for eight issuers, three complete and five withheld on the second date. HOLD price +30, value unchanged. Identifiers, thresholds, grid and reasons verified. Review from db963c4. Full gate passed 175 source and 175 installed, no failures or skips.  Next · M6-01, M5 review dependencies remain open.
+
+## M6-01 attempt 1
+
+2026-12-23 · Implementation · done. `test_bundle_parameters`, `test_staged_parity` and `test_interrupted_publication` passed after missing import. The installed wheel entry point twice matched the full local comparison, including IDs and abstentions. Interrupted publication recovered, conflicting completed output was rejected. Offline structure checks only. No Databricks CLI validation, remote execution or resource use. Full gate passed 178 source and 178 installed, no failures or skips.  Next · M7-01, M6-02 stays open for the owner.
