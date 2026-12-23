@@ -112,3 +112,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M3-02** · Optional reader trial remains isolated and incomplete. The [reuse notes](REUSE.md) explain why real context and eligibility comparisons are pending. No change to runtime or financial methods.
 
 **M4-01** · `engines.Forecast` captures annual book and two earnings/payout pairs. `forward`, `inverse` and `policy` separate the scenario grid, solver and classification. `screen` preserves legacy wrappers. Synthetic scan caches the grid by row, rates, shocks and revision. It recomputes threshold and price diagnostics. The historical study cache still keys the full policy. Old cache entries are left intact.
+
+**M4-02** · `cashflow.Operations` is a separate annual unlevered path with explicit taxes and investment. `fcff` discounts cash including its independently derived terminal, while `residual` reuses `accounting.operating_value`. Both return versioned enterprise components. [Exact control](METHODOLOGY.md#independent-control). No production default changes.

@@ -129,3 +129,16 @@ At the December 31 anchor, divide aggregate book and income by ending shares. Ye
 On January 10, A gives earnings 150 on 10 shares. At 10%, (5 + 16 / 0.10) / 1.10 × 1.10^(10/365) gives 150.392198. On February 28, B gives 11 shares and B/A gives income 165. The new increment 11 and D1 yield EPS 15. At 11%, (5 + 15 / 0.11) / 1.11 × 1.11^(59/365) gives 129.521215.
 
 Price less value increases by 50.870983. Replacing quote, evidence, shares, assumptions, judgment and elapsed time in that order contributes +30, −13.672018, +14.500625, +13.630854, +8.213458 and −1.801937. Full precision leaves zero unexplained here. The alternative isolated changes require a signed interaction of +0.469134. That interaction is already included in the ordered path. The fixed order describes counterfactuals, without establishing causality. Differences from stored endpoint values stay unexplained.
+
+## Unlevered annual experiment (M4-02)
+
+`cashflow.Operations` supplies the same opening operating capital, period-end operating profits, operating taxes, net investment, annual unlevered rate r and continuation growth g to two engines. Capital rolls by investment. NOPAT is operating profit less the stated operating tax. The example assumes no separate financing flows or debt tax shield in operating income. A dollar of operating investment increases capital by a dollar. All quantities share a currency, issuer and valuation date.
+
+* Operating residual income equals NOPAT less r times beginning capital. Add the discounted residuals to opening capital and grow the last residual at g. At the horizon the continuation premium equals the final residual times (1 + g) divided by (r − g). This uses the existing residual engine.
+* FCFF equals NOPAT less net investment. Independently assume next-period NOPAT equals closing capital times the supplied terminal operating return R. Reinvest g times closing capital. The cash terminal at the horizon equals closing capital times (R − g) divided by (r − g). Discount explicit cash and the terminal to the anchor. This return applies to all operating capital in the steady state. A missing R disables this calculation.
+
+Require positive capital, a positive discount rate, g greater than −1 and a spread above the project's minimum. This is a constant-return operating scenario. Negative first-year free cash is possible. Neither terminal growth nor sustainable return is estimated automatically.
+
+### Independent control
+
+Start with 100. Profits of 20 and 21 less taxes of 5 and 4.2 give NOPAT of 15 and 16.8. Invest 20 and 2.4. At r = 10%, g = 2%, R = 14%, cash is −5 and 14.4, then 122.4 × 12% = 14.688. The cash terminal is 183.6. The reference is −5 / 1.1 + (14.4 + 183.6) / 1.1² = 1750 / 11. Separately the residuals are 5 and 4.8. The continuation premium is 61.2. Adding discounted residuals and premium to 100 produces the same enterprise value. The difference between the two terminal components equals the closing capital of 122.4. Run `python -m pytest -q tests/test_cashflow.py` for an exact rational control and an independent flat case.

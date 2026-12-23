@@ -77,3 +77,7 @@ Implementation runs use the [acceptance commands](../ACCEPTANCE.md) with Python 
 ## M4-01 attempt 1
 
 2026-12-23 · Implementation · done. `test_quote_and_policy_are_separate` and `test_cli_reuses_grid_when_cushion_changes` passed after import failure. Quote 125 to 155 changes inversion while forward stays 150. At price 90 the cushion change from 20% to 10% changes classification without a new grid. Failed inversion preserves forward output. Existing decision and study gates unchanged. Full gate passed 152 source and 152 installed, no failures or skips.  Next · M4-02.
+
+## M4-02 attempt 1
+
+2026-12-23 · Implementation · done. `test_separate_terminals`, `test_flat_cash_and_residual` and `test_unsupported_economic_path` passed after the missing interface failure. Fraction arithmetic before implementation gave 1750/11. Separate cash and operating residual calculations both returned 159.090909 within 1e-10. Closing capital 122.4 bridges terminal 183.6 to premium 61.2. Full gate passed 160 source and 160 installed, no failures or skips.  Next · M4-03.
