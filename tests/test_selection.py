@@ -107,3 +107,28 @@ def test_selection_audit():
         ).status
         == "ambiguous"
     )
+
+
+@pytest.mark.parametrize(
+    ("accepted", "release", "before", "effective"),
+    [
+        (None, "2025-02-03", "2025-02-03", "2025-02-04"),
+        ("2025-02-03T23:15:00-05:00", "2025-02-03", "2025-02-04", "2025-02-05"),
+        ("2025-02-03T23:15:00-05:00", "2025-02-07", "2025-02-06", "2025-02-07"),
+    ],
+)
+def test_public_priority_uses_effective_day(accepted, release, before, effective):
+    a = fact(value=100)
+    b = fact("B", 3, 8, 90)
+    b = replace(b, source=replace(b.source, available=release, accepted=accepted))
+    for rows in ([a, b], [b, a]):
+        assert select(rows, REQ, before).fact == a
+        assert select(rows, REQ, effective).fact == b
+        assert select(rows, REQ, effective, frozen=a.id).fact == a
+        assert select(rows, REQ, before, frozen=b.id).status == "unavailable"
+        assert select(rows, REQ, effective, known="2025-02-07T23:59:59Z").fact == a
+        assert select(rows, REQ, effective, known=b.source.observed).fact == b
+        tied = replace(a, source=replace(a.source, available=effective))
+        result = select([tied, b], REQ, effective)
+        assert result.status == "ambiguous" and result.fact is None
+        assert set(dict(result.audit).values()) == {"conflicting filings"}

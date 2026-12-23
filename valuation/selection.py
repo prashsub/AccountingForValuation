@@ -35,6 +35,7 @@ def select(rows, request: Request, cutoff: str, *, known=None, frozen=None) -> S
         raise ValueError("choose one vintage")
     when = datetime.fromisoformat(instant(known)) if known is not None else None
     audit = {}
+    effective = {}
     groups = defaultdict(dict)
     unknown = False
     unsupported = False
@@ -52,7 +53,8 @@ def select(rows, request: Request, cutoff: str, *, known=None, frozen=None) -> S
             continue
         src = row.source
         key = row.id
-        if max(src.available, available(src.filed, src.accepted)) > cutoff:
+        effective[key] = max(src.available, available(src.filed, src.accepted))
+        if effective[key] > cutoff:
             audit[key] = "after cutoff"
         elif frozen is not None and frozen != key:
             audit[key] = "outside manifest"
@@ -97,10 +99,10 @@ def select(rows, request: Request, cutoff: str, *, known=None, frozen=None) -> S
                 eligible.append(f)
             else:
                 audit[f.id] = "earlier selection"
-    latest = max(f.source.available for f in eligible)
+    latest = max(effective[f.id] for f in eligible)
     winners = []
     for f in eligible:
-        if f.source.available == latest:
+        if effective[f.id] == latest:
             winners.append(f)
         else:
             audit[f.id] = "earlier filing"

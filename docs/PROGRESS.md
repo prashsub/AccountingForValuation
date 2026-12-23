@@ -129,3 +129,7 @@ No store migration or new financial default. Preserve old wheels for strict repl
 ## M1-06 attempt 1
 
 2026-12-23 · Implementation · done. `test_exact_scaled_reconciliation` and `test_unsupported_magnitudes_fail_before_formatting` reproduced rounding or trap failures. Fixed a double-scaled test input without changing the expected 110000001. Across precisions 3, 8, 28 and 64 a one-dollar break now withholds results, exact cumulative and share rolls pass, and caller flags are unchanged. Archive 3 passed, 4 failed (M1-07, M2-05, M5-04, M5-05). Full gate passed 187 source and 187 installed, no failures or skips.  Next · M1-07.
+
+## M1-07 attempt 1
+
+2026-12-23 · Implementation · done. `test_public_priority_uses_effective_day` failed both same-day and UTC rollover cases before repair. Original 100 is eligible on February 3 and corrected 90 on February 4. UTC day rollover delays it to February 5. Embargo, tied conflicting filings, arrival order, local and frozen queries pass. Archive 4 passed, 3 failed (M2-05, M5-04, M5-05). Full gate passed 190 source and 190 installed, no failures or skips.  Next · M2-05, M1-05 remains open to independent review.
