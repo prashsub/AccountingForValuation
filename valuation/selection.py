@@ -11,7 +11,7 @@ from .observations import Observation, instant
 @dataclass(frozen=True)
 class Request:
     issuer: str
-    claim: str
+    claim: str | None
     field: str
     end: str
     start: str | None = None

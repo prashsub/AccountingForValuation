@@ -140,3 +140,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M1-07** · `selection.select` computes each observation’s effective date once as the later of provider release and the day after filing and UTC acceptance. It uses that date for both cutoff and priority. The provider date remains intact in provenance. No change for already conservative inputs.
 
 **M2-05** · `comparison.assess_date` accepts only E2 adjustments. Undo must restore the immediately superseded amount. This preserves the original single-channel attribution, while the general synthetic ledger continues to support E1 and E2.
+
+**M3-04** · `filing_pair.read_pair` checks private receipts, accession directories, metadata, schema and linkbase types, then compares signed inline observations with extracted XML. `audit_pair` isolates restatement dimensions and exercises the shared selector. A null claim matches only an explicitly requested null claim. See [pair procedure](PROVIDER-TRIAL.md).

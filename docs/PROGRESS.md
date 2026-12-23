@@ -137,3 +137,7 @@ No store migration or new financial default. Preserve old wheels for strict repl
 ## M2-05 attempt 1
 
 2026-12-23 · Implementation · done. `test_two_date_year_boundary` and `test_mixed_year_undo_and_supersession` failed before the field guard. The narrow E2 example rejects E1, mixed fields and false reversals, including the equal-earnings case that previously lost 8.329339 per share. The original premium change remains 50.870983. Archive 5 passed, 2 failed (M5-04, M5-05). Full gate passed 193 source and 193 installed, no failures or skips.  Next · M3-04.
+
+## M3-04 attempt 1
+
+2026-12-23 · Implementation · done. `test_pair_lineage_and_vintages` and `test_pair_rejection` passed 11 synthetic cases after the missing interface failure. A real index used nested label markup, now covered. The [trial](PROVIDER-TRIAL.md) verified 16 private files, distinct bundles, 12 scoped facts, original, filing-day, revised, frozen and local selections. No claim assumed. This resolves the input blocker in [attempt 1](#m3-02-attempt-1) and reopens M3-02. Archive 5 passed, 2 failed (M5-04, M5-05). Full gate passed 204 source and 204 installed, no failures or skips.  Next · M3-02.
