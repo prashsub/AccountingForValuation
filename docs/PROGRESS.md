@@ -97,3 +97,7 @@ Implementation runs use the [acceptance commands](../ACCEPTANCE.md) with Python 
 ## M6-01 attempt 1
 
 2026-12-23 · Implementation · done. `test_bundle_parameters`, `test_staged_parity` and `test_interrupted_publication` passed after missing import. The installed wheel entry point twice matched the full local comparison, including IDs and abstentions. Interrupted publication recovered, conflicting completed output was rejected. Offline structure checks only. No Databricks CLI validation, remote execution or resource use. Full gate passed 178 source and 178 installed, no failures or skips.  Next · M7-01, M6-02 stays open for the owner.
+
+## M7-01 attempt 1
+
+2026-12-23 · Implementation · done. `test_demo_from_empty_directory` and `test_demo_overrides` both failed before packaging and now pass. Installed demo in a separate empty directory returned 150. Inspected all 40 wheel members. Only two data files, matching original invented DEMO, PAR and BANK inputs from 66547a4. GPL file unchanged. Installed staged parity passed twice. Full gate passed 180 source and 180 installed, no failures or skips.  Next · M7-02.

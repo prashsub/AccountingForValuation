@@ -15,13 +15,13 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install ".[test]"
 ```
 
-Run one command from the repository root.
+Use the installed executable. This relative path assumes the repository root.
 
 ```powershell
 .\.venv\Scripts\valuation.exe demo
 ```
 
-On macOS or Linux use `.venv/bin/python` and `.venv/bin/valuation`. With the environment active the command is `valuation demo`. Input examples are in the checkout. Open `private/demo/watchlist.html` in a browser, expand DEMO and compare the projection with `private/demo/watchlist.json`. The local DuckDB file retains prior runs.
+On macOS or Linux use `.venv/bin/python` and `.venv/bin/valuation`. With the environment active the command is `valuation demo`. The demo reads the two packaged synthetic CSVs from any writable working directory. Override either with `--watchlist FILE` or `--prices FILE`. Other commands below use the checkout examples. Open `private/demo/watchlist.html` in a browser, expand DEMO and compare the projection with `private/demo/watchlist.json`. The local DuckDB file retains prior runs.
 
 | Synthetic example | What to expect |
 |---|---|

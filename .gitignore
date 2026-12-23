@@ -29,6 +29,8 @@ research.toml
 statements.json
 *.csv
 !examples/*.csv
+!/valuation/examples/watchlist.csv
+!/valuation/examples/prices.csv
 
 # Secrets and local environments
 .env*

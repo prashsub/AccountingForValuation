@@ -21,6 +21,9 @@ version = {attr = "valuation.__version__"}
 [tool.setuptools]
 packages = ["valuation"]
 
+[tool.setuptools.package-data]
+valuation = ["examples/watchlist.csv", "examples/prices.csv"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 

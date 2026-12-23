@@ -1,6 +1,6 @@
 # Current implementation
 
-This is one Python distribution, `accounting-for-valuation`, with a `valuation` console command. Its entry point is `valuation.cli:main`. Python 3.11 or newer supplies TOML parsing. The runtime adds DuckDB and tzdata. Setuptools builds the package and pytest runs the synthetic suite. Input examples, tests, docs and diagnostic scripts are repository resources outside the installed module.
+This is one Python distribution, `accounting-for-valuation`, with a `valuation` console command. Its entry point is `valuation.cli:main`. Python 3.11 or newer supplies TOML parsing. The runtime adds DuckDB and tzdata. Setuptools builds the package and pytest runs the synthetic suite. The wheel includes two public CSVs for `demo` and a second entry point `afv_stage` for staged comparisons. Other examples, tests, docs and diagnostic scripts remain checkout resources.
 
 ## Execution paths
 
@@ -25,8 +25,16 @@ flowchart TD
     Attribution --> Screen
     Review --> Store[("JSON snapshots and latest pointer")]
     Screen --> Sessions["sessions.py · eligible closes"]
-    Screen --> Model["model.py · annual projection and inverse growth"]
-    Screen --> Returns["returns.py · inverse return"]
+    CLI -->|compare| Periodic["periodic.py · two-date comparison"]
+    Stage["staging.py · wheel task"] --> Periodic
+    Periodic --> Watch["watchlist.py · per-issuer refresh"]
+    Watch --> Rec["reconciliation.py · common claim"]
+    Rec --> Cash["cashflow.py · operating methods"]
+    Cash --> Accounting
+    Screen --> Engines["engines.py · grid, inversion and policy"]
+    Watch --> Engines
+    Engines --> Model["model.py · annual projection and inverse growth"]
+    Engines --> Returns["returns.py · inverse return"]
     Returns --> Model
     Accounting --> Model
     CLI --> History["history.py · run and forecast identity"]
@@ -122,3 +130,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M5-02** · `valuation compare --offline` reads a synthetic two-date JSON input. `periodic.compare_dates` retains both batches. `periodic.render` verifies the comparison digest and presents stored outputs with incomplete current cases last. HTML and JSON replace separately, so verify the shared ID. Cross-date differences are unallocated. No live feed.
 
 **M6-01** · `afv_stage` runs a single explicitly staged comparison, writing a result and completion marker keyed by ID. [Optional bundle and trial](../examples/serverless/README.md) require parameters and presume one writer. No cloud SDK, schedule or default workspace. Remote parity remains unverified.
+
+**M7-01** · `demo` uses `importlib.resources` for two exact public CSV paths, with independent explicit overrides. `scan` retains checkout-relative defaults. No private or third-party data is packaged. Packaging changes require a fresh wheel for strict replay.

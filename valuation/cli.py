@@ -3,7 +3,9 @@ import csv
 import json
 import sys
 import tomllib
+from contextlib import ExitStack
 from datetime import date
+from importlib.resources import as_file, files
 from pathlib import Path
 
 from .history import (
@@ -141,7 +143,7 @@ def main():
             return publish(Path(args.config), Path(args.out or "private/comparison"))
         except (OSError, KeyError, TypeError, ValueError) as exc:
             parser.error(str(exc))
-    if args.command != "replay":
+    if args.command not in ("demo", "replay"):
         args.watchlist = args.watchlist or "examples/watchlist.csv"
         args.prices = args.prices or "examples/prices.csv"
     if args.decisions and args.command != "scan":
@@ -150,7 +152,14 @@ def main():
         args.out = args.out or "private/reviewed"
     args.out = args.out or ("private/live" if args.command == "refresh" else "private/demo")
     try:
-        return run(args)
+        with ExitStack() as stack:
+            if args.command == "demo":
+                examples = files("valuation").joinpath("examples")
+                for option in ("watchlist", "prices"):
+                    if getattr(args, option) is None:
+                        path = stack.enter_context(as_file(examples.joinpath(option + ".csv")))
+                        setattr(args, option, path)
+            return run(args)
     except (OSError, ValueError, KeyError, TypeError, csv.Error, OverflowError, IndexError) as exc:
         parser.error(str(exc))
 

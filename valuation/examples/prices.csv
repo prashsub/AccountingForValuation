@@ -1,0 +1,4 @@
+security,date,close,currency,provider,basis
+DEMO,2025-12-31,125,USD,Synthetic,raw
+PAR,2025-12-31,100,USD,Synthetic,raw
+BANK,2025-12-31,24,USD,Synthetic,raw
