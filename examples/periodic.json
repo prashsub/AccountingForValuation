@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "synthetic": true,
+  "base": {
+    "kind": "operating",
+    "claim": "common",
+    "filing": "A",
+    "end": "2025-09-30",
+    "filed": "2025-10-30",
+    "observed": "2025-11-02",
+    "capital": 1000,
+    "profit": 200,
+    "tax": 50,
+    "investment": 100,
+    "increment": 10,
+    "shares": 10,
+    "terminal_return": 0.14166666666666666,
+    "price": 125
+  },
+  "periods": [
+    {
+      "date": "2025-12-30",
+      "cushion": 0.2,
+      "cases": {
+        "AMEND": {},
+        "HOLD": {},
+        "NEW": {},
+        "BANK": {
+          "kind": "bank"
+        },
+        "FAILED": {},
+        "MISS": {},
+        "STALE": {},
+        "UNKNOWN": {
+          "claim": null
+        }
+      }
+    },
+    {
+      "date": "2025-12-31",
+      "cushion": 0.1,
+      "cases": {
+        "AMEND": {
+          "filing": "A/A",
+          "filed": "2025-12-30",
+          "observed": "2025-12-31",
+          "profit": 195
+        },
+        "HOLD": {
+          "price": 155
+        },
+        "NEW": {
+          "filing": "B",
+          "end": "2025-11-30",
+          "filed": "2025-12-30",
+          "observed": "2025-12-31",
+          "profit": 210,
+          "terminal_return": 0.15
+        },
+        "BANK": {
+          "kind": "bank"
+        },
+        "FAILED": {
+          "failure": true
+        },
+        "MISS": {
+          "price": null
+        },
+        "STALE": {
+          "filing": "OLD",
+          "end": "2024-01-01"
+        },
+        "UNKNOWN": {
+          "claim": null
+        }
+      }
+    }
+  ]
+}

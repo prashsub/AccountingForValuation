@@ -116,7 +116,9 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(description="Local annual residual income research")
-    parser.add_argument("command", choices=["demo", "scan", "refresh", "explain", "replay"])
+    parser.add_argument(
+        "command", choices=["demo", "scan", "refresh", "explain", "replay", "compare"]
+    )
     parser.add_argument("security", nargs="?")
     parser.add_argument("--watchlist")
     parser.add_argument("--prices")
@@ -126,6 +128,19 @@ def main():
     parser.add_argument("--as-of")
     parser.add_argument("--offline", action="store_true")
     args = parser.parse_args()
+    if args.command == "compare":
+        if (
+            not args.offline
+            or not args.config
+            or any((args.security, args.watchlist, args.prices, args.as_of, args.decisions))
+        ):
+            parser.error("compare requires --offline --config INPUT and optional --out DIRECTORY")
+        from .periodic import publish
+
+        try:
+            return publish(Path(args.config), Path(args.out or "private/comparison"))
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            parser.error(str(exc))
     if args.command != "replay":
         args.watchlist = args.watchlist or "examples/watchlist.csv"
         args.prices = args.prices or "examples/prices.csv"

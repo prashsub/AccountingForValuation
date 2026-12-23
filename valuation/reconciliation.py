@@ -43,6 +43,7 @@ class CapitalStructure:
         common = bridge(result.value, self.debt, self.excess_cash, 1, other)
         return dict(
             asdict(result),
+            flows=list(result.flows),
             common=common,
             ending_per_share=common / self.ending,
             diluted_per_share=common / self.diluted,

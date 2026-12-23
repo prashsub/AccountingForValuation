@@ -58,3 +58,7 @@ Run the synthetic tests before proposing changes. Include original minimal fixtu
 The repository [license](LICENSE) remains unchanged. Data providers and reference works have separate terms.
 
 **Research only.** Estimates depend on uncertain forecasts, accounting judgments and discount rates. This software provides no investment advice or trading recommendation. Verify source statements, claim rights and assumptions before relying on a result.
+
+## Two-date comparison
+
+After installation, run `valuation compare --offline --config examples/periodic.json --out private/comparison` from the checkout. Open `comparison.html` and `comparison.json` in that output folder. The [synthetic watchlist](examples/periodic.json) compares eight issuers across two dates. It shows quote and filing changes, the residual grid, cash-flow differences, review thresholds and withheld results. Match the comparison ID in both files before using them. This is an offline research example. See the [financial assumptions](docs/METHODOLOGY.md#periodic-example-m5).
