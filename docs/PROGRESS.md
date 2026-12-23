@@ -101,3 +101,7 @@ Implementation runs use the [acceptance commands](../ACCEPTANCE.md) with Python 
 ## M7-01 attempt 1
 
 2026-12-23 · Implementation · done. `test_demo_from_empty_directory` and `test_demo_overrides` both failed before packaging and now pass. Installed demo in a separate empty directory returned 150. Inspected all 40 wheel members. Only two data files, matching original invented DEMO, PAR and BANK inputs from 66547a4. GPL file unchanged. Installed staged parity passed twice. Full gate passed 180 source and 180 installed, no failures or skips.  Next · M7-02.
+
+## M7-02 attempt 1
+
+2026-12-23 · Implementation · done. `test_example_reader` and `test_adapter_command` first lacked the sample. Exact console comparison then caught scientific notation. The installed example now prints missing on February 4 and selects consolidated 1200 USD on February 5. Empty demo, 40 wheel entries and two installed local parity runs passed. See [handoff](ROADMAP-HANDOFF.md) for review ranges and limitations. Full gate passed 182 source and 182 installed, no failures or skips.  Next · no eligible automatic task. M1-05 needs independent review and M3-02 needs real inline evidence.

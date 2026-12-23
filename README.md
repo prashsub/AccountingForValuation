@@ -2,7 +2,7 @@
 
 What earnings would justify a share price? This local Python application starts from common equity and explicit forecasts, calculates a residual earnings value, then solves for the growth or return consistent with a dated price. A report shows which assumptions changed and when the model lacks enough evidence to draw a comparison.
 
-[Reviewer handoff](docs/HANDOFF.md) · [Current implementation](docs/IMPLEMENTATION.md) · [Financial methodology](docs/METHODOLOGY.md) · [Status and tests](docs/STATUS.md)
+[Roadmap handoff](docs/ROADMAP-HANDOFF.md) · [Earlier handoff](docs/HANDOFF.md) · [Current implementation](docs/IMPLEMENTATION.md) · [Financial methodology](docs/METHODOLOGY.md) · [Status and tests](docs/STATUS.md)
 
 [Product](PRODUCT.md) · [Target architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Backlog](BACKLOG.md) · [Acceptance](ACCEPTANCE.md) · [Agent instructions](AGENTS.md)
 
@@ -50,6 +50,8 @@ The earlier cutoff excludes the later anchor. See [decision review](docs/REVIEW.
 - There is no automatic forecast service, intraday trading model, general bank valuation, universal restatement resolver, full XBRL parser, interchangeable engine framework or hosted service. The session calendar covers 2025–2027. A scenario range does not bound all possible outcomes.
 
 ## Contributing and review
+
+Start with the [extension guide and private security reporting instructions](CONTRIBUTING.md). Run `python -I examples/adapter.py` with the installed package to trace a synthetic disclosure across its public cutoff.
 
 Run `python tools/check_plan.py` to validate the queue and identify the next eligible implementation task. Read the [progress log](docs/PROGRESS.md) before resuming. The planner runs locally and only reads project files. It does not start an agent, schedule work or change GitHub.
 

@@ -2,6 +2,8 @@
 
 This branch contains the 0.1.1.dev1 Python implementation. **Implemented** means a callable path exists. **Partial** identifies a narrower contract than the long-term objective. **Tested** refers to automated synthetic cases. **Experimental** marks an observed result with separately supplied inputs or a limited trial. **Planned** and **blocked** are outside the current runtime.
 
+See the [roadmap handoff](ROADMAP-HANDOFF.md) for the current 182 application and 12 planner checks. The original ledger below describes the M0 baseline. The [implementation notes](IMPLEMENTATION.md#incremental-roadmap-interfaces) and [progress entries](PROGRESS.md) track subsequent changes, including local staging and the installed demo.
+
 ## Capability ledger
 
 All source paths below are relative to `valuation/` and test modules to `tests/`.

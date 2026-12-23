@@ -1,5 +1,7 @@
 # Reviewer handoff · AccountingForValuation
 
+This document preserves the earlier implementation baseline. See the [roadmap handoff](ROADMAP-HANDOFF.md) for current results, review ranges and outstanding decisions.
+
 **Review target** · `codex/penman-v2` · Python package `accounting-for-valuation` 0.1.1.dev1 · [Architecture](IMPLEMENTATION.md) · [Equations](METHODOLOGY.md) · [Test map](STATUS.md) · [Reuse decisions](REUSE.md)
 
 The objective is to explain what a share price assumes, which observations support an earnings forecast and how a changed judgment affects value. This branch gives the reviewer a small working application to examine before selecting broader architecture. The main review question is whether the evidence and assumption boundaries can support a second provider and model without duplicating the decision history.
