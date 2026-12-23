@@ -49,3 +49,7 @@ Implementation runs use the [acceptance commands](../ACCEPTANCE.md) with Python 
 ## M1-03 attempt 1
 
 2026-12-23 · Implementation · done. `test_consolidated_claim_and_split`, `test_prior_zero_is_not_current_proof`, `test_claim_mismatch` and `test_missing_minority_and_unproven_class` cover nine cases after a missing-module failure. Common 190 divided by 95 ending shares gives 2. Missing or inconsistent proof withholds the result. Full gate passed 126 source and 126 installed, no failures or skips.  Next · M1-04.
+
+## M1-04 attempt 1
+
+2026-12-23 · Implementation · done. `test_normalized_flows`, `test_withheld_snapshot` and `test_correction_frozen_snapshot` passed after the missing interface failure. Q1–Q3 and 52/53-week examples reconcile. A2 changes prior cumulative income 40 to 45 and trailing 110 to 105. Local and frozen selections preserve 110. A broken roll, incompatible comparative or bank withholds results. Review dates and periods in `tests/test_snapshot.py` from base c535ae7. No default or database change. Full gate passed 139 source and 139 installed, no failures or skips.  Next · M2-01 independently, M1-05 awaits reviewer.

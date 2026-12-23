@@ -37,3 +37,7 @@ The previously reported 52 cases remain intact. `test_decisions.py` adds 37 case
 The private checks separately reproduced both operating-company studies, kept the bank out of the model, and reconciled 48 comparison rows across four statements. No dataset is needed for the public suite. The handoff describes evidence limits, the independent calculation, unresolved dividend disclosure difference and review priorities.
 
 Start with [HANDOFF.md](HANDOFF.md). See [milestones](SPRINT.md) for the earlier progression and [execution boundaries](AUTOMATION.md) for operational scope.
+
+## Roadmap experiments
+
+M1-01 through M1-04 add opt-in observations, three vintage modes, claim checks and an interim snapshot. Run `python -m pytest -q tests/test_observations.py tests/test_selection.py tests/test_claims.py tests/test_snapshot.py`. See [implementation](IMPLEMENTATION.md#incremental-roadmap-interfaces) and [methodology](METHODOLOGY.md#opt-in-interim-normalization-m1-04). Production classification and study defaults remain unchanged. Independent review M1-05 is open.
