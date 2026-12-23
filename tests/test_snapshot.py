@@ -125,3 +125,63 @@ def test_correction_frozen_snapshot():
     assert build(rows + updates, known="2024-11-05T00:00:00Z").id == original.id
     assert build(rows + updates, frozen=original.references).id == original.id
     assert build(rows + updates, frozen={}).reasons
+
+
+@pytest.mark.parametrize("precision", [3, 8, 28, 64])
+def test_exact_scaled_reconciliation(precision):
+    from decimal import ROUND_DOWN, Inexact, localcontext
+
+    rows = [replace(r, scale=6) if r.unit in ("USD", "shares") else r for r in sample()]
+
+    def alter(field, value):
+        return [replace(r, raw=Decimal(value), scale=0) if r.field == field else r for r in rows]
+
+    valid = [
+        replace(r, raw=Decimal("100000001"), scale=0)
+        if r.field == "income" and r.end == CAL.annual_end
+        else r
+        for r in rows
+    ]
+    for i, r in enumerate(valid):
+        if r.field == "income" and r.end == CAL.previous:
+            valid[i] = replace(r, raw=Decimal("24000000.001"), scale=0)
+    with localcontext() as caller:
+        caller.prec = precision
+        caller.rounding = ROUND_DOWN
+        caller.clear_flags()
+        caller.traps[Inexact] = False
+        before = repr(caller)
+        for field, wrong in [
+            ("assets", "500000001"),
+            ("direct", "-999999"),
+            ("split", "2.00000001"),
+            ("shares", "95000001"),
+        ]:
+            broken = (
+                alter(field, wrong)
+                if field != "shares"
+                else [
+                    replace(r, raw=Decimal(wrong), scale=0)
+                    if r.field == "shares" and r.end == CAL.end
+                    else r
+                    for r in rows
+                ]
+            )
+            assert build(broken).trailing is None
+        caller.traps[Inexact] = True
+        result = build(valid)
+        assert result.trailing == 110000001
+        assert result.quarter == Decimal("25999999.999")
+        assert result.claim.book_per_share == 2
+        assert replace(result.claim, ending=Decimal(3)).book_per_share == Decimal(
+            "63333333.33333333333333333333"
+        )
+        caller.traps[Inexact] = False
+        assert repr(caller) == before
+
+
+def test_unsupported_magnitudes_fail_before_formatting():
+    r = sample()[0]
+    for raw, scale in [(Decimal("1e5000"), 0), (Decimal(1), -10000), (Decimal("9" * 501), 0)]:
+        with pytest.raises(ValueError, match="magnitude"):
+            replace(r, raw=raw, scale=scale)

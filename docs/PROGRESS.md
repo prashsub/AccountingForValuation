@@ -111,3 +111,21 @@ Implementation runs use the [acceptance commands](../ACCEPTANCE.md) with Python 
 2026-12-23 · Independent reviewer · changes requested for M1-05 at `a2b4d599446cdc0a3a5e0e80d1f6ab2e62ebec00`. The 22 completed tasks retain their implementation credit. [Review and acceptance cases](reviews/a2b4d59/README.md) record two accounting and availability findings plus three downstream failures. No downstream review gate was advanced.
 
 Ran `python -m pytest -q -ra tests tools/test_check_plan.py` with 194 passes and the clean installed application suite with 182 passes. The explicit reviewer file produced five failures and two passing controls. The wheel demo, local comparison parity and original operating valuation controls passed. Recheck against the published repair SHA. Next automatic task is M1-06. The [SEC pair plan](reviews/a2b4d59/provider-trial.md) supplies source links and expected amounts for an isolated provider trial. Real parsing remains pending.
+
+## Follow-up to fd0e0d1
+
+2026-12-23 · Integrated the independent review by fast-forward from a2b4d59. Baseline `python tools/check_plan.py` selected M1-06. `python -m pytest -q tests tools/test_check_plan.py` gave 194 passes (182 application and 12 planner). `python -I -m pytest -q --tb=short docs/reviews/a2b4d59/acceptance_cases.py` with the reviewed wheel gave five failures and two controls passing. Subsequent entries use the Windows full gate above plus that explicit archive command with each fresh wheel. Each archived failure is identified below. The archive is excluded from the maintained count.
+
+| Finding | Archived case |
+|---|---|
+| M1-06 | `test_exact_roll_rejects_one_dollar_under_low_caller_precision` |
+| M1-07 | `test_same_effective_date_rule_for_filter_and_priority` |
+| M2-05 | `test_year_one_exclusion_never_changes_year_two_in_flat_case` |
+| M5-04 | `test_invalid_quote_metadata_cannot_abort_other_issuer` |
+| M5-05 | `test_rejected_share_count_does_not_bind_first_valid_filing` |
+
+No store migration or new financial default. Preserve old wheels for strict replay. Use a separate history when comparing builds.
+
+## M1-06 attempt 1
+
+2026-12-23 · Implementation · done. `test_exact_scaled_reconciliation` and `test_unsupported_magnitudes_fail_before_formatting` reproduced rounding or trap failures. Fixed a double-scaled test input without changing the expected 110000001. Across precisions 3, 8, 28 and 64 a one-dollar break now withholds results, exact cumulative and share rolls pass, and caller flags are unchanged. Archive 3 passed, 4 failed (M1-07, M2-05, M5-04, M5-05). Full gate passed 187 source and 187 installed, no failures or skips.  Next · M1-07.

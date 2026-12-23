@@ -7,6 +7,7 @@ from decimal import Decimal
 from .claims import Claim, gather, reconcile_claim
 from .edgar import duration
 from .history import digest
+from .observations import exact_amounts
 from .selection import Request, Selection
 
 
@@ -115,35 +116,36 @@ def snapshot(rows, issuer, calendar: Calendar, cutoff, *, kind, known=None, froz
         reasons.append("unsupported issuer classification")
     if not c.comparable():
         reasons.append("incompatible fiscal windows")
-    if not reasons:
-        facts = dict(selected)
-        if facts["current"].fact.source != facts["prior"].fact.source:
-            reasons.append("require comparatives from the same filing version")
-        opening = v["opening_book"] - v["opening_preferred"]
-        if min(v["opening_preferred"], v["issues"], v["dividends"], v["buybacks"]) < 0:
-            reasons.append("invalid claim or transaction sign")
-        closing = (
-            opening
-            + v["current"]
-            + v["oci"]
-            + v["issues"]
-            - v["dividends"]
-            - v["buybacks"]
-            + v["direct"]
+    with exact_amounts():
+        if not reasons:
+            facts = dict(selected)
+            if facts["current"].fact.source != facts["prior"].fact.source:
+                reasons.append("require comparatives from the same filing version")
+            opening = v["opening_book"] - v["opening_preferred"]
+            if min(v["opening_preferred"], v["issues"], v["dividends"], v["buybacks"]) < 0:
+                reasons.append("invalid claim or transaction sign")
+            closing = (
+                opening
+                + v["current"]
+                + v["oci"]
+                + v["issues"]
+                - v["dividends"]
+                - v["buybacks"]
+                + v["direct"]
+            )
+            if closing != claim.common:
+                reasons.append("common book roll does not reconcile")
+        if reasons:
+            return Snapshot(issuer, c, cutoff, kind, claim, selected, tuple(reasons))
+        quarter = v["current"] - v["previous"] if c.previous else v["current"]
+        return Snapshot(
+            issuer,
+            c,
+            cutoff,
+            kind,
+            claim,
+            selected,
+            (),
+            v["annual"] + v["current"] - v["prior"],
+            quarter,
         )
-        if closing != claim.common:
-            reasons.append("common book roll does not reconcile")
-    if reasons:
-        return Snapshot(issuer, c, cutoff, kind, claim, selected, tuple(reasons))
-    quarter = v["current"] - v["previous"] if c.previous else v["current"]
-    return Snapshot(
-        issuer,
-        c,
-        cutoff,
-        kind,
-        claim,
-        selected,
-        (),
-        v["annual"] + v["current"] - v["prior"],
-        quarter,
-    )

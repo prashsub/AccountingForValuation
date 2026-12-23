@@ -2,10 +2,33 @@
 
 from dataclasses import asdict, dataclass
 from datetime import UTC, date, datetime
-from decimal import Decimal
+from decimal import (
+    Context,
+    Decimal,
+    DivisionByZero,
+    Inexact,
+    InvalidOperation,
+    Overflow,
+    localcontext,
+)
 from typing import ClassVar
 
 from .history import digest
+
+# A scaled operand has at most 2L integer and L fractional places.
+# Even the share product fits in 6L digits, with room for carries in the roll.
+LIMIT = 256
+
+
+def exact_amounts():
+    return localcontext(
+        Context(
+            prec=6 * LIMIT + 4,
+            Emin=-9999,
+            Emax=9999,
+            traps=[Inexact, InvalidOperation, Overflow, DivisionByZero],
+        )
+    )
 
 
 def instant(text: str) -> str:
@@ -83,6 +106,10 @@ class Observation:
             object.__setattr__(self, "dimensions", dims)
         if type(self.scale) is not int or (self.raw is not None and not self.raw.is_finite()):
             raise ValueError("invalid scale or amount")
+        if self.raw is not None:
+            _, digits, exponent = self.raw.as_tuple()
+            if max(len(digits), abs(exponent), abs(exponent + self.scale)) > LIMIT:
+                raise ValueError("unsupported observation magnitude")
 
     @property
     def value(self):

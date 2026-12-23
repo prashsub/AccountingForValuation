@@ -134,3 +134,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M7-01** · `demo` uses `importlib.resources` for two exact public CSV paths, with independent explicit overrides. `scan` retains checkout-relative defaults. No private or third-party data is packaged. Packaging changes require a fresh wheel for strict replay.
 
 **M7-02** · [Contributor guide](../CONTRIBUTING.md) and `examples/adapter.py` exercise the fixture reader and selector with an original regional dimension. No new runtime dependency, live service or license change.
+
+**M1-06** · Observation coefficients and absolute raw and scaled decimal exponents are bounded at 256 before formatting. The exact claim and snapshot context reserves 1540 digits for products, alignment and carries and traps inexact arithmetic. Per-share division uses separate 28-digit half-even rounding. No valuation tolerance change.

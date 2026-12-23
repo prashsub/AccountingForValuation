@@ -2,8 +2,9 @@
 
 from dataclasses import dataclass
 from datetime import date, timedelta
-from decimal import Decimal
+from decimal import ROUND_HALF_EVEN, Context, Decimal, localcontext
 
+from .observations import exact_amounts
 from .selection import Request, Selection, select
 
 
@@ -18,7 +19,10 @@ class Claim:
 
     @property
     def book_per_share(self):
-        return self.common / self.ending if self.common is not None else None
+        with localcontext(
+            Context(prec=28, rounding=ROUND_HALF_EVEN, Emin=-9999, Emax=9999, traps=[])
+        ):
+            return self.common / self.ending if self.common is not None else None
 
 
 def gather(rows, requests, cutoff, *, known=None, frozen=None):
@@ -65,27 +69,28 @@ def reconcile_claim(rows, issuer, start, end, cutoff, *, known=None, frozen=None
     selected, reasons, v = gather(rows, requests, cutoff, known=known, frozen=frozen)
     if reasons:
         return Claim(selected, tuple(reasons))
-    if min(v["assets"], v["liabilities"], v["minority"], v["preferred"]) < 0:
-        reasons.append("unsupported negative asset, liability or competing claim")
-    if v["assets"] - v["liabilities"] != v["total_equity"]:
-        reasons.append("balance sheet does not reconcile")
-    if v["total_equity"] - v["minority"] != v["book"]:
-        reasons.append("parent equity does not reconcile")
-    common = v["book"] - v["preferred"]
-    if common <= 0:
-        reasons.append("nonpositive common equity")
-    if (
-        min(v["opening_shares"], v["split"], v["shares"]) <= 0
-        or min(v["issued_shares"], v["repurchased_shares"]) < 0
-    ):
-        reasons.append("invalid share or split magnitude")
-    if (
-        v["opening_shares"] * v["split"] + v["issued_shares"] - v["repurchased_shares"]
-        != v["shares"]
-    ):
-        reasons.append("share roll does not reconcile")
-    if not 0 < v["basic"] <= v["diluted"]:
-        reasons.append("weighted shares inconsistent")
-    if reasons:
-        return Claim(selected, tuple(reasons))
-    return Claim(selected, (), common, v["shares"], v["basic"], v["diluted"])
+    with exact_amounts():
+        if min(v["assets"], v["liabilities"], v["minority"], v["preferred"]) < 0:
+            reasons.append("unsupported negative asset, liability or competing claim")
+        if v["assets"] - v["liabilities"] != v["total_equity"]:
+            reasons.append("balance sheet does not reconcile")
+        if v["total_equity"] - v["minority"] != v["book"]:
+            reasons.append("parent equity does not reconcile")
+        common = v["book"] - v["preferred"]
+        if common <= 0:
+            reasons.append("nonpositive common equity")
+        if (
+            min(v["opening_shares"], v["split"], v["shares"]) <= 0
+            or min(v["issued_shares"], v["repurchased_shares"]) < 0
+        ):
+            reasons.append("invalid share or split magnitude")
+        if (
+            v["opening_shares"] * v["split"] + v["issued_shares"] - v["repurchased_shares"]
+            != v["shares"]
+        ):
+            reasons.append("share roll does not reconcile")
+        if not 0 < v["basic"] <= v["diluted"]:
+            reasons.append("weighted shares inconsistent")
+        if reasons:
+            return Claim(selected, tuple(reasons))
+        return Claim(selected, (), common, v["shares"], v["basic"], v["diluted"])
