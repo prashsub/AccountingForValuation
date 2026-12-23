@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "decisions": [
+    {
+      "id": "D1",
+      "security": "DEMO",
+      "claim": "common",
+      "source_id": "S2",
+      "effective": "2025-12-31",
+      "recorded": "2025-12-31",
+      "author_role": "reviewing analyst",
+      "field": "e2",
+      "amount": -2,
+      "unit": "USD/share",
+      "before": 16,
+      "after": 14,
+      "tax_basis": "after-tax",
+      "rationale": "Exclude the one-time $2 gain from recurring year-two earnings. Keep the payout fixed.",
+      "supersedes": null
+    }
+  ]
+}

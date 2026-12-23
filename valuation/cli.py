@@ -1,0 +1,130 @@
+import argparse
+import csv
+import json
+import sys
+import tomllib
+from datetime import date
+from pathlib import Path
+
+from .history import connect, digest, encode, previous, record, revision
+from .report import render
+from .screen import DEFAULT, screen
+
+
+def read(path):
+    with Path(path).open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def run(args):
+    folder = Path(args.out)
+    if args.command == "replay" or args.decisions:
+        from .review import review
+
+        return review(args, folder)
+    cfg = tomllib.loads(Path(args.config).read_text(encoding="utf8")) if args.config else {}
+    policy = DEFAULT | cfg.get("policy", {})
+    rev = revision()
+    with connect(folder) as db:
+        if args.command == "explain":
+            row = previous(db, args.security)
+            if not row:
+                raise ValueError("no stored result for this security")
+            print(json.dumps(row, indent=2, ensure_ascii=True))
+            return
+        if args.command == "refresh":
+            from .sec import refresh
+
+            if not cfg.get("issuers"):
+                raise ValueError("provide --config private/settings.toml")
+            rows = refresh(db, cfg, args, policy, rev)
+            title = (
+                "SEC · Historical studies" if cfg.get("statements") else "SEC · Dated references"
+            )
+        else:
+            watch = read(args.watchlist)
+            quotes = read(args.prices) if Path(args.prices).is_file() else []
+            if len({r["security"] for r in watch}) != len(watch):
+                raise ValueError("duplicate watchlist security")
+            cutoff = date.fromisoformat(args.as_of or cfg.get("cutoff", "2025-12-31"))
+            rows = []
+            for item in watch:
+                key = digest([item, policy, rev])
+                cache = db.execute("SELECT body FROM forecasts WHERE id=?", [key]).fetchone()
+                row = screen(item, quotes, cutoff, policy, json.loads(cache[0]) if cache else None)
+                if "projection" in row and not cache:
+                    data = {
+                        k: row[k]
+                        for k in (
+                            "grid",
+                            "projection",
+                            "expiry_projection",
+                            "low",
+                            "high",
+                            "review",
+                        )
+                    }
+                    db.execute("INSERT INTO forecasts VALUES (?,?)", [key, encode(data)])
+                rows.append(record(db, item["security"], row, rev, bool(args.as_of)))
+            title = "Synthetic · Fiscal anchor"
+        if not rows:
+            raise ValueError("empty watchlist")
+        stem = "replay" if args.as_of else "watchlist"
+        html = folder / (stem + ".html")
+        html.write_text(render(rows, title), encoding="utf8")
+        (folder / (stem + ".json")).write_text(encode(rows), encoding="utf8")
+        if cfg.get("statements"):
+            diffs = [
+                dict(
+                    security=r["security"],
+                    cutoff=r["cutoff"],
+                    acc=c["acc"],
+                    end=c["end"],
+                    statement=c["statement"]["source"],
+                    api=f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c['statement']['cik']}.json",
+                    **x,
+                )
+                for r in rows
+                for c in r.get("checks", [])
+                for x in c["differences"]
+            ]
+            (folder / (stem + "-diff.json")).write_text(encode(diffs), encoding="utf8")
+        print(html.resolve())
+        for row in rows:
+            print(row["security"], row["status"], *row["changes"])
+            if row.get("failed"):
+                print(ascii(row["warnings"][-1]))
+        if any(r.get("failed") for r in rows):
+            return 2
+
+
+def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
+    parser = argparse.ArgumentParser(description="Local annual residual income research")
+    parser.add_argument("command", choices=["demo", "scan", "refresh", "explain", "replay"])
+    parser.add_argument("security", nargs="?")
+    parser.add_argument("--watchlist")
+    parser.add_argument("--prices")
+    parser.add_argument("--out")
+    parser.add_argument("--config")
+    parser.add_argument("--decisions", help="Reviewed synthetic decisions JSON (scan only)")
+    parser.add_argument("--as-of")
+    parser.add_argument("--offline", action="store_true")
+    args = parser.parse_args()
+    if args.command != "replay":
+        args.watchlist = args.watchlist or "examples/watchlist.csv"
+        args.prices = args.prices or "examples/prices.csv"
+    if args.decisions and args.command != "scan":
+        parser.error("--decisions requires scan")
+    if args.command == "replay" or args.decisions:
+        args.out = args.out or "private/reviewed"
+    args.out = args.out or ("private/live" if args.command == "refresh" else "private/demo")
+    try:
+        return run(args)
+    except (OSError, ValueError, KeyError, TypeError, csv.Error, OverflowError, IndexError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

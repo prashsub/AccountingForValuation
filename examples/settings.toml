@@ -1,0 +1,27 @@
+# Copy to private/settings.toml. Paths relative to working directory.
+# For network refresh set SEC_USER_AGENT in the current shell.
+prices = "private/prices.csv"
+imports = "private/imports"
+
+[policy]
+rates = [0.08, 0.10, 0.12]
+shocks = [-0.10, 0.0, 0.10]
+cushion = 0.20
+
+[[issuers]]
+security = "COST"
+cik = "0000909832"
+class = "common"
+industry = "operating"
+
+[[issuers]]
+security = "MSFT"
+cik = "0000789019"
+class = "common"
+industry = "operating"
+
+[[issuers]]
+security = "JPM"
+cik = "0000019617"
+class = "common"
+industry = "bank"

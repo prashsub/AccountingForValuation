@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "accounting-for-valuation"
+dynamic = ["version"]
+requires-python = ">=3.11"
+dependencies = ["duckdb>=1.2,<3", "tzdata>=2025.1"]
+
+[project.scripts]
+valuation = "valuation.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.dynamic]
+version = {attr = "valuation.__version__"}
+
+[tool.setuptools]
+packages = ["valuation"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I","UP"]
