@@ -138,3 +138,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M1-06** · Observation coefficients and absolute raw and scaled decimal exponents are bounded at 256 before formatting. The exact claim and snapshot context reserves 1540 digits for products, alignment and carries and traps inexact arithmetic. Per-share division uses separate 28-digit half-even rounding. No valuation tolerance change.
 
 **M1-07** · `selection.select` computes each observation’s effective date once as the later of provider release and the day after filing and UTC acceptance. It uses that date for both cutoff and priority. The provider date remains intact in provenance. No change for already conservative inputs.
+
+**M2-05** · `comparison.assess_date` accepts only E2 adjustments. Undo must restore the immediately superseded amount. This preserves the original single-channel attribution, while the general synthetic ledger continues to support E1 and E2.

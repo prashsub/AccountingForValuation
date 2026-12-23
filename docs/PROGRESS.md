@@ -133,3 +133,7 @@ No store migration or new financial default. Preserve old wheels for strict repl
 ## M1-07 attempt 1
 
 2026-12-23 · Implementation · done. `test_public_priority_uses_effective_day` failed both same-day and UTC rollover cases before repair. Original 100 is eligible on February 3 and corrected 90 on February 4. UTC day rollover delays it to February 5. Embargo, tied conflicting filings, arrival order, local and frozen queries pass. Archive 4 passed, 3 failed (M2-05, M5-04, M5-05). Full gate passed 190 source and 190 installed, no failures or skips.  Next · M2-05, M1-05 remains open to independent review.
+
+## M2-05 attempt 1
+
+2026-12-23 · Implementation · done. `test_two_date_year_boundary` and `test_mixed_year_undo_and_supersession` failed before the field guard. The narrow E2 example rejects E1, mixed fields and false reversals, including the equal-earnings case that previously lost 8.329339 per share. The original premium change remains 50.870983. Archive 5 passed, 2 failed (M5-04, M5-05). Full gate passed 193 source and 193 installed, no failures or skips.  Next · M3-04.

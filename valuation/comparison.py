@@ -132,7 +132,13 @@ def assess_date(data, cutoff, *, undo=False):
         raise ValueError("missing decision")
     if n and digest(refs) != cfg["decision_evidence"]:
         raise ValueError("decision source version changed")
-    events = synthetic(item, dict(version=1, decisions=data["decisions"][:n]), cutoff)
+    selected = data["decisions"][:n]
+    # This worked example has one decision channel, a year-two EPS adjustment.
+    if any(not isinstance(d, dict) or d.get("field") != "e2" for d in selected):
+        raise ValueError("two-date decision field must be e2")
+    events = synthetic(item, dict(version=1, decisions=selected), cutoff)
+    if undo and events[-1].after != events[-2].before:
+        raise ValueError("undo must restore the superseded earnings amount")
     adjusted = (
         apply(events, opening=e2, shares=v["shares"], target=events[0].target, cutoff=cutoff)
         if events
