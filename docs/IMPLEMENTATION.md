@@ -144,3 +144,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M3-04** · `filing_pair.read_pair` checks private receipts, accession directories, metadata, schema and linkbase types, then compares signed inline observations with extracted XML. `audit_pair` isolates restatement dimensions and exercises the shared selector. A null claim matches only an explicitly requested null claim. See [pair procedure](PROVIDER-TRIAL.md).
 
 **M3-02** · `examples/edgar_pair.py` runs the optional reader and comparison in separate interpreters. The direct pair supplies context selection and provenance. The trial does not install a provider. See [results](PROVIDER-TRIAL.md).
+
+**M5-04** · `screen.quotes_for` validates canonical dates, provider, currency, basis and close before using the selected quote. Invalid quote values stay out of watchlist reasons. The latest eligible quote must still be unique.

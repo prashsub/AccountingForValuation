@@ -16,9 +16,21 @@ def scenarios(row, policy):
 
 
 def quotes_for(rows, ticker, cutoff):
-    eligible = [
-        r for r in rows if r["security"] == ticker and date.fromisoformat(r["date"]) <= cutoff
-    ]
+    eligible = []
+    for row in rows:
+        if not isinstance(row, dict) or row.get("security") != ticker:
+            continue
+        stamp = row.get("date")
+        if not isinstance(stamp, str):
+            raise ValueError("invalid quote date")
+        try:
+            session = date.fromisoformat(stamp)
+        except ValueError:
+            raise ValueError("invalid quote date") from None
+        if session.isoformat() != stamp:
+            raise ValueError("invalid quote date")
+        if session <= cutoff:
+            eligible.append(row)
     if not eligible:
         raise ValueError("missing price by cutoff – supply a dated close")
     latest = max(r["date"] for r in eligible)
@@ -26,13 +38,20 @@ def quotes_for(rows, ticker, cutoff):
     if len(matches) != 1:
         raise ValueError("duplicate close – resolve provider conflict")
     q = matches[0]
-    price = float(q["close"])
+    if any(not isinstance(q.get(field), str) for field in ("basis", "currency", "provider")):
+        raise ValueError("invalid quote metadata - check basis, currency and provider")
+    if type(q.get("close")) not in (str, int, float):
+        raise ValueError("invalid quote close")
+    try:
+        price = float(q["close"])
+    except (ValueError, OverflowError):
+        raise ValueError("invalid quote close") from None
     numbers(price)
     if (
         price <= 0
         or q["basis"] != "raw"
         or q["currency"] != "USD"
-        or not (q["provider"] or "").strip()
+        or not q["provider"].strip()
         or last_session(date.fromisoformat(latest)).isoformat() != latest
     ):
         raise ValueError("need a positive raw USD session close with provider")

@@ -145,3 +145,7 @@ No store migration or new financial default. Preserve old wheels for strict repl
 ## M3-02 attempt 2
 
 2026-12-23 · Implementation · done. test_optional_reader_requires_both_views_and_exact_context first lacked the example, then passed alongside the eleven harness controls. Isolated EdgarTools 6.7.0 inline and instance views both matched all 12 real scoped facts and shared-selector dates, frozen and local views. See [checks and limitations](PROVIDER-TRIAL.md). No change to production providers or financial outputs. Archive 5 passed, 2 failed (M5-04 and M5-05). Full gate passed 205 source and 205 installed, no failures or skips.  Next · M5-04. M3-03 remains independent.
+
+## M5-04 attempt 1
+
+2026-12-23 · Implementation · done. `test_quote_failure_is_local_and_bounded` reproduced AttributeError in both orders. Invalid metadata, dates, close types and overflow now withhold only the affected issuer. Healthy row equals a standalone run. Six focused checks passed. Archive 6 passed, 1 failed (M5-05). Full gate passed 207 source and 207 installed, no failures or skips.  Next · M5-05.

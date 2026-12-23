@@ -117,3 +117,28 @@ def test_cutoff_and_provider():
     assert "provider" in result["rows"]["DEMO"]["reason"]
     with pytest.raises(ValueError):
         watchlist.refresh([x], "2025-12-30", prior=result)
+
+
+@pytest.mark.parametrize("bad_first", [True, False])
+def test_quote_failure_is_local_and_bounded(bad_first):
+    good = sample()
+    expected = run([good])["rows"]["DEMO"]
+    quote = dict(good["quote"], security="BAD")
+    for bad_quote in [
+        dict(quote, provider=42),
+        dict(quote, provider=["private"]),
+        dict(quote, date="private" * 200),
+        dict(quote, date=1),
+        dict(quote, currency={}),
+        dict(quote, basis=True),
+        dict(quote, close=True),
+        dict(quote, close="private" * 200),
+        dict(quote, close=10**500),
+        ["private"],
+    ]:
+        bad = dict(good, issuer="BAD", quote=bad_quote)
+        rows = run([bad, good] if bad_first else [good, bad])["rows"]
+        assert rows["DEMO"] == expected
+        row = rows["BAD"]
+        assert row["status"] == "withheld" and "policy" not in row and "quote" not in row
+        assert row["reason"] and len(row["reason"]) < 100 and "private" not in str(row)
