@@ -205,6 +205,26 @@ def observations(document, *, claim=None):
     return tuple(sorted(rows, key=lambda item: item.id))
 
 
+def observation_history(db, cik, *, claim=None):
+    """Read all journaled selections. Never infer ordering for pre-journal payloads."""
+    rows = db.execute(
+        """
+        SELECT s.acc, s.seq, s.observed, s.version, f.body
+        FROM filing_selections s LEFT JOIN filings f USING (cik, acc, version)
+        WHERE s.cik=? ORDER BY s.acc, s.seq
+    """,
+        [cik],
+    ).fetchall()
+    records = []
+    for acc, seq, stamp, version, body in rows:
+        doc = json.loads(body) if body else {}
+        if digest(doc) != version or doc["metadata"]["acc"] != acc or doc["cik"] != cik:
+            raise ValueError("unverified filing payload")
+        doc.update(retrieved=stamp, payload_id=version, selection_seq=seq)
+        records.extend(observations(doc, claim=claim))
+    return tuple(records)
+
+
 # The first empty network observation plus two automatic follow-ups.
 AMENDMENT_LIMIT = 3
 

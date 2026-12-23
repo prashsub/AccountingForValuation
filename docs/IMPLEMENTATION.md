@@ -94,3 +94,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 ## Incremental roadmap interfaces
 
 **M1-01** · `edgar.observations(document, claim=...)` adapts a selected cache document to frozen v1 `observations.Observation` records. Source IDs include mapping, payload and selection. Economic IDs use exact decimal scaling and sorted dimensions. The caller supplies claim scope. Company Facts omits full context and dimensions, retained as unknown. This interface is opt-in and requires no migration.
+
+**M1-02** · `selection.select` filters by period, conservative filing availability, optional observation time or saved fact ID and requested basis before resolving sequences. `edgar.observation_history` checks journal payloads and preserves reversion. Supply complete histories for local reconstruction. Empty payloads have no facts and this adapter cannot reconstruct pre-journal ordering. Existing amendment and conflict safeguards remain in the scanner.

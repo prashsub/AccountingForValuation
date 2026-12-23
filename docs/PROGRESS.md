@@ -41,3 +41,7 @@ Implementation runs use the [acceptance commands](../ACCEPTANCE.md) with Python 
 ## M1-01 attempt 1
 
 2026-12-23 · Implementation · done. `test_direct_observations` and `test_context_scale_and_absence` failed before the adapter and passed after it. Five synthetic facts retain accession, order and availability. A scaled 1.2 and 1200 match economically, distinct contexts remain traceable and missing differs from zero. Full gate passed 114 source and 114 installed, no failures or skips. Defaults and storage unchanged.  Next · M1-02.
+
+## M1-02 attempt 1
+
+2026-12-23 · Implementation · done. `test_three_vintages`, `test_selection_audit` and `test_journal_reversion` passed after the missing selection interface was added. At February 10 public evidence gives 12, locally observed evidence gives 11 and the frozen ID gives 10. The February 5 cutoff excludes both subsequent corrections. Unknown history, conflicting facts and missing IDs withhold results. No scanner default changed. Full gate passed 117 source and 117 installed, no failures or skips.  Next · M1-03.
