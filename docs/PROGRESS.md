@@ -45,3 +45,7 @@ Implementation runs use the [acceptance commands](../ACCEPTANCE.md) with Python 
 ## M1-02 attempt 1
 
 2026-12-23 · Implementation · done. `test_three_vintages`, `test_selection_audit` and `test_journal_reversion` passed after the missing selection interface was added. At February 10 public evidence gives 12, locally observed evidence gives 11 and the frozen ID gives 10. The February 5 cutoff excludes both subsequent corrections. Unknown history, conflicting facts and missing IDs withhold results. No scanner default changed. Full gate passed 117 source and 117 installed, no failures or skips.  Next · M1-03.
+
+## M1-03 attempt 1
+
+2026-12-23 · Implementation · done. `test_consolidated_claim_and_split`, `test_prior_zero_is_not_current_proof`, `test_claim_mismatch` and `test_missing_minority_and_unproven_class` cover nine cases after a missing-module failure. Common 190 divided by 95 ending shares gives 2. Missing or inconsistent proof withholds the result. Full gate passed 126 source and 126 installed, no failures or skips.  Next · M1-04.
