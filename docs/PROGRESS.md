@@ -105,3 +105,9 @@ Implementation runs use the [acceptance commands](../ACCEPTANCE.md) with Python 
 ## M7-02 attempt 1
 
 2026-12-23 · Implementation · done. `test_example_reader` and `test_adapter_command` first lacked the sample. Exact console comparison then caught scientific notation. The installed example now prints missing on February 4 and selects consolidated 1200 USD on February 5. Empty demo, 40 wheel entries and two installed local parity runs passed. See [handoff](ROADMAP-HANDOFF.md) for review ranges and limitations. Full gate passed 182 source and 182 installed, no failures or skips.  Next · no eligible automatic task. M1-05 needs independent review and M3-02 needs real inline evidence.
+
+## Independent review a2b4d59
+
+2026-12-23 · Independent reviewer · changes requested for M1-05 at `a2b4d599446cdc0a3a5e0e80d1f6ab2e62ebec00`. The 22 completed tasks retain their implementation credit. [Review and acceptance cases](reviews/a2b4d59/README.md) record two accounting and availability findings plus three downstream failures. No downstream review gate was advanced.
+
+Ran `python -m pytest -q -ra tests tools/test_check_plan.py` with 194 passes and the clean installed application suite with 182 passes. The explicit reviewer file produced five failures and two passing controls. The wheel demo, local comparison parity and original operating valuation controls passed. Recheck against the published repair SHA. Next automatic task is M1-06. The [SEC pair plan](reviews/a2b4d59/provider-trial.md) supplies source links and expected amounts for an isolated provider trial. Real parsing remains pending.
