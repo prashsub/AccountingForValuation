@@ -85,3 +85,7 @@ Implementation runs use the [acceptance commands](../ACCEPTANCE.md) with Python 
 ## M4-03 attempt 1
 
 2026-12-23 · Implementation · done. `test_common_bridge`, `test_tail_diagnostic`, `test_tax_is_an_operating_flow` and `test_wrong_basis` passed after missing module failure. Equal claims give 10.674242 diluted. Raising the FCFF terminal return by 1 point explains +1.053719 a share, within 1e-10 of the independent control. Unsupported claims fail, missing return retains operating residuals. Base a9d07bd for independent M4 review. Full gate passed 170 source and 170 installed, no failures or skips.  Next · M5-01, M4-04 remains dependent on M2 review.
+
+## M5-01 attempt 1
+
+2026-12-23 · Implementation · done. `test_incremental_refresh`, `test_quote_threshold_and_stale_ids` and `test_cutoff_and_provider` passed after missing import. Only two grids rebuilt in the eight-issuer case. A quote updates inversion, a cushion reuses both calculations and a failed provider withholds its issuer. A repeated batch is identical. No live refresh. Full gate passed 173 source and 173 installed, no failures or skips.  Next · M5-02.
