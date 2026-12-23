@@ -29,3 +29,34 @@ The loader checks filenames against the accession index, filing form, date, enti
 Only June 30 instant Liabilities and ProfitLoss for the April and January starts qualify, using 2024 US GAAP and simple USD units. Sign and thousands scale come from the inline numbers. Require identical normalized values and context IDs in extracted XML. Conflicting duplicates fail. Ignore extensions, other periods, attribution and segment members. The only nonempty dimensions retained are the two specified restatement columns. A consolidated observation carries no common-class proof. The private reader is a narrow XML comparison for this pair, without generic taxonomy validation or automatic XBRL classification.
 
 The public tests invent different amounts and contexts to check positive, damaged, conflicting and incomplete cases. The real report lists liabilities, Q2 and YTD in that order. It independently selects the original from the earlier accession. Compare the later previously reported column with that result before validating adjustments. Two cumulative windows overlap. Subtract the quarter from YTD to isolate the earlier quarter. Never add the two corrections.
+
+## M3-02 · Reproduce the optional comparison
+
+Use Python 3.12.16 and an isolated environment containing EdgarTools 6.7.0 (MIT) for extraction. Set `EDGAR_PYTHON` to that interpreter, `EDGAR_LOCAL_DATA_DIR` and `EDGAR_CACHE_DIR` to private temporary directories and `PAIR_RESULT` to a new private JSON path outside Git. Verify the pair first as above. Run from the repository root, with the project wheel installed in the separate comparison environment.
+
+```powershell
+& $env:EDGAR_PYTHON -I examples/edgar_pair.py extract $env:PAIR_ROOT $env:PAIR_RESULT
+if ($LASTEXITCODE) { throw "extraction failed" }
+python -I examples/edgar_pair.py compare $env:PAIR_ROOT $env:PAIR_RESULT
+if ($LASTEXITCODE) { throw "comparison failed" }
+```
+
+Use trusted local files with networking disabled. The script additionally blocks Python network and process calls during the trial. It never imports the optional reader into the application. The private intermediate contains candidate facts for just two concepts. Repeat extraction to a fresh path if inputs change.
+
+### Results on the two indexed filings
+
+The [independent statement checks](reviews/a2b4d59/provider-trial.md) matched. Each EdgarTools path returned 74 candidates across both accessions before restricting contexts. The direct reader specified 12 accession, concept and context combinations. Both optional views matched all 12 including entity 0000716634, period, dimensions, unit and signed USD value. Other contexts were outside the comparison. Identical repeats were allowed. No conflicting amounts occurred for the selected keys.
+
+| 2024 US GAAP consolidated measure | Context ID | Original USD | Previously reported USD in amendment | Adjustment USD | Restated USD |
+|---|---|---:|---:|---:|---:|
+| Liabilities at June 30 | `As_Of_6_30_2024` | 485,324,000 | 485,324,000 | +3,465,000 | 488,789,000 |
+| ProfitLoss April 1 to June 30 | `Duration_4_1_2024_To_6_30_2024` | -9,536,000 | -9,536,000 | -3,465,000 | -13,001,000 |
+| ProfitLoss January 1 to June 30 | `Duration_1_1_2024_To_6_30_2024` | -22,939,000 | -22,939,000 | -3,465,000 | -26,404,000 |
+
+Base IDs have no dimensions. Append `_srt_RestatementAxis_srt_ScenarioPreviouslyReportedMember` or `_srt_RestatementAxis_srt_RestatementAdjustmentMember` to each base ID for the two separate amendment columns. Both dollar readers already apply the inline sign and scale 3 or consume whole USD from the extracted instance. The implied first quarter remains -13,403,000. No parent attribution, common-class coverage or comparable share count follows. Withhold a per-share assessment on both vintages. Company Facts alone cannot verify the dimension or share basis, so no new Company Facts comparison was used.
+
+The original index records acceptance on 2024-08-14 at 20:56:53 UTC and the amendment on 2025-03-31 at 18:19:30 UTC. The project's common selector found no eligible original on August 14, chose the original on August 15 and March 31, then chose the restatement on April 1. Freezing original IDs or restricting knowledge to the original receipt still chose the original after April 1. Including the amendment receipt selected the restatement. These are project timing checks using the same SEC indexes and private receipts for all paths. EdgarTools did not supply an independent availability policy.
+
+### Reader limitations
+
+`XBRL.from_files` on the extracted instance with schema and four linkbases exposed the needed US GAAP concepts. Feeding the inline HTML as its instance instead exposed inline tag names such as `ix:nonFraction` in this trial. Use `parse_inline_xbrl_set` for the primary document. It preserved the two restatement members and scaled amounts here. Namespace and context validation relies on the direct reader as well. No extension mapping, general filing coverage or adoption is inferred. See [reuse evidence](REUSE.md) for the independent decision still required.

@@ -141,3 +141,7 @@ No store migration or new financial default. Preserve old wheels for strict repl
 ## M3-04 attempt 1
 
 2026-12-23 · Implementation · done. `test_pair_lineage_and_vintages` and `test_pair_rejection` passed 11 synthetic cases after the missing interface failure. A real index used nested label markup, now covered. The [trial](PROVIDER-TRIAL.md) verified 16 private files, distinct bundles, 12 scoped facts, original, filing-day, revised, frozen and local selections. No claim assumed. This resolves the input blocker in [attempt 1](#m3-02-attempt-1) and reopens M3-02. Archive 5 passed, 2 failed (M5-04, M5-05). Full gate passed 204 source and 204 installed, no failures or skips.  Next · M3-02.
+
+## M3-02 attempt 2
+
+2026-12-23 · Implementation · done. test_optional_reader_requires_both_views_and_exact_context first lacked the example, then passed alongside the eleven harness controls. Isolated EdgarTools 6.7.0 inline and instance views both matched all 12 real scoped facts and shared-selector dates, frozen and local views. See [checks and limitations](PROVIDER-TRIAL.md). No change to production providers or financial outputs. Archive 5 passed, 2 failed (M5-04 and M5-05). Full gate passed 205 source and 205 installed, no failures or skips.  Next · M5-04. M3-03 remains independent.

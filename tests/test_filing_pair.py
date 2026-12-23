@@ -146,3 +146,48 @@ def test_pair_rejection(tmp_path, problem):
     build(tmp_path, problem)
     with pytest.raises(ValueError):
         read_pair(tmp_path)
+
+
+def test_optional_reader_requires_both_views_and_exact_context(tmp_path):
+    from pathlib import Path
+    from runpy import run_path
+
+    compare = run_path(str(Path(__file__).parents[1] / "examples/edgar_pair.py"))["compare"]
+    build(tmp_path)
+    rows = read_pair(tmp_path)
+    views = {
+        kind: [
+            dict(
+                accession=r.source.accession,
+                context=r.context,
+                concept="us-gaap:" + r.concept,
+                entity=r.issuer,
+                start=r.start,
+                end=r.end,
+                dimensions=dict(r.dimensions),
+                unit="USD",
+                value=str(r.value),
+                scale=scale,
+            )
+            for r in rows
+        ]
+        for kind, scale in (("inline", 3), ("instance", 0))
+    }
+    assert compare(rows, views) == audit_pair(rows)
+    for kind in views:
+        facts = views[kind]
+        last = facts.pop()
+        with pytest.raises(ValueError, match="missing"):
+            compare(rows, views)
+        facts.append(last)
+        for change in (
+            dict(value="0"),
+            dict(dimensions={}),
+            dict(unit="EUR"),
+            dict(scale=1),
+            dict(start="2023-01-01"),
+        ):
+            facts.append(last | change)
+            with pytest.raises(ValueError, match="disagreement"):
+                compare(rows, views)
+            facts.pop()

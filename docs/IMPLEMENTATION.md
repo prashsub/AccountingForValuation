@@ -142,3 +142,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M2-05** · `comparison.assess_date` accepts only E2 adjustments. Undo must restore the immediately superseded amount. This preserves the original single-channel attribution, while the general synthetic ledger continues to support E1 and E2.
 
 **M3-04** · `filing_pair.read_pair` checks private receipts, accession directories, metadata, schema and linkbase types, then compares signed inline observations with extracted XML. `audit_pair` isolates restatement dimensions and exercises the shared selector. A null claim matches only an explicitly requested null claim. See [pair procedure](PROVIDER-TRIAL.md).
+
+**M3-02** · `examples/edgar_pair.py` runs the optional reader and comparison in separate interpreters. The direct pair supplies context selection and provenance. The trial does not install a provider. See [results](PROVIDER-TRIAL.md).
