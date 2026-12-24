@@ -445,3 +445,7 @@ The standardized reader corroborated 367 of 389 available observations within it
 ## M14-04 attempt 1
 
 2026-12-24 · Implementation · done. [Growth challenge](BENCHMARK.md#growth-challenge) · test_business_growth_inverse_preserves_the_zero_growth_boundary and test_business_growth_refuses_singular_or_unverified_inputs. Reproduced both inverse checks within a cent, all 108 trials unchanged and 10 added annual bridges. Independent rational checks, permission withdrawal, exact replay, source and wheel equality, Chrome 1344/375 passed. Planner 18, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 + 8 passed. Full gate passed 400 source and 400 installed, no failures or skips.  Next · M14-05 isolated restricted replay and reviewer handoff.
+
+## M14-05 attempt 1
+
+2026-12-24 · Implementation · done. [Restricted replay](BENCHMARK.md#restricted-replay) · verified 10310c9 in isolation. Original wheel 392, planner 18 and archives 41 passed. Exact CLI replay, four class and twelve event withdrawals across the two dates, restoration, price revocation, later election reversal, both TXN refusals and ten entry probes passed. Private instructions exercised locally. Re-rendering key-sorted JSON separately changes order. Planner 18, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 + 8 passed. Full gate passed 400 source and 400 installed, no failures or skips.  Next · independent M11-08 and missing class evidence for M14-03. No eligible automatic work remains.

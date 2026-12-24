@@ -825,3 +825,20 @@ Use the installed [dated forecast workflow](#paired-purchase-demonstration) on t
 The two five-year schedules reproduced expiry, fade and flat continuation in the independent review with unchanged financing. `finite-competition-1` then carried the same payout, replacement and incremental return for another five years, through year ten, before expiry. A second calculation checked all ten additional annual book and return bridges and matched the direct distributions within USD 0.000000000001 per share. This is a sensitivity with no proof of funding or durable returns beyond the observed evidence.
 
 For both dates `residual-growth-1` passed exact rational cross-checks and original equation repricing within one cent. Pricing outputs stay private. Tests cover the zero-growth boundary, decay, positive growth, invalid or nonfinite input, nonpositive premium, vanishing denominator, failed repricing, changed assumptions and permission loss. Reassessing a prior priced row cannot carry over its inverse. No valuation, hurdle, purchase policy or recommendation was updated by the diagnostic.
+
+## Restricted replay
+
+An isolated archive of [10310c9](https://github.com/prashsub/AccountingForValuation/commit/10310c96ec60e31b1dff65dc5e6b291a6b50985e) has the same valuation tree as the [M13 freeze](#frozen-development-run). The retained wheel matched its receipt and the copied package sources. The installed CLI rebuilt the original report from the segregated development inputs with network access disabled. The stored result and HTML matched exactly. A separate render from deserialized, key-sorted JSON changes display order, including the stage summary. Its token counts match. Use the complete CLI replay for byte comparisons.
+
+| Offline check | 2025-12-19 | 2026-12-18 |
+|---|---|---|
+| Annual chain, inventory, class instruments, amendment search and quarterly bridge | Matched | Matched |
+| Class documents removed individually | 2 refusals | 2 refusals |
+| Interim event entries / supporting documents | 3 / 2 | 9 / 10 |
+| Event documents removed individually | 2 refusals | 10 refusals |
+| Investment election | Retain reproduced | Strip to retain and back reproduced |
+| Participating-security control | Withheld | Withheld |
+
+Counts are per date. The later event records include multiple documents for the same financing. Each injected missing read blocked the affected claim or event step. Restoring access reproduced both full forecasts. Rechecking local permission flags, dated instruments and resolved market sources reproduced the demonstration. Withdrawing price permission removed the price comparison and preserved both forward paths. At each exact unrounded threshold and just below it, the screen passed. Just above it, the screen failed. The whole-cent floor passed and the next cent failed. These are arithmetic probes only.
+
+The restricted reviewer instructions, test driver, installation and receipts stay local. The reviewer needs continuing permission, the original private records and access to the isolated copy. Independently inspect source terms, claim applicability and custody. Plan approvals and historical settlements leave future replacement costs uncertain. Debt terms do not determine future resets or deployment returns. Challenge investment persistence, reinvestment and terminal returns independently. The [review gate](../ACCEPTANCE.md#m11-08-independent-review) remains open. No change to acquisition scope, financial defaults or the holdout.

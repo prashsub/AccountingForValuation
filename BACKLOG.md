@@ -95,7 +95,7 @@ Use `todo`, `active`, `blocked` or `done`. Use a dash for no dependencies or no 
 | M14-02 | M14-01 | auto | done | [Replace duplicate extraction](ACCEPTANCE.md#m14-02-provider-reuse) on verified fields and prove avoided work and rollback on different layouts. | [proof](docs/PROGRESS.md#m14-02-attempt-1) |
 | M14-03 | M13-05, M12-02 | auto | blocked | [Value another issuer](ACCEPTANCE.md#m14-03-second-issuer) at two annual anchors with the same installed engine and no quotes. | [proof](docs/PROGRESS.md#m14-03-attempt-1) |
 | M14-04 | M12-02 | auto | done | [Challenge persistence](ACCEPTANCE.md#m14-04-growth-challenge) at both dates with a separate inverse and a finite reinvestment test. | [proof](docs/PROGRESS.md#m14-04-attempt-1) |
-| M14-05 | M11-06 | auto | todo | [Prepare restricted replay](ACCEPTANCE.md#m14-05-review-evidence) for a separate reviewer using the original checkpoint. Leave M11-08 open. | - |
+| M14-05 | M11-06 | auto | done | [Prepare restricted replay](ACCEPTANCE.md#m14-05-review-evidence) for a separate reviewer using the original checkpoint. Leave M11-08 open. | [proof](docs/PROGRESS.md#m14-05-attempt-1) |
 | M7-03 | M7-02, M5-03, M8-04 | auto | done | Assemble a local release candidate checklist with exact SHA, evidence, privacy audit, compatibility results, limitations and reversibility. Exclude unverified cloud claims. | [proof](docs/PROGRESS.md#m7-03-attempt-1) |
 | M7-04 | M7-03 | owner | todo | Decide release scope, repository visibility, merge and distribution terms explicitly. Preserve the existing license unless separately authorized and rights are established. | - |
 <!-- plan:end -->
