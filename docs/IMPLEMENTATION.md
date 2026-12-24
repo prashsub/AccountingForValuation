@@ -186,3 +186,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M10-01** · [Audit baseline and common equity definitions](PENMAN-AUDIT.md#common-equity-and-price) separate the equity library from the operating watch. No runtime change.
 
 **M10-02** · [Operating measures](PENMAN-AUDIT.md#operations-and-market-comparison) distinguish financing, investment, terminal economics and the carried common comparison.
+
+**M10-03** · [Review and change measures](PENMAN-AUDIT.md#review-and-changes) describe actual bridge ordering, limits on reuse and absent mark tracking.

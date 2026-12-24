@@ -249,3 +249,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M10-02 attempt 1
 
 2026-12-23 · Implementation · done. Chapters 4–7 examined against 2b7501a. Installed operating and view checks 27 passed including test_operating and test_tail_diagnostic. Independent two-date NOPAT trace through both engines, 12 per-share cells and central continuing values matched. No growth-risk calibration.  Next · M10-03.
+
+## M10-03 attempt 1
+
+2026-12-23 · Implementation · done. Chapters 8–10 examined against 2b7501a. Installed decision, receipt, coverage and watch checks 54 passed including test_mixed_change_bridge and test_unavailable_comparisons_visible_before_expansion. Checked IDs, reasons, recovery and missing comparisons for all 20 actual views. Confirmed both private reversals and recorded missing remeasurement control.  Next · M10-04.
