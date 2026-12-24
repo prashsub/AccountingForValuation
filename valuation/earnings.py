@@ -331,6 +331,7 @@ def research(
     annual_anchors=False,
     residual_growth=False,
     fiscal_thesis=None,
+    annual_provider=None,
 ):
     check(
         fiscal_thesis is None or annual_anchors,
@@ -356,6 +357,14 @@ def research(
         from .statement_comparison import verified_export
 
         seal = verified_export(statements, manifest, sources)
+    if annual_provider is not None:
+        from .annual_provider import authorize, consume
+
+        check(
+            annual_anchors and not statements and docs.keys() == sources.keys(),
+            "Use an unpriced annual run without the field comparator.",
+        )
+        annual_seal = authorize(feed, annual_provider, manifest, sources)
     claim_exports = exports
     exports = {k: v for k, v in (exports or {}).items() if v[0] is not None} or None
     identities = {}
@@ -421,6 +430,10 @@ def research(
                 row["additional_common"] = portable_result(
                     doc, ledger, raw, prepared[pair].get("trial")
                 )
+            if annual_provider is not None and not consume(
+                row, doc, entry, annual_provider, annual_seal
+            ):
+                continue
             if claims is not None or portable:
                 from .annual_evidence import allocate
 
@@ -573,6 +586,10 @@ def research(
             rows=rows,
             counts=entry_report.counts(rows),
         )
+        if annual_provider is not None:
+            from .annual_provider import summary
+
+            report["annual_provider"] = summary(rows, annual_provider)
         if measure_fields or statements or portable:
             from .field_audit import measure
 
@@ -598,6 +615,10 @@ th{background:#e3eeeb}summary{cursor:pointer;padding:.65em 0;font-weight:600}sum
 def show(row):
     hist, ref = row["history"], row["reference"]
     out = [f"<article><small>{h(row['cutoff'])} · USD</small><h2>{h(row['symbol'])}</h2>"]
+    if "annual_provider" in row:
+        from .annual_provider import describe as describe_source
+
+        out.append("<p>" + h(describe_source(row["annual_provider"])) + "</p>")
     if row.get("annual_input"):
         from .annual_evidence import describe as describe_input
 
@@ -884,6 +905,10 @@ def publish(report, out, replay):
                     print(*items)
         elif row.get("forecast_gap"):
             print(row["forecast_gap"], row.get("thesis_key", ""))
+        if "annual_provider" in row:
+            from .annual_provider import describe as describe_source
+
+            print(row["symbol"], describe_source(row["annual_provider"]))
         if row.get("annual_input"):
             from .annual_evidence import describe as describe_input
 
@@ -960,6 +985,11 @@ def main():
         "--fiscal-thesis",
         type=Path,
         help="Pinned fiscal economic assumptions, requires --annual-anchors.",
+    )
+    p.add_argument(
+        "--annual-provider",
+        type=Path,
+        help="Check and use signed observations from a sealed export with --annual-anchors.",
     )
     p.add_argument(
         "--annual-anchors",
@@ -1064,6 +1094,7 @@ def main():
         args.annual_anchors,
         args.residual_growth,
         args.fiscal_thesis,
+        args.annual_provider,
     )
     if args.development:
         report["development"] = compare(report, population, args.baseline)

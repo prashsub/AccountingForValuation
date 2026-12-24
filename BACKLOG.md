@@ -99,7 +99,7 @@ Use `todo`, `active`, `blocked` or `done`. Use a dash for no dependencies or no 
 | M15-01 | M14-05 | auto | done | [Verify filing coverage](ACCEPTANCE.md#m15-01-filing-coverage) before concluding the amendment or event search is complete. Run the independent withdrawal case. | [proof](docs/PROGRESS.md#m15-01-attempt-1) |
 | M15-02 | M14-01 | auto | done | [Connect annual evidence](ACCEPTANCE.md#m15-02-annual-evidence) to common allocation and identify the precise missing instruments and economic evidence on four dates. | [proof](docs/PROGRESS.md#m15-02-attempt-1) |
 | M15-03 | M14-04 | auto | blocked | [Separate annual forecasts](ACCEPTANCE.md#m15-03-annual-forecasts) from decision-date and case-specific inputs, preserving admission checks and original results. | [proof](docs/PROGRESS.md#m15-03-attempt-1) |
-| M15-04 | M14-02 | auto | todo | [Measure provider reuse](ACCEPTANCE.md#m15-04-provider-reuse) for the same annual outputs on both paths and trace downstream consumption. | - |
+| M15-04 | M14-02 | auto | done | [Measure provider reuse](ACCEPTANCE.md#m15-04-provider-reuse) for the same annual outputs on both paths and trace downstream consumption. | [proof](docs/PROGRESS.md#m15-04-attempt-1) |
 | M7-03 | M7-02, M5-03, M8-04 | auto | done | Assemble a local release candidate checklist with exact SHA, evidence, privacy audit, compatibility results, limitations and reversibility. Exclude unverified cloud claims. | [proof](docs/PROGRESS.md#m7-03-attempt-1) |
 | M7-04 | M7-03 | owner | todo | Decide release scope, repository visibility, merge and distribution terms explicitly. Preserve the existing license unless separately authorized and rights are established. | - |
 <!-- plan:end -->

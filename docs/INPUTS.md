@@ -110,3 +110,18 @@ python -I -m valuation.statement_first INPUTS DEVELOPMENT_MANIFEST EXPORT/SEAL.m
 Add `--replay ID` with the printed identifier and same directory. Read the companion HTML or `statements/ID.json`. Keep both local. Return to the [full development comparison](#measure-the-development-panel) to restore the original route. Recheck permissions and the corresponding original manifests before replay. A digest checks integrity relative to a trusted capture and cannot authenticate a new provider. The optional command is limited to the pinned generic export. No new source or portable vendor export is qualified.
 
 The selector takes native, entity-wide amounts first. Preserve the original period, scale, units, native sign, decimals, normalized role, statement context references and source digest. Require the unflipped presentation used by these selected roles. Reject other signs, conflicts and invalid scope. Check assets against the liabilities-plus-equity total and cross-check staged amounts, including consolidated equity when present. Reconcile the opening and closing inclusive cash series to both the change and component bridge. Require an explicit exchange effect. The parent-income tie requires profit less signed outside income. Only a missing parent role can trigger a targeted lookup of both profit allocations in the original equity statement. Failure leaves the parent tie unavailable. None of these outputs establishes common earnings, distributable cash, operating capital or a valuation.
+
+## Equivalent annual comparison
+
+Use an isolated installation, the original segregated development feed and inventory, both required review manifests and the same retained local issuer index. Prepare the generic export once using the [existing procedure](#standardized-statement-comparison). The application reads no live service. Keep generated files private.
+
+```text
+python -I -m valuation.earnings INPUTS DEVELOPMENT_MANIFEST INVENTORY REVIEWS --rates 0.08 0.10 0.12 --annual-anchors --annual-submissions SUBMISSIONS --claims CLAIMS --out ORIGINAL
+python -I -m valuation.earnings INPUTS DEVELOPMENT_MANIFEST INVENTORY REVIEWS --rates 0.08 0.10 0.12 --annual-anchors --annual-submissions SUBMISSIONS --claims CLAIMS --annual-provider EXPORT/SEAL.manifest --out NORMALIZED
+```
+
+Repeat the second command with `--replay REPORT_ID`. Repeat the first command with a fresh rollback folder and compare the original JSON and HTML byte for byte. The two routes request identical fiscal outputs. Do not include the wider `--statements` field comparison, quarterly facts, a dated thesis or market inputs.
+
+To verify exact parity, load the two private JSON files. Remove only the normalized report's `annual_provider` member at the top level and on each row from the in-memory copy. Compare the remaining objects in full. Review `annual_provider.fields` on each checked row for native role, signed observation, alternative source, independent veto and linkage through `annual_input.id`. Excluded rows never open a provider file. A permission failure rejects the requested provider route. A conflicting amount or malformed observation suppresses the affected result. Rerun the original command explicitly for rollback.
+
+To repeat the measurement locally, count read-only file opens and file lengths under the input, manifest and object store, inventory, review, submission, class and export locations for each invocation. Keep the output and runtime trees separate. Count calls to `Ledger.reconcile` and verify the first and last output identities. Measure fresh export and annual staging in separate runs. Compare [the measured results](BENCHMARK.md#equivalent-annual-execution).

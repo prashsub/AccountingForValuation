@@ -270,3 +270,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M15-02** · [Annual evidence](BENCHMARK.md#annual-claim-routing) shares the restored ledger with field measurement. Both earnings routes now precede class review. The portable route keeps parent and gross share schedules distinct from rights and future economics.
 
 **M15-03** · [Fiscal studies](BENCHMARK.md#fiscal-research-boundary) use annual flows, separately verified settlement and explicit economic decisions. The calculation is executable. Current evidence does not authorize any annual valuation.
+
+**M15-04** · [Annual provider comparison](INPUTS.md#equivalent-annual-comparison) consumes signed normalized observations after original controls. The optional trace is separate from financial output identities.

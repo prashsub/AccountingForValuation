@@ -895,3 +895,28 @@ Run the [annual controls](#annual-anchor-attempts) with `--annual-anchors --annu
 **Positive admission remains blocked.** The run covered the same 18 dates. Eight had historical earnings. None had an admissible fiscal forecast. Both MSFT settlement schedules could be parsed but the [charter history](#filing-history-recheck) remains incomplete. TXN needs a separate participation model. CAT needs support for accelerated settlement and net proceeds. CVX requires separation of treasury movements, employee withholding and acquisition consideration. See the [exhibit inventory](#incorporated-evidence-still-needed). No annual value was placed in a dated screen.
 
 Resume with complete allocation evidence and a fiscal review of recurring compensation, award capacity, replacement cash, financing and terminal returns supported at the fiscal information date. Require a positive installed replay, withdrawal, exact range and dividend comparison before closing. No second issuer acquired these prerequisites. Do not retry M14-03 on the same evidence.
+
+## Equivalent annual execution
+
+The [paired commands](INPUTS.md#equivalent-annual-comparison) start with the same staged feed, source and inventory roots, human reviews, historical submissions and available generic export. The reference leaves the export unopened. Both request annual evidence and fiscal research without a price or interim assumptions. The earlier [narrow statement run](#normalized-statement-execution) answered fewer questions.
+
+| Measured work on 18 development dates | Native | With generic export |
+|---|---:|---:|
+| Full ledger reconciliations | 18 | 18 |
+| Inventory link and object reads | 36 | 36 |
+| Bounded manifest and member reads | 24 | 24 |
+| Staged feed, submissions and review reads | 5 | 5 |
+| Normalized seal and issuer files | 0 | 9 |
+| Total logical evidence reads | 65 | 74 |
+| Logical bytes | 99,812,945 | 102,230,942 |
+| Supported annual EPS dates | 8 | 8 |
+| Current fiscal valuations | 0 | 0 |
+
+Source and installed commands agreed. All 18 rows matched exactly after removing the provider trace alone. **Zero avoided reconciliations and 2,417,997 additional bytes.** This measures file lengths on logical input opens. It excludes interpreter, output and temporary files. It makes no claim about operating system cache hits or elapsed time. No manual overrides or new analyst selections, no additional eligible dates. Existing reviews remain necessary. Prior analyst time is unknown. Replay repeated all 74 input opens. Disabling the option restored the 65-read run and byte-identical original JSON and HTML.
+
+- The original role and signed filing veto remain mandatory. Ten dates lacked a supported annual EPS role and skipped the normalized lookup. On the other eight dates the optional reader supplied 28 of 36 amounts, all corroborated and none accepted on a label alone. Twenty also matched a staged fact. Gross and outside profit for the four portable cases tied to the ledger. No role reached allocation without full original extraction.
+- CAT used all five normalized fields per date including signed outside losses. CVX used gross, outside and parent profit but needed both share denominators from the filing. MSFT and TXN used net income and the two weights. Their common numerators stayed with the filing. TXN retained both separate allocations. The eight filing exceptions required no further file opens. The trace links provider observations through the annual input identity.
+- On copies, all 196 scope, date, statement, sign, unit, label and duplicate-conflict probes vetoed the affected use. All 28 role withdrawals identified a filing fallback. Sixteen export rights withdrawals and a feed permission withdrawal failed closed. No observed false acceptance. This exercise does not establish accuracy on unseen filings.
+- Separate offline preparation reproduced the staged records from 382 input opens and 482,126,306 logical bytes including review and inventory reads. The cold generic export reproduced the same seal after 18 package parses and 100 member reads. It opened the staged feed, manifest and members for 130,016,345 input bytes, plus 5,385,875 bytes of output readback. The existing inventory build, acquisition, earlier reviews and temporary parser work are outside these measurements.
+
+Neither the provider nor a new presentation supplied class instruments or economic support. The M14-03 and M15-03 resumption conditions remain unmet.
