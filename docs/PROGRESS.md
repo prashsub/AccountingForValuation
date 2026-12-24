@@ -153,3 +153,7 @@ No store migration or new financial default. Preserve old wheels for strict repl
 ## M5-05 attempt 1
 
 2026-12-23 · Implementation · done. `test_first_valid_filing_after_rejection` exposed five premature bindings. Corrected inputs now match a fresh batch. `test_valid_filing_bound_before_downstream_failure` protects accepted inputs without a close or usable forecast. Fourteen watchlist tests passed. Archive 7 passed, zero failures. See [review handoff](ROADMAP-HANDOFF.md). Full gate passed 216 source and 216 installed, no failures or skips.  Next · no eligible automatic work. Independent M1-05 and M3-03 decisions pending.
+
+## M8-01 attempt 1
+
+2026-12-23 · Implementation · done. Integrated a19c0e6 before publishing M5-05 at 4ed2591. Its clean wheel passed 216 cases and all seven archived checks. [Issue #1](https://github.com/prashsub/AccountingForValuation/issues/1) · `test_freeze_annual_case` and `test_case_abstains` cover selection, rejection, repricing and replay. [Private run and commands](CASE.md) for COST 0000909832-26-000093 on 2026-10-08 passed 10 statement checks, both rolls, independent Decimal and financing controls. The fresh wheel matched the two methods within one cent and replayed the frozen result. Archive 7 passed. Full gate passed 226 source and 226 installed, no failures or skips.  Next · M8-02.
