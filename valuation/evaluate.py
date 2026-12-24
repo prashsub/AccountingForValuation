@@ -89,7 +89,7 @@ def assumptions(p):
     check(
         set(p)
         <= set(
-            "symbol issuer security year_end accession source mapping since through version basis assistance rationale cases revision quarter distribution_scope".split()
+            "symbol issuer security year_end accession source mapping since through version basis assistance rationale cases revision quarter distribution_scope export_hashes".split()
         ),
         "unknown profile field",
     )
@@ -112,7 +112,14 @@ def compute(report, profile, values, db):
     # Even on a hit, evidence was reopened, restaged and scoped above.
     selected = assumptions(profile)
     uid = history.digest(
-        [history.revision(), profile, values, report["proxy"], report["statement"]["identity"]]
+        [
+            history.revision(),
+            profile,
+            values,
+            report["proxy"],
+            report["statement"]["identity"],
+            report.get("history"),
+        ]
     )
     if db is not None:
         hit = db.execute("SELECT body FROM forecasts WHERE id=?", [uid]).fetchone()
@@ -123,8 +130,13 @@ def compute(report, profile, values, db):
                 "corrupt forecast",
             )
             return uid, cached["paths"], cached["drivers"]
-    paths = forward(values, selected)
-    effects = drivers(values, selected)
+    if profile["version"] == "business-1":
+        from .business import run
+
+        paths, effects = run(report, selected)
+    else:
+        paths = forward(values, selected)
+        effects = drivers(values, selected)
     if db is not None:
         body = history.encode(
             dict(paths=paths, drivers=effects, proof=history.digest([uid, paths, effects]))
@@ -152,6 +164,14 @@ def assess(cfg, symbol, cutoff, db=None, level="screening"):
         values = annual(cfg, profile, cutoff, report)
         report["achieved"] = "statement"
         reason = "Review profile scope, equity differences, dilution and scenario order."
+        if profile["version"] == "business-1":
+            from .operating_history import evidence
+
+            reason = (
+                "Check export fingerprints, eligible original annual history and interim receipt."
+            )
+            report["history"] = evidence(cfg, profile, report)
+            reason = "Check reinvestment funding, settlement, scenario order and cash parity."
         uid, paths, effects = compute(report, profile, values, db)
         uncertainty = context.uncertainty(report, values, paths)
         report.update(
@@ -171,6 +191,13 @@ def assess(cfg, symbol, cutoff, db=None, level="screening"):
                 "Future OCI and other direct changes assumed nonrecurring. Payment and declaration differences retained in the statement.",
             ]
         )
+        if "history" in report:
+            report["warnings"][1] = (
+                "Neutralize net issuance at observed program cost. Compensation expense remains in margins, capital credit, proceeds and settlement enter once."
+            )
+            report["warnings"].append(
+                "Constant net financing contribution and gross debt. No separate surplus assets added. Plant needs, replacement costs and existing franchise persistence are estimates."
+            )
         if level != "screening":
             report["warnings"].append(
                 "Higher level withheld. Verify instruments, event continuity, economics and operating classifications."

@@ -83,6 +83,71 @@ def details(label, content):
     return f"<details><summary>{h(label)}</summary>{content}</details>"
 
 
+def business(r):
+    past = r["history"]
+    b = r["paths"]["base"]
+    v = past["rows"][-1]["values"]
+    s = "<section><h2>Business evidence</h2><p>USD millions. Original annual periods, ending shares in millions.</p>"
+    s += table(
+        ["Year", "Revenue", "Op margin", "Cash capex", "Depreciation", "Book", "Shares"],
+        [
+            [
+                x["source"]["end"],
+                money(y["sales"] / 1e6),
+                f"{y['operating'] / y['sales']:.1%}",
+                *[f"{y[k] / 1e6:,.0f}" for k in ("cash_capex", "depreciation", "book", "shares")],
+            ]
+            for x in past["rows"]
+            for y in [x["values"]]
+        ],
+    )
+    if past["cloud"]:
+        c = past["cloud"]
+        s += f"<p>Cloud sales grew {c['growth']:.0%}. Cloud gross margin fell to {c['gross_margin']:.0%}. Capital needs challenge growth at recent returns.</p>"
+    first = b["operating"][0]
+    s += f"<p>Filed income {money(v['income'] / 1e6)} · normalized year one {money(first['net'] / 1e6)} · after share replacement {money(first['owner'] / 1e6)}. Existing return {first['roe']:.1%} · incremental {first['incremental_return']:.1%}.</p>"
+    s += table(
+        [
+            "Base year",
+            "Revenue",
+            "Investment",
+            "Legacy earnings",
+            "New earnings",
+            "Plant additions",
+            "Sales growth next",
+        ],
+        [
+            [
+                x["year"],
+                *[
+                    f"{x[k] / 1e6:,.0f}"
+                    for k in ("sales", "reinvestment", "legacy", "new_income", "gross_plant")
+                ],
+                f"{x['growth']:.2%}",
+            ]
+            for x in b["operating"]
+        ],
+    )
+    s += f"<p>Residuals after year five supply {b['terminal_fraction']:.1%} of the fiscal base. Policy choice can dominate the result.</p>"
+    s += details(
+        "Base operations under alternative capital charges and tails",
+        table(
+            ["Hurdle", "Continuation", "Years", "Fiscal value", "Distributions"],
+            [
+                [
+                    f"{x['rate']:.1%}",
+                    x["policy"],
+                    x["duration"],
+                    money(x["value"]),
+                    money(x["distribution_check"]),
+                ]
+                for x in b["grid"]
+            ],
+        ),
+    )
+    return s + "</section>"
+
+
 def body(r):
     if "paths" not in r:
         return "<section><h2>Range withheld</h2><p>See evidence gaps below.</p></section>"
@@ -97,6 +162,8 @@ def body(r):
     if bridge:
         s += f"<p>{h(bridge['basis'])}</p>"
     s += "</section>"
+    if "history" in r:
+        s += business(r)
     profile = r["profile"]
     drivers = r["drivers"]
     key = max(drivers, key=lambda k: abs(drivers[k]))

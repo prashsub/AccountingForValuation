@@ -280,3 +280,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **R1-03** · [Local reports](TICKER.md#read-the-report) render the stored assessment, date bridge, driver stresses and prior differences. Private files are standalone snapshots.
 
 **R2-01** · [Original evidence](TICKER.md#two-original-information-sets) uses as-known filing metadata, exact role and period selection, a current primary tie and a separately replayed legacy control. Older original acceptances unavailable.
+
+**R2-02** · [Business model](TICKER.md#business-experiment-before-price) derives incremental returns from historical margins, capital needs and share settlement. Forecast years fund next sales. Four continuation policies and separate Decimal shareholder cash checks remain provisional.

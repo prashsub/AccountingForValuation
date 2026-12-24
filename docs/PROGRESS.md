@@ -505,3 +505,7 @@ Reset verification · Planner reports 83/101 complete with R1-01 first, R2-01 in
 ## R2-01 attempt 1
 
 2026-12-24 · Implementation · done. After 9eb6d70, rebuilt five and six original annual periods and both legacy controls with the installed modules. Earlier annual series identical. Removed original with later comparative present failed closed. See `test_later_comparative_cannot_rewrite_original`, `test_fixed_book_fade_control` and [economic bridge](TICKER.md#why-the-frozen-path-falls). Planner 25 and evidence subset 16 passed. Independent archives on source and wheel retained 50 passes and the same three open failures. Full gate passed 418 source and 418 installed, no failures or skips.  Next · R2-02.
+
+## R2-02 attempt 1
+
+2026-12-24 · Implementation · done. After 74733b4, installed business-1 runs without any market path produced two dated ranges. Neutral issuance, book, growth, payout and residual checks passed. Maximum absolute distribution difference below 2e-13 USD/share over 108 new trials, separate from the legacy freeze. Offline Chrome verified both views at 375 and 1344. `test_business_parity_on_filed_annual_inputs` and [price-free thesis](TICKER.md#business-experiment-before-price). Planner 25 and evidence subset 16 passed. Independent archives on source and wheel retained 50 passes and the same three open failures. Full gate passed 420 source and 420 installed, no failures or skips.  Next · R2-03.
