@@ -4,7 +4,7 @@ What earnings would justify a share price? This local Python application starts 
 
 [Roadmap handoff](docs/ROADMAP-HANDOFF.md) · [Earlier handoff](docs/HANDOFF.md) · [Current implementation](docs/IMPLEMENTATION.md) · [Financial methodology](docs/METHODOLOGY.md) · [Status and tests](docs/STATUS.md)
 
-[Product](PRODUCT.md) · [Target architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Backlog](BACKLOG.md) · [Acceptance](ACCEPTANCE.md) · [Agent instructions](AGENTS.md)
+[Product](PRODUCT.md) · [Vision](VISION.md) · [Target architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Backlog](BACKLOG.md) · [Acceptance](ACCEPTANCE.md) · [Agent instructions](AGENTS.md)
 
 ## Run the offline demonstration
 

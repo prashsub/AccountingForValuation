@@ -118,6 +118,23 @@ Implement the in-process boundary and public test fixtures in [ADR 004](docs/ADR
 - Keep withheld, stale, unsupported and failed rows visible with reasons and next steps. Never rank missing values as bargains or replace unknowns with zero. Label synthetic data and historical quotes clearly. Retain the prior successful result with its date if refresh fails.
 - From an empty directory using the installed wheel, exercise first run, no-change rerun, one changed filing and one recoverable failure. Check desktop and 375 px layouts, keyboard operation, visible focus, meaningful headings and labels, status without color and no page-wide horizontal scrolling. Test HTML escaping, offline operation without external assets and agreement with JSON. Record actual browser checks and any gaps. UI work can proceed with synthetic fixtures while real inputs are pending.
 
+### M9-05 Historical identity
+
+Reproduce the [reviewed baseline](https://github.com/prashsub/AccountingForValuation/commit/4f686f041713ea36531deee16c0af431b0f2a19e) with the [annual fixture](tests/test_batch.py) in a temporary store. Add maintained regressions for both `batch.refresh` and `assessment.evaluate`.
+
+- Supply a prior ID for the same ticker and a different issuer, updating the accession, snapshot, economics and quote consistently. Direct evaluation previously produced a cross-issuer delta. Apply one continuity check using the pinned requests. Validate issuer, claim, compatible share basis, cutoff and access scope. Reject an invalid predecessor or withhold the comparison with a reason. Keep a valid standalone valuation available. Do not expose unrelated history, prices or deltas.
+- Relabel the same filing and quote from ORCH to PEAR in a populated store. This previously conflicted while a fresh store priced it. Resolve tickers as dated aliases. With evidence of continuity preserve the economic history across a rename. Without proof, or with ambiguous assignments, do not infer continuity. Test ticker reuse, a changed claim and an incompatible share basis.
+- Preserve conflict detection for changed facts under the same accession, valid amendments, separation of synthetic and real runs, private audit records and replay of prior IDs. Never use a ticker-specific exception.
+
+### M9-06 Receipt and change attribution
+
+Use the same fixture and the existing `test_decision_undo_and_later_input` case. Add regression tests that vary one input at a time and then combine changes. Verify the stored view, stage trace and corresponding JSON and HTML behavior wherever available.
+
+- Change only the filing's `observed` timestamp from February 5 to February 6, 2026. Previously the forecast reran, a zero delta was labeled `assumptions` and a previously applied judgment could become `withheld / decision`. Preserve the new receipt and original evidence trail. Reuse unchanged economic calculations and retain the judgment only when the reviewed evidence is demonstrably equivalent. Require review for a materially changed or unprovable target. Preserve public availability and local knowledge cutoffs.
+- Advance the cutoff and quote date from February 3 to February 4 at the same price. Preserve the `timing` behavior verified at [4390ce1](https://github.com/prashsub/AccountingForValuation/commit/4390ce1ee445d10d66d77c3cd687624071225b4b). At a fixed cutoff a quote change alone must leave the forward calculation untouched. A new receipt plus a price change must still show the price movement.
+- Distinguish filing changes, judgments, assumptions, time, quote and technical metadata. Compare actual inputs before naming a driver. Surface multiple changes and reconcile value and price separately, retaining interactions or an unexplained remainder where necessary. Test a genuine amendment, a judgment reversal and a changed assumption. Never attribute a code-only refresh to the investor.
+- Preserve immutable prior views, permission boundaries and replay. If a persisted contract must change, version it and test old reads and rollback on copies. Rerun the applicable independent and installed-wheel checks. Keep [issue #3](https://github.com/prashsub/AccountingForValuation/issues/3) open for the benchmark.
+
 ### M9-04 Benchmark and handoff
 
 Use one repeatable batch workflow with two consecutive annual filings per issuer and a documented common observation horizon. For each filing freeze a distinct eligible market close after public availability, a raw USD quote of the same claim and basis, and the evidence available then. Record date conventions, receipt time and amendments. Reuse permitted local inputs first. Respect provider terms and access limits. Do not invent historical prices or use today's data to fill a gap.
@@ -152,6 +169,21 @@ Use these questions to guide inspection. Determine each actual requirement from 
 | M10-03 | 8 | How are recognized remeasurements treated in book value and subsequent earnings? Where could double counting occur? |
 | M10-03 | 9 | Can the analyst trace reported amounts through normalization, challenge a classification and reverse a judgment? |
 | M10-03 | 10 | Does the final report distinguish what is known, assumed and unresolved, including reasons to withhold a conclusion? |
+
+### Financial metric definitions
+
+As M10-01 through M10-03 examine the chapters, maintain one financial metric dictionary inside `docs/PENMAN-AUDIT.md`. Define each material measure used in an audited calculation or report once and reference its stable ID from relevant chapters. Keep the definitions in original words and link to the authoritative implementation. This is documentation and verification work only.
+
+For each definition record the following, grouping shared conventions where useful.
+
+- Stable ID, display name, definition version, economic meaning and classification as reported, adjusted, assumed, calculated or market-implied.
+- Equation or derivation, source fields and dependencies, sign, currency, scale, units, issuer or claim scope, period, denominator timing and aggregation rule.
+- Applicability, missing or invalid input behavior, relevant chapter locator and any project-specific convention or departure. Mark a missing implementation explicitly.
+- Implemented path and function, consuming output, and an original test or independently checked example. If two paths disagree, record the difference and its consequence.
+
+Trace at least common book value, residual earnings, net operating assets, after-tax operating income, return on net operating assets, residual operating income, free cash flow to the firm, per-share value and market-implied operating income. Check opening versus average capital, ending versus weighted shares, and reported versus implied profit. Explain how to recompute a ratio at the intended scope. Keep unsupported concepts visible as gaps without introducing a new calculation.
+
+At M10-04 check that each material metric maps to a definition or documented gap, references resolve and one shared measure can be followed from source inputs through two consumers. Record any discrepancy for review. Preserve the reader restrictions and existing financial defaults.
 
 ### Evidence and closure
 
