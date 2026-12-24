@@ -25,6 +25,8 @@ summary{cursor:pointer;display:grid;grid-template-columns:1.1fr 1.25fr 1.3fr 1fr
 summary:hover{background:#edf6ec;border-radius:12px}summary::after{content:"+";font-size:22px}
 details[open] summary::after{content:"−"}summary::-webkit-details-marker{display:none}
 summary small,summary b{display:block}summary b{font-size:18px}
+.recovery{grid-column:1/-1;background:#fff6e6;padding:7px 10px;border-radius:5px;color:#67400b}
+@media(min-width:841px){summary::after{grid-column:6;grid-row:1}}
 .badge{color:#824307;background:#fff2db;border-radius:4px;padding:2px 6px;font-size:13px}
 [data-status=priced] .badge{color:#155245;background:#d8efe7}
 [data-status=failed] .badge{color:#8f2733;background:#fce5e5}
@@ -74,13 +76,14 @@ def detail(row):
     estimates = [Decimal(x["value"]) for x in values]
     low_high = f"{money(min(estimates))} – {money(max(estimates))}" if estimates else "—"
     driver = delta["driver"] or ("First assessment" if values else v["reason"])
+    recovery = f'<span class="recovery">{h(v["recovery"])}</span>' if v["recovery"] else ""
     parts = [
         f"""<details data-symbol="{h(v["symbol"])}" data-status="{h(status)}">
     <summary><span><b>{h(v["symbol"])}</b><span class="badge">{h(status)}</span></span>
     <span><small>Value change</small><b>{money(delta["value"], True)}</b><small>{h(driver)}</small></span>
     <span><small>Raw close · {h(v["price_date"] or "unavailable")}</small><b>{money(v["price"])}</b><small>Move {money(delta["price"], True)}</small></span>
     <span><small>Value · USD</small><b>{money(v["value"])}</b><small>Premium {money(v["premium"], True)}</small></span>
-    <span><small>Rate scenarios</small><b>{low_high}</b><small>Filed period {h(v["period"] or "unknown")}</small></span></summary>
+    <span><small>Rate scenarios</small><b>{low_high}</b><small>Filed period {h(v["period"] or "unknown")}</small></span>{recovery}</summary>
     <div class="inside"><h3>What changed</h3>"""
     ]
     if prior:
@@ -132,7 +135,7 @@ def detail(row):
     else:
         parts.append("<p>No prior successful assessment at this cutoff.</p>")
     if v["reason"]:
-        parts.append(f"<p><b>{h(v['reason'])}</b> · {h(v['recovery'])}</p>")
+        parts.append(f"<p>Reason code · <code>{h(v['reason'])}</code></p>")
     if values:
         a = v["assumptions"]
         parts.append(
@@ -203,7 +206,7 @@ def render(batch):
     <label for="filter">Status</label><select id="filter"><option value="all">All</option>{options}</select>
     <label for="sort">Sort by</label><select id="sort"><option value="symbol">Ticker</option><option value="status">Status</option></select>
     <span id="visible" aria-live="polite"></span></nav>
-    <h2>Annual assessments</h2><p>Open a company for its assumptions and evidence. A dash means unavailable.</p>
+    <h2>Annual assessments · {batch["counts"].get("priced", 0)} of {len(rows)} priced</h2><p>Open a company for its assumptions and evidence. A dash means unavailable.</p>
     <div id="rows">{"".join(detail(x) for x in rows)}</div>
     <footer>Local scenario analysis only. No recommendation. Changes compare the previous successful run, including quote-only refreshes. No dividends in price moves.<br>
     <code>{h(batch["id"])}</code></footer></main><script>{SCRIPT}</script></body></html>"""

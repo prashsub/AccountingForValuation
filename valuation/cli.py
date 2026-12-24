@@ -114,6 +114,60 @@ def run(args):
             return 2
 
 
+def watch(args, parser):
+    """Reject unused inputs before opening a watch store. Keep private paths out of errors."""
+    from .assessment import POLICY
+    from .batch import csv_symbols, read_feed, refresh, symbols
+    from .decisions import day
+    from .watch_report import publish
+
+    if args.security is not None:
+        parser.error("watch takes symbols via --tickers A,B or --watchlist FILE")
+    if args.prices is not None:
+        parser.error(
+            "watch cannot use --prices. Supply quotes.csv in --inputs or quotes in feed.json."
+        )
+    if args.decisions is not None:
+        parser.error("watch cannot use --decisions. Supply reviewed annual decisions in feed.json.")
+    if args.config is not None:
+        parser.error(f"watch cannot use --config. The annual workflow uses {POLICY}.")
+    if not args.inputs:
+        parser.error("watch requires --inputs DIRECTORY containing feed.json or paired SEC exports")
+    if bool(args.tickers) == bool(args.watchlist):
+        parser.error("choose exactly one of --tickers A,B or --watchlist FILE")
+    try:
+        day(args.as_of or "")
+    except ValueError:
+        parser.error("supply --as-of with a valid calendar date in YYYY-MM-DD format")
+    try:
+        names = args.tickers or csv_symbols(Path(args.watchlist))
+    except (OSError, ValueError, csv.Error):
+        parser.error(
+            "check --watchlist for a readable UTF-8 CSV with one ticker column headed ticker"
+        )
+    try:
+        symbols(names)
+    except ValueError:
+        parser.error(
+            "check ticker spelling and remove empty or duplicate entries (case insensitive)"
+        )
+    try:
+        feed = read_feed(Path(args.inputs))
+    except (OSError, ValueError, TypeError, KeyError, csv.Error, AttributeError):
+        parser.error(
+            "check --inputs for readable feed.json or paired SEC exports. Use one quote source, either quotes.csv or feed.json. See docs/WATCH.md."
+        )
+    root = Path(args.out or "private/watch")
+    try:
+        publish(root, refresh(names, args.as_of, feed, root))
+    except OSError:
+        parser.error("check that --out is a writable directory and prior records are readable")
+    except (ValueError, TypeError, KeyError, AttributeError):
+        parser.error(
+            "verify annual-feed-1 fields and stored assessment integrity. Retry with a fresh --out directory. See docs/WATCH.md."
+        )
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="backslashreplace")
@@ -134,23 +188,7 @@ def main():
     parser.add_argument("--offline", action="store_true")
     args = parser.parse_args()
     if args.command == "watch":
-        from .batch import csv_symbols, read_feed, refresh
-        from .watch_report import publish
-
-        if not args.inputs or not args.as_of or bool(args.tickers) == bool(args.watchlist):
-            parser.error(
-                "watch requires --inputs DIRECTORY --as-of YYYY-MM-DD and either --tickers A,B or --watchlist FILE"
-            )
-        root = Path(args.out or "private/watch")
-        try:
-            names = args.tickers or csv_symbols(Path(args.watchlist))
-            feed = read_feed(Path(args.inputs))
-            publish(root, refresh(names, args.as_of, feed, root))
-            return
-        except (OSError, ValueError, TypeError, KeyError, csv.Error, AttributeError):
-            parser.error(
-                "Check --inputs for valid feed.json or paired SEC files, quote headers, a writable --out directory, YYYY-MM-DD and unique tickers or a ticker CSV. See docs/WATCH.md."
-            )
+        return watch(args, parser)
     if args.inputs or args.tickers:
         parser.error("--inputs and --tickers require watch")
     if args.command == "show":

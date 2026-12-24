@@ -77,3 +77,71 @@ def test_missing_input_recovery(tmp_path, monkeypatch, capsys):
             "missing",
         )
     assert "feed.json" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    ("option", "hint"),
+    [
+        ("--prices", "quotes.csv"),
+        ("--decisions", "feed.json"),
+        ("--config", "annual-flat-1"),
+        ("", "--tickers"),
+    ],
+)
+def test_unused_watch_input_cannot_replace_report(tmp_path, monkeypatch, capsys, option, hint):
+    monkeypatch.chdir(tmp_path)
+    Path("feed.json").write_text(json.dumps(watch_demo.panel(["ORCH"])))
+    out = Path("private/watch")
+    out.mkdir(parents=True)
+    saved = out / "annual.html"
+    saved.write_text("prior")
+    args = [option, "confidential"] if option else ["confidential"]
+    with pytest.raises(SystemExit) as err:
+        invoke(
+            monkeypatch,
+            "watch",
+            *args,
+            "--inputs",
+            ".",
+            "--as-of",
+            "2026-02-03",
+            "--tickers",
+            "ORCH",
+        )
+    assert err.value.code == 2
+    message = capsys.readouterr().err
+    assert hint in message and option in message and "confidential" not in message
+    assert list(out.iterdir()) == [saved] and saved.read_text() == "prior"
+
+
+@pytest.mark.parametrize(
+    ("args", "hint"),
+    [
+        (["--tickers", "ORCH,orch"], "duplicate"),
+        (["--tickers", "ORCH", "--as-of", "2026-02-31"], "calendar date"),
+        (["--watchlist", "missing.csv"], "ticker column"),
+        (["--tickers", "ORCH", "--out", "feed.json"], "writable directory"),
+    ],
+)
+def test_watch_explains_specific_error(tmp_path, monkeypatch, capsys, args, hint):
+    monkeypatch.chdir(tmp_path)
+    Path("feed.json").write_text(json.dumps(watch_demo.panel(["ORCH"])))
+    with pytest.raises(SystemExit):
+        invoke(monkeypatch, "watch", "--inputs", ".", "--as-of", "2026-02-03", *args)
+    assert hint in capsys.readouterr().err
+    assert not Path("private").exists()
+
+
+def test_unavailable_comparisons_visible_before_expansion(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    feed = watch_demo.panel(["ORCH"])
+    feed["quotes"] = []
+    Path("feed.json").write_text(json.dumps(feed))
+    invoke(monkeypatch, "watch", "--inputs", ".", "--as-of", "2026-02-03", "--tickers", "ORCH,MISS")
+    page = Path("private/watch/annual.html").read_text(encoding="utf8")
+    data = json.loads(Path("private/watch/annual.json").read_text())
+    assert "0 of 2 priced" in page
+    for item in data["rows"]:
+        v = item["view"]
+        summary = page.split('data-symbol="' + v["symbol"] + '"', 1)[1].split("</summary>", 1)[0]
+        assert v["recovery"] in summary and v["price"] is None

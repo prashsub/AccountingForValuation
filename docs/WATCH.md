@@ -43,9 +43,22 @@ valuation show ID --out private/watch
 
 Replace PATH with the staged directory and ID with the assessment identifier under Evidence and replay. Alternatively replace `--tickers MSFT,TXN` with `--watchlist names.csv` using one column headed `ticker`. Use one issuer per line, without duplicates. Check the printed counts and recovery messages. Open the printed HTML file locally. `annual.json` contains the matching views, comparison bases and stages. Both overview files are replaced on refresh. Preserve the directory to replay by ID. Correct missing evidence or restore the provider, then rerun the same command. A failed attempt retains the last successful value and date where available.
 
-Filter by status, sort by ticker or status and open a row with Enter. Priced means both a valid estimate and an eligible close. Forward lacks a usable comparison. Withheld and failed rows have no estimate. A dash is unknown. Premium is the raw close less central value. The change column compares the last successful assessment, which can include a same-filing refresh. The overview names the first change in bridge order. Expand for the individual effects and separate close movement. Check the input table and price move separately. Ordered judgment entries show dates, supersession and signed effects only. Earlier views without this optional list remain readable.
+The heading counts priced comparisons across the full watchlist. Filtering changes the number shown. Each unavailable comparison shows the next step directly in its summary. Open the row for the reason code and any previous successful result. Filter by status, sort by ticker or status and open a row with Enter. Priced means both a valid estimate and an eligible close. Forward lacks a usable comparison. Withheld and failed rows have no estimate. A dash is unknown. Premium is the raw close less central value. The change column compares the last successful assessment, which can include a same-filing refresh. The overview names the first change in bridge order. Expand for the individual effects and separate close movement. Check the input table and price move separately. Ordered judgment entries show dates, supersession and signed effects only. Earlier views without this optional list remain readable.
 
 Browser scope covers local Chrome with scripts enabled and a simulated mobile viewport. Without scripting all records and native disclosure controls remain available. Sorting and filtering require JavaScript. Physical devices, screen readers and other browser engines remain unverified.
+
+### Recover a rejected command
+
+If `watch` exits with code 2, check the message before opening an existing report. It may belong to an earlier run. On older builds including f0d2fc6, a successful exit could silently ignore options belonging to other commands. If you used those options, rerun in a separate output directory and verify the price, judgment list and policy.
+
+| Input | How to supply it to `watch` |
+|---|---|
+| Symbols | Use `--tickers ORCH,EAST` or `--watchlist names.csv`. Remove duplicate symbols even if capitalization differs. |
+| Date | Use `--as-of YYYY-MM-DD` with a valid date. A priced comparison needs a permitted close for that session. |
+| Prices | Put annual-format `quotes.csv` in the input directory or use the `quotes` array in `feed.json`. Choose one. The separate `--prices` option is rejected. |
+| Judgments | Use the reviewed `decisions` array in `feed.json`. The `--decisions` file belongs to the separate scan workflow. |
+| Model | The watchlist uses `annual-flat-1`. It rejects `--config`. |
+| Results | Use a writable directory for `--out`. Keep earlier stores intact if a read or validation fails. |
 
 ## Historical identity
 

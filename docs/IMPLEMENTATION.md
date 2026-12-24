@@ -172,3 +172,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M9-04** · The [repeat run](BENCHMARK.md) used assessment-2. No issuer-specific workarounds or coverage substitutions.
 
 **M7-03** · [Local candidate](RELEASE-CANDIDATE.md) pins version 0.1.1.dev1, the explicit examples namespace and exact wheel contents. The following checklist commit changes only documentation and queue state.
+
+**M9-07** · `cli.watch` rejects unused overrides before refresh. `watch_report` shows priced coverage and the existing permitted recovery text in collapsed rows. [Input troubleshooting](WATCH.md#recover-a-rejected-command) documents how to rerun earlier commands. No new data rules or financial assumptions.
