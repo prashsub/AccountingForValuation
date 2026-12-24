@@ -253,3 +253,31 @@ Both shared-tag numerator locators belong to the source IDs for gross net income
 Over 18 dates, ten consolidated balance checks, six separate parent equity checks, eight profit attribution checks and four consolidated tax checks tied. CVX, DHI and WM tie parent ownership on both dates with nonzero NCI. CAT ties attributable profit on both. None of these facts supplies class rights. In both MSFT and TXN years the explicit total and NCI evidence is missing under the supported path. TXN reports a zero preferred balance. MSFT requires issuer-side senior claim evidence. Preferred investments cannot supply it.
 
 **For review.** Seek a dated statement or equity note establishing the whole group and each competing claim. Retain single-class abstention in the interim. For participation, compare a separately reviewed rights-based forecast with continued exclusion. A historical EPS haircut or an extra liability would misstate the allocation. Recommend modeling vesting, dividend rights, settlement and dilution together before allocating forward common value. No such policy is enabled.
+
+## Obligations and lease review
+
+M9B-11. Use the same installed wheel, optional reader and fresh staged [annual inputs](#annual-evidence-adapter). Supply only authorized local exports. No acquisition, analyst-entered amounts or opening of the holdout.
+
+```powershell
+python -I -m valuation.annual_checks INPUTS MANIFEST INVENTORY --quarterly FACTS SUBMISSIONS --out PRIVATE
+```
+
+The command checks the manifest key, primary and inventory hashes and reproduces the staged record. It stores separate content-addressed diagnostics under `PRIVATE/annual_checks`. Omitting the optional pair leaves the quarterly control unavailable. `annual_checks.vintage` checks each observation digest and applies filing availability before choosing a comparison. The private diagnostic store does not feed the engines. Replay original watch views with their original evidence and runtime. No migration of earlier reports is required.
+
+**[Microsoft filings and quarterly references](reviews/7280434/README.md#microsoft)** • USD millions. Note 15, retained earnings and the cash flow statement are distinct evidence paths. Each displayed note total ties to its four nonoverlapping quarters. The following-quarter amounts were verified in the local accession-specific USD Company Facts and submission records. They are aggregate controls without a transaction ledger.
+
+Observation | Equity | Note | Note less equity | June declaration | Annual cash | Following quarter cash
+---|---:|---:|---:|---:|---:|---:
+2025 as filed | 24,677 | 24,678 | +1 | 6,170 | 24,082 | 6,169
+2025 as compared in 2026 | 24,677 | 24,676 | −1 | 6,168 | 24,082 | Same historical quarter
+2026 as filed | 27,034 | 27,035 | +1 | 6,759 | 26,445 | 6,757
+
+Both ingestion orders returned the original 2025 observation at the first cutoff and on the later filing date. At the second cutoff the comparison was available separately. Removing that accession restored the first observation, which replayed byte-for-byte. Changing the amount under its original ID failed. The changed declaration has no verified explanation.
+
+June declarations were included in other current liabilities. The annual notes give August record dates and scheduled September payment dates, without proof of event-level cash settlement or security entitlement at valuation. Using the prior and current final declarations as **proxies only**, prior plus equity declarations less annual payments less current leaves −1 and −2. Using note totals gives 0 and −1. Actual opening and closing payable, documented adjustments and settlement remain unknown. The first zero cannot validate the proxy.
+
+**Decision requested.** Retain exclusion pending a same-scope payable roll, revisions, dated settlement and entitlement evidence. A candidate alternative is to isolate an established distribution from operating liabilities, recognize it once in financial claims and extinguish it against cash on payment. The [case financing bridge](../valuation/case.py) ties capital and net debt before and after conditional immediate settlement for both disclosed June amounts. An attempted second deduction failed. This conditional identity does not approve the amount or override the zero-payable policy.
+
+**Finance leases.** Annual expense was 1,417 and 2,547. Cash interest was 1,372 and 2,547. Nonoperating interest totals were 2,385 and 3,051. Management connects higher lease interest with interest expense and separately discusses capitalization. Neither the narrative nor identical expense and cash in the second year ties location. UNP also separates interest expense (5 in each year) from cash (6 and 4). No disjoint recognized expense locations were found. The annual adapter still has no supported positive split. Missing components, overlapping evidence, mixed periods and cash substitutions were rejected.
+
+If all reported lease interest is expensed and the only uncertainty is operating location, the existing full-outside and none-outside endpoints give conditional MSFT operating profit of 127,111 to 128,528 and 152,690 to 155,237. These are classification sensitivities only. Require reconciled recognized expense, capitalized amounts, liability scope and separate inside and outside locations before subtracting the outside component. Prefer continued abstention over classifying the whole total below operating profit on narrative evidence. No endpoint is a valuation or price verdict.

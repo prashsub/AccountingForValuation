@@ -241,6 +241,20 @@ def lease_basis(frozen):
     )
 
 
+def lease_endpoints(total):
+    """Conditional outside expense under the two existing all-expensed endpoints."""
+    require(total >= 0, "negative lease interest")
+    return (("none", 0), ("full", total))
+
+
+def financing_bridge(assets, liabilities, cash, borrowings, payable):
+    """Isolate a recognized distribution once, without changing total liabilities."""
+    debt = borrowings + payable
+    oa = assets - cash
+    ol = liabilities - debt
+    return oa, ol, debt, oa - ol
+
+
 def economics(frozen, outside):
     cfg, a = frozen["config"], frozen["statement"]
     c = cfg["controls"]
@@ -257,10 +271,9 @@ def economics(frozen, outside):
         require(cfg["payable"] == 0, "verify annual distribution review")
         profit = c["operating"] - outside
     cash = c["cash"] + c["investments"]
-    debt = c["current"] + c["debt"] + cfg["payable"]
-    oa = a["assets"] / M - cash
-    ol = a["liabilities"] / M - debt
-    capital = oa - ol
+    oa, ol, debt, capital = financing_bridge(
+        a["assets"] / M, a["liabilities"] / M, cash, c["current"] + c["debt"], cfg["payable"]
+    )
     require(
         min(oa, ol, c["cash"], c["investments"], c["current"], c["debt"], outside) >= 0
         and capital == a["book"] / M + debt - cash,
@@ -359,7 +372,7 @@ def assess(frozen):
         adjustment, ledger = decision(frozen, 1)
     endpoints = {
         name: scenario(frozen, amount, adjustment)
-        for name, amount in (("none", 0), ("full", lease["total"]))
+        for name, amount in lease_endpoints(lease["total"])
     }
     if lease["outside"] is None:
         point = dict(value=None, normalized_profit=None)

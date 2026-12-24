@@ -204,3 +204,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M9B-09** · [Annual review admission](BENCHMARK.md#reopening-staged-evidence) rechecks security, period, cutoff, split proof and scope digest before relying on staged inputs. Existing views remain readable.
 
 **M9B-10** · [EPS note controls](BENCHMARK.md#basic-earnings-and-ownership) in `annual_notes.py` use verified local XML locators. `Ledger.ownership` separates consolidated, parent and common roles. No change to eligibility.
+
+**M9B-11** · [Private obligation controls](BENCHMARK.md#obligations-and-lease-review) in `annual_checks.py` bind declaration vintages and aggregate payments. Shared `case.py` helpers test conditional settlement and lease endpoints without changing annual admission.

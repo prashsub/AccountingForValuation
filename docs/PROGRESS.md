@@ -289,3 +289,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M9B-10 attempt 1
 
 2026-12-23 · Implementation · done. [Basic roles](BENCHMARK.md#basic-earnings-and-ownership) · test_common_role_requires_basic_reference_and_separate_denominator passed. Four numerators anchored, two exact participating bridges, 20 invalid note variants rejected. Ten consolidated, six parent balance and eight profit attribution ties. Missing competing-claim evidence and the single-class limit remain. Planner 17, subset 16, archives 7 + 4 + 4 passed. Full gate passed 319 source and 319 installed, no failures or skips.  Next · M9B-11.
+
+## M9B-11 attempt 1
+
+2026-12-23 · Implementation · done. [Distribution vintages and lease controls](BENCHMARK.md#obligations-and-lease-review) · test_comparative_observation_has_distinct_release_and_digest passed. Two orders, first cutoff, later comparison and removal verified. Both quarter controls tied to local exports. Second deductions and unsupported lease substitutions rejected. Original Costco replay, reversals and 12 quote-free controls passed. No positive allocation or verified settlement. Planner 17, subset 16, archives 7 + 4 + 4 passed. Full gate passed 322 source and 322 installed, no failures or skips.  Next · one bounded M9B-04 retry.
