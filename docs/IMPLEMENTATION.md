@@ -188,3 +188,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M10-02** · [Operating measures](PENMAN-AUDIT.md#operations-and-market-comparison) distinguish financing, investment, terminal economics and the carried common comparison.
 
 **M10-03** · [Review and change measures](PENMAN-AUDIT.md#review-and-changes) describe actual bridge ordering, limits on reuse and absent mark tracking.
+
+**M10-04** · [Findings and verification](PENMAN-AUDIT.md#findings-for-independent-review) apply to 2b7501a. Audit completion is independent of benchmark success.

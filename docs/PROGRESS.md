@@ -253,3 +253,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M10-03 attempt 1
 
 2026-12-23 · Implementation · done. Chapters 8–10 examined against 2b7501a. Installed decision, receipt, coverage and watch checks 54 passed including test_mixed_change_bridge and test_unavailable_comparisons_visible_before_expansion. Checked IDs, reasons, recovery and missing comparisons for all 20 actual views. Confirmed both private reversals and recorded missing remeasurement control.  Next · M10-04.
+
+## M10-04 attempt 1
+
+2026-12-23 · Implementation · done. [Final audit](PENMAN-AUDIT.md) against 2b7501a. Ten chapter checks, 26 metric IDs, NOPAT traced to both methods. Review priorities include ten unmapped requirements or conditional fields. All 45 package files match baseline. Planner 17, explicit subset 16, archives 7 + 4, lint, dependency checks, offline demo, cutoff, reversal, replay, repricing and staged equivalence passed. Findings require review. No financial policy changes. Full gate passed 307 source and 307 installed, no failures or skips.  Next · resume M9B-01 and M9B-02 when permitted filing packages or access are available.

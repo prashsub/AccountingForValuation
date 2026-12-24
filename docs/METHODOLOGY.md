@@ -1,5 +1,7 @@
 # Accounting and valuation methodology
 
+See the [chapter audit and metric dictionary](PENMAN-AUDIT.md) for the pinned implementation, real filing checks, differences between calculation paths and unresolved questions.
+
 All examples below are synthetic. The implementation uses annual, nominal rates expressed as decimal fractions, end-of-period flows and a single consistent claim and currency scale. A required return is a user assumption. The program does not estimate an appropriate hurdle for a company.
 
 ## Sources and scope

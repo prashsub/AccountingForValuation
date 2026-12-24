@@ -115,6 +115,31 @@ In the [next case filing](CASE.md#reproduction-evidence) the gross recovery ente
 
 ### 10 · Judgment at the point of use — supported abstention, partial explanation
 
-Reader locator · closing synthesis on separating evidence from uncertain outcomes and assessing the accounting behind a price challenge. Checked annual.json and annual.html from both installed runs against watch_report.detail. Each had ten withheld rows. Every view ID, reason and recovery appeared in HTML. No grid, PS, premium or IM was returned for those rows. [Coverage](../valuation/coverage.py) shows quote eligibility separately. test_unavailable_comparisons_visible_before_expansion checks the overview. The positive comparison path has regression coverage only in this watch run.
+Reader locator · closing synthesis on separating evidence from uncertain outcomes and assessing the accounting behind a price challenge. Checked annual.json and annual.html from both installed runs against watch_report.detail. Each had ten withheld rows. Every view ID, reason and recovery appeared in HTML. No grid, PS, premium or IM was returned for those rows. [Coverage](../valuation/coverage.py) shows quote eligibility separately. test_unavailable_comparisons_visible_before_expansion checks the overview. The positive comparison path has regression coverage only. No positive row was available here.
 
 Case comparisons label uncertainty and show no point estimate. CH in case_change replaces evidence, shares, time, forecast and judgment in order. Both endpoint remainders were below USD 1e−10/share. Isolated effects plus interaction also tied within that tolerance. Annual attribute instead groups shares into filing, then applies judgment, assumptions and timing. test_mixed_change_bridge checks this sequence. Interaction allocations can therefore differ even for equivalent economics. PC remains separate. A reason to investigate, a rate range and an unaided label convey no independent assessment of franchise quality or instruction to trade.
+
+## Findings for independent review
+
+The audit supports conditional arithmetic, reproducible changes and abstention on the evidence tested. It does not validate automatic annual valuation, fair-value normalization, a required return, or a persistence assumption. No material numerical error was observed in the narrow real comparisons above. The biggest risk is which inputs reach the calculation and what the comparison implies.
+
+**Eligibility diagnostic.** From the installed baseline run the following in a Python shell. Before expecting any annual valuation, compare required economic fields with actual mapping destinations.
+
+```python
+from valuation.annual_feed import MAP
+fields = set("minority split issued_shares repurchased_shares oci issues buybacks direct lease_inside lease_outside".split())
+print(sorted(fields.difference(MAP.values())))
+```
+
+Observed all ten absent. A complete bridge needs verified observations or supported derivations for the first eight and, for nonzero lease interest, the final two. A caller can supply canonical names through the tag fallback. That is no proof that a filing supports them. The actual local SEC adapter stops even earlier with unknown claim and context. [Stage classification](../valuation/coverage.py) in `classify` separates this failure from unavailable prices. The [queue](../BACKLOG.md) governs changes. The following recommendations confer no adoption authority.
+
+Rank and exposure | Smallest correction for review | Check before accepting
+---|---|---
+1 · Eligibility and denominators | M9B-01/02/04, connect dated inline evidence to a single claim and one required roll at a time. Preserve unknowns, conflict and class boundaries | Prove two layouts against statement totals, retain Reading refusal, retry untouched holdout under M9B-06. No implicit zero, weighted substitution or substitutions for missing sessions.
+2 · Value and recurring income | Review disjoint cash, obligations, matching remeasurements and expense scope before qualifying a point. Preserve bounds for unsupported allocations | Tie B and NOA on both dates. Verify each adjustment once, payment neutrality and prior ID replay. Require a real note and subsequent reversal for FV. Leave point unavailable without proof.
+3 · Persistence and implied expectations | Surface continuing share, horizon, fixed inputs and the IM crossing alongside the rate grid. Review any change to rates, taxes, reinvestment, fade or an operating growth-return profile separately | Check the chapter 7 tail fraction, spread at hurdle, negative RE refusal and incompatible tails. Reprice IM with lag and ending S on a real eligible pair. Do not infer G and R simultaneously.
+4 · Investor interpretation | Identify OP before and after J, show source and reversal context within display rights and label the order of CH. Distinguish availability from historical possession | Require parity for withheld and priced rows, a price-only refresh, mixed-change remainder and a receipt-only rerun. Verify the earlier view is unchanged after later filings.
+
+### Verification record
+
+Checked all ten chapters and 26 unique dictionary IDs including the missing FV control. Traced N from the recorded operating controls through the independent CF and RI formulas and both rendered method columns. The material differences found were scope, timing and display coverage. No reset of results or thresholds. See [public checks](../ACCEPTANCE.md#public-commands) and [checkpoint evidence](PROGRESS.md#m10-04-attempt-1). All 45 packaged files under `valuation/` in the clean rebuild matched the pinned wheel byte for byte. The original historical replays used their own archived runtime separately.

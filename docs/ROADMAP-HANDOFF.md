@@ -55,7 +55,7 @@ Use a new directory for the demo if a previous run exists. For full isolation, b
 
 ## Annual watchlist
 
-After the pinned release candidate, M9-07 added nine [input recovery](WATCH.md#recover-a-rejected-command) cases. The [local watchlist](WATCH.md) supports permitted contextual inputs, offline reporting and pinned replay. See [pinned identity, receipt history and attribution](ADR-006.md). Read [the actual panel result](BENCHMARK.md) before evaluating coverage. The first run lacked evidence. [Independent quote and stage checks](BENCHMARK.md#coverage-by-stage) now cover two closes. Follow [M9B](../ACCEPTANCE.md#m9b-real-filing-coverage) for retrieval and generalization. The [chapter audit](../ACCEPTANCE.md#m10-penman-methodology-audit) can proceed independently.
+After the pinned release candidate, M9-07 added nine [input recovery](WATCH.md#recover-a-rejected-command) cases. The [local watchlist](WATCH.md) supports permitted contextual inputs, offline reporting and pinned replay. See [pinned identity, receipt history and attribution](ADR-006.md). Read [the actual panel result](BENCHMARK.md) before evaluating coverage. The first run lacked evidence. [Independent quote and stage checks](BENCHMARK.md#coverage-by-stage) now cover two closes. Follow [M9B](../ACCEPTANCE.md#m9b-real-filing-coverage) for retrieval and generalization. Read the [completed chapter audit](PENMAN-AUDIT.md) and its [ranked findings](PENMAN-AUDIT.md#findings-for-independent-review) before changing financial assumptions.
 
 ## Decision queue
 
