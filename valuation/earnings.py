@@ -271,6 +271,9 @@ def research(
             row["unresolved"] = sorted(set(a["missing"]) | set(a["issues"]))
             hist = history(doc, ledger)
             row["history"] = hist
+            from .ownership import reconcile
+
+            row["ownership"] = reconcile(doc, ledger, hist)
             from .materiality import assess
 
             try:
@@ -337,6 +340,14 @@ def show(row):
         out.append(f"<p>{h(ref['assumption'])}</p>")
     else:
         out.append(f"<p>Reference withheld · {h(row['reason'])}</p>")
+    if row.get("ownership"):
+        from .ownership import lines as ownership_lines
+
+        out.append(
+            "<details><summary>Parent equity and class rights</summary>"
+            + "".join(f"<p>{h(x)}</p>" for x in ownership_lines(row["ownership"]))
+            + "</details>"
+        )
     if row.get("quality"):
         from .quality import lines as quality_lines
 

@@ -325,3 +325,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M11-03 attempt 1
 
 2026-12-24 · Implementation · blocked. [Interim controls](BENCHMARK.md#interim-and-annual-earnings-quality) · test_signed_annual_adjustment_reversal. Two trailing parent totals, one annual stress and reversal. Earlier cutoff and permission removal, installed replay and both browser widths verified. Missing both quarterly allocation roles and signed investment disclosures. Planner 17, subset 16, archives 7 + 4 + 4 + 6 passed. Full gate passed 336 source and 336 installed, no failures or skips.  Next · M11-04. Resume the interim command with local primary Q1 roles and signed after-tax columns.
+
+## M11-04 attempt 1
+
+2026-12-24 · Implementation · blocked. [Common claim evidence](BENCHMARK.md#common-claim-evidence) · test_parent_components_cannot_substitute_for_claim. Four parent ties, four gross rolls and rights removal refusals, two actual participation allocations, replay and desktop/mobile verified. No eligible common book. Planner 17, subset 16, archives 7 + 4 + 4 + 6 passed. Full gate passed 337 source and 337 installed, no failures or skips.  Next · M11-06 independently. Obtain affirmative senior, temporary, participation, conversion and minority reconciliation before resuming common valuation.

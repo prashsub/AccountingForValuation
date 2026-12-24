@@ -384,3 +384,20 @@ MSFT, USD millions. Annual + September − prior September. At December 19, 2025
 The later annual MD&A reconciliation (0001193125-26-323660, current column) supports 133,749 − 4,963 = 128,786. The analyst stress challenges recurrence of the investment gain after tax and reverses to reported annual income per closing share. No second tax deduction. Carrying the asset separately in a valuation would require removing its income consistently and accounting for any obligations and tax on realization. No assumption that the investment disappears. No use of this later explanation at the earlier cutoff.
 
 Blocked on local primary quarterly basic numerator and allocation roles and the signed after-tax September reconciliations. The review's 8,256 and 134,375 remain checks only. Need source columns covering both periods and a verified reader before using them. No inference of sustainable earnings from Company Facts or a single adjustment.
+
+## Common claim evidence
+
+M11-04 • `parent-roll-1`. Run the [same command](#conditional-common-earnings) with separately reviewed locators. The four historical roles have opening and closing component checks and independent movement checks. See JSON `ownership` for ordinals against the pinned inventory, signs, reviewed references and split coverage. The original annual contract remains unchanged.
+
+| Annual control, USD millions and million shares | Opening → closing parent | Gross share changes | Gross income → common basic |
+|---|---:|---:|---:|
+| MSFT 2025 | 268,477 → 343,479 | 7,434 + 31 − 31 | 101,832 → 101,832 |
+| MSFT 2026 | 343,479 → 442,387 | 7,434 + 29 − 36 | 133,749 → 133,749 |
+| TXN 2024 | 16,897 → 16,903 | 909 + 7 − 5 | 4,799 − 24 = 4,775 |
+| TXN 2025 | 16,903 → 16,273 | 911 + 4 − 8 | 5,001 − 28 = 4,973 |
+
+MSFT Part II Item 8 stockholders' equity, balance sheets, stock and EPS disclosures, cover and [common security rights](https://www.sec.gov/Archives/edgar/data/789019/000156459019027952/msft-ex416_464.htm) support the class, combined capital, retained earnings and AOCI presentation. TXN presents separate common capital, APIC, reported preferred value, retained earnings and AOCI less treasury. On both paths roll gross parent net income, OCI, issued value, equity retirements or treasury movements, declarations and direct credits net of debits including compensation. EPS allocations never reduce that roll a second time.
+
+Removing the class reference fails all four restagings. Voting rights do not establish priority to capital. MSFT references to preferred stock in the fair value discussion concern investments. No verified current senior or temporary rights schedule, conversion or participation reconciliation and minority attribution accompanied these captures. TXN's reported preferred zero cannot clear separate participating rights. Other development pairs lack both supported movement rolls and assisted class reviews. PG remains sealed.
+
+Blocked. Obtain a date-specific affirmative attribution or reviewed claim reconciliation covering those rights, tied to these component schedules and class locators. Require vesting, dividend equivalents, settlement and dilution for a participating forecast. Rerun this diagnostic and challenge a separate common allocation before allowing M11-05. Do not set preferred or minority to zero by subtraction.
