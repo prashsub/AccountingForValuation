@@ -11,7 +11,7 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 <!-- plan:start -->
 | ID | Requires | Mode | State | Outcome and proof | Evidence |
 |---|---|---|---|---|---|
-| R1-01 | - | auto | todo | [Run one real ticker](ACCEPTANCE.md#r1-01-one-ticker) through the installed CLI to an indicative residual earnings range and saved evidence. | - |
+| R1-01 | - | auto | done | [Run one real ticker](ACCEPTANCE.md#r1-01-one-ticker) through the installed CLI to an indicative residual earnings range and saved evidence. | [proof](docs/PROGRESS.md#r1-01-attempt-1) |
 | R1-02 | R1-01 | auto | todo | [Prove the limits](ACCEPTANCE.md#r1-02-materiality-and-reuse) with materiality, targeted refusals, profile renewal and price independence. | - |
 | R1-03 | R1-02 | auto | todo | [Deliver the investor report](ACCEPTANCE.md#r1-03-investor-report) with a dated comparison or explicit gap, explanations and offline refresh. | - |
 | R2-01 | - | auto | todo | [Explain Microsoft](ACCEPTANCE.md#r2-01-microsoft-evidence) from two historical snapshots and diagnose the original earnings decline. | - |

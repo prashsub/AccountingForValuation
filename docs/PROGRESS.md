@@ -489,3 +489,7 @@ M16-01, M16-02 and M16-03 moved from todo to paused. M16-04 moved from [blocked]
 At the reset baseline, 410 application tests passed in the last independent source and wheel review. The expanded independent suite had 50 passes and three failures across two known defects. Compare by test ID and cause. Keep the failures visible. R1 and R2 must never turn frozen Microsoft replays into new purchase screens.
 
 Reset verification · Planner reports 83/101 complete with R1-01 first, R2-01 independently eligible and all four M16 rows paused. All 25 planner tests, planner lint, new document links and the six-task stop simulation passed. The original 410 application tests passed from source. The archive reproduced 50 passes and the same three failures. No application code or installed package changed.
+
+## R1-01 attempt 1
+
+2026-12-24 · Implementation · done. Installed `valuation evaluate MSFT --as-of 2025-12-19` and 2026-12-18 outside checkout with local lxml. One assisted issuer, two fiscal ranges, no prices or strict admissions. 4.60 and 3.51 seconds respectively after profile setup. Test `test_annual_screen_reconciles_residuals` and [baseline IDs and setup](TICKER.md). Planner 25 and evidence subset 16 passed. Independent archives on source and wheel retained 50 passes and the same three open failures. Full gate passed 412 source and 412 installed, no failures or skips.  Next · R1-02.

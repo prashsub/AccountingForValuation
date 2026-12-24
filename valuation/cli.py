@@ -171,6 +171,10 @@ def watch(args, parser):
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="backslashreplace")
+    if sys.argv[1:2] == ["evaluate"]:
+        from .evaluate import main as evaluate
+
+        return evaluate()
     parser = argparse.ArgumentParser(description="Local annual residual income research")
     parser.add_argument(
         "command",
