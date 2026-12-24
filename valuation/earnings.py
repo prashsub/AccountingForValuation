@@ -15,6 +15,8 @@ from .context_evidence import validate_chain
 from .coverage import index, pinned
 from .history import digest, revision
 from .inline_inventory import READER, address, key, member
+from .purchase import evaluate
+from .purchase import lines as screen_lines
 from .report import h, table
 from .review import parse
 
@@ -224,7 +226,15 @@ def price_question(entry, markets, market, hurdles):
 
 
 def research(
-    feed, manifest, inventory, reviews, hurdles, market=None, operating=None, exports=None
+    feed,
+    manifest,
+    inventory,
+    reviews,
+    hurdles,
+    market=None,
+    operating=None,
+    exports=None,
+    margin=None,
 ):
     hurdles = rates(hurdles)
     check(
@@ -242,6 +252,8 @@ def research(
         row = dict(
             symbol=symbol,
             cutoff=cutoff,
+            # No verified forecast adapter yet. Never substitute an annual repeat.
+            screen=evaluate(margin=margin),
             history=None,
             reference=None,
             reverse=price_question(entry, markets, market, hurdles),
@@ -340,6 +352,12 @@ def show(row):
         out.append(f"<p>{h(ref['assumption'])}</p>")
     else:
         out.append(f"<p>Reference withheld · {h(row['reason'])}</p>")
+    if row.get("screen"):
+        out.append(
+            "<h3>Intrinsic value and entry rule</h3><aside>"
+            + "".join(f"<p>{h(x)}</p>" for x in screen_lines(row["screen"]))
+            + "</aside>"
+        )
     if row.get("ownership"):
         from .ownership import lines as ownership_lines
 
@@ -415,7 +433,12 @@ def publish(report, out, replay):
     check(page.read_bytes() == content, "report changed")
     print(page)
     for row in report["rows"]:
-        print(row["symbol"], row["cutoff"], row["reason"] or "Conditional reference")
+        print(
+            row["symbol"],
+            row["cutoff"],
+            row["reason"] or "Conditional reference",
+            " · ".join(screen_lines(row["screen"])),
+        )
 
 
 def main():
@@ -432,6 +455,9 @@ def main():
     p.add_argument(
         "--quarterly", nargs=2, action="append", type=Path, metavar=("FACTS", "SUBMISSIONS")
     )
+    p.add_argument(
+        "--margin", help="Explicit decimal margin for the research entry policy. Unset by default."
+    )
     args = p.parse_args()
     from .annual_checks import load_exports
 
@@ -445,6 +471,7 @@ def main():
         args.market,
         args.operating,
         load_exports(args.quarterly) if args.quarterly else None,
+        args.margin,
     )
     publish(report, args.out, args.replay)
 

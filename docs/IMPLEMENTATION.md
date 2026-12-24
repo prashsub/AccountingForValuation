@@ -220,3 +220,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M11-03** · [Interim controls](BENCHMARK.md#interim-and-annual-earnings-quality) use edgar trailing and after-tax judgment replay behind valuation.earnings. Preserve annual age and withhold unsupported trailing adjustments.
 
 **M11-04** · [Parent roll](BENCHMARK.md#common-claim-evidence) triangulates components, direct movements and gross shares independently of any ownership allocation.
+
+**M11-06** · [Entry arithmetic](BENCHMARK.md#entry-policy-controls) consumes trusted, validated model outputs. Only refusal is reachable from the installed panel until the common model is available.

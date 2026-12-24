@@ -329,3 +329,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M11-04 attempt 1
 
 2026-12-24 · Implementation · blocked. [Common claim evidence](BENCHMARK.md#common-claim-evidence) · test_parent_components_cannot_substitute_for_claim. Four parent ties, four gross rolls and rights removal refusals, two actual participation allocations, replay and desktop/mobile verified. No eligible common book. Planner 17, subset 16, archives 7 + 4 + 4 + 6 passed. Full gate passed 337 source and 337 installed, no failures or skips.  Next · M11-06 independently. Obtain affirmative senior, temporary, participation, conversion and minority reconciliation before resuming common valuation.
+
+## M11-06 attempt 1
+
+2026-12-24 · Implementation · blocked. [Entry policy controls](BENCHMARK.md#entry-policy-controls) · test_exact_policy_boundary and 23 related controls. Twenty real refusals. Zero and missing margin, quote removal, replay, desktop and mobile verified. Missing dated forecasts. Planner 17, subset 16, archives 7 + 4 + 4 + 6 passed. Full gate passed 361 source and 361 installed, no failures or skips.  Next · M11-07 independently. Resume screen integration with two M11-05 results and matched permissions.
