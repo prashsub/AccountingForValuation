@@ -245,3 +245,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M10-01 attempt 1
 
 2026-12-23 · Implementation · done. [Audit](PENMAN-AUDIT.md) pinned 2b7501a and CUP edition. Examined chapters 1–3. Installed checks 38 + 39 passed including test_bridge, test_chapter3 and test_return. Recomputed both Costco equity rolls and endpoints, verified replay and MSFT withheld twice. No real equity forecast validation.  Next · M10-02.
+
+## M10-02 attempt 1
+
+2026-12-23 · Implementation · done. Chapters 4–7 examined against 2b7501a. Installed operating and view checks 27 passed including test_operating and test_tail_diagnostic. Independent two-date NOPAT trace through both engines, 12 per-share cells and central continuing values matched. No growth-risk calibration.  Next · M10-03.

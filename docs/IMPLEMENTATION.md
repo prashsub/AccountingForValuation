@@ -184,3 +184,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M9B-05** · `valuation.coverage` compares two pinned local watch outputs with filing and market manifests. Per-stage HTML and JSON preserve missing contexts, observed failures and independent price coverage. [Run and scope](BENCHMARK.md#coverage-by-stage).
 
 **M10-01** · [Audit baseline and common equity definitions](PENMAN-AUDIT.md#common-equity-and-price) separate the equity library from the operating watch. No runtime change.
+
+**M10-02** · [Operating measures](PENMAN-AUDIT.md#operations-and-market-comparison) distinguish financing, investment, terminal economics and the carried common comparison.
