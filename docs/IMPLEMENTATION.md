@@ -170,3 +170,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M9-06** · [Version 2](ADR-006.md#assessment-version-2) records [receipt and change attribution](WATCH.md#receipt-and-change-bridge). Source identity and forecast reuse are separate. The ordered bridge discloses a remainder and a distinct price delta.
 
 **M9-04** · The [repeat run](BENCHMARK.md) used assessment-2. No issuer-specific workarounds or coverage substitutions.
+
+**M7-03** · [Local candidate](RELEASE-CANDIDATE.md) pins version 0.1.1.dev1, the explicit examples namespace and exact wheel contents. The following checklist commit changes only documentation and queue state.

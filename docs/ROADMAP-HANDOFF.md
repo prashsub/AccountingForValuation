@@ -21,7 +21,7 @@ The baseline passed 182 application tests. Five of seven additional cases failed
 
 See the [two-filing experiment](CASE.md) and [issue #1](https://github.com/prashsub/AccountingForValuation/issues/1). The first implementation is `279bf79`. Recreate both cases from inputs using the final build. The Costco comparison is retrospective, based on an explicitly reviewed common claim. Both dated closes were available and both methods matched. Review the operating lease treatment, lease interest proxy, cash assumption, gross recovery exclusion, distribution settlement and time attribution. Private inputs are required for this run. The Reading International case remains withheld. Use `tests/test_case.py` to reproduce the same calculation paths offline with invented data.
 
-The reviewer observed a setuptools package discovery warning for `valuation.examples`. The wheel includes both CSVs and the empty-directory demo passes. Revisit package discovery before release.
+The [local candidate](RELEASE-CANDIDATE.md) resolved the setuptools package discovery warning for `valuation.examples`. The wheel includes both CSVs and the empty-directory demo passes.
 
 After installing with the test extra, run from the checkout.
 
@@ -59,6 +59,6 @@ The [local watchlist](WATCH.md) supports permitted contextual inputs, offline re
 
 ## Decision queue
 
-The [independent review](PROGRESS.md#independent-review-1676988) cleared M1-05, M2-04, M4-04 and M5-03 for the documented local scope. M3-03 keeps EdgarTools optional. The [accounting follow-up](CASE.md#lease-allocation-and-replay) verified the historic full deduction as a sensitivity. Exact interest allocation remains unresolved. Consult the [live backlog](../BACKLOG.md) for the release checklist. Deployment and publication remain owner decisions.
+The [independent review](PROGRESS.md#independent-review-1676988) cleared M1-05, M2-04, M4-04 and M5-03 for the documented local scope. M3-03 keeps EdgarTools optional. The [accounting follow-up](CASE.md#lease-allocation-and-replay) verified the historic full deduction as a sensitivity. Exact interest allocation remains unresolved. See the [release checklist](RELEASE-CANDIDATE.md) and [live backlog](../BACKLOG.md). Deployment and publication remain owner decisions.
 
 The examples are deliberately bounded. The existing SEC scanner has no new broad classification authority. The adapters require complete supplied evidence and explicit mappings. The new calculation paths are independently testable, with no automatic end-to-end conversion from a live filing to a reviewed classification. The two-date attribution and periodic comparison use different timing assumptions. The staged harness establishes local equivalence only. Older strict snapshots require their matching implementation. No stored data migration is required.

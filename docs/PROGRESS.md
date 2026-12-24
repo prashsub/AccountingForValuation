@@ -217,3 +217,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M7-03 package preparation
 
 2026-12-23 · Active. Reproduced the setuptools 84.2.1 discovery warning under verbose offline wheel build. Explicitly listed the examples namespace and the two original CSVs. Rebuilt without warnings. Four demo-resource and contributor cases passed, including test_demo_from_empty_directory. Next verify this exact packaging commit from a clean clone before the local checklist.
+
+## M7-03 attempt 1
+
+2026-12-23 · Implementation · done. [Local checklist](RELEASE-CANDIDATE.md) · f0d2fc6567c817d9e1340dc644806134537e8bc6 verified on codex/penman-v2. Offline clean clone, 48 inspected members, dependency and isolated import checks, empty-directory demo, contributor adapter, original and annual replay, two local staging comparisons, CLI recovery and offline Chrome widths 1344 and 375 passed. Planner 12, archived 7 + 4 passed. Rechecked private controls and panel results. Owner gates remain open. No release or cloud validation. Full gate passed 290 source and 290 installed, no failures or skips.  Next · no eligible automatic work until M9-04 evidence arrives or another handoff is queued.

@@ -2,7 +2,7 @@
 
 What earnings would justify a share price? This local Python application starts from common equity and explicit forecasts, calculates a residual earnings value, then solves for the growth or return consistent with a dated price. A report shows which assumptions changed and when the model lacks enough evidence to draw a comparison.
 
-[Roadmap handoff](docs/ROADMAP-HANDOFF.md) · [Earlier handoff](docs/HANDOFF.md) · [Current implementation](docs/IMPLEMENTATION.md) · [Financial methodology](docs/METHODOLOGY.md) · [Status and tests](docs/STATUS.md)
+[Local release candidate](docs/RELEASE-CANDIDATE.md) · [Roadmap handoff](docs/ROADMAP-HANDOFF.md) · [Earlier handoff](docs/HANDOFF.md) · [Current implementation](docs/IMPLEMENTATION.md) · [Financial methodology](docs/METHODOLOGY.md) · [Status and tests](docs/STATUS.md)
 
 [Product](PRODUCT.md) · [Vision](VISION.md) · [Target architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Backlog](BACKLOG.md) · [Acceptance](ACCEPTANCE.md) · [Agent instructions](AGENTS.md)
 
