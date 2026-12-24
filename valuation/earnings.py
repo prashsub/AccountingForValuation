@@ -168,7 +168,62 @@ def reference(doc, ledger, hist, hurdles, code):
     return dict(result, id=digest(result))
 
 
-def research(feed, manifest, inventory, reviews, hurdles):
+def reverse(close, hurdles):
+    from .observations import exact_amounts
+
+    with exact_amounts():
+        p = D(close)
+        check(p.is_finite() and p > 0, "positive raw close required")
+        result = {}
+        for rate in rates(hurdles):
+            eps = p * D(rate)
+            check(eps / D(rate) == p, "repricing")
+            result[rate] = str(eps)
+        return result
+
+
+def permitted_market(feed, market):
+    if (
+        market is None
+        or feed.get("metrics_allowed") is not True
+        or feed.get("price_allowed") is not True
+    ):
+        return {}
+    try:
+        return index(pinned(market))
+    except (ValueError, TypeError, KeyError, OSError):
+        return {}
+
+
+def price_question(entry, markets, market, hurdles):
+    from .market_observations import TERMS, join, resolve
+
+    symbol, issuer, session = entry["symbol"], entry["cik"], entry["cutoff"]
+    try:
+        item = markets[symbol, session]
+        check(item["local_only"] is True and item["terms"] == TERMS, "local terms")
+        q = join([item], symbol, issuer, "common", session, "raw")
+        if not q:
+            return None
+        proof = load(market.parent.parent, "market_sources", item["source"])
+        check(q == resolve(proof), "evidence changed")
+        instrument = proof["instrument"]
+        return dict(
+            version="required-eps-1",
+            session=session,
+            source=item["source"],
+            security_id=issuer + ":" + instrument["exchange"] + ":common",
+            last_split=instrument["last_split"],
+            observed=q["observed"],
+            basis="raw",
+            currency="USD",
+            required=reverse(q["close"], hurdles),
+        )
+    except (KeyError, ValueError, TypeError, OSError, ArithmeticError, AttributeError):
+        return None
+
+
+def research(feed, manifest, inventory, reviews, hurdles, market=None):
     hurdles = rates(hurdles)
     check(
         feed.get("synthetic") is False and feed.get("schema") == "annual-feed-1",
@@ -177,6 +232,7 @@ def research(feed, manifest, inventory, reviews, hurdles):
     docs = index([dict(d, cutoff=d["valid_from"]) for d in feed["filings"]])
     sources = index(pinned(manifest))
     check(docs.keys() <= sources.keys(), "unexpected record")
+    markets = permitted_market(feed, market)
     code = revision()
     rows = []
     for pair, entry in sorted(sources.items()):
@@ -186,6 +242,8 @@ def research(feed, manifest, inventory, reviews, hurdles):
             cutoff=cutoff,
             history=None,
             reference=None,
+            reverse=price_question(entry, markets, market, hurdles),
+            operating="withheld",
             reason="No staged annual evidence.",
         )
         rows.append(row)
@@ -202,6 +260,12 @@ def research(feed, manifest, inventory, reviews, hurdles):
             if not a["review"]:
                 continue
             ledger, raw = restore(doc, entry, manifest.parent, inventory, reviews)
+            question = row["reverse"]
+            if question and (
+                question["security_id"] != doc["security_id"]
+                or question["last_split"] != a["review"]["last_split"]
+            ):
+                row["reverse"] = None
             row["unresolved"] = sorted(set(a["missing"]) | set(a["issues"]))
             hist = history(doc, ledger)
             row["history"] = hist
@@ -259,6 +323,17 @@ def show(row):
         out.append(f"<p>{h(ref['assumption'])}</p>")
     else:
         out.append(f"<p>Reference withheld · {h(row['reason'])}</p>")
+    question = row["reverse"]
+    if question:
+        out.append(
+            f"<h3>Required forward EPS · {h(question['session'])}</h3><p>Verified raw close × equity hurdle. Annual USD per common share at the session. No growth or return inference.</p>"
+        )
+        out.append(table(["Equity rate", "Required USD"], list(question["required"].items())))
+        out.append(
+            f"<details><summary>Market evidence · local only</summary><p>Corroborated public filings · {h(question['source'])}</p></details>"
+        )
+    else:
+        out.append("<p>Price question unavailable · require a permitted matching session.</p>")
     if hist:
         out.append(
             f"<details><summary>Assisted evidence · {h(hist['accession'])}</summary><p>Observed {h(hist['observed'])} · EPS role {h(hist['role'])}</p><p>Unresolved · {h(', '.join(row['unresolved']))}</p></details>"
@@ -309,6 +384,7 @@ def main():
     p.add_argument("--rates", required=True, nargs="+")
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--replay")
+    p.add_argument("--market", type=Path, help="Private permitted market manifest")
     args = p.parse_args()
     feed = parse((args.inputs / "feed.json").read_text(encoding="utf8"))
     report = research(
@@ -317,6 +393,7 @@ def main():
         args.inventory,
         parse(args.reviews.read_text(encoding="utf8")),
         args.rates,
+        args.market,
     )
     publish(report, args.out, args.replay)
 

@@ -19,3 +19,20 @@ def test_reported_annual_denominators():
             assert D(v) != D(earnings) / (D(weighted) * D(r))
     with pytest.raises(ValueError):
         rates(["0.1", "0.10"])
+
+
+def test_market_requires_both_permissions(tmp_path):
+    from valuation.earnings import permitted_market
+
+    for flag in ("price_allowed", "metrics_allowed"):
+        feed = dict(price_allowed=True, metrics_allowed=True)
+        feed[flag] = False
+        assert permitted_market(feed, tmp_path) == {}
+
+
+@pytest.mark.parametrize("bad", ["0", "-1", "NaN", "Infinity"])
+def test_no_reverse_for_invalid_close(bad):
+    from valuation.earnings import reverse
+
+    with pytest.raises(ValueError):
+        reverse(bad, ["0.08"])

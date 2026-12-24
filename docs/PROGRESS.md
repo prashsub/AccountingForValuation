@@ -309,3 +309,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M9B-12 attempt 1
 
 2026-12-23 · Implementation · done. Integrated 8c222db. [Earnings evidence](BENCHMARK.md#conditional-common-earnings) · test_reported_annual_denominators passed. Verified four EPS roles, two assisted references, 18 mutations, quote removal, replay and Chrome at 1344 and 375 px. No operating promotion. Planner 17, subset 16, archives 7 + 4 + 4 + 6 passed. Full gate passed 327 source and 327 installed, no failures or skips.  Next · M9B-13.
+
+## M9B-13 attempt 1
+
+2026-12-23 · Implementation · done. [Required earnings](BENCHMARK.md#reverse-earnings-evidence) · test_market_requires_both_permissions passed. Verified both sessions, six exact repricings, 20 mutations, unchanged forward results without quotes, permission loss and failed restricted replay. Offline Chrome matched 20 rows at 1344 and 375 px. Planner 17, subset 16, archives 7 + 4 + 4 + 6 passed. Full gate passed 332 source and 332 installed, no failures or skips.  Next · M11-01.

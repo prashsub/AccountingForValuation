@@ -210,3 +210,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M9B-04** · [Installed retry](BENCHMARK.md#bounded-retry-after-annual-review) used the 290e8a5 wheel unchanged. Diagnostics preserve original evidence and cannot authorize pricing.
 
 **M9B-12** · [Opt-in earnings research](BENCHMARK.md#conditional-common-earnings) restores pinned roles and inventory from the staged batch. Immutable annual-repeat-1 results require explicit rates.
+
+**M9B-13** · [Reverse earnings](BENCHMARK.md#reverse-earnings-evidence) resolves an optional separate market manifest. Derived measures require both local permissions and a verified claim and session.

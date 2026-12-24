@@ -336,3 +336,16 @@ TXN 2024-12-31 | See pinned accession | 2025-12-19 | 5.24 | Withheld for partici
 TXN 2025-12-31 | See pinned accession | 2026-12-18 | 5.47 | Withheld for participation
 
 These USD references mechanically repeat the reported common numerator with a full net payout, fixed closing count and no other future book movement. No second interest or dividend deduction. They neither update through December nor predict sustainable earnings. The original disclosure differences and financing exclusions persist. Changing weighted for closing shares, role, source vintage, period, security rights, split attestation, duplicated facts, stale evidence or basis failed the respective controls. Removing all prices left the reference and ID identical. Removing metrics permission withheld the research.
+
+## Reverse earnings evidence
+
+M9B-13 • Append `--market MARKET` to the [conditional run](#conditional-common-earnings) using the original local-only manifest. `required-eps-1` asks what annual EPS would capitalize to that session's verified close at each explicit equity hurdle. Multiply the raw close by the rate and divide back exactly before display. The prior annual EPS uses weighted shares, with the fiscal date and age in days alongside the later price question. No extrapolation, growth inference, investment signal or operating rate.
+
+Output | Eligible dates | Pairs
+---|---:|---:
+Assisted EPS presentation | 4/20 | 2/10
+Fixed-share annual reference | 2/20 | 1/10
+Price-implied EPS | 2/20 | 1/10
+Original complete annual assessment | 0/20 | 0/10
+
+Both MSFT sessions matched. Private controls verified six exact repricings and rejected 20 altered inputs, including mismatched date, class, currency, price basis, source and local terms. Revoking price permission made the report identical to a run without prices and prevented replay of the prior derived result. The original operating gate is unchanged. No raw price or implied EPS is distributed. Omit the market argument to disable this extension.
