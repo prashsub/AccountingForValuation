@@ -302,9 +302,9 @@ At M10-04 account for chapters 1 through 10 explicitly, check all evidence links
 
 Use the [review and source comparison](docs/reviews/2f939df/AFV-Penman-Normalization-Review.md), [earnings decision](docs/ADR-007.md) and [purchase policy](docs/ADR-008.md). These additions are opt-in. Keep the [original benchmark](docs/BENCHMARK.md#bounded-retry-after-annual-review) and M9B-04, M9B-06 and M9-04 criteria unchanged. Reuse the existing watchlist tracker. The [backlog](BACKLOG.md) alone controls order and state.
 
-Use real evidence at 2025-12-19 and 2026-12-18. Work offline in fresh private output directories except for the [bounded quarterly acquisition](#m11-quarterly-acquisition). No other financial downloads or new quotes, new financial examples, issuer-specific rules, generated feeds from the memo or PG inspection. A real company's name below identifies a regression case only. Work through independent rows even if missing quarterly or market access blocks another row. Never mark a positive case complete on a refusal or an arithmetic test alone. On a block, record the exact missing item, the command to resume and the smallest decision needed.
+Use real evidence at 2025-12-19 and 2026-12-18. Work offline in fresh private output directories except for the [authorized event intake](#m11-event-acquisition). No other financial downloads or new quotes, new financial examples, issuer-specific rules, generated feeds from the memo or PG inspection. A real company's name below identifies a regression case only. Work through independent rows even if missing quarterly or market access blocks another row. Never mark a positive case complete on a refusal or an arithmetic test alone. On a block, record the exact missing item, the command to resume and the smallest decision needed.
 
-Keep changes within the existing package. Retain legacy readers and default behavior. For each affected output check source and installed-wheel behavior, removal of a required input, historical replay, access restrictions, redaction and a real counterexample. Run the [public commands](#public-commands), boundary checks and all four archived suites explicitly with `python -m pytest -q --import-mode=importlib docs/reviews/a2b4d59/acceptance_cases.py docs/reviews/1676988/acceptance_cases.py docs/reviews/7280434/acceptance_cases.py docs/reviews/f619c10/acceptance_cases.py docs/reviews/95a5563/acceptance_cases.py`. Record safe counts, method versions and evidence in the existing progress and benchmark documents. Keep notices and source rights separate from data permissions.
+Keep changes within the existing package. Retain legacy readers and default behavior. For each affected output check source and installed-wheel behavior, removal of a required input, historical replay, access restrictions, redaction and a real counterexample. Run the [public commands](#public-commands), boundary checks and all archived suites explicitly with `python -m pytest -q --import-mode=importlib docs/reviews/a2b4d59/acceptance_cases.py docs/reviews/1676988/acceptance_cases.py docs/reviews/7280434/acceptance_cases.py docs/reviews/f619c10/acceptance_cases.py docs/reviews/95a5563/acceptance_cases.py docs/reviews/4c63284/acceptance_cases.py`. Record safe counts, method versions and evidence in the existing progress and benchmark documents. Keep notices and source rights separate from data permissions.
 
 ### M11-01 Reuse
 
@@ -319,6 +319,8 @@ Keep changes within the existing package. Retain legacy readers and default beha
 - Quantify one-time and persistent exposures separately in comparable units. Combine interacting changes without double counting. Exercise a bounded uncertainty, an unbounded exposure and a judgment reversal. Show warnings on independent outputs. Withhold any conclusion that cannot be supported across the stated evidence bounds. A projected downside scenario is distinct from a data integrity failure.
 
 ### M11 quarterly acquisition
+
+**Closed for further use.** This historical record does not authorize another request. See [reported intake](docs/BENCHMARK.md#annual-common-allocation). Any extension requires explicit owner scope.
 
 24 December 2026 · The owner authorized Windows Codex to reuse the existing private SEC contact for this M11 run. This exception supersedes the earlier local-only instruction for missing items in the following two Microsoft packages only (CIK 0000789019). No future or standing permission follows from this record.
 
@@ -348,7 +350,35 @@ Keep changes within the existing package. Retain legacy readers and default beha
 - Require an independent tie of reported equity components, gross share rolls and direct movements, including OCI, compensation, distributions and retirements. Preserve the original operating gate. Prove that suppressing a necessary rights reference prevents common valuation.
 - Verify both TXN two-class reconciliations. Keep gross earnings and basic allocations distinct. Withhold single-class forecasts on unresolved participation. A second issuer with adequate evidence can demonstrate a supported route if the first is blocked. Record the remaining MSFT evidence gap separately.
 
+### M11 event acquisition
+
+24 December 2026 · The owner explicitly authorized Windows Codex to reuse the existing private SEC contact once for the missing Microsoft documents below, plus only the necessary directly associated SEC exhibits of the five 2026 filings. The owner separately included the two 2025 documents in this same extension. This supersedes earlier local-only restrictions solely for these items. No new grant arises from reading this file.
+
+| Accession | Primary document within the accession | Purpose |
+|---|---|---|
+| 0001193125-25-311196 | `d34077d8k.htm` | December 5 plan approval, filed December 8 |
+| 0001193125-25-245150 | `d908201ddef14a.htm` | Referenced October proxy, Proposal 4 and Appendix A |
+| 0001193125-26-436149 | `msft-20261028.htm` | Segment recast |
+| 0001193125-26-437008 | `d150456d424b2.htm` | Preliminary supplement |
+| 0001193125-26-439794 | `d799291dfwp.htm` | Pricing |
+| 0001193125-26-442618 | `d150456d424b2.htm` | Final prospectus supplement, distinct from the fee exhibit |
+| 0001193125-26-447173 | `d178557d8k.htm` | Issuance, including supplemental indenture `d178557dex41.htm` as needed |
+
+- Use CIK 0000789019, direct SEC Archives only. Check existing verified private holdings first. No other accessions, provider calls, quote refreshes, contact discovery, unrelated exhibits or broad searches. Identical filenames in different accessions must never collide. The [review](docs/reviews/4c63284/README.md) supplies source pointers and checks only.
+- Keep **one cumulative cap of 30 requests** including the earlier four. At most 26 further requests across both years, all attempts, retries, workers and resumes. Read the existing private counter, honor any higher usage and persist the debit before each attempt. Never reset on restart. Stop on an uncertain budget or exhaustion. Fetch only what is missing, then switch offline. This one-time authority ends when intake is complete or this run ends.
+- Apply the previous intake controls for process-only identification, direct access, pacing, backoff, denial stops, receipts, hashes and private storage. Never print, log, commit or put contact data on a command line. Do not bypass an unavailable contact, refusal or network restriction. Verify identity, source, availability, version and integrity before parsing. Keep raw files, extracted text, private manifests, counters, receipts and outputs out of Git. Record aggregate usage and safe findings only.
+- The intake may run during M11-10 for reuse in M11-05. If access fails, continue offline with permitted evidence. Keep exactly which accession or term is required visible. No result, classification, policy change or release is authorized merely by acquisition.
+
+### M11-10 Intervening events
+
+- Reproduce the [stock plan failure](docs/reviews/4c63284/acceptance_cases.py) before editing. The observed December 2025 approval must never be cleared by 8-K item numbers, an event list digest or a nonempty note alone. Validate issuer, class, accession, original availability, referenced document identity and dated disposition. Apply the rule by economic effect without issuer switches. Reject missing, changed, stale, future or unresolved evidence. Preserve earlier eligible annual facts.
+- Model separate states for arithmetic replay, an analyst experiment and eligibility for a purchase screen. Missing terms must prevent a supported or conflict-free flag on a new decision. Preserve frozen historical outputs under their original version. Show the specific missing source or effect in CLI, JSON and HTML. Do not require private downloads to repair this validation defect.
+- Run all archives unchanged. Prove the red case turns green, the two independent dividend calculations still agree, and suppression of terms prevents price eligibility. This task covers validation and replay only. Positive evidence on both real dates remains mandatory for M11-05.
+
 ### M11-05 Intrinsic value
+
+- Apply the [forecast review](docs/reviews/4c63284/README.md) to both dates. Resolve the December 2025 award changes separately from the 2026 segment recast and debt issuance. Test the retirement cost proxy against separately modeled withholding. Distinguish new grant capacity from shares issued. Preserve an unresolved state if primary evidence is unavailable.
+- Distinguish preliminary, pricing, definitive and issued terms by accession and content. Count the financing once. Require a supported positive event path. Reconcile face, proceeds, discounts, cost, debt and equity. Quantify the effects on stub and forward earnings, including carry, deployment and taxes. Recheck after removing the final terms or changing the accession. Do not silently use reporting-date inputs for a December screen. Report missing evidence precisely and block if either date remains unsupported. Use permitted holdings only unless explicitly authorized by the owner.
 
 - Verify any [interim equity movements](docs/reviews/95a5563/README.md#a-separate-bridge-through-the-valuation-date) through the last supported anchor. Distinguish dividends declared from paid. Cover the remaining time to the quote without hindsight. Require a documented treatment of awards and other claim effects before a per-share output.
 

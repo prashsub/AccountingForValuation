@@ -365,3 +365,11 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M11-05 attempt 1
 
 2026-12-24 · Implementation · blocked. [Dated forecast trial](BENCHMARK.md#dated-forecast-trial) · test_economic_increment_replacement_and_terminal_distribution and test_intervening_offering_blocks_roll_to_december passed. One assisted cutoff and one September-only anchor. No paired claim. Reproduced and fixed Windows CLI encoding. Exact installed replay, offline browser 1344/375, unchanged unpriced identities, private policy boundary, permission loss and Costco preservation verified. Planner 17, subset 16, archives 7 + 4 + 4 + 6 + 9 passed. Full gate passed 377 source and 377 installed, no failures or skips.  Next · obtain permitted terms for the October and November 2026 securities events and validate ownership, financing and timing before rerunning M11-05. M11-06 awaits the pair.
+
+## Review 4c63284
+
+2026-12-24 · Independent review · [Evidence, findings and source links](reviews/4c63284/README.md). Checked 4c6328461a8279931d6b35247a47a86ace07651f. Public application 377, planner 17 and prior archives 30 passed. Two new direct dividend checks passed. One new 2025 award event refusal failed. Repair offline in M11-10, then re-evaluate M11-05 with the documented evidence requirements. The earlier quarterly authorization ended. The owner provided a separate extension below. M11-06 still requires a pair. M11-08 remains open. No independent private replay or policy approval.
+
+## M11 event authorization
+
+2026-12-24 · The owner authorized [one bounded Windows intake](../ACCEPTANCE.md#m11-event-acquisition). Five 2026 Microsoft events and necessary SEC exhibits plus the December 2025 plan approval and its October proxy. Four prior requests count against the original 30. At most 26 remain in aggregate. No Windows capture or private contact use by the reviewer. No financial defaults, trading or deployment authorized.
