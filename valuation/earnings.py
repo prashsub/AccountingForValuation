@@ -325,6 +325,7 @@ def research(
     attribute_change=False,
     challenge_economics=False,
     measure_fields=False,
+    statements=None,
 ):
     hurdles = rates(hurdles)
     check(
@@ -481,12 +482,12 @@ def research(
             rows=rows,
             counts=entry_report.counts(rows),
         )
-        if measure_fields:
+        if measure_fields or statements:
             from .field_audit import measure
 
-            report["measurement"] = measure(feed, manifest, inventory, reviews, rows)
+            report["measurement"] = measure(feed, manifest, inventory, reviews, rows, statements)
         return report
-    check(not measure_fields, "Field coverage requires the thesis workflow.")
+    check(not measure_fields and not statements, "Field coverage requires the thesis workflow.")
     check(not trial, "The demonstration requires an explicit thesis.")
     for row in rows:
         row["reverse"] = observations.get((row["symbol"], row["cutoff"]), (None, None))[0]
@@ -751,6 +752,11 @@ def main():
         action="store_true",
         help="Recheck a segregated development manifest and count required inputs by use.",
     )
+    p.add_argument(
+        "--statements",
+        type=Path,
+        help="Compare a pinned private standardized statement export with the original annual evidence.",
+    )
     choice = p.add_mutually_exclusive_group()
     choice.add_argument(
         "--demo-margin", action="store_true", help="Use 20% on downside for demonstration only."
@@ -794,6 +800,7 @@ def main():
         args.attribute,
         args.challenge,
         args.measure,
+        args.statements,
     )
     publish(report, args.out, args.replay)
 

@@ -622,3 +622,19 @@ See the [input dictionary](INPUTS.md). Original nine development companies, 18 d
 Of 558 statement slots, 304 were direct candidates, 29 derived, 10 zero, four reviewed split factors, 188 absent, eight conflicting and 15 unsupported. The 140 checks include 136 amounts or counts participating in tied identities plus the four reviewed factors. All 54 cash activity labels were present but lacked a cash roll here. No assumed zeroes. Earlier analyst scope judgments assisted four dates. Two dates had a complete forecast thesis. Active minutes and the number of individual historical interventions were not recorded. Do not infer savings from tag counts.
 
 The conditional participation field left the denominator twice and two forecast-specific requirements were inapplicable at the earlier supported date. All other unresolved conditional fields remain. The original operating adapter separately refused 16 dates at claim admission and two at conflict. The separate common screen retained its one pair. The holdout and independent review gates are unchanged.
+
+## Standardized statement trial
+
+Ran the [offline exporter and local comparison](INPUTS.md#standardized-statement-comparison) twice with the same private development population. Source and installed exports agreed on all 18 accessions and 5,546 standardized statement lines, including abstracts and dimensional presentations. This is a local transformation of the original packages. No independent vendor export with usable vintage, provenance and redistribution terms was available. A local portable file round trip used actual reader output and matched its snapshot.
+
+| Route | Fields with values / 846 | Exact equation ties | Financial diagnostics |
+|---|---:|---:|---:|
+| A · original filing | 541 | 89 | 40 |
+| B · standardized only | 367 | 73 | 36 |
+| C · standardized and targeted exceptions | 541 | 89 | 40 |
+
+Each date requests the same 47 slots. Of 479 B gaps, 174 were available on A. These required original filing evidence, including 29 derived amounts or counts. The remaining 305 slots lack accepted observations on either route, including presentation alternatives. All 367 B selections agreed with A. There were zero known wrong acceptances or conflicting values among those selected. B alone supplied 36 matching diagnostics, comprising 18 consolidated net asset amounts, 12 cash-after-investing subtotals and six gross profit ties. C recovered four parent change measurements. The absence of a tie when inputs are missing is not a passed equation. The comparison looked up all 541 counterparts for validation. Actual saved manual time is unknown. No promotion to common equity or operating eligibility follows.
+
+The first cash comparison used a broader disposal group concept. Two roll failures exposed that this item can share a provider label with the cash series without representing the same scope. Tie the native opening and closing restricted-inclusive cash series to its change instead. This yielded 17 cash rolls. A separate component test including exchange effects tied 12. No absent exchange effect was assigned zero. Never add the two revenue definitions, cost categories, exchange concepts or overlapping equity totals. Preserve the remaining cash gap.
+
+Checked prior-period substitution, nonannual flows, additional amendment, wrong identity and accession, future availability, revocation, missing context, altered contents, units, scope, split basis and conflicting duplicates. Independent panel outcomes stayed frozen. See `measurement.records[].trial` in local JSON for field-level rejection and source attribution. Independent vendor testing still needs a lawful, segregated, historically versioned export.

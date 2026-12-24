@@ -246,3 +246,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M12-02** · [Sensitivity grid](METHODOLOGY.md#competition-and-reinvestment-challenge) · --challenge runs valuation.challenge on unpriced rows after attribution, then checks a bounded persistence fraction separately with permitted closes. No feedback into the original forecast.
 
 **M13-01** · [Field ledger](INPUTS.md) · --measure restages evidence against the development-only manifest and reports use-specific aggregate and detailed results. valuation.field_audit leaves all admission gates intact.
+
+**M13-02** · [Local statements](INPUTS.md#standardized-statement-comparison) · valuation.standardized exports the pinned generic reader output. --statements passes the seal to valuation.statement_comparison through the existing field ledger. All three arms use identical selectors and financial checks.

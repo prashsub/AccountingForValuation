@@ -260,7 +260,7 @@ def dependencies(row, doc, prices, metrics):
         )
 
 
-def measure(feed, manifest, inventory, reviews, rows):
+def measure(feed, manifest, inventory, reviews, rows, statements=None):
     import hashlib
     import json
 
@@ -276,6 +276,12 @@ def measure(feed, manifest, inventory, reviews, rows):
     check(entries.keys() == docs.keys() == research.keys(), "Supply matching segregated population")
     by_symbol = defaultdict(set)
     records = []
+    if statements and feed.get("metrics_allowed") is True:
+        from .statement_comparison import compare, provider, summary, verified_export
+
+        seal = verified_export(statements, manifest, entries)
+    else:
+        seal = None
     for pair, entry in sorted(entries.items()):
         symbol, cutoff = pair
         by_symbol[symbol].add(cutoff)
@@ -333,6 +339,22 @@ def measure(feed, manifest, inventory, reviews, rows):
                 fields=fields,
             )
         )
+        if seal:
+            try:
+                incoming = provider(statements.parent, entry, seal)
+                records[-1]["trial"] = compare(ledger, doc, incoming)
+            except (
+                ValueError,
+                TypeError,
+                KeyError,
+                AttributeError,
+                ArithmeticError,
+                OSError,
+                IndexError,
+            ):
+                records[-1]["trial"] = dict(
+                    gap="Verify the normalized file digest, original accession, units, scope and local rights."
+                )
     check(len({tuple(sorted(x)) for x in by_symbol.values()}) == 1, "Unbalanced population")
     return dict(
         version="development-1",
@@ -340,9 +362,14 @@ def measure(feed, manifest, inventory, reviews, rows):
         records=records,
         totals=totals([r["fields"] for r in records]),
         active_minutes=None,
+        **(dict(comparison=summary(records, statements.stem)) if seal else {}),
     )
 
 
 def lines(measurement):
+    if "comparison" in measurement:
+        from .statement_comparison import explain
+
+        yield from explain(measurement["comparison"])
     for label, row in sorted(measurement["totals"].items()):
         yield f"{label} · {row['verified']} / {row['required']} checked for this use."
