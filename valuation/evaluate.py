@@ -7,7 +7,7 @@ import re
 from dataclasses import asdict
 from pathlib import Path
 
-from . import history
+from . import history, ticker_report
 from . import screen_context as context
 from .annual_screen import annual, read
 from .bundles import check
@@ -75,6 +75,16 @@ def forward(values, profile):
     return paths
 
 
+def drivers(values, profile):
+    cases = profile["cases"]
+
+    def effect(k, case):
+        settings = dict(cases["base"], **{k: cases[case][k]})
+        return scenario(values["book"], values["income"], values["shares"], **settings)["value"]
+
+    return {k: effect(k, "bull") - effect(k, "bear") for k in cases["base"]}
+
+
 def assumptions(p):
     check(
         set(p)
@@ -108,13 +118,19 @@ def compute(report, profile, values, db):
         hit = db.execute("SELECT body FROM forecasts WHERE id=?", [uid]).fetchone()
         if hit:
             cached = json.loads(hit[0])
-            check(history.digest([uid, cached["paths"]]) == cached["proof"], "corrupt forecast")
-            return uid, cached["paths"]
+            check(
+                history.digest([uid, cached["paths"], cached["drivers"]]) == cached["proof"],
+                "corrupt forecast",
+            )
+            return uid, cached["paths"], cached["drivers"]
     paths = forward(values, selected)
+    effects = drivers(values, selected)
     if db is not None:
-        body = history.encode(dict(paths=paths, proof=history.digest([uid, paths])))
+        body = history.encode(
+            dict(paths=paths, drivers=effects, proof=history.digest([uid, paths, effects]))
+        )
         db.execute("INSERT INTO forecasts VALUES (?,?)", [uid, body])
-    return uid, paths
+    return uid, paths, effects
 
 
 def assess(cfg, symbol, cutoff, db=None, level="screening"):
@@ -136,10 +152,11 @@ def assess(cfg, symbol, cutoff, db=None, level="screening"):
         values = annual(cfg, profile, cutoff, report)
         report["achieved"] = "statement"
         reason = "Review profile scope, equity differences, dilution and scenario order."
-        uid, paths = compute(report, profile, values, db)
+        uid, paths, effects = compute(report, profile, values, db)
         uncertainty = context.uncertainty(report, values, paths)
         report.update(
             profile=profile,
+            drivers=effects,
             paths=paths,
             valuation_id=uid,
             uncertainty=uncertainty,
@@ -184,7 +201,11 @@ def publish(out, report):
     out.mkdir(parents=True, exist_ok=True)
     key = "indicative:" + report["symbol"] + ":" + report["cutoff"]
     with history.connect(out) as db:
+        report["changes"] = ticker_report.changes(db, key, report)
         body = history.encode(report)
+        # Cold calculations and cached projections can have different insertion order.
+        report = json.loads(body)
+        page = ticker_report.render(report)
         uid = history.digest(report)
         db.begin()
         db.execute("INSERT OR IGNORE INTO runs VALUES (?,?)", [uid, body])
@@ -194,7 +215,11 @@ def publish(out, report):
     path = out / (report["symbol"] + "-" + report["cutoff"] + ".json")
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(report, indent=2, allow_nan=False), encoding="utf8")
+    html = path.with_suffix(".html")
+    draft = html.with_suffix(".html.tmp")
+    draft.write_text(page, encoding="utf8")
     tmp.replace(path)
+    draft.replace(html)
     return path
 
 
@@ -224,6 +249,13 @@ def main():
     if not report.get("paths"):
         print(*report["warnings"])
         return 2
+    print(
+        report["achieved"],
+        "USD/share",
+        report.get("bridge", {}).get("date", report["economic_date"]),
+    )
     for name in NAMES:
-        print(name, format(report["paths"][name]["value"], ".2f"))
+        print(name, format(ticker_report.rows(report)[name]["value"], ".2f"))
+    print(ticker_report.price(report))
+    print(path.with_suffix(".html"))
     return 0

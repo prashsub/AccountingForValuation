@@ -276,3 +276,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **R1-01** · [Single ticker](TICKER.md) uses the annual inventory, affirmative instrument citations and filed equity movements. The separate DuckDB result key preserves earlier methods. No amendment completeness inference.
 
 **R1-02** · [Uncertainty and reuse](TICKER.md#reuse-and-uncertainty) separates supported level, cached forecasts, permission checks and dated comparison. Profile edits bind the exact original, filing and expiry. Provisional schemas fail the entry boundary.
+
+**R1-03** · [Local reports](TICKER.md#read-the-report) render the stored assessment, date bridge, driver stresses and prior differences. Private files are standalone snapshots.

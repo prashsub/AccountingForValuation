@@ -71,3 +71,44 @@ def test_profile_expiry():
     assert select([row], "MSFT", row["through"]) == row
     with pytest.raises(ValueError):
         select([row], "MSFT", "2026-12-18")
+
+
+def test_ticker_endpoints_and_withdrawal():
+    from valuation.screen_context import classify
+    from valuation.ticker_report import render
+
+    lo, hi = [
+        scenario(343479, 101832, 7434, r, 0.4, i)["value"] for r, i in ((0.12, 0.12), (0.08, 0.25))
+    ]
+    for v in (lo, hi):
+        assert classify(v, dict(low=lo, high=lo), dict(low=hi, high=hi)) == "inside"
+    html = render(
+        dict(
+            status="withheld",
+            symbol="MSFT",
+            achieved="none",
+            requested="deep",
+            cutoff="2025-12-19",
+            warnings=["<missing>"],
+        )
+    )
+    assert "&lt;missing&gt;" in html and "Discount" not in html
+
+
+def test_report_canonical_order_on_cache_hit(tmp_path):
+    from valuation.evaluate import publish
+
+    row = dict(
+        status="withheld",
+        symbol="MSFT",
+        achieved="none",
+        requested="deep",
+        cutoff="2025-12-19",
+        warnings=["missing"],
+    )
+
+    def files(r):
+        path = publish(tmp_path, r)
+        return path.read_bytes(), path.with_suffix(".html").read_bytes()
+
+    assert files(dict(row)) == files(dict(sorted(row.items())))
