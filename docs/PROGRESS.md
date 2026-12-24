@@ -421,3 +421,11 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M13-05 attempt 1
 
 2026-12-24 · Implementation · done. [Frozen development run](BENCHMARK.md#frozen-development-run) at 88d59d4. Repeated the 18-date installed comparison with identical JSON and HTML, exact replay and 1344/375 checks. Verified annual common results for both additional pairs by rational arithmetic. Separate CAT success and DHI refusal replayed. Preserved TXN, all 12 Costco checks and PG isolation. Rechecked test_development_roster_never_admits_reserved_rows. Distribution settlement and recognized lease split still fail the [resumption conditions](BENCHMARK.md#operating-eligibility-after-the-freeze). No new M9B-04 run. Planner 18, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 passed. Full gate passed 392 source and 392 installed, no failures or skips.  Next · independent M11-08 review and verified operating evidence before resuming M9B-04. No eligible automatic task.
+
+## Review 10310c9
+
+[Review and findings](reviews/10310c9/README.md) · [Eight new cases](reviews/10310c9/acceptance_cases.py) · [M14](../ACCEPTANCE.md#m14-transfer-beyond-microsoft)
+
+Reviewed `10310c96ec60e31b1dff65dc5e6b291a6b50985e`. Passed 392 application tests and 41 independent cases from source and the installed wheel, plus 18 planner tests. Reproduced six conditional values and 108 sensitivities. The 2025 base moves from 176.09 to 106.49 solely by changing flat continuation to fade under the revised inputs. M11-08 remains open for private evidence and economic review. M9B-04 remains blocked. PG stays sealed.
+
+The standardized reader corroborated 367 of 389 available observations within its candidate set. The comparison still computed the entire native result. M14 measures avoided work and transfer while preserving the M13 freeze. No financial defaults, acquisition permissions, issue states or owner decisions changed.
