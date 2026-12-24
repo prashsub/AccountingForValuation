@@ -330,7 +330,12 @@ def research(
     blockers=False,
     annual_anchors=False,
     residual_growth=False,
+    fiscal_thesis=None,
 ):
+    check(
+        fiscal_thesis is None or annual_anchors,
+        "Require unpriced annual anchors for a fiscal thesis.",
+    )
     challenge_economics = challenge_economics or residual_growth
     check(
         not annual_anchors or (portable and market is None),
@@ -351,6 +356,8 @@ def research(
         from .statement_comparison import verified_export
 
         seal = verified_export(statements, manifest, sources)
+    claim_exports = exports
+    exports = {k: v for k, v in (exports or {}).items() if v[0] is not None} or None
     identities = {}
     code = revision()
     rows = []
@@ -418,8 +425,20 @@ def research(
                 from .annual_evidence import allocate
 
                 allocate(
-                    row, doc, ledger, raw, claims, exports, manifest.parent, entry, annual_anchors
+                    row,
+                    doc,
+                    ledger,
+                    raw,
+                    claims,
+                    claim_exports,
+                    manifest.parent,
+                    entry,
+                    annual_anchors,
                 )
+            if annual_anchors and row.get("annual_input"):
+                from .fiscal import assess as fiscal_assess
+
+                row["fiscal"] = fiscal_assess(row, raw, fiscal_thesis)
             if not row["history"]:
                 continue
             from .materiality import assess
@@ -538,7 +557,9 @@ def research(
         check(not trial or thesis is not None, "The demonstration requires an explicit thesis.")
         rows = entry_report.assess(rows, observations, margin, trial)
         report = dict(
-            version="annual-metrics-1"
+            version="fiscal-research-1"
+            if annual_anchors
+            else "annual-metrics-1"
             if thesis is None
             else "common-growth-1"
             if residual_growth
@@ -587,6 +608,16 @@ def show(row):
         from .annual_anchor import describe as explain_anchor
 
         out.append("<h3>Annual evidence</h3><p>" + h(explain_anchor(row["annual_anchor"])) + "</p>")
+    if row.get("fiscal"):
+        from .fiscal import lines as annual_lines
+
+        out.append(
+            "<section><h3>Fiscal-end forecast · "
+            + h(row["fiscal"]["status"])
+            + "</h3>"
+            + "".join(f"<p>{h(t)}</p>" for t in annual_lines(row["fiscal"]))
+            + "</section>"
+        )
     if row.get("additional_common"):
         from .common_metrics import describe
 
@@ -732,6 +763,13 @@ def gap_html(report):
 
 def research_summary(report):
     caption = entry_report.summary(report["counts"])
+    if report["version"] == "fiscal-research-1":
+        candidates = [r["fiscal"] for r in report["rows"] if r.get("fiscal")]
+        accepted = sum(r["status"] == "conditional" for r in candidates)
+        caption = (
+            f"{accepted} of {len(candidates)} fiscal studies supported · Dated workflow · "
+            + caption
+        )
     if any("additional_common" in row for row in report["rows"]):
         extra = sum(
             bool((row.get("additional_common") or {}).get("common"))
@@ -854,6 +892,12 @@ def publish(report, out, replay):
             from .annual_anchor import describe as explain_anchor
 
             print(row["symbol"], explain_anchor(row["annual_anchor"]))
+        if row.get("fiscal"):
+            from .fiscal import lines as annual_lines
+
+            print(
+                row["symbol"], *annual_lines(row["fiscal"]), row["fiscal"].get("key", ""), sep=" "
+            )
         if row.get("additional_common"):
             from .common_metrics import describe
 
@@ -913,6 +957,11 @@ def main():
         help="Compare a pinned private standardized statement export with the original annual evidence.",
     )
     p.add_argument(
+        "--fiscal-thesis",
+        type=Path,
+        help="Pinned fiscal economic assumptions, requires --annual-anchors.",
+    )
+    p.add_argument(
         "--annual-anchors",
         action="store_true",
         help="Review annual equity and gross shares separately without prices.",
@@ -965,6 +1014,12 @@ def main():
         type=Path,
         help="Digest-named submissions receipts and local history pages.",
     )
+    p.add_argument(
+        "--annual-submissions",
+        action="append",
+        type=Path,
+        help="Local submissions index for fiscal ownership review without quarterly exports.",
+    )
     args = p.parse_args()
     from .annual_checks import load_exports
 
@@ -978,6 +1033,14 @@ def main():
         from .development import compare, guard
 
         population = guard(args, feed)
+    exports = load_exports(args.quarterly or [], args.filing_history)
+    for path in args.annual_submissions or []:
+        from .filing_history import Submissions
+
+        sub = Submissions(path.read_bytes(), args.filing_history)
+        issuer = str(int(sub["cik"])).zfill(10)
+        check(args.annual_anchors and issuer not in exports, "Use one annual source per issuer.")
+        exports[issuer] = (None, sub, [None, sub.sha])
     report = research(
         feed,
         args.manifest,
@@ -986,7 +1049,7 @@ def main():
         args.rates,
         args.market,
         args.operating,
-        load_exports(args.quarterly, args.filing_history) if args.quarterly else None,
+        exports or None,
         args.margin,
         args.claims,
         args.primary,
@@ -1000,6 +1063,7 @@ def main():
         args.blockers,
         args.annual_anchors,
         args.residual_growth,
+        args.fiscal_thesis,
     )
     if args.development:
         report["development"] = compare(report, population, args.baseline)

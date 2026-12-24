@@ -268,3 +268,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M15-01** · [Submission windows](BENCHMARK.md#filing-history-recheck) bind rights and intervening events to local sources before approval. Missing coverage suppresses dependent claims. Existing freeze requires its original installation.
 
 **M15-02** · [Annual evidence](BENCHMARK.md#annual-claim-routing) shares the restored ledger with field measurement. Both earnings routes now precede class review. The portable route keeps parent and gross share schedules distinct from rights and future economics.
+
+**M15-03** · [Fiscal studies](BENCHMARK.md#fiscal-research-boundary) use annual flows, separately verified settlement and explicit economic decisions. The calculation is executable. Current evidence does not authorize any annual valuation.

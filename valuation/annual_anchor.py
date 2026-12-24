@@ -337,7 +337,7 @@ def inspect(row, doc, ledger, raw):
         gaps.append("Separate participation and future distributions.")
     elif not extra.get("common"):
         gaps.append(
-            "Keep the reviewed dated path separate."
+            "See the separately reconciled parent movements."
             if history
             else "Verify the annual common numerator and denominators."
         )
@@ -381,4 +381,4 @@ def describe(r):
         notes.append(
             f"Reported shares {s['opening']} + {s['issued']} - {s['purchased']} = {s['closing']}."
         )
-    return " ".join(notes + ["Annual common value withheld."] + r["gaps"])
+    return " ".join(notes + r["gaps"])

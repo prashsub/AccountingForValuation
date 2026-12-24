@@ -277,3 +277,74 @@ def test_business_growth_refuses_singular_or_unverified_inputs(monkeypatch):
     monkeypatch.setattr(g, "reprice", lambda *args: D(e))
     with pytest.raises(ValueError, match="Repricing"):
         g.solve(e, f, r, f)
+
+
+def fiscal_control():
+    # The annual filing only, 0000950170-25-100235, in millions.
+    # Reuse the existing hurdle-only arithmetic control, never an eligible valuation.
+    from decimal import localcontext
+
+    with localcontext() as c:
+        c.prec = 50
+        data, old = september_case()
+        flows = {
+            k: str(data[k]) for k in ("annual", "issued", "declared", "credit", "proceeds", "other")
+        }
+        flows.update(
+            book="343479",
+            cover="7434",
+            unit_cost=str(D(13000) / 31),
+            vested="38",
+            espp="6",
+            withholding="5400",
+        )
+        policy = dict(years=5, fade=5, rates=old["rates"], increments=[old["rates"][1]] * 3)
+        return flows, policy
+
+
+def test_fiscal_projection_independent_distribution_and_no_stub():
+    from decimal import localcontext
+
+    from valuation.fiscal import project_years
+
+    with localcontext() as c:
+        c.prec = 50
+        flows, policy = fiscal_control()
+        paths = project_years(flows, policy)
+        assert paths == project_years(flows, policy)
+        for path in paths.values():
+            assert path["stub"] is None
+            book = D(flows["book"])
+            pv = D(0)
+            rate = D(path["rate"])
+            for i, r in enumerate(path["years"], 1):
+                assert D(r["opening"]) == book and D(r["charge"]) == rate * book
+                net = D(r["owner_earnings"])
+                assert net - rate * book == D(r["residual"])
+                assert D(r["issued"]) == D(r["retired"]) == 31
+                assert D(r["withholding"]) > 0 and D(r["shares_out"]) == 7434
+                pv += D(r["dividends"]) / (1 + rate) ** i
+                book += net - D(r["dividends"])
+                assert book == D(r["closing"])
+            # Independent flat-book dividends after explicit reinvestment.
+            premium = D(path["years"][-1]["residual"])
+            for j in range(1, 6):
+                weight = {"expiry": D(0), "fade": D(5 - j) / 5, "flat": D(1)}[path["terminal"]]
+                pv += (rate * book + premium * weight) / (1 + rate) ** (5 + j)
+            pv += (book + (premium / rate if path["terminal"] == "flat" else 0)) / (1 + rate) ** 10
+            assert abs(pv / 7434 - D(path["value"])) < D("1e-12")
+
+
+def test_fiscal_rejects_incomplete_flows_and_dated_or_conflicting_assumptions():
+    from valuation.fiscal import project_years
+
+    flows, policy = fiscal_control()
+    for k in flows:
+        with pytest.raises(ValueError):
+            project_years({name: v for name, v in flows.items() if name != k}, policy)
+    with pytest.raises(ValueError):
+        project_years(dict(flows, days=september_case()[0]["days"]), policy)
+    with pytest.raises(ValueError):
+        project_years(flows, dict(policy, rates=policy["rates"][::-1]))
+    with pytest.raises(ValueError):
+        project_years(dict(flows, issued=flows["cover"]), policy)
