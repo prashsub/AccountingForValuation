@@ -205,3 +205,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M9-05 attempt 1
 
 2026-12-23 · Implementation · done. Integrated 686c2bc. On the M9-02 wheel test_cross_issuer_direct and test_relabel_same_filing reproduced unrelated history and a withheld rename. Eleven continuity tests now cover both boundaries, conflicting evidence, permissions, basis and old replay. Planner 12 and archived 7 + 4 passed. Full gate passed 286 source and 286 installed, no failures or skips.  Next · M9-06.
+
+## M9-06 attempt 1
+
+2026-12-23 · Implementation · done. Four initial failures included receipt loss of a judgment and a spurious assumption change. test_known_at_and_duplicate_receipts also caught a false conflict. test_mixed_change_bridge and test_legacy_view_copy_and_code_only verify attribution, old reads and rollback on a copy. Fresh wheel, empty-directory demo, CLI retry, replay and offline Chrome at 1344 and 375 px passed again. Planner 12, archives 7 + 4 passed. Full gate passed 290 source and 290 installed, no failures or skips.  Next · M9-04.

@@ -45,7 +45,7 @@ def read_feed(path):
     return data
 
 
-def decisions(rows, doc, e, cutoff):
+def decisions(rows, doc, e, cutoff, root, known):
     selected = [
         x
         for x in rows
@@ -63,7 +63,16 @@ def decisions(rows, doc, e, cutoff):
         current = Decimal(0)
         rate = Decimal(str(e["tax"]))
         for row in selected:
-            require(row["target"] == target, "decision")
+            if row["target"] != target:
+                try:
+                    reviewed = api.load(root, "sources", row["target"])
+                except (ValueError, OSError):
+                    raise ValueError("decision") from None
+                require(
+                    evidence(reviewed) == evidence(doc)
+                    and (not known or instant(reviewed["observed"]) <= known),
+                    "decision",
+                )
             amount = Decimal(str(row["pretax_millions"]))
             event = Event(
                 row["id"],
@@ -110,6 +119,10 @@ def prepare(symbol, cutoff, feed, root, trace):
         price_allowed=feed.get("price_allowed"),
     )
     try:
+        known = instant(feed["known_at"]) if feed.get("known_at") else None
+        base["known_at"] = known
+        if known:
+            documents = [d for d in documents if d.get("error") or instant(d["observed"]) <= known]
         failed = any(d.get("error") for d in documents)
         doc = choose([dict(d, error=False) for d in documents] if failed else documents, cutoff)
         require(day(doc["end"]) <= day(doc["filed"]), "context")
@@ -175,10 +188,11 @@ def prepare(symbol, cutoff, feed, root, trace):
             binding.parent.mkdir(exist_ok=True, parents=True)
             with binding.open("x", encoding="ascii") as out:
                 out.write(version)
+        api.store(root, "sources", doc)
         base["split"] = snapshot["split"]
         e = dict(snapshot["economics"], rate=0.10, tax=0.25, days=lag)
         try:
-            adj, ids = decisions(feed.get("decisions", []), doc, e, cutoff)
+            adj, ids = decisions(feed.get("decisions", []), doc, e, cutoff, root, known)
         except (ValueError, ArithmeticError, KeyError, TypeError):
             raise ValueError("decision") from None
         quotes = [
@@ -189,6 +203,7 @@ def prepare(symbol, cutoff, feed, root, trace):
             and q.get("issuer") == doc["issuer"]
             and q.get("claim") == doc["claim"]
             and q.get("date") == cutoff
+            and (not known or instant(q["observed"]) <= known)
         ]
         if len(quotes) == 1:
             try:
@@ -232,6 +247,7 @@ def refresh(tickers, cutoff, feed, root):
                         req.security_id,
                         req.share_basis,
                         req.synthetic,
+                        req.known_at,
                         req.metrics_allowed,
                         req.price_allowed,
                     ]

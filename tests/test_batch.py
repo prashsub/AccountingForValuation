@@ -147,6 +147,14 @@ def test_decision_undo_and_later_input(tmp_path):
     feed["decisions"] = [change]
     adjusted = run(tmp_path, feed)[0]["view"]
     assert adjusted["judgment_count"] == 1 and float(adjusted["value"]) < float(original["value"])
+    doc["observed"] = "2026-02-06T20:00:00Z"
+    received = run(tmp_path, feed)[0]
+    assert received["view"]["status"] == "priced"
+    assert received["view"]["value"] == adjusted["value"]
+    assert received["view"]["change"]["driver"] == "technical"
+    assert "forecast" not in received["trace"]
+    assert run(tmp_path / "missing-prior", feed)[0]["view"]["reason"] == "decision"
+    assert assessment.read(tmp_path, adjusted["id"]) == adjusted
     feed["decisions"].append(
         dict(change, id="restore", sequence=2, supersedes="remove", pretax_millions=2)
     )

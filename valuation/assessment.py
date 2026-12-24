@@ -3,7 +3,7 @@
 import re
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
-from decimal import Decimal
+from decimal import Context, Decimal, localcontext
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
@@ -16,7 +16,7 @@ from .report import h, table
 from .review import parse
 from .screen import quotes_for
 
-VERSION = "assessment-1"
+VERSION = "assessment-2"
 POLICY = "annual-flat-1"
 METHODS = ("residual-1", "fcff-1")
 REASONS = {
@@ -64,6 +64,7 @@ class Request:
     security_id: str | None = None
     evidence_id: str | None = None
     split: str = "1"
+    known_at: str | None = None
 
 
 def continuity(req, previous, root):
@@ -80,6 +81,7 @@ def continuity(req, previous, root):
             req.split == "1" if req.period != old["period"] else req.split == old.get("split", "1")
         )
         and req.cutoff >= old["cutoff"]
+        and req.known_at == old.get("known_at")
         and req.synthetic is old["synthetic"]
         and req.metrics_allowed is old["metrics_allowed"]
         and req.price_allowed is old["price_allowed"]
@@ -135,11 +137,22 @@ grid assumptions prior change judgment_count as_of""".split()
 
 def decode(text):
     obj = parse(text)
-    if not isinstance(obj, dict) or obj.get("schema") != VERSION:
+    if not isinstance(obj, dict) or obj.get("schema") not in (VERSION, "assessment-1"):
         raise ValueError("unsupported assessment version")
+    fields = FIELDS
+    if obj["schema"] == VERSION:
+        fields = fields | {"attribution"}
+        bridge = obj.get("attribution", {})
+        categories = {"filing", "judgment", "assumptions", "timing"}
+        require(
+            set(bridge) == {"drivers", "effects", "remainder"}
+            and set(bridge["drivers"]) <= categories | {"technical", "quote"}
+            and set(bridge["effects"]) <= categories,
+            "invalid attribution",
+        )
     uid = obj.pop("id", None)
     require(
-        set(obj) in (FIELDS, FIELDS | {"judgments"})
+        set(obj) in (fields, fields | {"judgments"})
         and all(
             set(x) == {"recorded", "effective", "effect", "replaces"}
             for x in obj.get("judgments", [])
@@ -167,7 +180,20 @@ def forecast(req, root, trace):
     )
     require(0.02 < r < 1 and 0 <= e["tax"] < 1 and 0 <= e["days"] < 365, "forecast")
     require(e["days"] == (day(req.cutoff) - day(req.period)).days, "forecast")
-    key = digest([POLICY, METHODS, revision(), req.issuer, req.snapshot, req.decisions, e])
+    key = digest(
+        [
+            POLICY,
+            METHODS,
+            revision(),
+            req.issuer,
+            req.claim,
+            req.share_basis,
+            req.synthetic,
+            req.evidence_id or req.snapshot,
+            req.decisions,
+            e,
+        ]
+    )
     path = root / "forward" / (key + ".json")
     if path.exists():
         cache = load(root, "calculations", path.read_text(encoding="ascii"))
@@ -182,6 +208,63 @@ def forecast(req, root, trace):
     return key, runs
 
 
+def attribute(req, previous, current, price, value, root, code):
+    """Sequential bridge at the current method. Interactions accrue to later steps."""
+    delta = {"value": None, "price": None, "driver": None}
+    detail = {"drivers": [], "effects": {}, "remainder": None}
+    if not previous or value is None or previous["value"] is None:
+        return delta, detail
+    old = load(root, "requests", previous["request_id"])
+    prior = previous["assumptions"]
+    drivers = detail["drivers"]
+    with localcontext(Context(prec=64)):
+        movement = Decimal(str(value)) - Decimal(previous["value"])
+        delta["value"] = amount(movement)
+        if price is not None and previous["price"] is not None:
+            delta["price"] = amount(Decimal(str(price)) - Decimal(previous["price"]))
+
+        def reference(a):
+            # Flat enterprise perpetuity, carried to the comparison date.
+            d = {k: Decimal(v) for k, v in a.items()}
+            r = d["rate"]
+            return (
+                (d["profit"] + d["adjustment"]) * (1 - d["tax"]) / r * (1 + r) ** (d["days"] / 365)
+                - d["debt"]
+                + d["cash"]
+            ) / d["shares"]
+
+        state = prior.copy()
+        residual = movement
+        for label, keys, flag in [
+            (
+                "filing",
+                ("profit", "capital", "cash", "debt", "basic", "diluted", "shares"),
+                req.accession != old["accession"] or req.period != old["period"],
+            ),
+            ("judgment", ("adjustment",), list(req.decisions) != old["decisions"]),
+            ("assumptions", ("tax", "rate"), False),
+            ("timing", ("days",), False),
+        ]:
+            if flag or any(prior[k] != current[k] for k in keys):
+                drivers.append(label)
+                before = reference(state)
+                state.update({k: current[k] for k in keys})
+                effect = round(reference(state) - before, 14)
+                detail["effects"][label] = amount(effect)
+                residual -= effect
+        detail["remainder"] = amount(residual)
+    if delta["price"] not in (None, "0") or (price is None) != (previous["price"] is None):
+        drivers.append("quote")
+    if (
+        code != old["code"]
+        or req.symbol != old["symbol"]
+        or (req.snapshot != old["snapshot"] and "filing" not in drivers)
+    ):
+        drivers.append("technical")
+    delta["driver"] = drivers[0] if drivers else "unchanged"
+    return delta, detail
+
+
 def evaluate(req, root, *, previous=None, trace=None):
     """Evaluate one resolved snapshot, returning only the allowed display fields."""
     if trace is None:
@@ -189,6 +272,8 @@ def evaluate(req, root, *, previous=None, trace=None):
     require(re.fullmatch("[A-Z][A-Z0-9.-]{0,14}", req.symbol), "invalid symbol")
     require(type(req.synthetic) is bool, "invalid synthetic flag")
     day(req.cutoff)
+    if req.known_at and req.economics:
+        require(instant(req.observed) <= instant(req.known_at), "receipt after knowledge limit")
     instant(req.observed)
     require(req.reason is None or req.reason in REASONS, "unknown reason")
     for dt in [req.period, req.available]:
@@ -270,6 +355,10 @@ def evaluate(req, root, *, previous=None, trace=None):
                         and req.quote.get("claim", req.claim) == req.claim,
                         "claim",
                     )
+                    if req.known_at:
+                        require(
+                            instant(req.quote["observed"]) <= instant(req.known_at), "future quote"
+                        )
                     q = quotes_for([req.quote], req.symbol, day(req.cutoff))
                     require(q["date"] == req.cutoff, "stale")
                 except (ValueError, TypeError, KeyError):
@@ -298,25 +387,7 @@ def evaluate(req, root, *, previous=None, trace=None):
                         replaces=i or None,
                     )
                 )
-    delta = {"value": None, "price": None, "driver": None}
-    if previous and value is not None and previous["value"] is not None:
-        delta["value"] = number(value - float(previous["value"]))
-        if price is not None and previous["price"] is not None:
-            delta["price"] = number(price - float(previous["price"]))
-        delta["driver"] = (
-            "filing"
-            if req.accession != previous["filing"]
-            else "judgment"
-            if judgments != previous.get("judgments", [])
-            else "timing"
-            if assumptions["days"] != previous["assumptions"]["days"]
-            and all(k == "days" or v == previous["assumptions"][k] for k, v in assumptions.items())
-            else "assumptions"
-            if fid != previous["forward_id"]
-            else "quote"
-            if delta["price"] not in (None, "0")
-            else "unchanged"
-        )
+    delta, attribution = attribute(req, previous, assumptions, price, value, root, pins["code"])
     view = dict(
         schema=VERSION,
         request_id=request_id,
@@ -352,6 +423,7 @@ def evaluate(req, root, *, previous=None, trace=None):
         assumptions=assumptions,
         prior=pins["prior"],
         change=delta,
+        attribution=attribution,
         judgments=judgments,
         judgment_count=len(req.decisions) if grid else None,
     )

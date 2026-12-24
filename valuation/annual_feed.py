@@ -79,8 +79,8 @@ def choose(documents, cutoff):
     )
     rank = max((d["end"], release(d)) for d in eligible)
     winners = {digest(d): d for d in eligible if (d["end"], release(d)) == rank}
-    require(len(winners) == 1, "conflict")
-    return next(iter(winners.values()))
+    require(len({evidence(d) for d in winners.values()}) == 1, "conflict")
+    return max(winners.values(), key=lambda d: (instant(d["observed"]), digest(d)))
 
 
 def observations(doc):

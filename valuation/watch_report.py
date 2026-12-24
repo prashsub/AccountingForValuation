@@ -87,11 +87,34 @@ def detail(row):
         parts.append(
             f"<p>Last successful comparison base · {h(prior['cutoff'])} · value {money(prior['value'])} · close {money(prior['price'])}</p>"
         )
+        if values and v.get("attribution"):
+            bridge = v["attribution"]
+            parts.append("<p>Changes · " + h(", ".join(bridge["drivers"]) or "unchanged") + "</p>")
+            parts.append(
+                table(
+                    ["Ordered effect", "USD per share"],
+                    [
+                        [label, money(bridge["effects"][label], True)]
+                        for label in bridge["drivers"]
+                        if label in bridge["effects"]
+                    ]
+                    + [
+                        ["Remainder", money(bridge["remainder"], True)],
+                        ["Total value change", money(delta["value"], True)],
+                        ["Separate close move", money(delta["price"], True)],
+                    ],
+                )
+            )
+            parts.append(
+                "<p>Effects use the current model. Later steps include interactions. Remainder includes model differences and rounding. Technical changes include new receipts.</p>"
+            )
         if values:
             changes = [
                 [label, prior["assumptions"][k], v["assumptions"][k]]
                 for k, label in (
                     ("profit", "Operating profit"),
+                    ("tax", "Tax fraction"),
+                    ("rate", "Required return fraction"),
                     ("adjustment", "Judgment"),
                     ("capital", "Invested capital"),
                     ("debt", "Borrowings"),
