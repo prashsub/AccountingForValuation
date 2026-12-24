@@ -2,7 +2,11 @@
 
 This branch contains the 0.1.1.dev1 Python implementation. See the [local release candidate](RELEASE-CANDIDATE.md) for the exact build, checks and release limits. **Implemented** means a callable path exists. **Partial** identifies a narrower contract than the long-term objective. **Tested** refers to automated synthetic cases. **Experimental** marks an observed result with separately supplied inputs or a limited trial. **Planned** and **blocked** are outside the current runtime.
 
-See the [roadmap handoff](ROADMAP-HANDOFF.md) for the current 322 application and 17 planner checks plus 15 separate review cases. The original ledger below describes the M0 baseline. The [implementation notes](IMPLEMENTATION.md#incremental-roadmap-interfaces) and [progress entries](PROGRESS.md) track subsequent changes, including local staging and the installed demo.
+See the [roadmap handoff](ROADMAP-HANDOFF.md) for the current 362 application and 17 planner checks plus 21 separate review cases. The original ledger below describes the M0 baseline. The [implementation notes](IMPLEMENTATION.md#incremental-roadmap-interfaces) and [progress entries](PROGRESS.md) track subsequent changes, including local staging and the installed demo.
+
+## Real filing status
+
+See [the dated coverage matrix](BENCHMARK.md#coverage-after-m11-diagnostics) for the assisted evidence trial. The earnings, materiality, quality, ownership, purchase and operating review modules are opt-in diagnostics. The UI can explain a refusal. Common ownership, sustainable trailing earnings and two forecast-backed purchase comparisons remain unverified.
 
 ## Capability ledger
 

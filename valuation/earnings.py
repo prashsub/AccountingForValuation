@@ -292,6 +292,12 @@ def research(
                 row["impact"] = assess(doc, ledger, raw, operating)
             except (ValueError, ArithmeticError, StopIteration, KeyError, TypeError):
                 row["impact"] = None
+            from .operating_review import review as operating_review
+
+            try:
+                row["crosscheck"] = operating_review(doc, ledger, raw, exports)
+            except (ValueError, KeyError, IndexError, TypeError, StopIteration, ArithmeticError):
+                row["crosscheck"] = None
             row["reason"] = (
                 "Participating securities require a separate forecast."
                 if hist["allocation"]
@@ -372,6 +378,14 @@ def show(row):
         out.append(
             "<details><summary>Earnings quality</summary>"
             + "".join(f"<p>{h(x)}</p>" for x in quality_lines(row["quality"]))
+            + "</details>"
+        )
+    if row.get("crosscheck"):
+        from .operating_review import lines as operating_lines
+
+        out.append(
+            "<details><summary>Investments and operating reconciliation</summary>"
+            + "".join(f"<p>{h(x)}</p>" for x in operating_lines(row["crosscheck"]))
             + "</details>"
         )
     if row.get("impact"):

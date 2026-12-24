@@ -409,3 +409,50 @@ M11-06 • `entry-1`. [ADR 008](ADR-008.md) arithmetic lives in `valuation.purch
 `python -m pytest -q tests/test_purchase.py` checks a labeled 20% test policy, explicit zero, policy and price independence, signed comparisons, restricted/missing inputs, exact equality and perturbations at 40 decimal places using existing public demonstration arithmetic. GO includes equality. NO-GO can still have a positive discount. No rounded comparison and no upward tick adjustment. The switch value and other display ratios use 50 significant decimal digits. The threshold and distance use exact decimal arithmetic within the supported operand bounds. Changes group evidence, judgments, forecasts, price and policy separately.
 
 Blocked on paired M11-05 scenarios and a verified model-to-close join. Require a contemporaneous bridge, stable forecast and judgment identities, reviewed scenario support, resolved comparable conflicts, matching security, split, units, session and replay permissions. Only then connect the evaluator to those results and the permitted price resolver, rerun the command on both dates, remove price access and test replay. The two permitted hurdle rows and policy unit tests count as zero completed investor decisions.
+
+## Operating review
+
+M11-07 • `operating-review-1`. Reproduce with the [earnings command](#conditional-common-earnings) and the matching quarterly exports. This diagnostic does not change eligibility. Amounts below are USD millions from the MSFT balance sheets, accounting policies, other income and investment notes, lease and equity disclosures for [2025](https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm) and [2026](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm).
+
+| Control | 2025-12-19 | 2026-12-18 |
+|---|---:|---:|
+| Short-term investments | 64,323 | 55,908 |
+| Equity and other investments | 15,405 | 36,348 |
+| Restricted within those lines | Unknown | 3,800 + 7,500 = 11,300 |
+| Interest and dividends | 2,647 | 3,301 |
+| Recognized investment gains or losses | −349 | 4,385 |
+| Total nonoperating income | −4,901 | 10,697 |
+| Operating + nonoperating → pretax | 128,528 − 4,901 = 123,627 | 155,237 + 10,697 = 165,934 |
+| Conditional operating profit bounds | 127,111 to 128,528 | 152,690 to 155,237 |
+| Following aggregate cash less last declaration | −1 | −2 |
+
+The supplier restriction is a subset. Verify both balance sheet location dimensions, amount units, same primary paragraph, inclusion language, matching statement row labels and total. The noncurrent member is an extension. Its spelling alone cannot establish a classification. The residual balances 52,108 and 28,848 are neither proven surplus nor a separate item to add. The operating connection suggests reserving liquidity pending verification of ownership, recourse, release terms and related purchase commitments. Do not write off the investments or net unrelated supplier receivables against them. No backfill of the later restriction.
+
+The income tie includes interest expense, derivatives, currency and other items. It does not assign investment returns or deferred and realization taxes to holdings. Require a consistent asset-level bridge before removing associated income and adding a separate after-tax value. Reconcile related obligations once. Do not combine the annual adjusted earnings stress with an unadjusted asset addition.
+
+The [distribution discrepancy](#output-specific-uncertainty) remains signed by vintage. With reported cash alone and no investment offset, subtracting an equal obligation from cash and liabilities leaves net financing and operating capital invariant. This conditional conservation test cannot establish a payable, who was entitled or what settled. Require an opening and closing obligation ledger with entitlement and settlement evidence.
+
+Lease endpoints assume all interest expensed with no overlapping deduction. No point follows from aggregate interest or payment. Require disjoint expense locations or independently reviewed bounds, including any capitalization. Until then, no matched MSFT residual operating income or FCFF conclusion. Keep the original eligibility gate. A new M9B-04 attempt requires materially new evidence or reviewed treatment addressing its ownership, classification and obligation blockers.
+
+The separate Costco case replayed both original assessments and verified all 16 preserved files. The 10 and 11 statement checks, two lease endpoints per assessment, three rates each, 12 quote-independent matched operating, cash-flow and direct controls, attribution, undo and restoration passed. These are conditional outside-panel controls with no allocation point estimate. They do not count toward the MSFT pair.
+
+## Coverage after M11 diagnostics
+
+Same ten issuers, two historical cuts, original frozen receipts. A pair requires both dates for the same issuer. Research diagnostics and assessments are separate.
+
+| Stage | Dates / 20 | Pairs / 10 |
+|---|---:|---:|
+| Existing annual package captures | 20 | 10 |
+| Selected annual development evidence | 18 | 9 |
+| Reviewed historical EPS and parent component and movement controls | 4 | 2 |
+| Conditional annual reference | 2 | 1 |
+| Permitted close and reverse hurdle | 2 | 1 |
+| Interim parent arithmetic | 2 | 1 |
+| Annual signed investment stress with reversal | 1 | 0 |
+| Verified trailing common bridge with signed adjustments | 0 | 0 |
+| Verified annual common book for M11 | 0 | 0 |
+| Forecast-backed intrinsic range | 0 | 0 |
+| Eligible purchase decisions | 0 | 0 |
+| Original full operating and priced assessments | 0 | 0 |
+
+MSFT and TXN are the four assisted observations. Only MSFT reaches the conditional reference, reverse hurdle and trailing parent controls. The annual stress uses FY2026. CAT, CMG, CVX, DHI, JNJ, UNP and WM have staged annual data without reviewed complete movement and claim evidence. PG is untouched after acquisition. No new acquisition or original retry. No actual quote values or derived price metrics are distributed.

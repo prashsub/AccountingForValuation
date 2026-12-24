@@ -6,6 +6,10 @@ What earnings would justify a share price? This local Python application starts 
 
 [Product](PRODUCT.md) · [Vision](VISION.md) · [Target architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Backlog](BACKLOG.md) · [Acceptance](ACCEPTANCE.md) · [Agent instructions](AGENTS.md)
 
+## Real filing research
+
+The [current evidence matrix](docs/BENCHMARK.md#coverage-after-m11-diagnostics) distinguishes historical basic EPS, conditional earnings capitalization, a price-implied earnings requirement and forecast-backed intrinsic value. The installed [private research command](docs/BENCHMARK.md#conditional-common-earnings) takes separately authorized local evidence. It does not retrieve new filings. The [entry rule](docs/ADR-008.md) uses a conservative scenario and an explicit margin. No panel date yet supports the full forecast, so the real report withholds every purchase decision. The public demo below exercises different, illustrative inputs.
+
 ## Run the offline demonstration
 
 Use Python 3.11 or newer. From the repository root in PowerShell, create an environment and install the package with the test dependencies. Installation requires a package index or a local wheel cache. After installation the demo and tests work without a network connection, credentials, private data or a running database server.

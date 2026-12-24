@@ -333,3 +333,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M11-06 attempt 1
 
 2026-12-24 · Implementation · blocked. [Entry policy controls](BENCHMARK.md#entry-policy-controls) · test_exact_policy_boundary and 23 related controls. Twenty real refusals. Zero and missing margin, quote removal, replay, desktop and mobile verified. Missing dated forecasts. Planner 17, subset 16, archives 7 + 4 + 4 + 6 passed. Full gate passed 361 source and 361 installed, no failures or skips.  Next · M11-07 independently. Resume screen integration with two M11-05 results and matched permissions.
+
+## M11-07 attempt 1
+
+2026-12-24 · Implementation · done. [Operating review](BENCHMARK.md#operating-review) · test_restricted_is_subset_not_addition. Both income ties, restriction-axis removal, cash-only conservation, duplicate refusals and withheld values verified. Replayed Costco including 12 price-free calculations and 16 preserved file checks. Exact private replay and expanded Chrome views at 1344 and 375 px passed. [Coverage](BENCHMARK.md#coverage-after-m11-diagnostics) unchanged for the full gate. Planner 17, subset 16, archives 7 + 4 + 4 + 6 passed. Full gate passed 362 source and 362 installed, no failures or skips.  Next · No eligible automatic work. Independent examination of claim priority and interim evidence before model work, operating classification review separately. Keep issues #3 and #5 open.

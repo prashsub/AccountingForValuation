@@ -4,7 +4,13 @@
 
 ## Reproduce and challenge
 
-The Windows suite passed 322 application cases in source and again from an isolated wheel with no skips. The 17 planner tests, seven [archived review cases](reviews/a2b4d59/acceptance_cases.py), four [follow-up controls](reviews/1676988/acceptance_cases.py) and four [annual review cases](reviews/7280434/acceptance_cases.py) ran separately. The 16 earlier historical and boundary cases remain part of the application suite. No live valuation refresh or cloud test was performed. See [environment matrix](../CONTRIBUTING.md#environment-and-failure-reports).
+The Windows suite passed 362 application cases in source and again from an isolated wheel with no skips. The 17 planner tests, seven [archived review cases](reviews/a2b4d59/acceptance_cases.py), four [follow-up controls](reviews/1676988/acceptance_cases.py), four [annual review cases](reviews/7280434/acceptance_cases.py) and six [earnings controls](reviews/f619c10/acceptance_cases.py) ran separately. The 16 earlier historical and boundary cases remain part of the application suite. No live valuation refresh or cloud test was performed. See [environment matrix](../CONTRIBUTING.md#environment-and-failure-reports).
+
+### Opt-in evidence review after 8c222db
+
+Start with the [current panel](BENCHMARK.md#coverage-after-m11-diagnostics), [commands](BENCHMARK.md#conditional-common-earnings), [entry rule](ADR-008.md) and [progress](PROGRESS.md#m9b-12-attempt-1). Find the checkpoint with `git log -1 --format=%H -- valuation/operating_review.py`. Run `python tools/check_plan.py`, `python -m pytest -q tests`, `python -m pytest -q tools/test_check_plan.py` and the [explicit review commands](../ACCEPTANCE.md#m11-intrinsic-value-and-entry-price). The public tests do not contain private input files. The 40 additional application cases since the reviewer baseline include 24 purchase policy cases.
+
+Review the [claim evidence](BENCHMARK.md#common-claim-evidence) before allowing the equity kernel to use any parent balance. Require [interim proof](BENCHMARK.md#interim-and-annual-earnings-quality) or an evidenced annual-to-date bridge. Review [cash and obligations](BENCHMARK.md#operating-review) separately. No reference or reverse result qualifies for the [entry policy](BENCHMARK.md#entry-policy-controls). The evaluator assumes validated model inputs. Its scenario adapter awaits the gated model. No new acquisition, default policy, holdout, release or deployment approval is implied.
 
 ### Review follow-up from `fd0e0d1` on 2026-12-23
 
