@@ -237,3 +237,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M9B-03 attempt 1
 
 2026-12-23 · Implementation · done. [Private market verification and sources](BENCHMARK.md#independent-close-acquisition) · attempted all twenty, corroborated MSFT on both sessions and repeated bulk import with identical IDs. Checked exact date and claim joins. Rejected missing corroboration, adjusted basis, incompatible claim, receipt timing, substituted day and conflicting observed closes. test_joint_filers_are_not_independent_quotes guards against repeated accessions. Eighteen dates remain uncovered. Planner 17 and archives 7 + 4 passed. Full gate passed 306 source and 306 installed, no failures or skips.  Next · M9B-05.
+
+## M9B-05 attempt 1
+
+2026-12-23 · Implementation · done. [Stage results](BENCHMARK.md#coverage-by-stage) · test_baseline_unavailable_and_unresolved_claim checks the original counts. Two installed runs on the actual panel retained all 20 views and generated identical coverage IDs. Two accession selections, two corroborated closes, zero priced comparisons. Panel extraction unattempted for lack of packages. Planner 17 and archives 7 + 4 passed. Full gate passed 307 source and 307 installed, no failures or skips.  Next · M10-01 while M9B-01 and M9B-02 await permitted packages.

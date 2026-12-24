@@ -31,7 +31,7 @@ For your own staged annual evidence, activate the environment and run one comman
 valuation watch --tickers MSFT,TXN --as-of 2026-07-30 --inputs PATH
 ```
 
-Open `private/watch/annual.html`. Check the priced count and each row’s recovery message. See [watchlist input troubleshooting](docs/WATCH.md#recover-a-rejected-command) if the command rejects your inputs. The [input contract](docs/WATCH.md#annual-evidence-input) requires contextual filing observations and permitted raw closes for a priced comparison. Tickers alone cannot supply these. Plain SEC Company Facts support triage only. The [ten-industry trial](docs/BENCHMARK.md) withheld all 20 comparisons. No network fetch runs.
+Open `private/watch/annual.html`. Check the priced count and each row’s recovery message. See [watchlist input troubleshooting](docs/WATCH.md#recover-a-rejected-command) if the command rejects your inputs. The [input contract](docs/WATCH.md#annual-evidence-input) requires contextual filing observations and permitted raw closes for a priced comparison. Tickers alone cannot supply these. Plain SEC Company Facts support triage only. The [ten-industry trial](docs/BENCHMARK.md) withheld all 20 comparisons. [Coverage by stage](docs/BENCHMARK.md#coverage-by-stage) tracks the independent progress on historical closes and the filing gaps. No network fetch runs.
 
 | Synthetic example | What to expect |
 |---|---|

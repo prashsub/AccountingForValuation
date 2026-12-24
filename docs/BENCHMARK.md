@@ -76,3 +76,29 @@ python -m valuation.market_observations examples/panel.csv RECORDS STORE 2025-12
 RECORDS is the private JSON array from a permitted bulk search export. Retain each query, symbol, ten-digit cik, ISO date, observed timestamp and `res` list (empty when missing). Each item holds the filing URL, exact short closing statement in `fragment`, actual UTC capture timestamp in `observed` and optional `dateproof` for an explicit strike date. No typed price cells. For a candidate, supply verified `instrument` metadata with symbol, cik, issuer_name, exchange, claim, currency, basis, identity_source, split_source, last_split, reviewed_through and reviewed. Use only US listed raw common closes after a reviewed split history. This is a reviewed source contract. The importer validates linkage and format, without certifying the reviewer's assertions or discovering every corporate action. Keep the export private. Search snippets alone without source checks cannot establish eligibility.
 
 `market_observations.resolve` extracts the number from explicit dated statements. Two separate filer IDs and accessions must agree. A co-filer mirror of one accession is insufficient. STORE holds the source evidence and content-addressed outcomes. Repeated import on the private capture produced identical IDs. Both successful exact joins passed. Changing basis, date, claim, receipt timing, removing corroboration or introducing disagreement using the opposite session's observed amount failed closed. No issuer-specific parsing. The search is limited by filing language and index coverage. For the 18 remaining sessions seek a permitted raw exchange or broker bulk export including corporate actions, or additional corroborating public filings. Keep missing sessions visible. An imported quote is never authority to price a withheld claim.
+
+## Coverage by stage
+
+M9B-05 compares the actual watch outputs with the two independent sources. Run from a fresh private folder after the annual manifest and the market import. PANEL contains the fixed symbol list from `examples/panel.csv`. Use the same local SEC exports under IMPORTS. Select the JSON files named by the two acquisition commands above, including the market file under `STORE/market`. Preserve the surrounding evidence directories.
+
+```powershell
+$symbols = ((Import-Csv PANEL).symbol -join ',')
+valuation watch --inputs IMPORTS --tickers $symbols --as-of 2025-12-19 --out first
+valuation watch --inputs IMPORTS --tickers $symbols --as-of 2026-12-18 --out second
+python -m valuation.coverage MANIFEST MARKET first/annual.json second/annual.json --out REVIEW
+```
+
+Open the printed private HTML page. Expand any issuer and date for stage outcomes, selected accession where available, blocking field and next step. The same ID names the JSON. Preserve both watch directories for immutable request checks. Two unchanged runs produced the same coverage ID. All stages use 20 sessions and 10 possible pairs.
+
+| Stage | Passed dates | Passed pairs | What happened elsewhere |
+|---|---:|---:|---|
+| Package capture | 0 | 0 | 2 missing indexes, 18 missing submissions |
+| Inline contexts | 0 | 0 | 20 unattempted without packages |
+| Annual accession selection | 2 | 1 | 18 withheld without submissions |
+| Common claim | 0 | 0 | 2 withheld, 18 unattempted |
+| Reconciliation | 0 | 0 | 20 unattempted |
+| Forward value | 0 | 0 | 20 unattempted |
+| Independent close | 2 | 1 | 18 withheld |
+| Priced assessment | 0 | 0 | 20 withheld |
+
+Relative to the original run, MSFT gained two corroborated closes. Both dates for TXN, PG, UNP, CVX, CAT, CMG, JNJ, DHI and WM still lack reports and supported quotes. No price is applied to an unverified claim. A metadata match counts only as accession selection. Context extraction is unattempted until separate inline evidence is linked. The reporter does not infer that extraction from a successful provider view. It checks pinned view IDs, market evidence and symbol, issuer and date keys, and preserves multiple blockers. Failed attempts and unavailable evidence have distinct statuses. This independent quote check supplies no permission to publish prices.
