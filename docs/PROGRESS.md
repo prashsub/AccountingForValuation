@@ -261,3 +261,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M9B-01 attempt 2
 
 2026-12-23 · Implementation · done. Fast-forwarded ef388fc. [Bounded capture](BENCHMARK.md#bounded-panel-capture) succeeded for all 20 annuals, 161 verified receipts and two identical offline reads. Source baseline 307 passed, installed bundle, inventory and coverage checks 6 passed including test_fixed_panel_and_public_reference. Prior attempt retained.  Next · M9B-02.
+
+## M9B-02 attempt 2
+
+2026-12-23 · Implementation · done. [Real annual ties](PROVIDER-TRIAL.md#annual-presentation-checks) · 20 face comparisons, four zero balance residuals, changed treasury component axis, 31 occurrences quarantined. Installed inventory and filing pair suites 14 passed including test_inline_and_instance_qname_equivalence. Prior Reading controls retained.  Next · M9B-07.

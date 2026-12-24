@@ -192,3 +192,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M10-04** · [Findings and verification](PENMAN-AUDIT.md#findings-for-independent-review) apply to 2b7501a. Audit completion is independent of benchmark success.
 
 **M9B-01** · [Bounded capture](BENCHMARK.md#bounded-panel-capture) verified embedded and separate linkbases without runtime changes.
+
+**M9B-02** · [Annual context checks](PROVIDER-TRIAL.md#annual-presentation-checks) verify two annual layouts separately from normalization.
