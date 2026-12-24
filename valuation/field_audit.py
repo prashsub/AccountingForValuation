@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from decimal import Decimal as D
 
-from .annual_adapter import DIRECT, Ledger
+from .annual_adapter import DIRECT
 from .bundles import check
 from .observations import exact_amounts
 
@@ -260,25 +260,64 @@ def dependencies(row, doc, prices, metrics):
         )
 
 
-def measure(
-    feed,
-    manifest,
-    inventory,
-    reviews,
-    rows,
-    statements=None,
-    portable=False,
-    diagnose_fields=False,
-    annual_anchors=False,
-):
-    import hashlib
-    import json
+def prepare(doc, entry, ledger, statements, seal, diagnose_fields):
+    """Inspect this restored ledger once, before annual claim selection."""
+    from .statement_comparison import compare, provider
 
-    from .annual_adapter import adapt
+    with exact_amounts():
+        fields = inspect(ledger, doc)
+    result = dict(fields=fields)
+    if seal:
+        try:
+            incoming = provider(statements.parent, entry, seal)
+            result["trial"] = compare(ledger, doc, incoming)
+            if diagnose_fields:
+                from .blockers import diagnose
+
+                result["diagnosis"] = diagnose(ledger, result["trial"]["arms"])
+        except (
+            ValueError,
+            TypeError,
+            KeyError,
+            AttributeError,
+            ArithmeticError,
+            OSError,
+            IndexError,
+        ):
+            result["trial"] = dict(
+                gap="Verify the normalized file digest, original accession, units, scope and local rights."
+            )
+    return result
+
+
+def portable_result(doc, ledger, primary, trial):
     from .annual_feed import release
-    from .context_evidence import validate_chain
+    from .annual_notes import portable_roles
+    from .common_metrics import reconcile
+
+    try:
+        roles = portable_roles(ledger, primary)
+        roles.update(
+            issuer=doc["issuer"],
+            source_id=doc["normalization"]["proof"]["source"],
+            accession=doc["accession"],
+            start=doc["start"],
+            end=doc["end"],
+            available=release(doc),
+            cutoff=doc["valid_from"],
+        )
+        return reconcile(roles, trial)
+    except (ValueError, ArithmeticError, TypeError, KeyError, IndexError) as err:
+        return dict(
+            gap=str(err)
+            if type(err) is ValueError and str(err).endswith(".")
+            else "Check annual role evidence and filed precision."
+        )
+
+
+def measure(feed, manifest, rows, prepared, statements):
     from .coverage import index, pinned
-    from .inline_inventory import READER, address, key, member
+    from .statement_comparison import summary
 
     entries = index(pinned(manifest))
     docs = index([dict(d, cutoff=d["valid_from"]) for d in feed["filings"]])
@@ -286,124 +325,39 @@ def measure(
     check(entries.keys() == docs.keys() == research.keys(), "Supply matching segregated population")
     by_symbol = defaultdict(set)
     records = []
-    if statements and feed.get("metrics_allowed") is True:
-        from .statement_comparison import compare, provider, summary, verified_export
-
-        seal = verified_export(statements, manifest, entries)
-    else:
-        seal = None
+    metrics = feed.get("metrics_allowed") is True
     for pair, entry in sorted(entries.items()):
         symbol, cutoff = pair
         by_symbol[symbol].add(cutoff)
-        doc = docs[pair].copy()
-        del doc["cutoff"]
+        doc = docs[pair]
         audit = doc["normalization"]
-        proof = audit["proof"]
-        check(
-            doc["issuer"] == entry["cik"]
-            and doc["valid_until"] == cutoff
-            and release(doc) <= cutoff,
-            "Wrong source vintage",
-        )
-        metrics = feed.get("metrics_allowed") is True
         if metrics:
-            validate_chain(entry)
-            source = key(entry)
-            (filing,) = entry["chain"]
-            link = json.loads((inventory / address(entry)).read_bytes())
-            (uid,) = link["inventories"]
-            check(
-                link["source"] == source == proof["source"]
-                and link["reader"] == proof["reader"] == READER
-                and link["accessions"] == entry["accessions"]
-                and uid == proof["reports"][0]["inventory"]
-                and len(uid) == 64
-                and all(c in "0123456789abcdef" for c in uid),
-                "Changed inventory binding",
-            )
-            raw = (inventory / (uid + ".json")).read_bytes()
-            check(hashlib.sha256(raw).hexdigest() == uid, "Changed inventory")
-            data = json.loads(raw)
-            primary = member(manifest.parent, filing["files"][filing["primary"]])
-            check(
-                data["accession"] == doc["accession"]
-                and adapt(entry, proof, data, reviews.get(source), primary=primary) == doc,
-                "Restaging failed",
-            )
-            with exact_amounts():
-                ledger = Ledger(data, entry["cik"], doc["end"])
-                ledger.reconcile(primary)
-                fields = inspect(ledger, doc)
+            record = prepared[pair].copy()
         else:
-            fields = [field("statement", k, "restricted", "access") for k in ANNUAL] + [
-                field("cash flows", k, "restricted", "access") for k in CASH
-            ]
-        fields.extend(dependencies(research[pair], doc, feed.get("price_allowed") is True, metrics))
-        records.append(
-            dict(
-                symbol=symbol,
-                cutoff=cutoff,
-                issuer=doc["issuer"],
-                binding=audit["scope_id"] if metrics else None,
-                reviewed=metrics and bool(audit["review"]),
-                fields=fields,
+            record = dict(
+                fields=[field("statement", k, "restricted", "access") for k in ANNUAL]
+                + [field("cash flows", k, "restricted", "access") for k in CASH]
             )
+        record.update(
+            symbol=symbol,
+            cutoff=cutoff,
+            issuer=doc["issuer"],
+            binding=audit["scope_id"] if metrics else None,
+            reviewed=metrics and bool(audit["review"]),
         )
-        if seal:
-            try:
-                incoming = provider(statements.parent, entry, seal)
-                records[-1]["trial"] = compare(ledger, doc, incoming)
-                if diagnose_fields:
-                    from .blockers import diagnose
-
-                    records[-1]["diagnosis"] = diagnose(ledger, records[-1]["trial"]["arms"])
-            except (
-                ValueError,
-                TypeError,
-                KeyError,
-                AttributeError,
-                ArithmeticError,
-                OSError,
-                IndexError,
-            ):
-                records[-1]["trial"] = dict(
-                    gap="Verify the normalized file digest, original accession, units, scope and local rights."
-                )
-        if portable and metrics and not research[pair].get("history"):
-            from .annual_notes import portable_roles
-            from .common_metrics import reconcile
-
-            try:
-                roles = portable_roles(ledger, primary)
-                roles.update(
-                    issuer=doc["issuer"],
-                    source_id=source,
-                    accession=doc["accession"],
-                    start=doc["start"],
-                    end=doc["end"],
-                    available=release(doc),
-                    cutoff=cutoff,
-                )
-                outcome = reconcile(roles, records[-1].get("trial"))
-            except (ValueError, ArithmeticError, TypeError, KeyError, IndexError) as err:
-                outcome = dict(
-                    gap=str(err)
-                    if type(err) is ValueError and str(err).endswith(".")
-                    else "Check annual role evidence and filed precision."
-                )
-            research[pair]["additional_common"] = outcome
-        if annual_anchors and metrics:
-            from .annual_anchor import inspect as annual_check
-
-            research[pair]["annual_anchor"] = annual_check(research[pair], doc, ledger, primary)
+        record["fields"] = [
+            *record["fields"],
+            *dependencies(research[pair], doc, feed.get("price_allowed") is True, metrics),
+        ]
+        records.append(record)
     check(len({tuple(sorted(x)) for x in by_symbol.values()}) == 1, "Unbalanced population")
     return dict(
-        version="development-1",
+        version="development-2",
         population=manifest.stem,
         records=records,
         totals=totals([r["fields"] for r in records]),
         active_minutes=None,
-        **(dict(comparison=summary(records, statements.stem)) if seal else {}),
+        **(dict(comparison=summary(records, statements.stem)) if statements and metrics else {}),
     )
 
 

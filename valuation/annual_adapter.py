@@ -547,7 +547,7 @@ def candidates(ledger, reviewed):
     return facts
 
 
-def adapt(entry, proof, data, review=None, *, primary=None):
+def adapt(entry, proof, data, review=None, *, primary=None, with_ledger=False):
     (report,) = entry["chain"]
     end = report["end"]
     with exact_amounts():
@@ -599,7 +599,7 @@ def adapt(entry, proof, data, review=None, *, primary=None):
         )
         audit["captured"] = captured
         audit["scope_id"] = scope_id(doc)
-        return doc
+        return (doc, ledger) if with_ledger else doc
 
 
 def stage(manifest, folder, reviews):

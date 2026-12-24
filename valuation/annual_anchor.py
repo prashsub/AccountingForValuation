@@ -365,13 +365,6 @@ def inspect(row, doc, ledger, raw):
                     gaps.append(why)
         except ERRORS:
             gaps.append("Require one comparable equity statement.")
-        if not (row.get("claim") or {}).get("review"):
-            gaps.append(
-                "Verify the incorporated class instruments, amendments and competing rights at both endpoints."
-            )
-        gaps.append(
-            "Review split history, award settlement, withholding, purchase costs and the annual reinvestment thesis."
-        )
     result["gaps"] = gaps
     return dict(result, id=digest(result))
 

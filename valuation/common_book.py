@@ -243,6 +243,10 @@ def rights(folder, snapshot, exports=None):
 
 def attribute(doc, ledger, raw, hist, parent, folder, exports=None):
     snapshot = inspect(doc, ledger, raw, hist, parent)
+    return allocate(snapshot, parent, folder, exports)
+
+
+def allocate(snapshot, parent, folder, exports):
     result = dict(
         version="reported-common-1",
         snapshot=snapshot,
@@ -255,7 +259,7 @@ def attribute(doc, ledger, raw, hist, parent, folder, exports=None):
             "reason", "Verify current incorporated rights and allocation at both balance dates."
         ),
     )
-    if "links" in snapshot:
+    if "links" in snapshot and folder is not None:
         try:
             record, proof = rights(folder, snapshot, exports)
         except FilingGap as gap:
@@ -288,5 +292,7 @@ def lines(result):
         if "evidence" in result["snapshot"] and result["reason"].startswith("Verify current"):
             yield "The class, three component rolls and award count tie. Obtain both incorporated documents and a dated allocation review."
     yield result["reason"]
+    for lead in result["snapshot"].get("leads", []):
+        yield f"{lead['role']} · {lead['accession']} · filed {lead['filed'] or 'unverified'}. Confirm effective terms."
     for link in result["snapshot"].get("links", {}).values():
         yield f"Incorporated {link['filed']} · {link['url']}"

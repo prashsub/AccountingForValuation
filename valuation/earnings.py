@@ -17,7 +17,7 @@ from functools import wraps
 from pathlib import Path
 
 from . import entry_report
-from .annual_adapter import Ledger, adapt, recheck
+from .annual_adapter import adapt, recheck
 from .annual_feed import release
 from .assessment import load, store
 from .bundles import check
@@ -102,7 +102,7 @@ def repeat(earnings, closing, hurdles):
     return {r: str(earnings / divisor) for r, divisor in denominators.items()}
 
 
-def restore(doc, entry, base, inventory, reviews):
+def restore(doc, entry, base, inventory, reviews, *, statements_only=False):
     """Rebuild against the separately pinned row, reviewed rights and inventory."""
     validate_chain(entry)
     proof = doc["normalization"]["proof"]
@@ -110,7 +110,7 @@ def restore(doc, entry, base, inventory, reviews):
     link = parse((inventory / address(entry)).read_text(encoding="utf8"))
     check(
         source == link["source"] == proof["source"]
-        and link["reader"] == READER
+        and link["reader"] == proof["reader"] == READER
         and link["accessions"] == entry["accessions"],
         "source link",
     )
@@ -128,13 +128,13 @@ def restore(doc, entry, base, inventory, reviews):
         data["accession"] == doc["accession"] == report["acc"] and release(doc) <= cutoff,
         "availability",
     )
-    recheck(doc, cutoff)
     check(
-        reviews.get(source) and adapt(entry, proof, data, reviews[source], primary=raw) == doc,
-        "restage",
+        entry["cik"] == doc["issuer"] and cutoff == doc["valid_from"] == doc["valid_until"], "scope"
     )
-    ledger = Ledger(data, entry["cik"], doc["end"])
-    ledger.reconcile(raw)
+    if not statements_only or doc["normalization"]["review"]:
+        recheck(doc, cutoff)
+    restored, ledger = adapt(entry, proof, data, reviews.get(source), primary=raw, with_ledger=True)
+    check(restored == doc, "restage")
     return ledger, raw
 
 
@@ -344,6 +344,13 @@ def research(
     docs = index([dict(d, cutoff=d["valid_from"]) for d in feed["filings"]])
     sources = index(pinned(manifest))
     check(docs.keys() <= sources.keys(), "unexpected record")
+    measuring = measure_fields or statements or portable
+    prepared = {}
+    seal = None
+    if statements and feed.get("metrics_allowed") is True:
+        from .statement_comparison import verified_export
+
+        seal = verified_export(statements, manifest, sources)
     identities = {}
     code = revision()
     rows = []
@@ -368,22 +375,53 @@ def research(
         doc = docs[pair].copy()
         del doc["cutoff"]
         row["reason"] = "Verify source, annual role, rights and split evidence."
+        a = doc["normalization"]
+        if measuring:
+            from .field_audit import prepare
+
+            ledger, raw = restore(
+                doc, entry, manifest.parent, inventory, reviews, statements_only=True
+            )
+            prepared[pair] = prepare(doc, entry, ledger, statements, seal, blockers)
         try:
-            a = doc["normalization"]
-            if not a["review"]:
+            if not measuring:
+                if not a["review"]:
+                    continue
+                ledger, raw = restore(doc, entry, manifest.parent, inventory, reviews)
+            if a["review"]:
+                identities[pair] = (doc["security_id"], a["review"]["last_split"])
+                row["unresolved"] = sorted(set(a["missing"]) | set(a["issues"]))
+                try:
+                    hist = history(doc, ledger)
+                except (
+                    ValueError,
+                    KeyError,
+                    IndexError,
+                    ArithmeticError,
+                    TypeError,
+                    AttributeError,
+                ):
+                    if not portable:
+                        raise
+                else:
+                    from .ownership import reconcile
+
+                    row["history"] = hist
+                    row["ownership"] = reconcile(doc, ledger, hist)
+            if portable and not row["history"]:
+                from .field_audit import portable_result
+
+                row["additional_common"] = portable_result(
+                    doc, ledger, raw, prepared[pair].get("trial")
+                )
+            if claims is not None or portable:
+                from .annual_evidence import allocate
+
+                allocate(
+                    row, doc, ledger, raw, claims, exports, manifest.parent, entry, annual_anchors
+                )
+            if not row["history"]:
                 continue
-            ledger, raw = restore(doc, entry, manifest.parent, inventory, reviews)
-            identities[pair] = (doc["security_id"], a["review"]["last_split"])
-            row["unresolved"] = sorted(set(a["missing"]) | set(a["issues"]))
-            hist = history(doc, ledger)
-            row["history"] = hist
-            from .ownership import reconcile
-
-            row["ownership"] = reconcile(doc, ledger, hist)
-            if claims is not None:
-                from .common_book import attribute
-
-                row["claim"] = attribute(doc, ledger, raw, hist, row["ownership"], claims, exports)
             from .materiality import assess
 
             try:
@@ -517,17 +555,7 @@ def research(
         if measure_fields or statements or portable:
             from .field_audit import measure
 
-            report["measurement"] = measure(
-                feed,
-                manifest,
-                inventory,
-                reviews,
-                rows,
-                statements,
-                portable,
-                blockers,
-                annual_anchors,
-            )
+            report["measurement"] = measure(feed, manifest, rows, prepared, statements)
         return report
     check(
         not measure_fields and not statements and not portable,
@@ -549,6 +577,12 @@ th{background:#e3eeeb}summary{cursor:pointer;padding:.65em 0;font-weight:600}sum
 def show(row):
     hist, ref = row["history"], row["reference"]
     out = [f"<article><small>{h(row['cutoff'])} · USD</small><h2>{h(row['symbol'])}</h2>"]
+    if row.get("annual_input"):
+        from .annual_evidence import describe as describe_input
+
+        out.append(
+            "<h3>Annual claim review</h3><p>" + h(describe_input(row["annual_input"])) + "</p>"
+        )
     if row.get("annual_anchor"):
         from .annual_anchor import describe as explain_anchor
 
@@ -812,6 +846,10 @@ def publish(report, out, replay):
                     print(*items)
         elif row.get("forecast_gap"):
             print(row["forecast_gap"], row.get("thesis_key", ""))
+        if row.get("annual_input"):
+            from .annual_evidence import describe as describe_input
+
+            print(row["symbol"], describe_input(row["annual_input"]))
         if row.get("annual_anchor"):
             from .annual_anchor import describe as explain_anchor
 

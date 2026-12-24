@@ -861,3 +861,27 @@ A search checks original bytes, issuer, declared ranges and counts, required pag
 - The charter dates to December 2016. The declared page from 2008-10-01 through 2020-11-24 is unavailable. The recent block also contains the 2023-07-03 item 5.03 accession 0001193125-23-181341 before both openings. The original amendment memo addresses July 2025 only. Obtain complete coverage and review the actual effects before restoring attribution.
 - The 2025 search adds 0001193125-25-225125, filed September 30 and available October 1. Verify the item 5.02 effect against the original terms before updating the thesis. No economic impact is inferred from its code. For 2026 the import lacks a retrieval receipt establishing the remaining interval. There is no evidence here that any additional filing occurred.
 - Parent controls, historical earnings and separate required EPS survive. Both previous assisted forecasts, matched comparisons and entry screens are withheld for new use. Keep [original replay](#restricted-replay), sensitivity arithmetic and current admission distinct. No second issuer acquired adequate rights evidence.
+
+## Annual claim routing
+
+At 9bbddfd, the installed CAT observation for fiscal 2024 had a basic numerator but no claim result. The initial pass required an existing security memo. The later measurement pass added EPS after valuation. The new sequence restores the original ledger once, computes requested comparisons and annual roles, then passes both presentations through `AnnualEvidence` and the same allocation review. Measurement summarizes the completed rows. Use `--annual-anchors` with the [unpriced inputs](#annual-anchor-attempts) and retained claim materials. Measurement now records `development-2`. Preserve the original installation for frozen replay.
+
+Eight of 18 dates reached this boundary. Both MSFT component rolls and original class snapshots match the frozen inputs. The [history gap](#filing-history-recheck) prevents a new positive allocation. TXN retains USD 24m and 28m of participation outside its respective basic numerators. Four portable dates retain supported parent totals and gross issuance and purchase checks. No accepted allocation, forecast or additional issuer pair. A successful reported-book replay under the historical rules cannot substitute for current rights coverage.
+
+### Incorporated evidence still needed
+
+The five distinct references below come directly from the two annual exhibit indexes per issuer. Dates are filing dates unless labeled otherwise. Item 5.03 is a review lead. Its presence does not establish a change in economic rights. The linked exhibits are absent from the retained evidence.
+
+| Issuer and role | Original accession and exhibit | Supported interval and minimum check |
+|---|---|---|
+| CAT charter | 0000018230-21-000039, 3.2 | Filed 2021-02-09, effective 2021-02-03 per both indexes. Verify continuity to December 2023, 2024 and 2025, including June 2022. |
+| CAT security description | 0000018230-20-000056, 4.16 | Filed 2020-02-19. Referenced as 4.18 then 4.19. Check April 2020, the restatement and later amendments. |
+| CVX charter, earlier | 0000950134-08-014499, 3.1 | Dated 2008-05-30 per index. Exact filing and effective interval need older evidence. Verify December 2023, 2024 and transition in 2025. |
+| CVX charter, revised | 0000093410-25-000024, 3.1 | Dated 2025-05-28, filed May 30. Verify the effective transition and December 2025 rights, including Dec 5 filings. |
+| CVX security description | 0000093410-20-000010, 4.4 | Filed 2020-02-21. Both indexes reference it as 4.5. Verify continuing accuracy against both charters. |
+
+CVX recent amendment candidates include September 2019, October 2020, December 2022 and December 2024 before the 2025 changes. Require earlier history as well. Later January 2026 CAT and March 2026 CVX records are separate dated-review questions. Never infer fiscal rights from later filings.
+
+- CAT both years disclose dividend equivalents and withholding terms. The later discussion of forfeiture cannot fill the earlier gap. Resolve preferred and other class allocations at each endpoint, vesting, net delivery, actual taxes and cash replacement terms. Keep accelerated settlement separate.
+- CVX both years distinguish authorized preferred from none issued. Verify the benefit trust's participation and dividend rights, employee withholding, settlement and gross replacement cost. The later acquisition consideration includes 301.25 million shares. Separate that one-time delivery from recurring compensation before projecting dilution.
+- For both verify split history and attachment dates independently, recheck original security documents and resolve the cited amendments before allocation. No class proof follows from the cover listing or a component tie alone. Missing economic terms separately prevent a supported annual thesis. M14-03 remains blocked.
