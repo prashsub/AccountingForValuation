@@ -2,6 +2,57 @@
 
 The [current system](docs/IMPLEMENTATION.md) already has a working local CLI, accounting functions and two persistence paths. This document guides incremental changes. [Status](docs/STATUS.md) records what actually runs. Preserve existing public commands while extracting the smallest independently testable interfaces.
 
+## Single-ticker research path
+
+The [reset decision](docs/ADR-011.md) adds a local opt-in research workflow. Start with one issuer and one cutoff. Resolve the ticker to the correct historical issuer, security and class. Reuse current package boundaries and immutable records. Store the setup once so subsequent filings can be evaluated with one command. This diagram describes intended behavior.
+
+```mermaid
+flowchart TD
+    Source["Permitted filings and optional normalized records"] --> Facts["Dated observations"]
+    Profile["Versioned company profile"] --> Select["Selection and reconciliation"]
+    Facts --> Select
+    Select --> Snapshot["Financial snapshot and gaps"]
+    Snapshot --> Gate["Evidence required for each output"]
+    Gate --> Drivers["Business scenarios"]
+    Drivers --> Engine["Residual earnings valuation"]
+    Drivers -.-> Other["Matched cross-checks"]
+    Engine --> Frozen["Frozen estimate and sensitivities"]
+    Frozen --> Compare["Price comparison and inverse"]
+    Quote["Compatible permitted close"] --> Compare
+    Gate --> Report["Stored assessment"]
+    Frozen --> Report
+    Compare --> Report
+    Other -.-> Report
+    Report --> UI["CLI, HTML and JSON"]
+```
+
+A missing price leaves the forward estimate available. A missing claim blocks the per-share result it affects. A valid statement snapshot can stand alone. The existing [strict purchase policy](docs/ADR-008.md) remains a separate consumer of independently admitted valuations. An indicative report never becomes its input.
+
+## Research levels
+
+Use a requested level plus an achieved status for each output. Keep estimate type, economic date, information cutoff, evidence sufficiency, assistance and uncertainties explicit. No single confidence score or automatic promotion.
+
+| Level | Required evidence and permitted output |
+|---|---|
+| Screening | Reconciled annual evidence, basic security and claim identification, traceable common equity and earnings basis, reliable shares and an explicit model. A documented, bounded approximation may support an **indicative** range. Show price context only on a compatible basis. |
+| Fundamental valuation | Justified adjustments, claim economics, reinvestment, dilution, distributions, business forecast and terminal assumptions. Apply [ADR 009](docs/ADR-009.md) to verified common allocation. A conditional model with unresolved proof retains its lower status. |
+| Deep research | Inspect original instruments, amendments, settlement, operating classifications and other material risks. Apply existing strict evidence, pricing and investor policy checks independently for any decision. |
+
+## Company profiles and refresh
+
+- Keep canonical facts immutable. Profiles are declarative data keyed by stable issuer and security IDs. Record fiscal calendar, effective interval, version, source and mapping references, supported reporting patterns, reversible exceptions, assumptions, rationale, reviewer or assistance status and conditions for revalidation. A ticker is a lookup alias. Never execute profile code or store an expected valuation as an input.
+- Start with generic mappings and typed observations. A scoped profile can resolve a documented presentation or propose an adjustment. Keep reported figures visible. Reject overlapping or stale overrides and unresolved conflicts. Log each applied exception. Reuse across companies only after testing a distinct issuer and a counterexample. Keep the valuation engine issuer-independent.
+- Reuse the existing [provider boundary](docs/ADR-010.md). Optional records can supply permitted normalized facts with provenance. Keep material note evidence separately. Record direct, corroborated, estimated, missing and conflicting inputs distinctly. Avoid a second full extraction by default.
+- Version the evidence, profile, assumptions and method separately. A new filing or amendment revalidates affected mappings, claim, share basis and judgments. Quarantine stale exceptions. An unchanged rerun reuses the result. A quote-only update changes just the comparison. Preserve prior vintages and explain differences. Store private overrides and receipts outside Git.
+
+## Materiality and forecasting
+
+Block identity, rights-to-use, time, currency, unreconciled material balances, unresolved competing claims and unreliable share basis where needed. Distinguish incomplete archival paperwork from evidence of a disputed economic claim. For plausible differences document supported bounds, propagate them jointly to dollars per share and test whether the comparison changes. If it can flip, show the sensitivity and withhold the directional classification. If a material exposure cannot be bounded, withhold the affected value. Never infer economic absence from an empty tag.
+
+Use common book plus discounted residual earnings after charging beginning equity. Separate the profitability of existing capital from the return on new capital. Link growth to investment, margins and payouts. Show the transition to continuing earnings explicitly, including any reduction in legacy profits. Compare matched distributions under the same economics. Compute price-implied expectations only after freezing the forecast. Other engines can later share the snapshot and forecast contract without a new runtime or separate data pipeline.
+
+## Existing verified valuation path
+
 The first product decision is whether a verified common share trades at a sufficient discount to a defensible intrinsic value. The calculation is separable from the earnings benchmark, the market’s implied expectations and the operating cross-check. Each result carries its own evidence and status. See [ADR 007](docs/ADR-007.md) and [ADR 008](docs/ADR-008.md).
 
 ```mermaid

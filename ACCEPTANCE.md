@@ -25,6 +25,52 @@ python -I -m pytest -q -ra --import-mode=importlib tests/test_afv_review.py test
 
 Check native command exit codes individually in PowerShell. Record failures before continuing. Never infer success from the last command in a sequence. For planner-only edits, run the planner, its tests and link checks. For code edits, run the targeted tests, source suite and corresponding independent cases. Run the full installed-wheel gate before closing M0 and after packaging, interface, persistence or milestone changes.
 
+## R1 and R2 delivery rules
+
+**Deliver the report first.** Follow [ADR 011](docs/ADR-011.md) and the [architecture](ARCHITECTURE.md#single-ticker-research-path). Run one automatic row at a time in planner order. R2-01 and R2-02 can contain useful independent work if the R1 path blocks. Record the exact missing input and the highest supported result, then continue eligible work. Preserve the existing M gates and frozen replays. R3–R6 are future plans. M16 is paused even if an old condition changes.
+
+- Use existing permitted local real captures only. No purchases, new quotes, filing downloads, SEC contact reuse, PG access, synthetic financial examples or hosted services. No new infrastructure, company hardcoding, vendor surveys or changes to defaults. Read-only reference to the existing [Penman audit](docs/PENMAN-AUDIT.md) is sufficient. Keep restricted materials outside Git.
+- Reproduce the reviewed baseline once. Follow [public commands](#public-commands) and the [wheel controls](#installed-wheel-and-financial-controls). Run the archived cases listed under [M11](#m11-intrinsic-value-and-entry-price) explicitly. Record the exact [three inherited failures](docs/reviews/a3d1fcf/README.md) at 793145e, two partitions of the incorporated accession test and one spaced item test. Do not edit, skip or mark them expected. Report them separately and never claim the full archive is green while they persist. Only unchanged, unrelated baseline failures can remain open for these research tasks. A new regression or reliance on a compromised conclusion blocks the affected work.
+- Test from source and a fresh isolated wheel at each milestone. Check the real local report at desktop and mobile widths. Reuse the progress log with safe commands, counts, first run versus refresh, analyst interventions, limitations and verified commit references. Keep issue #3 and #5 closure conditions unchanged.
+
+### R1-01 One ticker
+
+Implement a thin end-to-end workflow in the existing CLI. Prefer `valuation evaluate MSFT --as-of YYYY-MM-DD` with local inputs selected through configuration or explicit paths. After one-time setup, a single command should run outside the checkout. No new provider or private service required. Prefer the retained Microsoft annual filings for fastest reuse. If another permitted issuer has stronger evidence, explain the choice.
+
+- Resolve security and eligible filing, reconcile assets and liabilities, common book basis and earnings, report currency, units, ending and weighted shares, material changes in equity and applicable adjustments. Preserve reported amounts and fact references. Demonstrate one real issuer with a supported indicative per-share range. Do not count a refusal, a replay of old prices or an EPS multiple as this result.
+- Use the shared residual earnings calculation. Show opening common equity plus discounted annual residuals plus discounted continuation, divided on a consistent share basis. Reconcile payouts, share changes and direct equity movements. Support explicit bear, base and bull assumptions. Keep price outside the forward function. Persist readable JSON with date, assumptions, method, status and reasons.
+- Use a versioned, declarative issuer and security profile for source mappings, scoped exceptions and assumptions. Provide safe setup instructions. Use the existing local stores and preserve old formats. No new framework.
+
+### R1-02 Materiality and reuse
+
+Prove that an incomplete deep review does not automatically suppress an otherwise supported screen. Show a documented nonmaterial case, a sensitivity with credible bounds, and a refusal using real observations or their withdrawal. Show combined effects on value per share and on the comparison. Never use a blanket tolerance, silent zero, unresolved material class or unreliable denominator. Retain TXN participation and Costco controls. Require valid data permissions at point of use.
+
+Demonstrate an unchanged rerun, later filing, superseded profile entry, reversal, evidence removal and restoration. Revalidate only affected assumptions. Changing a quote cannot change the forecast or valuation identity. Removing quote permission suppresses price-derived fields including cached comparisons. Confirm a provisional result cannot reach the strict entry evaluator, including after serialization and replay.
+
+### R1-03 Investor report
+
+Render the stored assessment as self-contained HTML and JSON with matching numbers and a short CLI summary. Lead with ticker, claim, date, research level, bear/base/bull values, matched price, signed discount to base with the denominator labeled, relation to range and the most influential assumption. Show unresolved inputs, source links when permitted, analyst assistance, which change would alter the result and differences from the prior run. Persist one usable example privately and document the command.
+
+Compare only when price permissions, security, currency, split basis and date align. Apply a justified, explicit bridge when the market date differs. Show what is missing for a comparison otherwise. A quote-free report remains useful. Test below/inside/above, both endpoints, uncertain classification and missing-price behavior. Keep the original personal margin unset. No purchase verdict or entry ceiling from an indicative estimate.
+
+### R2-01 Microsoft evidence
+
+Build separate as-known snapshots for the 2025 and 2026 fiscal years, with decision-date targets of December 19, 2025 and December 18, 2026. Use only evidence available at each cutoff. Distinguish fiscal, publication, observation, interim, forecast and price dates. Use available comparable history, aiming for five to ten years where supported. Disclose missing years. Never use later performance to tune the earlier model.
+
+Reconstruct the original [December 2025 experiment](docs/reviews/10310c9/README.md) and the frozen 2026 control. Explain the 2025 rise to roughly USD 23.78 economic earnings per share in year five and fall to USD 12.12 in year ten. Reconcile that decline to fixed book, full payout and expiring excess returns. Distinguish economic earnings from GAAP EPS and project assumptions from Penman identities. Keep these historical controls separate from the new thesis. Never use them as forecast targets.
+
+### R2-02 Business forecast
+
+Use the same general model and dated profile mechanism. Explain the evidence behind revenue growth, sustainable operating margin, tax, reinvestment, capital intensity, depreciation, incremental profitability, leverage, distributions, award replacement and dilution. Where available, use cloud and infrastructure economics to challenge assumptions. Disclose estimates and unresolved limits. Avoid double counting compensation, cash, debt or reinvestment.
+
+Separate returns on existing capital from returns on incremental investment. Derive growth from funded investment and profitability. Show annual book, charge, earnings, residuals, return, payout and shares. Compare immediate expiry, finite advantage, persistence and a gradual decline in incremental returns. Challenge any abrupt earnings drop. Vary the hurdle and duration, explain continuing value's contribution and justify scenario selection before accessing price. Do not select the base by proximity to the quote. Verify each supported case against separately discounted distributions within one cent under the same economics and explain every material difference from the original experiment.
+
+### R2-03 Two date demonstration
+
+Run both dates through the same installed R1 command. Preserve the original 108 sensitivities and old experiments separately. Deliver two real, price-independent Microsoft ranges with evidence, explanations, sensitivities and explicit achieved status. Explain changes due to filings, business assumptions, valuation method, passage of time and price. Label any unexplained residual. Prove that the later run cannot change the earlier one. A report with an unsupported range is partial work.
+
+For every eligible price comparison, show price relative to the range, implied residual growth or return if identifiable, and test economic feasibility. Reprice within one cent. Label implied expectations separately from forward estimates. Attempt both permitted historical closes. If a match cannot be supported, retain the valid annual range and record the specific gap. Count a missing comparison explicitly and leave this end-to-end task blocked if neither date has a defensible comparison. Report the exact counts for ranges, comparisons and refusals. No new GO or NO-GO follows.
+
 ## M0 · Baseline and repair gate
 
 At e38018f the 96 application tests passed. Four additional regressions failed and a 1,000-case Decimal control passed. The [repair checkpoint](docs/PROGRESS.md#m0-repair-review) at 74e7324 has 112 passing tests, including all five independent cases and eleven boundary cases. Record results on the actual checkout. Count each behavior once.
@@ -527,6 +573,8 @@ Run one eligible automatic row at a time. If blocked, record the missing proof a
 - Require exact parity on accepted observations and explicit explanations for changes. Include CAT and CVX, challenge scope, conflicting roles, date, sign and permission changes, and verify TXN protection. Count exclusions, unresolved cases, reads, bytes, interventions and actual dates advanced. Only report measured savings on equivalent work. Preserve all refusals and the original freeze. A normalized statement alone cannot establish class rights.
 
 ## M16 Restore evidence and test transfer
+
+**Paused by the owner.** Retained for future review. No part of M16, including its resumption instructions, is active during the [reset](#r1-and-r2-delivery-rules).
 
 Read the [independent review](docs/reviews/a3d1fcf/README.md), [M15 evidence](docs/BENCHMARK.md#filing-history-recheck) and [ADR 009](docs/ADR-009.md). Follow the existing source, installed wheel, planner, independent archive and boundary checks. Use permitted local inputs only. This plan does not authorize contact reuse, acquisition, new quotes, spending, new synthetic companies, PG access, defaults, release or deployment. No changes to the historical records, M13 freeze or independent tests. Use the current issues and log. Continue unrelated eligible work when blocked. Keep M11-08 for the independent reviewer.
 

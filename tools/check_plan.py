@@ -37,13 +37,13 @@ def parse(text):
 
     tasks = {}
     for key, requires, mode, state, outcome, evidence in rows[2:]:
-        if not re.fullmatch(r"M[0-9]+[A-Z]?-[0-9]{2}", key) or key in tasks:
+        if not re.fullmatch(r"(?:M[0-9]+[A-Z]?|R[1-9][0-9]*)-[0-9]{2}", key) or key in tasks:
             raise ValueError(f"invalid or duplicate ID {key}")
         if mode not in {"auto", "review", "owner"}:
             raise ValueError(f"{key} invalid mode")
-        if state not in {"todo", "active", "done", "blocked"}:
+        if state not in {"todo", "active", "done", "blocked", "paused"}:
             raise ValueError(f"{key} invalid state")
-        if state in {"done", "blocked"} and not re.search(
+        if state in {"done", "blocked", "paused"} and not re.search(
             r"\[[^\]]+\]\((?:docs/PROGRESS\.md#[a-z0-9-]+|"
             r"https://github\.com/prashsub/AccountingForValuation/commit/[a-f0-9]{7,40})\)",
             evidence,
@@ -79,6 +79,8 @@ def eligible(tasks):
         complete = all(tasks[dep].state == "done" for dep in item.needs)
         if not complete and item.state in {"active", "done"}:
             raise ValueError(f"{item.key} has unfinished prerequisites")
+        if item.state == "paused":
+            continue
         if item.state == "blocked":
             blocked.append(item.key)
         elif complete and item.state != "done":
@@ -123,6 +125,8 @@ def main():
     print("Other eligible tasks:", ", ".join(ready[1:]) or "none")
     print("Awaiting decisions:", ", ".join(gates) or "none")
     print("Blocked:", ", ".join(blocked) or "none")
+    paused = [item.key for item in tasks.values() if item.state == "paused"]
+    print("Paused:", ", ".join(paused) or "none")
 
 
 if __name__ == "__main__":

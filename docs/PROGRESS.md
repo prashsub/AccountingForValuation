@@ -479,3 +479,13 @@ Reviewed `a85733e3fa10dc5d50a51c667f51219572d43d93`. Source and installed wheel 
 Reviewed `a3d1fcfffd0a2a1029363da6332291887cd29939`. Source and wheel each passed 410 application tests and 46 previous independent cases. The planner passed 18. The expanded independent suite passed 50 and failed three in both installations. Two failures concern portable lookups of older linked filings and one concerns amendment token spacing. The original withdrawal defect is fixed. Both Microsoft dates remain ineligible for new screens. M11-08 remains open.
 
 M16-04 requires the two technical repairs and new permitted evidence for missing history or a separately authorized, bounded retrieval. No new intake granted by this review. The M15 equivalent-output provider path added work with no additional valuation. Keep it optional. Retain PG and all independent, financial and owner gates.
+
+## Product reset
+
+Owner-directed change after [793145e](https://github.com/prashsub/AccountingForValuation/commit/793145ee4ec6df5da368d0c078c0202b7f8406be). Prioritize [R1 and R2](../ACCEPTANCE.md#r1-and-r2-delivery-rules) using the [single-ticker research decision](ADR-011.md). No valuation implementation, financial default or investment approval is claimed by this handoff.
+
+M16-01, M16-02 and M16-03 moved from todo to paused. M16-04 moved from [blocked](#review-a3d1fcf) to paused. Resume only on explicit owner direction, retaining the evidence condition for the last row. No automatic resumption after R2. Existing M9B-04, M14-03 and M15-03 blocks and all owner and review decisions remain in force. No acquisition or SEC contact authorization. Keep PG sealed.
+
+At the reset baseline, 410 application tests passed in the last independent source and wheel review. The expanded independent suite had 50 passes and three failures across two known defects. Compare by test ID and cause. Keep the failures visible. R1 and R2 must never turn frozen Microsoft replays into new purchase screens.
+
+Reset verification · Planner reports 83/101 complete with R1-01 first, R2-01 independently eligible and all four M16 rows paused. All 25 planner tests, planner lint, new document links and the six-task stop simulation passed. The original 410 application tests passed from source. The archive reproduced 50 passes and the same three failures. No application code or installed package changed.

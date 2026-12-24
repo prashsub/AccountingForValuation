@@ -2,13 +2,21 @@
 
 Run `python tools/check_plan.py` from the root. This table is authoritative. Row order breaks ties. Only `auto` tasks with all dependencies `done` are eligible for the implementation agent. A single `active` auto task takes priority. Review and owner rows always require the named decision maker.
 
-Use `todo`, `active`, `blocked` or `done`. Use a dash for no dependencies or no evidence. Separate dependency IDs with commas. For blocked or done rows link a specific [progress entry](docs/PROGRESS.md) or a commit with the required evidence. Keep each row on one line, without embedded vertical bars. Preserve IDs and existing decision rights.
+Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependencies or no evidence. Separate dependency IDs with commas. For blocked, paused or done rows link a specific [progress entry](docs/PROGRESS.md) or a commit with the required evidence. Keep each row on one line, without embedded vertical bars. Preserve IDs and existing decision rights.
 
-**Current handoff** · The [M15 review](docs/reviews/a3d1fcf/README.md) found two reproducible defects. Neither Microsoft date currently qualifies for a new decision. Preserve the frozen replay separately. Continue [M16](ACCEPTANCE.md#m16-restore-evidence-and-test-transfer) one eligible task at a time. Reproduce the three failures before repair. No filing requests, SEC contact reuse, new quotes or spending under this handoff. Offline work can proceed independently. Preserve the original gates, independent archives and M13 freeze. PG stays sealed until M9B-06. Keep issues #3 and #5 open under their original criteria.
+**Current handoff** · Run [R1 and R2](ACCEPTANCE.md#r1-and-r2-delivery-rules) only. Deliver a real single-ticker report and a defensible Microsoft scenario analysis from existing permitted evidence. Start with [the decision](docs/ADR-011.md). Do not start R3, M16, intake or release work. No new filings, SEC contact reuse, new quotes or spending. Preserve the M13 freeze, PG holdout, owner decisions and independent reviews. Keep #3 and #5 open.
+
+**Paused** means deliberately out of scope, including when dependencies later pass. Resume M16 only by explicit project-owner direction. Restore M16-01 through M16-03 to `todo` and M16-04 to its [previous block](docs/PROGRESS.md#review-a3d1fcf) on resumption unless separately resolved. Pausing grants no new data permission. [Three known archive failures](docs/reviews/a3d1fcf/README.md) remain visible. Neither historical Microsoft screen is newly eligible.
 
 <!-- plan:start -->
 | ID | Requires | Mode | State | Outcome and proof | Evidence |
 |---|---|---|---|---|---|
+| R1-01 | - | auto | todo | [Run one real ticker](ACCEPTANCE.md#r1-01-one-ticker) through the installed CLI to an indicative residual earnings range and saved evidence. | - |
+| R1-02 | R1-01 | auto | todo | [Prove the limits](ACCEPTANCE.md#r1-02-materiality-and-reuse) with materiality, targeted refusals, profile renewal and price independence. | - |
+| R1-03 | R1-02 | auto | todo | [Deliver the investor report](ACCEPTANCE.md#r1-03-investor-report) with a dated comparison or explicit gap, explanations and offline refresh. | - |
+| R2-01 | - | auto | todo | [Explain Microsoft](ACCEPTANCE.md#r2-01-microsoft-evidence) from two historical snapshots and diagnose the original earnings decline. | - |
+| R2-02 | R2-01 | auto | todo | [Model the business](ACCEPTANCE.md#r2-02-business-forecast) with independent scenario drivers, terminal alternatives and distribution checks. | - |
+| R2-03 | R1-03, R2-02 | auto | todo | [Run Microsoft end to end](ACCEPTANCE.md#r2-03-two-date-demonstration) through the same installed command, challenge the market and explain the change. | - |
 | M0-01 | - | auto | done | Persist ordered selection independently of deduplicated filing content. Test 3000 → 6000 → 3000 after reopen, unchanged retry, timestamp ties and migration from an old database. | [proof](docs/PROGRESS.md#m0-repair-review) |
 | M0-02 | - | auto | done | Prevent older configured cutoffs advancing ordinary scan or refresh. Exercise mixed issuers, ticker and claim aliases, equal dates, explicit historical runs and current exports after rejection. | [proof](docs/PROGRESS.md#m0-repair-review) |
 | M0-03 | - | auto | done | Bind decisions to versioned normalized evidence per security, claim and source. Reject changed shares under S2, preserve price moves and equivalent formatting, and test disappearing and returning sources. | [proof](docs/PROGRESS.md#m0-repair-review) |
@@ -98,10 +106,10 @@ Use `todo`, `active`, `blocked` or `done`. Use a dash for no dependencies or no 
 | M15-02 | M14-01 | auto | done | [Connect annual evidence](ACCEPTANCE.md#m15-02-annual-evidence) to common allocation and identify the precise missing instruments and economic evidence on four dates. | [proof](docs/PROGRESS.md#m15-02-attempt-1) |
 | M15-03 | M14-04 | auto | blocked | [Separate annual forecasts](ACCEPTANCE.md#m15-03-annual-forecasts) from decision-date and case-specific inputs, preserving admission checks and original results. | [proof](docs/PROGRESS.md#m15-03-attempt-1) |
 | M15-04 | M14-02 | auto | done | [Measure provider reuse](ACCEPTANCE.md#m15-04-provider-reuse) for the same annual outputs on both paths and trace downstream consumption. | [proof](docs/PROGRESS.md#m15-04-attempt-1) |
-| M16-01 | M15-01, M15-02 | auto | todo | [Verify historical instruments](ACCEPTANCE.md#m16-01-historical-instruments) across page boundaries and reject lost amendment codes. Reproduce all three independent failures first. | - |
-| M16-02 | M15-01 | auto | todo | [Separate economic event review](ACCEPTANCE.md#m16-02-event-review) from offering-specific handling. Test standalone governance and preserve adverse outcomes. | - |
-| M16-03 | M15-04 | auto | todo | [Extend earnings coverage](ACCEPTANCE.md#m16-03-earnings-coverage) on the ten excluded development dates. Retain the optional normalized comparison. | - |
-| M16-04 | M16-01, M16-02 | auto | blocked | [Reassess the two Microsoft dates](ACCEPTANCE.md#m16-04-microsoft-reassessment) only with materially changed, permitted evidence. | [conditions](docs/PROGRESS.md#review-a3d1fcf) |
+| M16-01 | M15-01, M15-02 | auto | paused | [Verify historical instruments](ACCEPTANCE.md#m16-01-historical-instruments) across page boundaries and reject lost amendment codes. Reproduce all three independent failures first. | [pause](docs/PROGRESS.md#product-reset) |
+| M16-02 | M15-01 | auto | paused | [Separate economic event review](ACCEPTANCE.md#m16-02-event-review) from offering-specific handling. Test standalone governance and preserve adverse outcomes. | [pause](docs/PROGRESS.md#product-reset) |
+| M16-03 | M15-04 | auto | paused | [Extend earnings coverage](ACCEPTANCE.md#m16-03-earnings-coverage) on the ten excluded development dates. Retain the optional normalized comparison. | [pause](docs/PROGRESS.md#product-reset) |
+| M16-04 | M16-01, M16-02 | auto | paused | [Reassess the two Microsoft dates](ACCEPTANCE.md#m16-04-microsoft-reassessment) only with materially changed, permitted evidence. | [pause](docs/PROGRESS.md#product-reset) |
 | M7-03 | M7-02, M5-03, M8-04 | auto | done | Assemble a local release candidate checklist with exact SHA, evidence, privacy audit, compatibility results, limitations and reversibility. Exclude unverified cloud claims. | [proof](docs/PROGRESS.md#m7-03-attempt-1) |
 | M7-04 | M7-03 | owner | todo | Decide release scope, repository visibility, merge and distribution terms explicitly. Preserve the existing license unless separately authorized and rights are established. | - |
 <!-- plan:end -->

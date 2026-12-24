@@ -128,3 +128,53 @@ def test_microsoft_handoff_and_transfer_order():
     assert ready() == ["M9B-06"]
     finish("M9B-06")
     assert ready() == ["M9-04"]
+
+
+def test_pause_excludes_tasks_and_holds_dependents():
+    assert plan(
+        f"M16-01|-|auto|paused|hold|{PROOF}",
+        "R1-01|M16-01|auto|todo|dependent|-",
+        f"R1-02|-|review|paused|review|{PROOF}",
+        "R2-01|-|auto|todo|independent|-",
+    ) == (["R2-01"], [], [])
+
+
+def test_pause_requires_evidence_and_is_not_completion():
+    with pytest.raises(ValueError, match="progress or commit link"):
+        plan("M16-01|-|auto|paused|hold|-")
+    with pytest.raises(ValueError, match="unfinished prerequisites"):
+        plan(f"M16-01|-|auto|paused|hold|{PROOF}", "R1-01|M16-01|auto|active|bad|-")
+
+
+@pytest.mark.parametrize("key", ["R-01", "R1-1", "R0-01", "R1A-01"])
+def test_malformed_reset_ids(key):
+    with pytest.raises(ValueError, match="invalid or duplicate ID"):
+        plan(f"{key}|-|auto|todo|invalid|-")
+
+
+def test_reset_runs_to_completion_without_unpausing_history():
+    source = (planner["ROOT"] / "BACKLOG.md").read_text(encoding="utf-8")
+    actual = planner["parse"](source)
+    order = ["R1-01", "R1-02", "R1-03", "R2-01", "R2-02", "R2-03"]
+    history = {"M16-01", "M16-02", "M16-03", "M16-04"}
+    tasks = {k: replace(actual[k], state="todo") for k in order}
+    for key in history:
+        tasks[key] = replace(actual[key], state="paused",
+                             needs=tuple(n for n in actual[key].needs if n in history))
+
+    def ready():
+        return planner["eligible"](tasks)[0]
+
+    assert ready() == ["R1-01", "R2-01"]
+    tasks["R1-01"] = replace(tasks["R1-01"], state="blocked")
+    assert ready() == ["R2-01"]
+    tasks["R2-01"] = replace(tasks["R2-01"], state="done")
+    assert ready() == ["R2-02"]
+    tasks["R2-02"] = replace(tasks["R2-02"], state="done")
+    assert not ready()
+    for key in order:
+        tasks[key] = replace(tasks[key], state="todo")
+    for key in order:
+        assert ready()[0] == key
+        tasks[key] = replace(tasks[key], state="done")
+    assert not ready()

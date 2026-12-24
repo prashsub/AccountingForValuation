@@ -2,6 +2,31 @@
 
 Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTANCE.md) for proof. The [research vision](VISION.md) describes future possibilities outside the queue. Milestones express outcomes. Independent tasks may proceed while a decision is pending. A milestone remains open until all its rows have evidence.
 
+## Priorities
+
+**One ticker, one useful report, then a repeatable refresh.** Start with an investor's short watchlist. Take permitted annual statements, estimate what one common share could be worth under explicit assumptions, compare a compatible market price and explain the difference. The [product decision](docs/ADR-011.md) separates an indicative research range from verified ownership and investment decisions. See [status](docs/STATUS.md) for current capabilities.
+
+**Active work is limited to R1 and R2.** [M16](ACCEPTANCE.md#m16-restore-evidence-and-test-transfer) is paused in full. Its [known failures](docs/reviews/a3d1fcf/README.md) remain open. M11-08 and every existing review, owner and release decision retain their original standards. Windows Codex uses the [live queue](BACKLOG.md). R3–R6 describe direction only.
+
+| Stage | Investor outcome | Evidence of progress |
+|---|---|---|
+| [R1 · One ticker](ACCEPTANCE.md#r1-01-one-ticker) | Evaluate one real operating company locally with one command. | An installed run produces a sourced indicative range, warnings and reusable HTML/JSON. Exercise an update, an ambiguous case and a refusal. |
+| [R2 · Microsoft](ACCEPTANCE.md#r2-01-microsoft-evidence) | Understand the business assumptions behind two dated estimates. | Reconstruct the old path, produce a defensible independent range, show matched price comparisons where supported, challenge expectations and explain changes. Track missing comparisons explicitly. |
+| R3 · Five companies | Onboard five real companies with different reporting and business models. | Store effective-dated profiles. Measure first-run effort versus refresh. Promote recurring exceptions only after independent transfer and rejection tests. |
+| R4 · Ten companies | Run the same command on a diverse watchlist, then update only changed inputs. | Measure incremental coverage, unattended refresh and new code required. Preserve the original ten-company proof and first PG holdout until its prerequisites pass. |
+| R5 · Historical validation | Understand when forecasts mislead. | Freeze inputs at each cutoff, measure subsequent earnings and return forecast errors against simple baselines, separate revisions, and test sensitivity and false acceptances. Market price is not ground truth for intrinsic value. |
+| R6 · Broader screening | Expand first to 50, then toward the S&P 500 and Russell 2000. | Use permitted dated membership, delistings and representative cohorts. Report unsupported sectors and losses. Validate separate methods for financials and other distinct claims before coverage claims. |
+
+### How we measure progress
+
+Start at [M15](docs/BENCHMARK.md#equivalent-annual-execution) with 18 development dates, eight annual common earnings observations and zero currently eligible intrinsic values. Original Microsoft figures remain frozen experiments. Publish safe aggregate evidence in the existing progress log. Count issuers as well as dates. Break out indicative, supported, matched-price, assisted, unassisted, withheld and failed results. Never count a rerun as another company. Track evidence coverage, first onboarding versus refresh time, manual interventions, material errors, forecast accuracy when outcomes mature and unexplained valuation changes. Mark unmeasured items unknown.
+
+Keep the normalized reader optional. The equivalent workload retained 18 reconciliations and added 2,417,997 logical bytes. Revisit only for a demonstrable improvement. Additional engines, cloud delivery, Databricks, mobile clients and the semantic layer remain [future options](VISION.md).
+
+## Earlier milestones and retained safeguards
+
+The rows below preserve the original exit tests. They do not set execution order for the reset.
+
 | Milestone | Investor or contributor outcome | Exit demonstration |
 |---|---|---|
 | M0 · Reliable history | A review survives restarts and cannot silently follow changed evidence | Resolve all four [independent findings](docs/reviews/e38018f/AFV-Independent-Review.md) and retain every existing behavior under test. Independent verification closes the checkpoint. |
@@ -21,18 +46,7 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 | M13 · Reuse standardized statements | Run diverse companies through one workflow and measure the work each additional company requires | [Compare actual provider output](ACCEPTANCE.md#m13-provider-reuse-and-coverage), validate the shared inputs, freeze the rules and use the original M9B and M9 tests for the ten-company proof. |
 | M14 · Transfer beyond Microsoft | Measure what normalization saves and obtain a second two-date equity forecast | [Prove actual reuse and transfer](ACCEPTANCE.md#m14-transfer-beyond-microsoft), stress continuation assumptions and prepare the original replay for independent review. |
 | M15 · Annual evidence and transfer | Verify complete filing history and connect annual controls to the existing equity engine | [Test on original evidence](ACCEPTANCE.md#m15-annual-evidence-and-transfer), measure like-for-like provider reuse and keep M14-03 open until an additional real pair qualifies. |
-| M16 · Restore evidence and test transfer | Distinguish verified rights from missing history and advance the unsupported annual earnings cases | [Repair page and item handling](ACCEPTANCE.md#m16-restore-evidence-and-test-transfer), assess events independently and measure confirmed additional coverage. |
-
-## Priorities
-
-**The target is a dated intrinsic value and a price at which the investor would consider buying.** Show the base estimate and range independently of price. Compare the matched quote with the base estimate and with the investor’s more conservative entry ceiling. A discount to the base case alone may leave too little margin of safety. The [decision rule](docs/ADR-008.md) is an opt-in development target. See [status](docs/STATUS.md) for shipped behavior.
-
-1. **Restore trust in the two Microsoft dates.** Both estimates are historical experiments only. The [M15 review](docs/reviews/a3d1fcf/README.md) confirmed the original history fix and found two further defects. Reassess only with complete, dated evidence. Keep fiscal eligibility independent of later price-date events.
-2. **Focus on missing earnings evidence.** The [equivalent annual comparison](docs/BENCHMARK.md#equivalent-annual-execution) retained all native reconciliations and added reads. Keep normalized statements as an optional check. Target recurring unsupported earnings presentations first. Require a measurable improvement on equivalent workloads before considering a default change. Preserve [ADR 010](docs/ADR-010.md).
-3. **Reach a second company.** Annual inputs now reach ownership review on eight development dates. Verify instruments, transitions and applicable award settlement before a positive fiscal forecast. Distinguish recurring employee shares from acquisition shares. Withhold only unsupported results. A price-free annual value still needs its own economic thesis.
-4. **Demonstrate transfer.** Run both cutoffs for all nine development issuers, measure unassisted coverage and remove recurrent causes of manual work. Freeze before the PG test. Complete the unchanged [operating proof](ACCEPTANCE.md#m9b-04-normalize-reporting-differences), [held-out transfer](ACCEPTANCE.md#m9b-06-generalize-and-retry) and [ten-pair benchmark](ACCEPTANCE.md#m9-04-benchmark-and-handoff). A useful equity analysis can stand on its own. It does not complete those tests.
-5. **Expand beyond the ten.** Ten companies are a regression panel, not the target universe. First cover ordinary US public operating companies with compatible historical statements. Measure transfer on a preselected, stratified unseen cohort, then on successively larger permitted universes. Freeze membership as of each test date, retain delistings and missing cases and publish coverage by industry, size, accounting regime, fiscal calendar and claim type. Track machine-only success, analyst minutes, code changes per added issuer and false acceptances. Avoid extrapolating from a convenience sample.
-6. **Extend by supported economics.** Separate claim and sector policies for banks, insurers, REITs, partnerships, multiple classes and loss-making businesses. Extend currencies, IFRS and country-specific disclosures only with verified sources and tests. Unsupported businesses should still get useful reconciled statements and explicit limits. Add owner earnings, peer context and other engines through the same financial snapshots. Broader acquisitions, hosting and new defaults require their own decisions.
+| M16 · Paused · Restore evidence and test transfer | Distinguish verified rights from missing history and advance the unsupported annual earnings cases | [Repair page and item handling](ACCEPTANCE.md#m16-restore-evidence-and-test-transfer), assess events independently and measure confirmed additional coverage. |
 
 [Shared delivery](docs/ADR-004.md) remains optional and deferred. Keep local Python and the shared assessment contract independent of hosting, native clients and Databricks. No cloud deployment is a prerequisite for the research workflow.
 

@@ -14,7 +14,9 @@ The first audience is an individual maintaining a small watchlist. A second anal
 
 ## Next real-company demonstration
 
-Use two historical cutoffs for the same company. Start with verified earnings, update through any eligible interim, challenge persistence, value the common claim independently of price and then apply the investor’s rule. Show the next unresolved input if a step is unavailable. Demonstrate a different issuer where a competing claim limits the conclusion. Keep research outputs and qualifying full valuations separately counted. See [M11](ACCEPTANCE.md#m11-intrinsic-value-and-entry-price).
+The [reset](ROADMAP.md#priorities) starts with a single real ticker. Enter an as-of date and use a local profile to obtain a price-independent Penman residual earnings range, a matched price where permitted, drivers, assumptions, uncertainty and the change since the previous report. A useful first answer can be provisional. Show whether the observed price is below, inside or above the modeled range only where comparison is defensible. Report a specific gap elsewhere.
+
+R1 builds the repeatable workflow. R2 challenges Microsoft at two dates without targeting its price. A profile captures dated knowledge and source references. A new filing should only require fresh judgment when evidence or applicability changes. [Research levels](ARCHITECTURE.md#research-levels) separate screening, fundamental valuation and deep research. Keep indicative estimates out of the [purchase workflow](docs/ADR-008.md). Prior [Microsoft cases](docs/BENCHMARK.md#filing-history-recheck) remain historical experiments.
 
 ## First public demonstration
 
