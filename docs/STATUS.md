@@ -2,7 +2,7 @@
 
 This branch contains the 0.1.1.dev1 Python implementation. **Implemented** means a callable path exists. **Partial** identifies a narrower contract than the long-term objective. **Tested** refers to automated synthetic cases. **Experimental** marks an observed result with separately supplied inputs or a limited trial. **Planned** and **blocked** are outside the current runtime.
 
-See the [roadmap handoff](ROADMAP-HANDOFF.md) for the current 275 application and 12 planner checks plus 11 separate review cases. The original ledger below describes the M0 baseline. The [implementation notes](IMPLEMENTATION.md#incremental-roadmap-interfaces) and [progress entries](PROGRESS.md) track subsequent changes, including local staging and the installed demo.
+See the [roadmap handoff](ROADMAP-HANDOFF.md) for the current 290 application and 12 planner checks plus 11 separate review cases. The original ledger below describes the M0 baseline. The [implementation notes](IMPLEMENTATION.md#incremental-roadmap-interfaces) and [progress entries](PROGRESS.md) track subsequent changes, including local staging and the installed demo.
 
 ## Capability ledger
 
@@ -48,4 +48,4 @@ M2-01 through M2-03 cover typed judgments, sidecar verification and a public [tw
 
 M8-01 and M8-02 are an opt-in [two-filing operating experiment](CASE.md) in `valuation/case.py` and `valuation/case_change.py`. Thirty-six offline cases in `tests/test_case.py` complement the private Costco comparison. The experiment requires direct statement review, explicit mapping controls and a separate judgment for the follow-up. M8-03 and M8-04 check gross shares and weighted averages, then show [conditional lease sensitivities](CASE.md#lease-allocation-and-replay) where the split is unknown. No general stock-selection or updated investment call follows.
 
-M9-01 through M9-03 implement the opt-in [annual workflow](WATCH.md) in `assessment.py`, `annual_feed.py`, `batch.py` and `watch_report.py`. See `test_assessment.py`, `test_batch.py` and `test_watch_cli.py`. M9-04 is [blocked on staged filing and close evidence](BENCHMARK.md). M10 awaits that benchmark. No audited chapter coverage is claimed.
+M9-01 through M9-03 implement the opt-in [annual workflow](WATCH.md) in `assessment.py`, `annual_feed.py`, `batch.py` and `watch_report.py`. See `test_assessment.py`, `test_batch.py` and `test_watch_cli.py`. M9-05 and M9-06 add [identity and versioned attribution](ADR-006.md), tested by `test_continuity.py` and `test_receipt.py`. M9-04 is [blocked on staged filing and close evidence](BENCHMARK.md). M10 awaits that benchmark. No audited chapter coverage is claimed.

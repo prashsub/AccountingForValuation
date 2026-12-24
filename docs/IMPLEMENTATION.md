@@ -168,3 +168,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M9-05** · [ADR 006](ADR-006.md) and [identity contract](WATCH.md#historical-identity) cover the new claim index and shared pinned continuity check. Legacy records stay in place.
 
 **M9-06** · [Version 2](ADR-006.md#assessment-version-2) records [receipt and change attribution](WATCH.md#receipt-and-change-bridge). Source identity and forecast reuse are separate. The ordered bridge discloses a remainder and a distinct price delta.
+
+**M9-04** · The [repeat run](BENCHMARK.md) used assessment-2. No issuer-specific workarounds or coverage substitutions.

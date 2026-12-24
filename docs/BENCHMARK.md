@@ -1,6 +1,6 @@
 # Ten-industry evidence check
 
-**Blocked · [issue #3](https://github.com/prashsub/AccountingForValuation/issues/3)**. The [panel fixed at 52f8882](https://github.com/prashsub/AccountingForValuation/blob/52f8882/ACCEPTANCE.md#validation-panel) was unchanged. Tested the installed 0.1.1.dev1 wheel from 4390ce1 on 2026-12-23. Paired coverage **0/10**, dated coverage **0/20**. Unaided 0, assisted 0, forward only 0, withheld 20, provider failures 0. No economic change or numerical remainder can be inferred for these issuers.
+**Blocked · [issue #3](https://github.com/prashsub/AccountingForValuation/issues/3)**. The [panel fixed at 52f8882](https://github.com/prashsub/AccountingForValuation/blob/52f8882/ACCEPTANCE.md#validation-panel) was unchanged. Tested the installed 0.1.1.dev1 wheel from 4390ce1 and repeated with 7c41de8 on 2026-12-23. Paired coverage **0/10**, dated coverage **0/20**. Unaided 0, assisted 0, forward only 0, withheld 20, provider failures 0. No economic change or numerical remainder can be inferred for these issuers.
 
 ## Evidence and timing
 
@@ -32,7 +32,7 @@ valuation watch --tickers $symbols --inputs PATH --as-of 2026-12-18 --out privat
 valuation show ID --out private/panel
 ```
 
-Repeat the second command and check all ten IDs. Each first view reopened after the second run and all second-date IDs repeated. Withheld cases retry selection and validation. No forecast cache hit or priced replay is claimed for them. Policy `annual-flat-1`, methods `residual-1` and `fcff-1`, display `assessment-1`. Windows source and installed suites each passed 275 cases plus 12 planner and 11 separate review cases.
+Repeat the second command and check all ten IDs. Each first view reopened after the second run and all second-date IDs repeated. Withheld cases retry selection and validation. No forecast cache hit or priced replay is claimed for them. Policy `annual-flat-1`, methods `residual-1` and `fcff-1`, final display `assessment-2`. Windows source and installed suites each passed 290 cases at 7c41de8 plus 12 planner and 11 separate review cases.
 
 ## Controls outside coverage
 

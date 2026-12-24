@@ -209,3 +209,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M9-06 attempt 1
 
 2026-12-23 · Implementation · done. Four initial failures included receipt loss of a judgment and a spurious assumption change. test_known_at_and_duplicate_receipts also caught a false conflict. test_mixed_change_bridge and test_legacy_view_copy_and_code_only verify attribution, old reads and rollback on a copy. Fresh wheel, empty-directory demo, CLI retry, replay and offline Chrome at 1344 and 375 px passed again. Planner 12, archives 7 + 4 passed. Full gate passed 290 source and 290 installed, no failures or skips.  Next · M9-04.
+
+## M9-04 attempt 1
+
+2026-12-23 · Implementation · blocked. Reran [the unchanged panel](BENCHMARK.md) with installed 7c41de8 following M9-05 and M9-06. All 20 withheld views replayed, zero qualified pairs. Need verified contextual claim and amendment evidence plus dated raw permitted closes. Synthetic Decimal checks across 60 scenarios, ten first-date CLI replays, ten second-date cache hits, Costco and Reading controls passed again. Code unchanged. #3 stays open, #4 awaits completion.  Next · M7-03.
