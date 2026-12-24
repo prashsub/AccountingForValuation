@@ -260,7 +260,7 @@ def dependencies(row, doc, prices, metrics):
         )
 
 
-def measure(feed, manifest, inventory, reviews, rows, statements=None):
+def measure(feed, manifest, inventory, reviews, rows, statements=None, portable=False):
     import hashlib
     import json
 
@@ -355,6 +355,29 @@ def measure(feed, manifest, inventory, reviews, rows, statements=None):
                 records[-1]["trial"] = dict(
                     gap="Verify the normalized file digest, original accession, units, scope and local rights."
                 )
+        if portable and metrics and not research[pair].get("history"):
+            from .annual_notes import portable_roles
+            from .common_metrics import reconcile
+
+            try:
+                roles = portable_roles(ledger, primary)
+                roles.update(
+                    issuer=doc["issuer"],
+                    source_id=source,
+                    accession=doc["accession"],
+                    start=doc["start"],
+                    end=doc["end"],
+                    available=release(doc),
+                    cutoff=cutoff,
+                )
+                outcome = reconcile(roles, records[-1].get("trial"))
+            except (ValueError, ArithmeticError, TypeError, KeyError, IndexError) as err:
+                outcome = dict(
+                    gap=str(err)
+                    if type(err) is ValueError and str(err).endswith(".")
+                    else "Check annual role evidence and filed precision."
+                )
+            research[pair]["additional_common"] = outcome
     check(len({tuple(sorted(x)) for x in by_symbol.values()}) == 1, "Unbalanced population")
     return dict(
         version="development-1",

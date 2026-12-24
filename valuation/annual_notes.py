@@ -143,3 +143,96 @@ def basic_role(raw, ledger):
         assisted=True,
     )
     return dict(result, id=digest(result))
+
+
+def portable_roles(ledger, raw):
+    """Read only affirmative basic numerator presentations in a single annual table."""
+    fields = ledger.fields
+
+    def bucket(tag):
+        return ledger.buckets.get((tag, "", (ledger.start, ledger.end)), [])
+
+    check(not bucket(PART), "Participating allocation requires the dedicated two-class review.")
+    candidates = []
+    for cells in eps_tables(raw, ledger):
+        b, db, eps, deps = (cells[k][0] for k in (BASIC, DILUTED, EPS, DEPS))
+        if len(cells[COMMON]) == 1 and not cells[NET]:
+            num = cells[COMMON][0]
+            if not (
+                num[0] < b[0] < db[0] < eps[0] < deps[0]
+                and "(a)" in num[1]
+                and "common" in b[1]
+                and "(b)" in b[1]
+                and "(c)" in db[1]
+                and "(a/b)" in eps[1].replace(" ", "")
+                and "(a/c)" in deps[1].replace(" ", "")
+            ):
+                continue
+            source = "income"
+            rule = "basic common amount with explicit numerator and denominator formula"
+        elif len(cells[NET]) == 1 and not bucket(COMMON):
+            num = cells[NET][0]
+            if not (
+                num[0] < b[0] < eps[0] < db[0] < deps[0]
+                and re.search(
+                    r"\b(?:earnings|income) available (?:for|to) common (?:stockholders|shareholders)\b",
+                    num[1],
+                )
+                and "basic" in num[1]
+                and "common" in b[1]
+                and "basic" in eps[1]
+                and "diluted" in deps[1]
+            ):
+                continue
+            source = "net"
+            rule = "explicit earnings available to common in basic section"
+        else:
+            continue
+        candidates.append((rule, source, num, b, db, eps))
+    check(
+        len(candidates) == 1,
+        "Require one primary EPS note identifying the basic common numerator and denominator.",
+    )
+    rule, source, num, b, db, eps = candidates[0]
+    for name, item in ((source, num), ("basic", b), ("diluted", db)):
+        check(
+            name in fields and item[2]["ordinal"] in fields[name].ids,
+            "Reconcile the annual note to count and income observations.",
+        )
+    check(
+        all(
+            not v["nil"]
+            and not v["reason"]
+            and v["value"] == eps[2]["value"]
+            and ledger.data["units"].get(v["unit"]) == measure(EPS)
+            for v in bucket(EPS)
+        ),
+        "Conflicting annual EPS observations.",
+    )
+    gross = ledger.read("ProfitLoss")
+    outside = ledger.read("NetIncomeLossAttributableToNoncontrollingInterest")
+    check(
+        gross and outside and "net" in fields and ledger.residuals.get("profit_attribution") == "0",
+        "Reconcile consolidated profit through signed outside interests.",
+    )
+    return dict(
+        rule=rule,
+        source=source,
+        gross=str(gross.value),
+        outside=str(outside.value),
+        common=num[2]["value"],
+        parent=str(fields["net"].value),
+        basic=b[2]["value"],
+        diluted=db[2]["value"],
+        eps=eps[2]["value"],
+        decimals=int(eps[2]["decimals"]),
+        refs=dict(
+            gross=list(gross.ids),
+            outside=list(outside.ids),
+            parent=list(fields["net"].ids),
+            note=[
+                dict(ordinal=r["ordinal"], locator=r["locator"], line=digest([p, label]))
+                for p, label, r in (num, b, db, eps)
+            ],
+        ),
+    )

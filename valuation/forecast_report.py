@@ -10,6 +10,8 @@ def lines(result):
     s = result["snapshot"]
     f = result["forward"]
     stop = s["identity"]["cutoff"]
+    if "legacy_arithmetic" in f and f["legacy_arithmetic"] is None:
+        yield "Legacy experiment unavailable. Review its separate award and terminal assumptions."
     if result.get("status") == "experiment":
         yield f"Arithmetic experiment only at {stop} · USD per share. No supported estimate."
         yield result["recovery"]

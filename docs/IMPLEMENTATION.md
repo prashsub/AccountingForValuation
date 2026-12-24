@@ -248,3 +248,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M13-01** · [Field ledger](INPUTS.md) · --measure restages evidence against the development-only manifest and reports use-specific aggregate and detailed results. valuation.field_audit leaves all admission gates intact.
 
 **M13-02** · [Local statements](INPUTS.md#standardized-statement-comparison) · valuation.standardized exports the pinned generic reader output. --statements passes the seal to valuation.statement_comparison through the existing field ledger. All three arms use identical selectors and financial checks.
+
+**M13-03** · [Historical metrics](INPUTS.md#additional-annual-common-presentations) · --portable reads issuer-independent note roles via annual_notes, then common_metrics verifies parent attribution and basic earnings. Legacy control replay is callable separately. Annual metrics confer no new screen eligibility.

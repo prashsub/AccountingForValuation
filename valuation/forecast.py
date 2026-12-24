@@ -209,49 +209,55 @@ def path(x, initial, rate, increment, years, expire):
     )
 
 
+def validate_policy(inputs, policy):
+    """Shared restrictions for the two dated reinvestment experiments only."""
+    x = {k: operand(str(v)) for k, v in inputs.items() if v is not None}
+    check(
+        policy["method"] == METHOD
+        and policy["awards"] == "offset-at-annual-cost"
+        and policy["oci"] == "no-directional-drift"
+        and (
+            (policy["stub"] == "actual-365-cum" and 0 < x["days"] < 92)
+            or (
+                policy["stub"] == "reporting-anchor"
+                and "days" not in x
+                and x["stock"] == x["cover"]
+            )
+        )
+        and policy["terminal"] == "expire-low-flat-others",
+        "unsupported treatment",
+    )
+    years = policy["years"]
+    check(type(years) is int and 2 <= years <= 10, "explicit horizon")
+    rates = [operand(v) for v in policy["rates"]]
+    check(
+        len(rates) == 3
+        and 0 < rates[0] < rates[1] < rates[2] < 1
+        and all(len(r.as_tuple().digits) <= 28 for r in rates),
+        "equity hurdles",
+    )
+    check(
+        x["stock"] >= x["cover"] > 0
+        and x["annual"] > x["declared"] > 0
+        and x["unit_cost"] > 0
+        and x["proceeds"] > 0
+        and x["issued"] > 0
+        and x["credit"] > 0
+        and x["book"] > 0,
+        "economics",
+    )
+    hurdle = rates[1]
+    selected = anchors(x["trailing"], x.get("adjusted"), policy["investment"])
+    level = selected
+    loss = max(x["current_adjustment"], x["prior_adjustment"])
+    check(level > loss > 0, "stress")
+    return x, years, rates, hurdle, level, loss
+
+
 def scenarios(inputs, policy):
     """Compute one dated thesis with fixed operations across rate sensitivities."""
     with localcontext(Context(prec=50)):
-        x = {k: operand(str(v)) for k, v in inputs.items() if v is not None}
-        check(
-            policy["method"] == METHOD
-            and policy["awards"] == "offset-at-annual-cost"
-            and policy["oci"] == "no-directional-drift"
-            and (
-                (policy["stub"] == "actual-365-cum" and 0 < x["days"] < 92)
-                or (
-                    policy["stub"] == "reporting-anchor"
-                    and "days" not in x
-                    and x["stock"] == x["cover"]
-                )
-            )
-            and policy["terminal"] == "expire-low-flat-others",
-            "unsupported treatment",
-        )
-        years = policy["years"]
-        check(type(years) is int and 2 <= years <= 10, "explicit horizon")
-        rates = [operand(v) for v in policy["rates"]]
-        check(
-            len(rates) == 3
-            and 0 < rates[0] < rates[1] < rates[2] < 1
-            and all(len(r.as_tuple().digits) <= 28 for r in rates),
-            "equity hurdles",
-        )
-        check(
-            x["stock"] >= x["cover"] > 0
-            and x["annual"] > x["declared"] > 0
-            and x["unit_cost"] > 0
-            and x["proceeds"] > 0
-            and x["issued"] > 0
-            and x["credit"] > 0
-            and x["book"] > 0,
-            "economics",
-        )
-        hurdle = rates[1]
-        selected = anchors(x["trailing"], x.get("adjusted"), policy["investment"])
-        level = selected
-        loss = max(x["current_adjustment"], x["prior_adjustment"])
-        check(level > loss > 0, "stress")
+        x, years, rates, hurdle, level, loss = validate_policy(inputs, policy)
         run_rate = roll(x["book"], level, x["declared"] / x["annual"], x)
         economic = D(run_rate["owner_earnings"])
         retention = D(run_rate["reinvested"]) / economic

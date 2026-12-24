@@ -638,3 +638,16 @@ Each date requests the same 47 slots. Of 479 B gaps, 174 were available on A. Th
 The first cash comparison used a broader disposal group concept. Two roll failures exposed that this item can share a provider label with the cash series without representing the same scope. Tie the native opening and closing restricted-inclusive cash series to its change instead. This yielded 17 cash rolls. A separate component test including exchange effects tied 12. No absent exchange effect was assigned zero. Never add the two revenue definitions, cost categories, exchange concepts or overlapping equity totals. Preserve the remaining cash gap.
 
 Checked prior-period substitution, nonannual flows, additional amendment, wrong identity and accession, future availability, revocation, missing context, altered contents, units, scope, split basis and conflicting duplicates. Independent panel outcomes stayed frozen. See `measurement.records[].trial` in local JSON for field-level rejection and source attribution. Independent vendor testing still needs a lawful, segregated, historically versioned export.
+
+## Portable earnings trial
+
+The [additional annual path](INPUTS.md#additional-annual-common-presentations) reconciled two new issuers across both annual vintages. In each case consolidated profit less signed outside income, parent earnings and the affirmative basic common role agree. Weighted counts reproduce reported basic EPS to its original precision.
+
+| Presentation | Earlier annual accession | Later annual accession | Scope |
+|---|---|---|---|
+| Formula with a dedicated basic common concept | 0000018230-25-000008 | 0000018230-26-000008 | Negative outside income increases parent profit. Explicit formula links numerator and denominators. |
+| Common amount labeled within the basic section | 0000093410-25-000009 | 0000093410-26-000078 | Positive outside income reduces parent profit. Weighted counts required the note rather than the standardized face. |
+
+Both later basic amounts declined. The history method requires no positive spread or investment election. A changed parent and a diluted denominator fail the controls. A verified participation allocation continues to require its own forecast, including when the treasury-share roll shows net issuance in one window and a decrease in the next. The two no-dividend disclosures in 0001058090-25-000014 and 0001058090-26-000009 establish payment history only. No positive payout was imposed and no zero declaration or common allocation inferred. None of the other annual filings establishes by absence that a special investment is economically inapplicable to a forecast.
+
+The two new pairs do not establish closing common book, current award burden, subsequent events or a supported valuation. Next verify closing class rights, the reconciled equity and share movement schedules and dated interim evidence. For the other five development issuers lacking a basic result, first locate an unambiguous primary EPS numerator with weighted share and signed attribution evidence. Disabling the adapter restores the earlier path. In both reviewed forecasts a forced legacy arithmetic refusal preserved all three current paths. Restoring the historical control restored the original result identity.

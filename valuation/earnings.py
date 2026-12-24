@@ -326,6 +326,7 @@ def research(
     challenge_economics=False,
     measure_fields=False,
     statements=None,
+    portable=False,
 ):
     hurdles = rates(hurdles)
     check(
@@ -469,10 +470,13 @@ def research(
         ):
             continue
         observations[key] = (question, quote)
-    if thesis is not None:
+    if thesis is not None or portable:
+        check(not trial or thesis is not None, "The demonstration requires an explicit thesis.")
         rows = entry_report.assess(rows, observations, margin, trial)
         report = dict(
-            version="common-challenge-1"
+            version="annual-metrics-1"
+            if thesis is None
+            else "common-challenge-1"
             if challenge_economics
             else "common-attribution-1"
             if attribute_change
@@ -482,12 +486,17 @@ def research(
             rows=rows,
             counts=entry_report.counts(rows),
         )
-        if measure_fields or statements:
+        if measure_fields or statements or portable:
             from .field_audit import measure
 
-            report["measurement"] = measure(feed, manifest, inventory, reviews, rows, statements)
+            report["measurement"] = measure(
+                feed, manifest, inventory, reviews, rows, statements, portable
+            )
         return report
-    check(not measure_fields and not statements, "Field coverage requires the thesis workflow.")
+    check(
+        not measure_fields and not statements and not portable,
+        "Field coverage requires the thesis workflow.",
+    )
     check(not trial, "The demonstration requires an explicit thesis.")
     for row in rows:
         row["reverse"] = observations.get((row["symbol"], row["cutoff"]), (None, None))[0]
@@ -504,6 +513,14 @@ th{background:#e3eeeb}summary{cursor:pointer;padding:.65em 0;font-weight:600}sum
 def show(row):
     hist, ref = row["history"], row["reference"]
     out = [f"<article><small>{h(row['cutoff'])} · USD</small><h2>{h(row['symbol'])}</h2>"]
+    if row.get("additional_common"):
+        from .common_metrics import describe
+
+        out.append(
+            "<h3>Annual common earnings check</h3><p>"
+            + h(describe(row["additional_common"]))
+            + "</p>"
+        )
     if "assessment" in row:
         out.append(entry_report.render(row))
         if "challenge" in row:
@@ -708,6 +725,10 @@ def publish(report, out, replay):
                     print(*items)
         elif row.get("forecast_gap"):
             print(row["forecast_gap"], row.get("thesis_key", ""))
+        if row.get("additional_common"):
+            from .common_metrics import describe
+
+            print(row["symbol"], row["cutoff"], describe(row["additional_common"]))
         allocation = ""
         if row.get("claim"):
             from .common_book import lines as claim_lines
@@ -757,6 +778,11 @@ def main():
         type=Path,
         help="Compare a pinned private standardized statement export with the original annual evidence.",
     )
+    p.add_argument(
+        "--portable",
+        action="store_true",
+        help="Check alternate annual common presentations without inferring forward eligibility.",
+    )
     choice = p.add_mutually_exclusive_group()
     choice.add_argument(
         "--demo-margin", action="store_true", help="Use 20% on downside for demonstration only."
@@ -801,6 +827,7 @@ def main():
         args.challenge,
         args.measure,
         args.statements,
+        args.portable,
     )
     publish(report, args.out, args.replay)
 

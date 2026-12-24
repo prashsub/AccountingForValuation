@@ -409,3 +409,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M13-02 attempt 1
 
 2026-12-24 · Implementation · done. [Standardized statement trial](BENCHMARK.md#standardized-statement-trial) · test_annual_income_rejects_dimension_loss_units_and_duplicates passed. 18 filings, 367 corroborated, 174 exceptions, 305 remaining gaps, all 40 matched diagnostics with exceptions. 19 negative checks and a portable local round trip, matching exports, installed replay and Chrome 1344/375 passed. Independent vendor untested. Planner 18, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 passed. Full gate passed 388 source and 388 installed, no failures or skips.  Next · M13-03 portable eligibility, then development measurement.
+
+## M13-03 attempt 1
+
+2026-12-24 · Implementation · done. [Portable earnings trial](BENCHMARK.md#portable-earnings-trial) · test_parent_and_basic_numerator_are_separate_controls passed on two presentations. Four new historical metrics with or without the provider and no thesis. Legacy failure isolation and restoration passed. TXN stayed withheld. Source and wheel, CLI replay and Chrome at 1344/375 matched. Planner 18, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 passed. Full gate passed 390 source and 390 installed, no failures or skips.  Next · M13-04 development panel measurement.

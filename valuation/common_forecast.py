@@ -5,7 +5,7 @@ from decimal import Decimal as D
 
 from .event_evidence import require
 from .financing import carry
-from .forecast import anchors, path, roll, scenarios, strings, verify
+from .forecast import path, roll, scenarios, strings, validate_policy, verify
 from .history import digest
 from .model import project
 from .observations import amount
@@ -108,6 +108,20 @@ def forecast(x, initial, rate, marginal, n, tail, periods, financing):
     return core
 
 
+def legacy_policy(policy):
+    return dict(
+        policy,
+        method="common-reinvestment-1",
+        awards="offset-at-annual-cost",
+        terminal="expire-low-flat-others",
+    )
+
+
+def replay_legacy(inputs, policy):
+    """Optional arithmetic control. Never establishes eligibility."""
+    return scenarios(inputs, legacy_policy(policy))
+
+
 def run(inputs, policy, economics, effects, awards, cutoff):
     with localcontext(Context(prec=50)):
         require(
@@ -125,24 +139,9 @@ def run(inputs, policy, economics, effects, awards, cutoff):
             and economics["settlement_id"] == digest(awards),
             "Review economic elections and settlement evidence.",
         )
-        # Reproduce original economics alongside, with a separate identity.
-        original = scenarios(
-            inputs,
-            dict(
-                policy,
-                method="common-reinvestment-1",
-                awards="offset-at-annual-cost",
-                terminal="expire-low-flat-others",
-            ),
-        )
-        x = {k: D(str(v)) for k, v in inputs.items() if v is not None}
-        n = policy["years"]
+        x, n, rates, hurdle, initial, loss = validate_policy(inputs, legacy_policy(policy))
         periods = economics["fade_years"]
         require(type(periods) is int and 2 <= periods <= n, "Select a finite advantage period.")
-        rates = list(map(D, policy["rates"]))
-        hurdle = rates[1]
-        initial = anchors(x["trailing"], x.get("adjusted"), policy["investment"])
-        loss = max(x["current_adjustment"], x["prior_adjustment"])
         x.update(
             unit_cost=D(awards["program_cost"]),
             vested=D(awards["vested"]),
@@ -188,6 +187,10 @@ def run(inputs, policy, economics, effects, awards, cutoff):
         cases["blended"] = forecast(proxy, initial, hurdle, mid, n, "fade", periods, financing)[
             "value"
         ]
+        try:
+            original_id = replay_legacy(inputs, policy)["id"]
+        except (ValueError, ArithmeticError):
+            original_id = None
         summary = dict(
             method=VERSION,
             inputs=inputs,
@@ -197,7 +200,7 @@ def run(inputs, policy, economics, effects, awards, cutoff):
             paths=results,
             counterfactuals=cases,
             financing=financing,
-            legacy_arithmetic=original["id"],
+            legacy_arithmetic=original_id,
             **strings(
                 recent_growth=recent,
                 retention=retention,
