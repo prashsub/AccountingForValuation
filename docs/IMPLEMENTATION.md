@@ -212,3 +212,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M9B-12** · [Opt-in earnings research](BENCHMARK.md#conditional-common-earnings) restores pinned roles and inventory from the staged batch. Immutable annual-repeat-1 results require explicit rates.
 
 **M9B-13** · [Reverse earnings](BENCHMARK.md#reverse-earnings-evidence) resolves an optional separate market manifest. Derived measures require both local permissions and a verified claim and session.
+
+**M11-01** · [Read-only mapping comparison](BENCHMARK.md#five-mapping-candidates) confirmed existing selection. Retain current adapters.

@@ -349,3 +349,18 @@ Price-implied EPS | 2/20 | 1/10
 Original complete annual assessment | 0/20 | 0/10
 
 Both MSFT sessions matched. Private controls verified six exact repricings and rejected 20 altered inputs, including mismatched date, class, currency, price basis, source and local terms. Revoking price permission made the report identical to a run without prices and prevented replay of the prior derived result. The original operating gate is unchanged. No raw price or implied EPS is distributed. Omit the market argument to disable this extension.
+
+## Five mapping candidates
+
+M11-01. Read only the pinned [EdgarTools JSON](https://github.com/dgunning/edgartools/blob/ed06deb98588aaa418d5ce8d5ce6aff87901dd0e/edgar/xbrl/standardization/gaap_mappings.json) (MIT, Dwight Gunning) and [company-fundamentals dictionary](https://github.com/john-friedman/company-fundamentals/blob/4356811d54a891f5ec8a681c9c6d92a3ecaa6cbd/company_fundamentals/mappings/mappings.py) (MIT, John Friedman). SHA-256 prefixes 837c45bbaae2 and 78830773640e respectively. No upstream execution, company fallback, copied rules or dependency. Read top-level JSON keys and use `ast.literal_eval(ast.parse(source).body[0].value)` for the tuple lookup. Use the five [Appendix A](reviews/2f939df/AFV-Penman-Normalization-Review.md#appendix-a--reproducible-mapping-check) differences only. Filter the original four inventories by namespace, current annual duration or closing instant, receipt, units and axes. Compare selected ordinals after `Ledger.reconcile` and `annual_checks.interest` to the original XML row identified by each locator.
+
+Filing | Distinct AFV observations / 5 | Generic EdgarTools keys on observations | Additional dictionary matches | No current observation | Incremental verified
+---|---:|---:|---:|---:|---:
+MSFT 2025 | 3 | 0 | 3 | 2 | 0
+MSFT 2026 | 3 | 0 | 3 | 2 | 0
+TXN 2024 | 2 | 0 | 2 | 3 | 0
+TXN 2025 | 2 | 0 | 2 | 3 | 0
+
+Fourteen occurrences, ten distinct signals. Manually compared all four disclosures. No conflicting selected values, no incorrect AFV selections, no automatic adoption. Reject summing overlapping repurchase totals or repeated treasury balances. Retain new issues and repurchases as separate gross count movements, acquired treasury shares as a movement with the actual component axis when present, common treasury shares as a closing position and finance lease interest paid solely as a cash control. The later issuance comparative differs from the current amount. Reject the broader generic cash category as a direction selector and the nonoperating category for a participation allocation. The second dictionary separates cash directions but lacks that participation key. Candidate upstream test · preserve cash direction and separate basic participation from income classification. No contact.
+
+Retain the optional filing reader and the accession-filtered xbrl-normalize control described above. No verified local SECFSDS dataset or compatible licensed XUSSS stack was identified. Neither was scored. External licenses do not authorize distribution of financial data or change this project's license.
