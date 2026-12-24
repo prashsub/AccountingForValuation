@@ -21,7 +21,7 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 
 The first two priorities have dedicated milestones. The rest guide the choice of subsequent work. Preserve existing controls and local usability throughout.
 
-1. **Generalize across issuers (M9 and M9B).** Address the [real evidence gaps](docs/BENCHMARK.md) first. Demonstrate two dated assessments for each of ten companies across industries. Keep the same processing path and disclose unsupported cases.
+1. **Generalize across issuers (M9 and M9B).** Address the [real evidence gaps](docs/BENCHMARK.md) first. Verify extraction independently of valuation and [compare existing normalizers](docs/REUSE.md#m9b-normalization-decision) before writing rules for unresolved fields. Demonstrate two dated assessments for each of ten companies across industries. Keep the same processing path and disclose unsupported cases.
 2. **Check Penman fidelity (M10).** Independently of benchmark coverage, compare a pinned implementation with each chapter. Distinguish source principles, project conventions, approximations and defects before expanding valuation coverage.
 3. **Strengthen accounting.** Address material findings first. Show how complex disclosures, restatements, financing and reversible judgments affect the common claim and prior assessments. Require independent review before changing financial defaults.
 4. **Prove engine extensibility.** Have a contributor implement another method against the shared fundamentals and forecasts without changing ingestion, storage, reporting or deployment. Reconcile matched economics and explain genuine differences.

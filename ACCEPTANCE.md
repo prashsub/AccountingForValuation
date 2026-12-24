@@ -151,6 +151,8 @@ Keep the [same ten issuers](#validation-panel), two consecutive annual reports a
 
 ### M9B-01 Acquire filings
 
+Resume from the [recorded acquisition](docs/BENCHMARK.md#m9b-acquisition-and-independent-checks) in a new private store. The operator must separately authorize online use. For the bounded M9B run keep identification process-only and out of commands, history, settings and logs. Respect the existing request ceiling across the run, denial stops and rate limits. Reuse captured packages offline. Do not restart the budget, schedule a refresh or send the identification to another service. Report only safe outcomes. A completed command can still contain failed rows. Inspect the manifest before counting any package.
+
 Start with the two Microsoft accessions already identified and a different reporting layout from the panel. Use [the acquisition helper](tools/fetch_pilot.py) and existing readers where useful. Automate discovery and retrieval of the actual primary inline filings and necessary exhibits, taxonomy or linkbase files for the full panel. Company Facts and submission metadata help locate and cross-check reports. Neither establishes the complete filing context.
 
 Honor [SEC access guidance](https://www.sec.gov/about/developer-resources), the configured identification and provider limits. Use permitted local copies first, then bounded, explicit on-demand retrieval. Cache privately, back off on limits, resume individual failures and verify integrity on reuse. Never fabricate contact details or bypass access controls. If online access is unavailable, process previously obtained packages and identify the precise missing input.
@@ -169,7 +171,27 @@ Attempt the twenty required issuer and session combinations without waiting for 
 
 Preserve security identity, source, market session, currency, raw close basis, split history, receipt time and permissions. Check both dates for at least one real panel security against corroborating source evidence. Reject adjusted or ambiguous closes, substituted days, conflicting records and mismatched claims. Prove repeat import and an exact dated join. Record uncovered dates and the next viable source. A missing price blocks the market comparison only. Continue work on forward values.
 
+### M9B-07 Verify context coverage
+
+At [254fce5](https://github.com/prashsub/AccountingForValuation/blob/254fce5757998d02dcbb392159ffe5b989f89791/valuation/coverage.py#L42-L82), the coverage reporter cannot mark `contexts` passed. Connect [inventory evidence](docs/PROVIDER-TRIAL.md#m9b-numeric-inventory) to the reporter through an explicit optional input. Preserve old reports and the existing no-inventory CLI path.
+
+- Bind verified inventory to issuer, accession, eligible filing chain, period, cutoff, captured member hashes and extraction version. Validate the selected scope, dimensions and units against the source. Record which evidence supported the decision. File presence or a priced view alone is insufficient.
+- Give the stage explicit pass, withheld, failed and unattempted outcomes. Keep extraction, claim eligibility and valuation independent. Treat missing input as unattempted, unresolved required contexts as withheld and mismatched or corrupt evidence as failed. Preserve independent blockers. A successful context check may coexist with a withheld claim.
+- Use the existing Reading International original and amendment privately for an offline control while panel access is pending. Verify eligible contexts, a mismatched accession, a changed hash, missing inventory and repeatability. Preserve the multi-class refusal. Keep both controls outside the panel. Check HTML and JSON counts, individual reasons and IDs on replay. Show panel results only when that issuer's own evidence qualifies. Existing unsupported dates must never turn green by inference.
+
+### M9B-08 Test reuse before adding mappings
+
+Follow the [source review](docs/REUSE.md#m9b-normalization-decision) and the [ten-field audit](docs/PENMAN-AUDIT.md#findings-for-independent-review). Compare the direct path and the existing optional EdgarTools reader with its generic standardization on the same pinned MSFT and TXN annual packages. Use the two benchmark dates and preserve the PG holdout. Try an independent zero-cost comparator if compatible and permitted. Record concrete limits and proceed if optional services or rules cannot be used. Do not build a new parser, broad taxonomy or vendor framework for this trial.
+
+- For each issuer and cutoff record direct, standardized, derived, conflicting, missing and inapplicable outcomes. Account for `minority`, `split`, `issued_shares`, `repurchased_shares`, `oci`, `issues`, `buybacks`, `direct`, `lease_inside` and `lease_outside`. Separate count movements from money. Distinguish a conditional field from a verified zero. Include shared statement totals as controls.
+- Trace every proposed match to the eligible original concept, period, unit, sign, scale, dimensions, claim, amendment and statement or note locator. Capture reader and rule versions and whether a company-specific override was involved. Exclude such overrides from automatic coverage. Check cash-flow direction, parent versus consolidated scope, equity movements and any gross versus net differences. Apply the historical cutoff before choosing a revision.
+- Save one concise comparison in [the benchmark](docs/BENCHMARK.md) with independently reconciled coverage gains, conflicts, missing evidence, costs, terms and a reuse or rejection decision per field. Keep the full comparison private. Actual filings must drive this decision. A provider feature list cannot close the task.
+
 ### M9B-04 Normalize reporting differences
+
+Use the M9B-08 decision for each field. Prefer an exact reported observation, then a verified equivalent concept, then a documented derivation from disjoint facts. For an unresolved item check the statement and notes, require a reviewable judgment or withhold. A conflict requires investigation even when a preferred source exists. Keep source IDs, transformation, version, precision and any residual. Preserve existing financial defaults. Never confuse a concept match with evidence of scope, ownership or recurrence.
+
+Apply the same adapter to direct outstanding-share movements and an issued-minus-treasury reconciliation where justified. Respect split basis and time, and keep gross count changes distinct from cash movements. Do not infer a split of lease interest from the total. Connect the selected observations to the existing annual input contract. Prove the first eligible pair through the installed watch command and both forward methods. Prioritize MSFT with the two existing close observations. Require a valid dated claim and permission before pricing. Publish an exact field-level blocker if no pair qualifies. A missing quote alone must not stall forward checks.
 
 Compare actual disclosures side by side before adding a rule. Record the source concepts, contexts, economic meaning, compatibility checks, reconciliation and reason for rejecting alternatives. Use one shared mapping path based on evidence. No company branches, ticker-specific configuration, hard-coded values, extension-name guesses or hand-assembled valuation feeds.
 
@@ -185,9 +207,9 @@ Report actual counts out of 20 dates and 10 complete pairs. Reconcile counts to 
 
 ### M9B-06 Generalize and retry
 
-Run one real pair end to end as soon as possible. Expand to a different presentation, then to a third panel issuer reserved before designing the mappings. Apply the unchanged rules to the held-out issuer first. Record the first result, including any refusal. If a rule must change, retain the failure, generalize the rule, retest previous issuers and choose a fresh holdout. Keep the panel fixed.
+Confirm the first real pair and verify the panel context totals against the underlying inventory records. Expand to a different presentation, then to a third panel issuer reserved before designing the mappings. Apply the unchanged rules to the held-out issuer first. Record the first result, including any refusal. If a rule must change, retain the failure, generalize the rule, retest previous issuers and choose a fresh holdout. Keep the panel fixed.
 
-Run all ten through the same installed command. Demonstrate a reconciled two-date forward pair, different reporting layouts and an independent held-out success. Prove prior-view replay and unchanged rerun. Show priced results wherever authorized quotes exist. If price access is blocked, complete the forward work independently. Keep missing quotes explicit. Publish only safe source references, versions, counts, gaps, recovery steps, reproducible commands and check results. Close #5 only after all six tasks have real evidence and the remote checkpoint is verified.
+Run all ten through the same installed command. Demonstrate a reconciled two-date forward pair, different reporting layouts and an independent held-out success. Prove prior-view replay and unchanged rerun. Show priced results wherever authorized quotes exist. If price access is blocked, complete the forward work independently. Keep missing quotes explicit. Publish only safe source references, versions, counts, gaps, recovery steps, reproducible commands and check results. Close #5 only after all M9B tasks have real evidence and the remote checkpoint is verified.
 
 The [full benchmark](#m9-04-benchmark-and-handoff) remains with #3. Retry it automatically after M9B price and filing work. Any remaining gaps keep #3 open. Report the exact acquisition or mapping obstacle and continue independent work. Never count a withheld case, synthetic run or assisted override toward unaided coverage.
 
