@@ -273,3 +273,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M9B-08 attempt 1
 
 2026-12-23 · Implementation · done. [Field comparison](BENCHMARK.md#normalization-comparison) · four vintages, ten fields, 20 direct statement ties, four equity and four share rolls. EdgarTools generic reverse index and xbrl-normalize confirmed control totals. XUSSS version and rights limits recorded. Inventory and claim checks 11 passed. No new mappings or holdout use.  Next · M9B-04.
+
+## M9B-04 attempt 1
+
+2026-12-23 · Implementation · blocked. [Annual evidence adapter](BENCHMARK.md#annual-evidence-adapter) · test_attribution_rejects_incomplete_or_mixed_vintages and test_real_disclosure_blockers_survive_review passed. All 20 captured, 18 contexts and selections, four assisted count and equity ties, zero panel forward or priced. Two identical watch runs. Reading base and amendment verified. Outside-panel Costco 12 quote-free method checks. Planner 17, subset 16, archives 7 + 4 passed. Outstanding distributions, unallocated lease interest and participating earnings require evidence or independent review. PG reserved. Full gate passed 314 source and 314 installed, no failures or skips.  Next · resume M9B-04 after independently reviewed treatment and the missing claim, financing and lease evidence for a first eligible pair.

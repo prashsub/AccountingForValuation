@@ -9,7 +9,7 @@ from decimal import Decimal
 from .bundles import Capture, capture, check
 from .edgar import available, duration
 from .inline_inventory import READER, address, inventory, key
-from .observations import instant
+from .observations import exact_amounts, instant
 
 USD = [["{http://www.xbrl.org/2003/instance}unit", "{http://www.xbrl.org/2003/iso4217}USD"]]
 
@@ -36,12 +36,32 @@ def validate_chain(entry):
         last = accepted
 
 
+ATTRIBUTION = (
+    "ProfitLoss",
+    "NetIncomeLossAttributableToNoncontrollingInterest",
+    "NetIncomeLossAvailableToCommonStockholdersBasic",
+)
+
+
+def attributed_income(observed):
+    """Cross-check the signed attribution against an independent common numerator."""
+    if not all(k in observed for k in ATTRIBUTION):
+        return False
+    if len({observed[k][:2] for k in ATTRIBUTION}) != 1:
+        return False
+    total, outside, common = (observed[k][2] for k in ATTRIBUTION)
+    with exact_amounts():
+        return total - outside == common
+
+
 def controls(data, cik, report):
     """Test a narrow extraction scope. Claim and consolidation remain separate gates."""
     annual = report["form"].startswith("10-K")
     required = ["Assets", "Liabilities", "NetIncomeLoss" if annual else "ProfitLoss"]
     result = {}
-    for name in required:
+    observed = {}
+    while required:
+        name = required.pop(0)
         hits = []
         for row in data["rows"]:
             if not re.fullmatch(r"\{https?://fasb.org/us-gaap/\d{4}\}" + name, row["concept"]):
@@ -67,12 +87,20 @@ def controls(data, cik, report):
             ):
                 return None, name
             hits.append((row, c))
+        if not hits and name == "NetIncomeLoss":
+            # Only an absent direct control permits this route. Never mask nil or conflicts.
+            required.extend(ATTRIBUTION)
+            continue
         if len({(r["concept"], c["start"], Decimal(r["value"])) for r, c in hits}) != 1:
             return None, name
+        row, ctx = hits[0]
+        observed[name] = row["concept"].split("}")[0], ctx["start"], Decimal(row["value"])
         result[name] = [
             dict(concept=r["concept"], context=r["context"], ordinal=r["ordinal"], unit=r["unit"])
             for r, _ in hits
         ]
+    if annual and "NetIncomeLoss" not in result and not attributed_income(observed):
+        return None, "parent attribution"
     return result, None
 
 

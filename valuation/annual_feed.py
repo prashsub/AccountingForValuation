@@ -135,7 +135,21 @@ def check(reasons):
         raise ValueError("claim")
 
 
+def admission(doc):
+    """New adapter controls supplement, never replace, the existing annual checks."""
+    audit = doc.get("normalization")
+    if audit is None:
+        return
+    require(audit["version"] == "annual-inventory-1", "context")
+    require(audit["review"] and audit["review"]["source"] == audit["proof"]["source"], "claim")
+    require("common_income" not in audit["issues"], "claim")
+    require("payable" not in audit["issues"], "financing")
+    require(not audit["issues"], "conflict")
+    require(not audit["missing"], "missing")
+
+
 def normalize(doc, cutoff):
+    admission(doc)
     issuer, start, end = doc["issuer"], doc["start"], doc["end"]
     require(doc.get("claim") == "common" and issuer, "claim")
     require(doc.get("kind") == "operating", "unsupported")

@@ -152,3 +152,62 @@ lease_outside | M | M | U | U | FinanceLeaseInterestExpense receives a broader i
 Independently read the signed current columns. At reported million-unit precision four count rolls and four equity rolls tied exactly. MSFT declarations in retained earnings differ from the note total by USD 1 million on both dates. Keep each distinct. Note 15 also places the June dividend in other current liabilities at both closes. TXN basic income allocated to common differs from consolidated net after RSU allocation in both EPS notes. Do not use equity reconciliation to waive either gate.
 
 **Reuse and costs.** Retain the MIT EdgarTools reader for the isolated evidence path, generic labels as diagnostics and the MIT lightweight resolver as an offline total check. No library code, rule set or data redistributed. [XUSSS](https://xbrl.us/why-normalize-data/) remains unmeasured. Inspected the [pinned notebook](https://github.com/xbrlus/xule/blob/c02f9c67be2a19271980ba866ec95fe120a80c03/2024-ugt-norm-xule.ipynb) and repository tree. The compiled 2024 rules match the first taxonomy year only. The notebook calls for Arelle 2.36.4, XULE 30044 and EDGAR 25.0.1. The isolated reader lacks this stack and its full offline taxonomy cache. No matching 2025 rules or separately confirmed rights for compiled rules and hosted normalized data were established here. The engine license alone is insufficient. No API account, hosted notebook, uploads, new application dependency or expenditure. See [reuse boundaries](REUSE.md#m9b-normalization-decision).
+
+## Annual evidence adapter
+
+**M9B-04 • partial, blocked on economic evidence.** The [adapter](../valuation/annual_adapter.py) applies the [comparison above](#normalization-comparison) to the original inventory. It stages private candidates under the annual feed contract. A valid candidate ledger alone cannot authorize a valuation. Legacy feeds and no-inventory reports retain their original path. Keep all outputs in new private folders.
+
+Install the project wheel alongside the optional pinned reader (EdgarTools 6.7.0 and lxml 6.2.1) in an isolated environment. Use the offline [inventory procedure](#verified-inventory-coverage) for the selected annual rows. Leave the reserved holdout out of the extraction manifest. Supply the full original MANIFEST to the following commands. Use separate directories for the capture store and INPUTS.
+
+```powershell
+python -I -m valuation.annual_adapter MANIFEST INVENTORY --reviews REVIEWS --private-market MARKET --out INPUTS
+$symbols = (Import-Csv examples/panel.csv).symbol -join ','
+valuation watch --inputs INPUTS --tickers $symbols --as-of 2025-12-19 --out first
+valuation watch --inputs INPUTS --tickers $symbols --as-of 2026-12-18 --out second
+python -I -m valuation.coverage MANIFEST MARKET first/annual.json second/annual.json --inventory INVENTORY --out REVIEW
+```
+
+Review `controls.html` and `controls.json` before using `feed.json`. Existing different files require a fresh output location. Omitting `--private-market` allows forward checks without pricing. Coverage separately checks raw quote evidence. A permitted close can pass that check but never enter a valuation when the annual input fails. Amendment chains stay at review for scoped interpretation.
+
+Optional REVIEWS is a private JSON object keyed by [key(entry)](../valuation/inline_inventory.py), the complete manifest row digest. Each value has string fields `source` (same digest), `observed` (timestamp at or after capture), `cover`, `operating_scope`, `common_rights`, `statements`, `split_history`, `last_split`, `through` and `security_id`. Use independently reviewed source references and the dates of the last split and end of verified history. This narrow path only accepts an unchanged basis, with the last split before the period and evidence through cutoff. The software checks binding and dates. A human must establish the meaning and completeness of the references. Keep those runs classified as assisted. No amounts or issuer mapping switches are accepted here. Without review, scope and split remain unresolved.
+
+**Reconciliation rules.** Retain source ordinals, original sign, scale, precision and context in the private trace, together with the inventory digest, version, transformation and residuals. Compare exact reported units without filling missing positions. The joint axis and member must match the reporting taxonomy. Reject mixed segments, unsupported units, nil or quarantined candidates, differing alternatives and reused components. Distinguish the parent balance diagnostic from the full ownership identity. Even a zero residual at displayed precision leaves economic scope open.
+
+- For MSFT, use the directly reported count roll and the two components of retirement cost. For TXN, compare issued less treasury at each end, require unchanged issued capital for this route and reverse the sign of the negative treasury release. Tie the signed equity changes independently to the face and notes. Cash repurchases differed from equity reductions in all four. Keep that difference outside the equity bridge. No derivation from the ending balance.
+- The first pass withheld CAT twice for absent undimensioned `NetIncomeLoss`. Checked FY2024 and FY2025 statements of earnings and changes in equity (accessions 0000018230-25-000008 and 0000018230-26-000008). Only when that direct annual control is absent, test `ProfitLoss` less signed `NetIncomeLossAttributableToNoncontrollingInterest` against `NetIncomeLossAvailableToCommonStockholdersBasic`. Require matched USD periods, issuer and taxonomy. A nil or conflicting direct fact blocks the alternative. For the ledger, separately tie both derived parent and reported outside profit to `RetainedEarningsMember` and `NoncontrollingInterestMember` on the equity axis. Both dates tied. Removing each input in turn or reversing the loss sign withheld the extraction control. Conflicting share observations and outstanding dividends still block normalization.
+
+**First two dates • field-level stopping points.** Against the [four statements](PROVIDER-TRIAL.md#annual-presentation-checks), opening-to-closing equity and gross counts, parent balance, income after tax and comprehensive income all had zero residual at disclosed precision. These are five partial checks per filing. No full claim passed.
+
+Issuer | Remaining source or decision needed at both cutoffs
+---|---
+MSFT | No matched separate `income`, `minority`, `preferred` or `total_equity`. Verify the EPS numerator and competing claims independently. `payable` unresolved by tag and **positive** per Note 15. The note and retained earnings declarations differ by USD 1 million in each year. Resolve the difference and review distribution timing. The annual method requires zero outstanding. A total interest charge cannot populate `lease_inside` and `lease_outside`.
+TXN | The EPS note allocates earnings to participating RSUs. Net less common income is USD 24 million then USD 28 million. The current single-claim path requires equality. Require an independently reviewed allocation method. `lease`, `minority`, `total_equity` and `payable` remain unresolved. Absence of a tag supplies no amount.
+CAT | Signed attribution ties, but gross treasury counts conflict and dividends remain payable.
+CMG | Changed issued capital in the first filing. No consistent gross count, debt or distribution evidence for both dates.
+CVX | Parent balance residual and declaration difference. Review ownership, cash and debt scope.
+DHI | Parent balance and tax residuals. Verify attributable earnings and operating profit.
+JNJ | Parent opening and closing book, common numerator and operating profit unresolved.
+UNP | Missing finance lease allocation and gross share changes.
+WM | Conflicting outstanding counts and nonzero parent balance and tax residuals.
+PG | Captured only. No inspection for rule design. Keep sealed until a development pair passes.
+
+Only the first two issuers have dated rights, scope and split review here. Other rows are diagnostic, with examples of the remaining gaps. Exact input flags and residuals stay with the private controls. There is no ticker-dependent routing. No financial policy changed. A reviewed method for distributions or participating claims is a prerequisite for the respective cases. Do not substitute paid cash, replace earnings with an EPS approximation, force absent items to zero or move the benchmark date.
+
+### Installed watch results for M9B-04
+
+Run on the same two cutoffs, 2025-12-19 and 2026-12-18. Compared with the development replay above, contexts rose from four to 18, and selected annual records from two to 18. The first adapter pass staged 16. Adding the independently checked signed attribution brought both CAT dates into scope and left all 16 earlier ledgers identical.
+
+Stage | Passed dates / 20 | Complete pairs / 10 | Other results
+---|---:|---:|---
+Acquisition | 20 | 10 | All captured
+Verified context | 18 | 9 | Two reserved
+Annual selection | 18 | 9 | Two withheld
+Claim | 0 | 0 | 16 withheld, four unattempted (two conflicts and two reserved)
+Full reconciliation | 0 | 0 | 20 unattempted
+Both forward methods | 0 | 0 | 20 unattempted
+Independent close | 2 | 1 | MSFT only, 18 withheld
+Priced assessment | 0 | 0 | 20 withheld
+
+Zero failed providers. Two runs in separate output directories produced identical JSON, HTML and view IDs. Read all 20 stored views and recomputed the coverage totals, pairs, inventory links and HTML against the JSON. Preparing all 18 staged records with quotes disabled returned the same evidence IDs and refusal reasons. No attempt to explain price or value movements is supported.
+
+Separately reran the preserved [Costco case](CASE.md) with its original evidence. Both forward methods matched without price inputs across two dates, two lease treatments and three rates (12 checks). Also verified both reversals, attribution bridges, original endpoint, HTML and JSON and legacy replay. This outside-panel control cannot qualify a benchmark date. Keep M9B-04 blocked and preserve the holdout until the first pair passes.

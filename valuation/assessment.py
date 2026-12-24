@@ -265,6 +265,33 @@ def attribute(req, previous, current, price, value, root, code):
     return delta, detail
 
 
+def recovery(req, reason):
+    base = REASONS.get(reason)
+    if reason not in ("claim", "conflict", "financing", "missing"):
+        return base
+    audit = (req.audit or {}).get("source", {}).get("normalization")
+    if not audit or audit.get("version") != "annual-inventory-1":
+        return base
+    # No provider text, private references, amounts or unvalidated field names.
+    messages = {
+        "common_income": "Common earnings differ from net income.",
+        "note_less_declared": "Dividend disclosures disagree.",
+        "payable": "Verify the distribution liability.",
+        "lease_inside": "Obtain the lease interest allocation.",
+        "lease": "Verify the lease interest total.",
+        "split": "Check split history through the cutoff.",
+        "scope_review": "Review operating scope and security rights.",
+        "minority": "Verify noncontrolling interests.",
+        "preferred": "Verify any senior equity claim.",
+        "income": "Check the basic earnings numerator.",
+        "shares": "Reconcile closing shares with issued less treasury.",
+        "reported_counts": "Reconcile gross share movements.",
+        "reported_equity": "Check signed changes in equity.",
+    }
+    flags = set(audit["issues"]) | set(audit["missing"])
+    return " ".join([base] + [v for k, v in messages.items() if k in flags])
+
+
 def evaluate(req, root, *, previous=None, trace=None):
     """Evaluate one resolved snapshot, returning only the allowed display fields."""
     if trace is None:
@@ -409,7 +436,7 @@ def evaluate(req, root, *, previous=None, trace=None):
         synthetic=req.synthetic,
         status=status,
         reason=reason,
-        recovery=REASONS.get(reason),
+        recovery=recovery(req, reason),
         forward_id=fid,
         methods={k: bool(grid) for k in METHODS},
         policy=POLICY,
