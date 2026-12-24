@@ -91,7 +91,7 @@ def reconcile(doc, ledger, hist):
     return dict(summary, id=digest(summary))
 
 
-def lines(info):
+def lines(info, *, allocated=False):
     for name, title in (
         ("equity", "Reported parent equity · USD"),
         ("shares", "Outstanding shares"),
@@ -108,5 +108,8 @@ def lines(info):
             )
     if info["opening"] and info["closing"]:
         yield "Both component totals agree. This checks parent balances only."
-    yield "Common book withheld. Review " + ", ".join(info["unresolved"]) + "."
+    if allocated:
+        yield "See the separate reported allocation. The parent roll alone cannot establish economic ownership."
+    else:
+        yield "Common book withheld. Review " + ", ".join(info["unresolved"]) + "."
     yield "Class evidence · " + info["references"]["common_rights"]

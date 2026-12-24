@@ -347,7 +347,7 @@ def research(
             if claims is not None:
                 from .common_book import attribute
 
-                row["claim"] = attribute(doc, ledger, raw, hist, row["ownership"], claims)
+                row["claim"] = attribute(doc, ledger, raw, hist, row["ownership"], claims, exports)
             from .materiality import assess
 
             try:
@@ -451,7 +451,12 @@ def show(row):
 
         out.append(
             "<details><summary>Parent equity and class rights</summary>"
-            + "".join(f"<p>{h(x)}</p>" for x in ownership_lines(row["ownership"]))
+            + "".join(
+                f"<p>{h(x)}</p>"
+                for x in ownership_lines(
+                    row["ownership"], allocated=bool((row.get("claim") or {}).get("closing"))
+                )
+            )
             + "</details>"
         )
     if row.get("quality"):
@@ -536,12 +541,17 @@ def publish(report, out, replay):
             from .quarter_roles import lines as primary_lines
 
             detail = " · ".join(primary_lines(q))
+        allocation = ""
+        if row.get("claim"):
+            from .common_book import lines as claim_lines
+
+            allocation = " · ".join(claim_lines(row["claim"]))
         print(
             row["symbol"],
             row["cutoff"],
             row["reason"] or "Conditional reference",
             " · ".join(screen_lines(row["screen"])),
-            row["claim"]["reason"] if row.get("claim") else "",
+            allocation,
             detail,
         )
 

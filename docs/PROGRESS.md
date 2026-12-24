@@ -357,3 +357,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M11-03 attempt 2
 
 2026-12-24 · Implementation · done. [Quarterly evidence](BENCHMARK.md#quarterly-common-evidence) · test_current_comparative_sign_and_reversal. Two verified primary documents in two aggregate requests. Common flows 104,912m and 142,631m USD, September parent rolls 363,076m and 470,509m. Signed change −8,256m, sensitivity 134,375m and undo confirmed. Missing, duplicated, shifted, conflicting and future evidence rejected. Unpriced source matched installed priced quarterly IDs. CLI replay and expanded HTML/JSON matched at 1344 and 375 px. Preserved 16 Costco files, both replays and 12 forward controls. Planner 17, subset 16, archives 7 + 4 + 4 + 6 + 9 passed. Full gate passed 370 source and 370 installed, no failures or skips.  Next · No eligible automatic work. Source the incorporated instruments for M11-04 before M11-05 or M11-06. Keep original operating and review gates.
+
+## M11-04 attempt 3
+
+2026-12-24 · Implementation · done. [Annual common allocation](BENCHMARK.md#annual-common-allocation) · test_ownership_review_requires_matching_period_and_security passed. Both annual rolls and 16 private refusals verified. TXN withheld. Exact installed replay and offline Chrome 1344/375 passed. Planner 17, subset 16, archives 7 + 4 + 4 + 6 + 9 passed. Full gate passed 371 source and 371 installed, no failures or skips.  Next · M11-05.

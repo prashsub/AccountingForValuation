@@ -177,7 +177,15 @@ def inspect(doc, ledger, raw, hist, parent):
         )
 
 
-def rights(folder, snapshot):
+def scope_matches(record, identity):
+    return (
+        record["security"] == identity["security"]
+        and record["through"] == identity["closing"]
+        and date.fromisoformat(record["terms_from"]) <= date.fromisoformat(identity["opening"])
+    )
+
+
+def rights(folder, snapshot, exports=None):
     """A separately pinned human assessment with citations, never a generic class URL."""
     from .observations import instant
 
@@ -188,10 +196,25 @@ def rights(folder, snapshot):
     body = {k: v for k, v in record.items() if k != "id"}
     check(digest(body) == record["id"], "changed review")
     identity = snapshot["identity"]
-    check(
-        record["security"] == identity["security"] and record["through"] == identity["closing"],
-        "class date",
-    )
+    check(scope_matches(record, identity), "class date")
+    review = record["amendments"]
+    if isinstance(review, dict):
+        # Reproduce the amendment search on the same submissions vintage.
+        _, sub, ids = exports[identity["issuer"]]
+        rows = sub["filings"]["recent"]
+        events = [
+            [day, rows["accessionNumber"][i], rows["items"][i]]
+            for i, day in enumerate(rows["filingDate"])
+            if identity["opening"] <= day <= identity["cutoff"]
+            and rows["form"][i] in ("8-K", "8-K/A")
+            and {"3.02", "3.03", "5.03"}.intersection(rows["items"][i].split(","))
+        ]
+        check(
+            ids[1] == review["source"] and events == review["events"] and review["assessment"],
+            "amendment review",
+        )
+    else:
+        check(False, "require dated submissions review")
     documents = {}
     for name, link in snapshot["links"].items():
         receipt = record["documents"][name]
@@ -210,8 +233,10 @@ def rights(folder, snapshot):
         for category, finding in conclusions.items():
             check(category != "outside" or finding["scope"] == "outside parent", "parent scope")
             check(
-                finding["scope"]
-                in ("within common", "outside parent", "no separate reported allocation")
+                (
+                    category == "outside"
+                    or finding["scope"] in ("within common", "no separate reported allocation")
+                )
                 and finding["economic"]
                 and finding["rationale"]
                 and finding["citations"],
@@ -226,15 +251,13 @@ def rights(folder, snapshot):
                 )
         check(used == set(documents), "missing instrument")
     check(
-        record["amendments"]
-        and record["identity_basis"]
-        and date.fromisoformat(record["terms_from"]) <= date.fromisoformat(identity["opening"]),
+        record["amendments"] and record["identity_basis"],
         "rights history",
     )
     return record
 
 
-def attribute(doc, ledger, raw, hist, parent, folder):
+def attribute(doc, ledger, raw, hist, parent, folder, exports=None):
     snapshot = inspect(doc, ledger, raw, hist, parent)
     result = dict(
         version="reported-common-1",
@@ -250,7 +273,7 @@ def attribute(doc, ledger, raw, hist, parent, folder):
     )
     if "links" in snapshot:
         try:
-            record = rights(folder, snapshot)
+            record = rights(folder, snapshot, exports)
         except ERRORS:
             pass
         else:
@@ -266,6 +289,9 @@ def attribute(doc, ledger, raw, hist, parent, folder):
 def lines(result):
     if result["closing"]:
         yield f"Reported common book in USD · {result['opening']} to {result['closing']}."
+        yield result["review"]["identity_basis"]
+        history = result["review"]["amendments"]
+        yield history["assessment"] if isinstance(history, dict) else history
         for day, items in result["review"]["dates"].items():
             for category, finding in items.items():
                 yield f"{day} · {category} · {finding['scope']}. {finding['rationale']} {finding['economic']}"
