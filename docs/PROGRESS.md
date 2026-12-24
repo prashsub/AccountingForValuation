@@ -257,3 +257,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M10-04 attempt 1
 
 2026-12-23 · Implementation · done. [Final audit](PENMAN-AUDIT.md) against 2b7501a. Ten chapter checks, 26 metric IDs, NOPAT traced to both methods. Review priorities include ten unmapped requirements or conditional fields. All 45 package files match baseline. Planner 17, explicit subset 16, archives 7 + 4, lint, dependency checks, offline demo, cutoff, reversal, replay, repricing and staged equivalence passed. Findings require review. No financial policy changes. Full gate passed 307 source and 307 installed, no failures or skips.  Next · resume M9B-01 and M9B-02 when permitted filing packages or access are available.
+
+## M9B-01 attempt 2
+
+2026-12-23 · Implementation · done. Fast-forwarded ef388fc. [Bounded capture](BENCHMARK.md#bounded-panel-capture) succeeded for all 20 annuals, 161 verified receipts and two identical offline reads. Source baseline 307 passed, installed bundle, inventory and coverage checks 6 passed including test_fixed_panel_and_public_reference. Prior attempt retained.  Next · M9B-02.
