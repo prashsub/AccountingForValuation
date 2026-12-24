@@ -1,0 +1,45 @@
+# Ten-industry evidence check
+
+**Blocked · [issue #3](https://github.com/prashsub/AccountingForValuation/issues/3)**. The [panel fixed at 52f8882](https://github.com/prashsub/AccountingForValuation/blob/52f8882/ACCEPTANCE.md#validation-panel) was unchanged. Tested the installed 0.1.1.dev1 wheel from 4390ce1 on 2026-12-23. Paired coverage **0/10**, dated coverage **0/20**. Unaided 0, assisted 0, forward only 0, withheld 20, provider failures 0. No economic change or numerical remainder can be inferred for these issuers.
+
+## Evidence and timing
+
+Use the third Friday of December for each year, 2025-12-19 and 2026-12-18, through end of day New York. Both sessions follow all corresponding base filings. Require an unadjusted USD session close on each date for the same verified claim and share basis. No matching permitted raw quotes with receipt records were available. Do not carry prices across sessions. Public index links below identify consecutive annual reports by filing date. They are lookup aids. Only MSFT had paired local SEC exports in the panel.
+
+| Symbol | First 10-K | Second 10-K | Reason at both cutoffs | Reconciled / view replay | Evidence to check on resumption |
+|---|---|---|---|---|---|
+| MSFT | [2025-07-30](https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/0000950170-25-100235-index.htm) | [2026-07-29](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm) | claim × 2 | — / both | Single common claim, deferrals and investment scope |
+| TXN | [2025-02-14](https://www.sec.gov/Archives/edgar/data/97476/000009747625000007/0000097476-25-000007-index.htm) | [2026-02-06](https://www.sec.gov/Archives/edgar/data/97476/000009747626000059/0000097476-26-000059-index.htm) | unavailable × 2 | — / both | Capital expenditure and depreciation |
+| PG | [2025-08-04](https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/0000080424-25-000076-index.htm) | [2026-08-04](https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/0000080424-26-000103-index.htm) | unavailable × 2 | — / both | OCI and equity distributions |
+| UNP | [2025-02-07](https://www.sec.gov/Archives/edgar/data/100885/000010088525000042/0000100885-25-000042-index.htm) | [2026-02-06](https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/0000100885-26-000037-index.htm) | unavailable × 2 | — / both | Equipment lease financing |
+| CVX | [2025-02-21](https://www.sec.gov/Archives/edgar/data/93410/000009341025000009/0000093410-25-000009-index.htm) | [2026-02-24](https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/0000093410-26-000078-index.htm) | unavailable × 2 | — / both | Impairments and equity income |
+| CAT | [2025-02-14](https://www.sec.gov/Archives/edgar/data/18230/000001823025000008/0000018230-25-000008-index.htm) | [2026-02-13](https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/0000018230-26-000008-index.htm) | unavailable × 2 | — / both | Finance subsidiary separation |
+| CMG | [2025-02-05](https://www.sec.gov/Archives/edgar/data/1058090/000105809025000014/0001058090-25-000014-index.htm) | [2026-02-04](https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/0001058090-26-000009-index.htm) | unavailable × 2 | — / both | Lease split and share basis |
+| JNJ | [2025-02-13](https://www.sec.gov/Archives/edgar/data/200406/000020040625000038/0000200406-25-000038-index.htm) | [2026-02-11](https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/0000200406-26-000016-index.htm) | unavailable × 2 | — / both | Litigation tax effects |
+| DHI | [2025-11-19](https://www.sec.gov/Archives/edgar/data/882184/000088218425000081/0000882184-25-000081-index.htm) | [2026-11-18](https://www.sec.gov/Archives/edgar/data/882184/000088218426000157/0000882184-26-000157-index.htm) | unavailable × 2 | — / both | Inventory and financing |
+| WM | [2025-02-19](https://www.sec.gov/Archives/edgar/data/823768/000155837025001132/0001558370-25-001132-index.htm) | [2026-02-09](https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/0001104659-26-012049-index.htm) | unavailable × 2 | — / both | Closure obligations |
+
+MSFT local submissions selected the linked accessions for periods ending June 2025 and June 2026. Eligibility began 2025-07-31 and 2026-07-30. No intervening eligible amendment to either selected annual period appeared in that input. Local file times give only a retrospective receipt proxy (2026-12-23 19:13:59 UTC). Company Facts cannot establish dimension or single-class proof, so both views report `claim`. The other nine have no staged vintages, receipt times or verified amendment histories. `unavailable` describes the local source gap. No filing text, quote or provider export is distributed.
+
+## Repeat the check
+
+Use the [annual input contract](WATCH.md#annual-evidence-input) with a separate private output directory. Replace PATH with the staged source directory. Archive each summary locally before replacing it. Keep the store for replay.
+
+```powershell
+$symbols = 'MSFT,TXN,PG,UNP,CVX,CAT,CMG,JNJ,DHI,WM'
+valuation watch --tickers $symbols --inputs PATH --as-of 2025-12-19 --out private/panel
+valuation watch --tickers $symbols --inputs PATH --as-of 2026-12-18 --out private/panel
+valuation show ID --out private/panel
+```
+
+Repeat the second command and check all ten IDs. Each first view reopened after the second run and all second-date IDs repeated. Withheld cases retry selection and validation. No forecast cache hit or priced replay is claimed for them. Policy `annual-flat-1`, methods `residual-1` and `fcff-1`, display `assessment-1`. Windows source and installed suites each passed 275 cases plus 12 planner and 11 separate review cases.
+
+## Controls outside coverage
+
+- [Costco](CASE.md#lease-allocation-and-replay) passed the separate two-date conditional lease control, both endpoint bridges, reversal, restoration, original replay and all 16 preservation checks. Exact allocation still lacks support.
+- [Reading International](PROVIDER-TRIAL.md) preserved its original, amendment and late-receipt distinction. Consolidated income alone still withholds common attribution.
+- Private installed CLI exercise with ten invented symbols and two consecutive periods. Starting with `watch_demo.panel`, use calendar 2024 and 2025 and the cutoffs above. For zero-based row i, annual operating profit is 30+i then 32+i million, capital 110 then 120, ending shares 9 then 10 million, net debt 20 million and raw close 21+i then 25+i. Reduce prior-year assets and equity by ten and all prior share balances and weighted averages by one. At each of 8%, 10% and 12%, let N = 0.75 × profit and C = opening forecast capital. Independently discount X for two years with tail X/r at year two. Use X = N for cash flow or N − rC plus opening capital outside the discount sum for residual income. Carry enterprise value by (1+r)^(days/365), subtract net debt and divide by ending shares. Both paths matched both reported methods within $0.0000000001 per share at all 60 points. All 20 implied-income checks, ten first-date CLI replays and ten selection-only latest hits passed.
+
+## Resume condition
+
+Supply one permitted contextual feed covering both vintages, actual receipt records, amendments and claim evidence, plus all twenty matching raw closes and display permissions. Use the same cutoffs, preserve the existing directory and run in a new location. Verify the latest eligible vintage, reconcile each pair of methods to one cent per ending share with independent arithmetic, explain each movement and residual, and check first-date replay and unchanged reuse. Keep any exceptions visible. The chapter audit depends on completed M9-04.

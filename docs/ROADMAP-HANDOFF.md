@@ -4,7 +4,7 @@
 
 ## Reproduce and challenge
 
-The Windows suite passed 252 application cases in source and again from an isolated wheel with no skips. The 12 planner tests, seven [archived review cases](reviews/a2b4d59/acceptance_cases.py) and four [follow-up controls](reviews/1676988/acceptance_cases.py) ran separately. The 16 earlier historical and boundary cases remain part of the application suite. No live valuation refresh or cloud test was performed. See [environment matrix](../CONTRIBUTING.md#environment-and-failure-reports).
+The Windows suite passed 275 application cases in source and again from an isolated wheel with no skips. The 12 planner tests, seven [archived review cases](reviews/a2b4d59/acceptance_cases.py) and four [follow-up controls](reviews/1676988/acceptance_cases.py) ran separately. The 16 earlier historical and boundary cases remain part of the application suite. No live valuation refresh or cloud test was performed. See [environment matrix](../CONTRIBUTING.md#environment-and-failure-reports).
 
 ### Review follow-up from `fd0e0d1` on 2026-12-23
 
@@ -52,6 +52,10 @@ Use a new directory for the demo if a previous run exists. For full isolation, b
 | M5-01 and M5-02 · `db963c4..ef45554` | Review the second date for eight synthetic issuers. HOLD moves by 30 with unchanged forward value. The AMEND terminal difference and five withheld results remain visible. |
 | M6-01 · `ef45554..332db06` | Check local [staged parity and failure handling](../examples/serverless/README.md). No actual workspace run, CLI validation or Delta adapter. |
 | M7-01 and M7-02 · `332db06..a2b4d59` | Test the wheel from an empty directory, explicit CSV overrides and [contributor example](../examples/adapter.py). |
+
+## Annual watchlist
+
+The [local watchlist](WATCH.md) supports permitted contextual inputs, offline reporting and pinned replay. Read [the actual panel result](BENCHMARK.md) before evaluating coverage. The ten-industry run remains blocked on evidence. The chapter audit requires that run to finish.
 
 ## Decision queue
 

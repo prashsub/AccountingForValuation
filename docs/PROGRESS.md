@@ -197,3 +197,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M9-03 attempt 1
 
 2026-12-23 · Implementation · done. test_watch_command_and_parity, test_annual_demo_accessibility_and_replay and test_missing_input_recovery first failed on missing interface. test_decision_undo_and_later_input exposed a mislabeled reversal. Fresh wheel from an empty Windows directory verified two priced first runs, selection-only reuse, one amendment, isolated failure, retained prior, recovery and CLI replay. Offline Chrome at 1344 and 375 px passed keyboard, focus, filter, sort, native expansion and page width checks without page errors or external requests. See [scope](WATCH.md#run-inspect-and-retry). Planner 12 and separate archived controls 7 + 4 passed. Full gate passed 275 source and 275 installed, no failures or skips.  Next · M9-04.
+
+## M9-04 input preflight
+
+2026-12-23 · Implementation · preflight. [Panel evidence and resumption](BENCHMARK.md) on installed 4390ce1. Matched 20 public filing references. Missing local contextual source exports and matching permitted session closes. Zero of ten pairs, zero of twenty dated values. Two claim and eighteen unavailable results re-read. Both private controls and ten independent synthetic pairs passed. No code changes. Keep #3 open. M10 waits for the benchmark.  Reviewer 686c2bc added prerequisites during preflight. Repeat after M9-05 and M9-06. Next · M9-05.
