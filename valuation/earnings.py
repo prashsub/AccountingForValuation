@@ -322,6 +322,7 @@ def research(
     primary=None,
     thesis=None,
     trial=False,
+    attribute_change=False,
 ):
     hurdles = rates(hurdles)
     check(
@@ -441,6 +442,11 @@ def research(
             OSError,
         ):
             continue
+    if attribute_change:
+        from .common_attribution import annotate
+
+        check(thesis is not None, "Attribution requires a thesis.")
+        annotate(rows)
     # Market observations cannot participate in the thesis or cash flows.
     markets = permitted_market(feed, market)
     observations = {}
@@ -457,7 +463,7 @@ def research(
     if thesis is not None:
         rows = entry_report.assess(rows, observations, margin, trial)
         return dict(
-            version="common-screen-2",
+            version="common-attribution-1" if attribute_change else "common-screen-2",
             code=code,
             hurdles=hurdles,
             rows=rows,
@@ -682,6 +688,11 @@ def main():
     p.add_argument(
         "--quarterly", nargs=2, action="append", type=Path, metavar=("FACTS", "SUBMISSIONS")
     )
+    p.add_argument(
+        "--attribute",
+        action="store_true",
+        help="Reconcile reviewed paths and separate changes across comparable dates.",
+    )
     choice = p.add_mutually_exclusive_group()
     choice.add_argument(
         "--demo-margin", action="store_true", help="Use 20% on downside for demonstration only."
@@ -722,6 +733,7 @@ def main():
         args.primary,
         args.thesis,
         args.demo_margin,
+        args.attribute,
     )
     publish(report, args.out, args.replay)
 

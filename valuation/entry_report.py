@@ -29,7 +29,7 @@ def assess(rows, observations, margin, trial=False):
         row = {
             k: v
             for k, v in original.items()
-            if k not in ("change", "screen", "reverse", "assessment")
+            if k not in ("change", "screen", "reverse", "assessment", "price_gap")
         }
         key = row["symbol"], row["cutoff"]
         question, quote = observations.get(key, (None, None))
@@ -86,6 +86,12 @@ def assess(rows, observations, margin, trial=False):
                             judgment=amount(D(r["base"]) - retained),
                             evidence_and_forecast=amount(retained - D(prior["screen"]["base"])),
                         )
+            if "analysis" in row:
+                from .common_attribution import comparison
+
+                gap = comparison(r, prior["screen"] if "change" in row else None)
+                if gap:
+                    row["price_gap"] = gap
             previous[security] = row
         output.append(row)
     return output
@@ -124,6 +130,10 @@ def explain(row):
         yield f"Cushion against downside {D(r['cushion']):+.2%}. Largest nonnegative margin supported by this close · {allowed}."
     if "distance" in r:
         yield f"Ceiling less close ${D(r['distance']):+,.2f}. At this close, downside needs to reach approximately ${D(r['minimum_low']):,.2f}. The comparison uses the unrounded ceiling."
+    if "analysis" in row:
+        from .common_attribution import lines
+
+        yield from lines(row)
     reverse = row["intrinsic"].get("reversal")
     if reverse:
         yield f"Reinstating the investment effect at this date gives a ${D(reverse['base']):,.2f} base. This sensitivity does not set the purchase limit."

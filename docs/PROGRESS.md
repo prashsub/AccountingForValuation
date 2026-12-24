@@ -393,3 +393,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## Screen and reviewer integration
 
 2026-12-24 · Preserved both same-branch tips a1dfb45 and 452ae82. The reviewer queue supersedes the earlier empty planner result. Combined gates passed 384 source, 384 installed, 18 planner and 33 archived cases. All 64 installed modules matched the screen build. The installed pair reproduced identical private HTML and JSON. Next · M12-01 after verifying publication, then continue in planner order. M11-08 remains independent.
+
+## M12-01 attempt 1
+
+2026-12-24 · Implementation · done. [Frozen forecast challenge](BENCHMARK.md#frozen-forecast-challenge) · test_dated_parts_reconcile_and_reject_a_changed_dividend passed. Recovered both frozen forecasts with and without price evidence, six direct payment ties, three reconciled changes, quote-only rollback, earlier-after-later restore, CLI replay and 1344/375 offline Chrome. Planner 18, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 passed. Full gate passed 385 source and 385 installed, no failures or skips.  Next · M12-02 using the declared alternatives, then M13. Preserve M11-08.

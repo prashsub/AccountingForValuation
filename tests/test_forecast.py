@@ -198,3 +198,24 @@ def test_separate_replacement_fades_and_freezes_the_unit_count():
                     - a("dividends")
                 )
             ) < D("1e-12")
+
+
+def test_dated_parts_reconcile_and_reject_a_changed_dividend():
+    from copy import deepcopy
+    from decimal import localcontext
+
+    from valuation.common_attribution import components
+    from valuation.common_forecast import forecast
+
+    with localcontext() as ctx:
+        ctx.prec = 50
+        data, _ = september_case()
+        x = {k: D(v) for k, v in data.items()}
+        for tail in ("expiry", "fade", "flat"):
+            path = forecast(x, x["trailing"], D(".10"), D(".10"), 5, tail, 5, None)
+            result = components(path, 5)
+            assert abs(D(result["dividends"]) - D(path["value"])) < D("1e-12")
+            altered = deepcopy(path)
+            altered["years"][0]["dividends"] = altered["years"][1]["dividends"]
+            with pytest.raises(ValueError):
+                components(altered, 5)
