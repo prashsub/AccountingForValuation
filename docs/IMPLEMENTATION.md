@@ -156,3 +156,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M8-03** · M8 checks positive opening and ending shares and nonnegative gross changes. `WeightedCapitalStructure` compares diluted against basic weighted shares, independently of ending shares. The generic point-in-time bridge still checks diluted against ending. Both averages move in the share step.
 
 **M8-04** · M8 v2 outputs keep the annual lease total and a separately supported allocation. Without a split, `case.assess` withholds a point and `case_change.bridge` compares the two endpoints separately. [Output contract](ADR-005.md).
+
+**M9-01** · `valuation.assessment.evaluate` pins a resolved request, caches the two-method grid, stores private attempts and emits the [versioned display contract](WATCH.md). `valuation show` reads the immutable view by ID.

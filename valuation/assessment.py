@@ -1,0 +1,320 @@
+"""Versioned, opt-in annual research boundary. Local storage is a private trust domain."""
+
+import re
+from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
+from decimal import Decimal
+from uuid import uuid4
+from zoneinfo import ZoneInfo
+
+from .case import calculate, require
+from .decisions import day
+from .history import digest, encode, revision
+from .model import numbers
+from .observations import amount, instant
+from .report import h, table
+from .review import parse
+from .screen import quotes_for
+
+VERSION = "assessment-1"
+POLICY = "annual-flat-1"
+METHODS = ("residual-1", "fcff-1")
+REASONS = {
+    "claim": "Confirm a single common claim, share roll and EPS counts.",
+    "provider": "Check local source availability and retry.",
+    "missing_close": "Supply a raw USD close for this session.",
+    "invalid_close": "Check the quote date, currency, provider and claim.",
+    "restricted_price": "Price and price-derived measures are restricted.",
+    "restricted_metrics": "This view has no permission to display the estimates.",
+    "missing": "Supply the missing statement observations.",
+    "conflict": "Resolve conflicting facts or filing versions.",
+    "context": "Verify scope, units, dimensions and reporting periods.",
+    "equity": "Reconcile the equity roll and signed movements.",
+    "financing": "Reconcile operating assets, financial obligations and equity.",
+    "lease": "Verify the lease interest already included in operating costs.",
+    "stale": "Provide a more recent annual filing.",
+    "unsupported": "Review business mix and competing claims before valuation.",
+    "unavailable": "No eligible annual filing. Check the symbol and cutoff.",
+    "forecast": "Review the forecast, tax and capital assumptions.",
+    "decision": "Verify the adjustment target, chronology and tax basis.",
+}
+
+
+@dataclass(frozen=True)
+class Request:
+    symbol: str
+    issuer: str
+    claim: str | None
+    cutoff: str
+    period: str | None
+    available: str | None
+    accession: str | None
+    observed: str
+    snapshot: str
+    economics: dict | None = None
+    quote: dict | None = None
+    reason: str | None = None
+    synthetic: bool = False
+    audit: dict | None = None
+    decisions: tuple[str, ...] = ()
+    price_allowed: bool | None = None
+    metrics_allowed: bool | None = None
+
+
+def number(x):
+    if x is None:
+        return None
+    numbers(x)
+    return amount(Decimal(str(x)))
+
+
+def store(root, kind, data):
+    uid = digest(data)
+    path = root / kind / (uid + ".json")
+    path.parent.mkdir(exist_ok=True, parents=True)
+    if path.exists():
+        require(
+            parse(path.read_text(encoding="utf8")) == parse(encode(data)),
+            "immutable content changed",
+        )
+    else:
+        with path.open("x", encoding="utf8") as f:
+            f.write(encode(data))
+    return uid
+
+
+def load(root, kind, uid):
+    require(isinstance(uid, str) and re.fullmatch("[0-9a-f]{64}", uid), "invalid local identifier")
+    data = parse((root / kind / (uid + ".json")).read_text(encoding="utf8"))
+    require(digest(data) == uid, "changed local record")
+    return data
+
+
+FIELDS = set(
+    """schema request_id symbol cutoff timezone currency unit scale financial_unit period available filing
+synthetic status reason recovery forward_id methods policy value premium price price_date basis implied_nopat
+grid assumptions prior change judgment_count as_of""".split()
+)
+
+
+def decode(text):
+    obj = parse(text)
+    if not isinstance(obj, dict) or obj.get("schema") != VERSION:
+        raise ValueError("unsupported assessment version")
+    uid = obj.pop("id", None)
+    require(
+        set(obj) == FIELDS
+        and set(obj["methods"]) == set(METHODS)
+        and set(obj["change"]) == {"driver", "value", "price"}
+        and all(set(r) == {"rate", "value", "cash_value", "nopat"} for r in obj["grid"])
+        and set(obj["assumptions"])
+        <= set("tax rate profit adjustment capital shares days cash debt basic diluted".split()),
+        "invalid assessment fields",
+    )
+    require(uid == digest(obj), "assessment integrity failure")
+    return dict(obj, id=uid)
+
+
+def read(root, uid):
+    return decode(encode(dict(load(root, "views", uid), id=uid)))
+
+
+def forecast(req, root, trace):
+    e = req.economics
+    r = e["rate"]
+    numbers(
+        *[e[k] for k in ("profit", "tax", "capital", "cash", "debt", "adjustment", "days", "rate")]
+    )
+    require(0.02 < r < 1 and 0 <= e["tax"] < 1 and 0 <= e["days"] < 365, "forecast")
+    require(e["days"] == (day(req.cutoff) - day(req.period)).days, "forecast")
+    key = digest([POLICY, METHODS, revision(), req.issuer, req.snapshot, req.decisions, e])
+    path = root / "forward" / (key + ".json")
+    if path.exists():
+        cache = load(root, "calculations", path.read_text(encoding="ascii"))
+        require(cache["key"] == key, "mismatched calculation")
+        return key, cache["runs"]
+    trace.append("forecast")
+    runs = [calculate(e, req.issuer, req.period, x) for x in (r - 0.02, r, r + 0.02)]
+    ref = store(root, "calculations", dict(key=key, runs=runs))
+    path.parent.mkdir(exist_ok=True, parents=True)
+    with path.open("x", encoding="ascii") as out:
+        out.write(ref)
+    return key, runs
+
+
+def evaluate(req, root, *, previous=None, trace=None):
+    """Evaluate one resolved snapshot, returning only the allowed display fields."""
+    if trace is None:
+        trace = []
+    require(re.fullmatch("[A-Z][A-Z0-9.-]{0,14}", req.symbol), "invalid symbol")
+    require(type(req.synthetic) is bool, "invalid synthetic flag")
+    day(req.cutoff)
+    instant(req.observed)
+    require(req.reason is None or req.reason in REASONS, "unknown reason")
+    for dt in [req.period, req.available]:
+        if dt is not None:
+            require(day(dt) <= day(req.cutoff), "future filing")
+    if previous is not None:
+        previous = read(root, previous)
+        require(
+            previous["symbol"] == req.symbol and previous["cutoff"] <= req.cutoff,
+            "invalid comparison",
+        )
+    pins = asdict(req)
+    for name in ("audit", "observed"):
+        pins.pop(name)
+    pins.update(
+        code=revision(),
+        policy=POLICY,
+        methods=METHODS,
+        timezone="America/New_York",
+        currency="USD",
+        units="USD millions, shares millions",
+        prior=previous["id"] if previous else None,
+    )
+    request_id = store(root, "requests", pins)
+    reason = req.reason
+    if not reason and req.claim != "common":
+        reason = "claim"
+    if not reason and not req.economics:
+        reason = "missing"
+
+    def permitted(flag):
+        return flag is True or (flag is None and req.synthetic is True)
+
+    if not permitted(req.metrics_allowed) and not reason:
+        reason = "restricted_metrics"
+    value = price = implied = premium = fid = None
+    grid = []
+    assumptions = {}
+    status = "failed" if reason == "provider" else "withheld"
+    if not reason:
+        try:
+            require(
+                req.period and req.available and req.snapshot and req.issuer, "incomplete request"
+            )
+            fid, runs = forecast(req, root, trace)
+        except (ValueError, TypeError, KeyError, ArithmeticError):
+            reason = "forecast"
+        else:
+            e = req.economics
+            for row, _ in runs:
+                grid.append({k: number(row[k]) for k in ("rate", "value", "cash_value", "nopat")})
+            value = runs[1][0]["value"]
+            assumptions = {
+                k: number(e[k])
+                for k in (
+                    "tax",
+                    "rate",
+                    "profit",
+                    "adjustment",
+                    "capital",
+                    "shares",
+                    "days",
+                    "cash",
+                    "debt",
+                    "basic",
+                    "diluted",
+                )
+            }
+            status = "forward"
+            if not permitted(req.price_allowed):
+                reason = "restricted_price"
+            elif not req.quote:
+                reason = "missing_close"
+            else:
+                try:
+                    q = quotes_for([req.quote], req.symbol, day(req.cutoff))
+                    require(q["date"] == req.cutoff, "stale")
+                except (ValueError, TypeError, KeyError):
+                    reason = "invalid_close"
+                else:
+                    price = q["close"]
+                    premium = price - value
+                    implied = (
+                        (price * e["shares"] + e["debt"] - e["cash"])
+                        * e["rate"]
+                        / (1 + e["rate"]) ** (e["days"] / 365)
+                    )
+                    status = "priced"
+                    trace.append("comparison")
+    delta = {"value": None, "price": None, "driver": None}
+    if previous and value is not None and previous["value"] is not None:
+        delta["value"] = number(value - float(previous["value"]))
+        if price is not None and previous["price"] is not None:
+            delta["price"] = number(price - float(previous["price"]))
+        delta["driver"] = (
+            "filing"
+            if req.accession != previous["filing"]
+            else "assumptions"
+            if fid != previous["forward_id"]
+            else "quote"
+            if delta["price"] not in (None, "0")
+            else "unchanged"
+        )
+    view = dict(
+        schema=VERSION,
+        request_id=request_id,
+        symbol=req.symbol,
+        cutoff=req.cutoff,
+        as_of=datetime.combine(
+            day(req.cutoff), datetime.min.time(), tzinfo=ZoneInfo("America/New_York")
+        )
+        .replace(hour=23, minute=59, second=59)
+        .isoformat(),
+        timezone=pins["timezone"],
+        currency="USD",
+        unit="USD per ending share",
+        scale="1",
+        financial_unit="USD millions",
+        period=req.period,
+        available=req.available,
+        filing=req.accession if re.fullmatch(r"\d{10}-\d{2}-\d{6}", req.accession or "") else None,
+        synthetic=req.synthetic,
+        status=status,
+        reason=reason,
+        recovery=REASONS.get(reason),
+        forward_id=fid,
+        methods={k: bool(grid) for k in METHODS},
+        policy=POLICY,
+        value=number(value),
+        premium=number(premium),
+        price=number(price),
+        price_date=req.cutoff if price is not None else None,
+        basis="raw" if price is not None else None,
+        implied_nopat=number(implied),
+        grid=grid,
+        assumptions=assumptions,
+        prior=pins["prior"],
+        change=delta,
+        judgment_count=len(req.decisions) if grid else None,
+    )
+    uid = store(root, "views", view)
+    store(
+        root,
+        "attempts",
+        dict(
+            attempt=uuid4().hex,
+            request_id=request_id,
+            view=uid,
+            observed=req.observed,
+            at=datetime.now(UTC).isoformat(),
+            status=status,
+            trace=trace,
+            audit=req.audit,
+        ),
+    )
+    return dict(view, id=uid)
+
+
+def render(view):
+    v = decode(encode(view))
+    return (
+        f"<article><h2>{h(v['symbol'])} · {h(v['status'])}</h2><p>{h(v['id'])}</p>"
+        + f"<p>{h(v['cutoff'])} · {h(v['unit'])}</p><p>{h(v['reason'] or '')} {h(v['recovery'] or '')}</p>"
+        + table(
+            ["Estimate", "Close", "Premium"],
+            [[v[k] if v[k] is not None else "Unavailable" for k in ("value", "price", "premium")]],
+        )
+        + "</article>"
+    )

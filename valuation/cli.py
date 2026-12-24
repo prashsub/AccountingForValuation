@@ -119,7 +119,7 @@ def main():
         sys.stdout.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(description="Local annual residual income research")
     parser.add_argument(
-        "command", choices=["demo", "scan", "refresh", "explain", "replay", "compare"]
+        "command", choices=["demo", "scan", "refresh", "explain", "replay", "compare", "show"]
     )
     parser.add_argument("security", nargs="?")
     parser.add_argument("--watchlist")
@@ -130,6 +130,14 @@ def main():
     parser.add_argument("--as-of")
     parser.add_argument("--offline", action="store_true")
     args = parser.parse_args()
+    if args.command == "show":
+        from .assessment import read as read_view
+
+        try:
+            print(encode(read_view(Path(args.out or "private/watch"), args.security)))
+            return
+        except (OSError, ValueError, TypeError):
+            parser.error("supply a valid local assessment ID and its --out directory")
     if args.command == "compare":
         if (
             not args.offline

@@ -185,3 +185,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M8-04 attempt 1
 
 2026-12-23 · Implementation · done. [Issue #2](https://github.com/prashsub/AccountingForValuation/issues/2) · Eleven failing synthetic split and override cases now pass, plus `test_revert_and_restore_lease_allocation_on_both_dates`. [Commands and primary evidence](CASE.md#lease-allocation-and-replay) · COST 2026-10-08 and 2026-12-17, original configs, new directory. No support for an exact split. Both endpoints reconciled at all rates and passed separate Decimal, implied-price, attribution, reversal, HTML and frozen checks. Full deductions reproduced the original points exactly. Original wheel replayed both dates and 16 preserved files retained identical hashes. Independent archives 7 and 4 passed. [Rollback](ADR-005.md). Full gate passed 252 source and 252 installed, no failures or skips.  Next after integrating 52f8882 · M9-01.
+
+## M9-01 attempt 1
+
+2026-12-23 · Implementation · done. Integrated 52f8882 and preserved its ADR 004. M8-04 published at f85a22c and issue #2 closed. [Issue #3](https://github.com/prashsub/AccountingForValuation/issues/3) · `test_view_contract` and `test_price_permissions_and_pinned_history` initially lacked an interface. All five synthetic cases now verify CLI, Python, JSON, HTML, restricted fields, price-only reuse and immutable replay. Independent archives 7 and 4 passed. Existing stores untouched. Full gate passed 257 source and 257 installed, no failures or skips.  Next · M9-02.
