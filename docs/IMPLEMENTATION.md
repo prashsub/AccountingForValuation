@@ -254,3 +254,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M13-04** · [Panel command](INPUTS.md#measure-the-development-panel) · `valuation/development.py` checks the segregated roster and original bindings, compares verified fields and reports the highest result and next evidence by date. `valuation/earnings.py` distinguishes additional EPS results from historical counts.
 
 **M13-05** · [Frozen rules](BENCHMARK.md#frozen-development-run) · The installed workflow at 88d59d4 remains unchanged. See [one-company onboarding](INPUTS.md#onboard-one-development-company) and [future transfer protocol](ROADMAP-HANDOFF.md#next-unseen-sample-protocol).
+
+**M14-01** · [Blocking inputs](BENCHMARK.md#blocking-inputs) · `--blockers` adds a conditional evidence audit to the development comparison. Source, output, scope and alternative routes stay separate.

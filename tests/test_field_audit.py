@@ -42,3 +42,20 @@ def test_earnings_help_has_demo_policy_and_development_flags(monkeypatch, capsys
     assert ex.value.code == 0
     result = capsys.readouterr().out
     assert "20%" in result and "--development" in result
+
+
+def test_repair_sets_preserve_alternatives_without_double_counting_pairs():
+    from valuation.blockers import CANDIDATES, minimal, rank
+    from valuation.statement_comparison import FIELDS
+
+    assert len(CANDIDATES) == 32 and len(set(FIELDS) - CANDIDATES) == 15
+    assert not CANDIDATES.intersection({"book", "cash", "opening", "lease"})
+    paths = minimal([{"exchange"}, {"exchange_continuing"}, {"exchange", "cf_operating"}])
+    assert paths == [["exchange"], ["exchange_continuing"]]
+    assert minimal([set(), {"exchange"}]) == [[]]
+    group = {("TXN", d): paths for d in ("2025-12-19", "2026-12-18")}
+    assert all(r["pairs"] == 1 and r["dates"] == 2 for r in rank(group))
+    group["TXN", "2025-12-19"] = [[]]
+    assert all(r["pairs"] == 1 and r["dates"] == 1 for r in rank(group))
+    with pytest.raises(ValueError):
+        rank({("TXN", "2025-12-19"): paths})

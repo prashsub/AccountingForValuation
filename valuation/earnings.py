@@ -327,6 +327,7 @@ def research(
     measure_fields=False,
     statements=None,
     portable=False,
+    blockers=False,
 ):
     hurdles = rates(hurdles)
     check(
@@ -490,7 +491,7 @@ def research(
             from .field_audit import measure
 
             report["measurement"] = measure(
-                feed, manifest, inventory, reviews, rows, statements, portable
+                feed, manifest, inventory, reviews, rows, statements, portable, blockers
             )
         return report
     check(
@@ -639,6 +640,18 @@ def development_html(info):
     return render(info)
 
 
+def gap_html(report):
+    if "blockers" not in report:
+        return ""
+    from .blockers import explain
+
+    return (
+        "<details><summary>What evidence could change coverage?</summary>"
+        + "".join("<p>" + h(line) + "</p>" for line in explain(report["blockers"]))
+        + "</details>"
+    )
+
+
 def research_summary(report):
     caption = entry_report.summary(report["counts"])
     if any("additional_common" in row for row in report["rows"]):
@@ -680,6 +693,7 @@ def render(report):
         f"<title>{heading}</title><style>{STYLE}{extra}</style><main><header><small>Accounting for Valuation · Private research</small>"
         f"<h1>{heading}</h1><p>{caption}</p></header>"
         + (development_html(report["development"]) if "development" in report else "")
+        + gap_html(report)
         + (measurement_html(report["measurement"]) if "measurement" in report else "")
         + "".join(show(r) for r in sorted(rows, key=lambda r: not r["history"]))
         + "</main></html>"
@@ -709,6 +723,10 @@ def publish(report, out, replay):
         print(*lines(report["development"]), sep="\n")
         for case in report["development"]["dates"]:
             print(case["symbol"], case["cutoff"], case["highest"], case["reason"])
+    if "blockers" in report:
+        from .blockers import explain
+
+        print(*explain(report["blockers"]), sep="\n")
     if "measurement" in report:
         from .field_audit import lines as metric_lines
 
@@ -815,6 +833,11 @@ def main():
         help="Check segregated identities and report both dates.",
     )
     p.add_argument(
+        "--blockers",
+        action="store_true",
+        help="Diagnose missing inputs in a complete development comparison.",
+    )
+    p.add_argument(
         "--baseline",
         type=Path,
         help="Pinned private development field report for a like-for-like check.",
@@ -845,6 +868,10 @@ def main():
     from .annual_checks import load_exports
 
     feed = parse((args.inputs / "feed.json").read_text(encoding="utf8"))
+    check(
+        not args.blockers or (args.development and args.statements),
+        "Require development and statement inputs.",
+    )
     check(not args.baseline or args.development, "Specify the panel to use a baseline.")
     if args.development:
         from .development import compare, guard
@@ -869,9 +896,14 @@ def main():
         args.measure,
         args.statements,
         bool(args.portable or args.development),
+        args.blockers,
     )
     if args.development:
         report["development"] = compare(report, population, args.baseline)
+    if args.blockers:
+        from .blockers import analyze
+
+        report["blockers"] = analyze(report)
     publish(report, args.out, args.replay)
 
 

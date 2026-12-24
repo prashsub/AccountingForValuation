@@ -429,3 +429,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 Reviewed `10310c96ec60e31b1dff65dc5e6b291a6b50985e`. Passed 392 application tests and 41 independent cases from source and the installed wheel, plus 18 planner tests. Reproduced six conditional values and 108 sensitivities. The 2025 base moves from 176.09 to 106.49 solely by changing flat continuation to fade under the revised inputs. M11-08 remains open for private evidence and economic review. M9B-04 remains blocked. PG stays sealed.
 
 The standardized reader corroborated 367 of 389 available observations within its candidate set. The comparison still computed the entire native result. M14 measures avoided work and transfer while preserving the M13 freeze. No financial defaults, acquisition permissions, issue states or owner decisions changed.
+
+## M14-01 attempt 1
+
+2026-12-24 · Implementation · done. [Blocking inputs](BENCHMARK.md#blocking-inputs) · test_repair_sets_preserve_alternatives_without_double_counting_pairs. Reviewer baseline 392 source and wheel, planner 18 and archives 41. Reproduced all 846 slots, 152/174 outside the mapping. Withdrew and restored all 541 observations and 20 annual inputs. Matched frozen outputs and original operating gaps, exact installed replay and 1344/375 browser. No new M9B-04 evidence. Planner 18, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 + 8 passed. Full gate passed 393 source and 393 installed, no failures or skips.  Next · M14-02 provider reuse.

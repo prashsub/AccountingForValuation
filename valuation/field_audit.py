@@ -260,7 +260,9 @@ def dependencies(row, doc, prices, metrics):
         )
 
 
-def measure(feed, manifest, inventory, reviews, rows, statements=None, portable=False):
+def measure(
+    feed, manifest, inventory, reviews, rows, statements=None, portable=False, diagnose_fields=False
+):
     import hashlib
     import json
 
@@ -343,6 +345,10 @@ def measure(feed, manifest, inventory, reviews, rows, statements=None, portable=
             try:
                 incoming = provider(statements.parent, entry, seal)
                 records[-1]["trial"] = compare(ledger, doc, incoming)
+                if diagnose_fields:
+                    from .blockers import diagnose
+
+                    records[-1]["diagnosis"] = diagnose(ledger, records[-1]["trial"]["arms"])
             except (
                 ValueError,
                 TypeError,

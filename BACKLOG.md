@@ -91,7 +91,7 @@ Use `todo`, `active`, `blocked` or `done`. Use a dash for no dependencies or no 
 | M13-03 | M13-01 | auto | done | [Remove presentation assumptions](ACCEPTANCE.md#m13-03-portable-valuation) from economic eligibility. Prove different real presentations and preserve valid refusals. | [proof](docs/PROGRESS.md#m13-03-attempt-1) |
 | M13-04 | M13-01 | auto | done | [Measure transfer](ACCEPTANCE.md#m13-04-development-panel) on nine development issuers. Report gaps even if an adapter or forecast is blocked. | [proof](docs/PROGRESS.md#m13-04-attempt-1) |
 | M13-05 | M13-02, M13-03, M13-04 | auto | done | [Freeze rules for the ten-company proof](ACCEPTANCE.md#m13-05-freeze-and-transfer). Recheck M9B-04 resumption conditions and preserve PG for M9B-06. | [proof](docs/PROGRESS.md#m13-05-attempt-1) |
-| M14-01 | M13-05 | auto | todo | [Identify blocking inputs](ACCEPTANCE.md#m14-01-blocking-inputs) by output and distinguish adapter exclusions from missing disclosures across 18 dates. | - |
+| M14-01 | M13-05 | auto | done | [Identify blocking inputs](ACCEPTANCE.md#m14-01-blocking-inputs) by output and distinguish adapter exclusions from missing disclosures across 18 dates. | [proof](docs/PROGRESS.md#m14-01-attempt-1) |
 | M14-02 | M14-01 | auto | todo | [Replace duplicate extraction](ACCEPTANCE.md#m14-02-provider-reuse) on verified fields and prove avoided work and rollback on different layouts. | - |
 | M14-03 | M13-05, M12-02 | auto | todo | [Value another issuer](ACCEPTANCE.md#m14-03-second-issuer) at two annual anchors with the same installed engine and no quotes. | - |
 | M14-04 | M12-02 | auto | todo | [Challenge persistence](ACCEPTANCE.md#m14-04-growth-challenge) at both dates with a separate inverse and a finite reinvestment test. | - |

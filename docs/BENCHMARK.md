@@ -724,3 +724,53 @@ Relative to [M9B-04 attempt 2](PROGRESS.md#m9b-04-attempt-2), new evidence chang
 | Operations and financing | [Operating review](#operating-review) identifies a supplier restriction within reported investments and ties aggregate income. The new issue is counted once in the dated equity bridge. | Verify recourse, release conditions, required liquidity, matched investment returns and taxes before removing earnings or adding surplus. Reconcile operating capital, net financing and distributions, then independently match operating and equity methods. |
 
 Keep M9B-04 blocked with its original prerequisites. There is no date with both a verified distribution roll and supported lease split. Do not repeat unchanged inputs. Resume only on evidence or independently reviewed treatment resolving the relevant dependencies. M9B-06 still requires that proof. Keep the first PG result before any tuning, even a refusal, and require a fresh unseen test after rule changes. Neither ten-company acceptance nor priced benchmark has passed.
+
+## Blocking inputs
+
+Append `--blockers` to the [development command](INPUTS.md#measure-the-development-panel) in a fresh folder. The versioned diagnostic reads the same verified inventory and original comparison. In local JSON, `blockers.dates[].needs` contains inclusion-minimal sets of missing evidence for each route. An empty set means no missing bundle at this stage. `ranking` counts dates once for each proposed bundle and checks both dates for each newly completed pair. Do not sum overlapping alternatives. This is a conditional upper bound assuming every new source, classification and identity passes. It grants no admission.
+
+| Generic scope across 18 dates | Slots | Corroborated | Filing | Gap |
+|---|---:|---:|---:|---:|
+| 32 candidates | 576 | 367 | 22 | 187 |
+| 15 exclusions | 270 | 0 | 152 | 118 |
+| 47 fields | 846 | 367 | 174 | 305 |
+
+Intersect `FIELDS` with both native `TAGS` and normalized `LABELS` and subtract `BROAD`. The 32 candidates cover recognized statement roles only. The denominator matters. Corroboration reached 367/389 observed candidates, 367/576 candidate slots and 367/846 total slots. Of 174 filing resolutions, 44 cover broad cash or opening/closing parent book labels. Another 108 cover the 12 excluded keys without a direct pair of mappings (lease, minority, OCI, distributions, buybacks, issues, direct changes, opening/closing shares, issuance and retirement counts, split). Together these explain 152/174. The 22 within scope cover basic and diluted weights, common and parent income, current and long debt and goods cost. No issuer overrides.
+
+Two views of the same 305 gaps:
+
+- Mapping scope. Among 187 candidate gaps, 183 lack the direct tag in the retained inventory and four cost concepts appear outside the requested context. Among 118 excluded gaps, ten require disambiguating broad labels and 108 have no direct mapping. Missing tags do not prove absence from the narrative.
+- Economic use. Forty gaps have another layout present in a revenue, cost or exchange group. Test each equation separately. Eight opening or ending share conflicts remain, 15 transformations are unsupported, 188 annual slots have no accepted observation and 54 additional diagnostic slots lack accepted disclosures. None implies zero. Four proven inapplicable uses are counted separately in the dependency ledger (two allocation checks, one adjusted anchor and one financing schedule).
+
+| Independent opportunity | Additional dates / 18 | New pairs / 9 |
+|---|---:|---:|
+| Gross profit with matching cost and revenue already present | 8 | 4 |
+| One supported exchange definition with the rest of the bridge present | 5 | 2 |
+| Affirmative basic note with signed parent tie available | 4 | 2 |
+| Any single key for common book, price-free forecast, entry or M9 operating | 0 | 0 |
+
+Larger bundles can cover more rows but require different evidence. Gross profit plus one matching cost definition reaches at most 12/18 dates and 6/9 pairs. The missing exchange and both restricted-inclusive cash balances together target 6/18 and 3/9. Four missing equity movement roles together target 8/18 and 4/9. The alternative reviewed allocation and income route targets 10/18 and 5/9 basic histories. No historical role establishes a claim roll. The quarterly, rights and matched price bundles are separate. TXN's participation remains outside the single-class method. Unverified restrictions, settlement and lease location still prevent the [original operating proof](#operating-eligibility-after-the-freeze). No M9B-04 retry.
+
+Across all 40 accepted statement diagnostics, removing one required observation per result disabled that result and restoration recovered identical amounts and ties. Prefer testing the normalized path on complete net asset and cash bridges before changing mappings. This audit changes no economic estimate.
+
+A second pass withdrew and restored every observed C slot separately (367 standardized and 174 filing). The resulting losses of an already reconciled diagnostic were 84 cash, 54 net asset, 18 gross profit and four parent-change dependencies from standardized observations, plus 28 parent-change dependencies from filings. These are repeated losses against the same 40 outputs. Every lost diagnostic identified the withdrawn key as a repair. The full operating shortfall was checked against all 18 original staging ledgers. Removing each of five required observations on each of the four additional annual basic results caused 20 refusals and exact restores.
+
+To repeat the slot test in the installed interpreter with a currently authorized local report, set `report` to the pinned research JSON object and run:
+
+```python
+from valuation.blockers import statement_gaps
+from valuation.statement_comparison import calculate
+
+for record in report["measurement"]["records"]:
+    arm = record["trial"]["arms"]["C"]
+    for field, cell in arm["cells"].items():
+        if "value" not in cell:
+            continue
+        changed = arm["cells"].copy()
+        saved = changed.pop(field)
+        remaining = calculate(changed)["metrics"]
+        for output in arm["metrics"].keys() - remaining.keys():
+            assert [field] in statement_gaps(changed)[output]
+        changed[field] = saved
+        assert calculate(changed) == arm
+```
