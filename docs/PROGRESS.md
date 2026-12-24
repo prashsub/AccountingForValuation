@@ -265,3 +265,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M9B-02 attempt 2
 
 2026-12-23 · Implementation · done. [Real annual ties](PROVIDER-TRIAL.md#annual-presentation-checks) · 20 face comparisons, four zero balance residuals, changed treasury component axis, 31 occurrences quarantined. Installed inventory and filing pair suites 14 passed including test_inline_and_instance_qname_equivalence. Prior Reading controls retained.  Next · M9B-07.
+
+## M9B-07 attempt 1
+
+2026-12-23 · Implementation · done. [Inventory replay](BENCHMARK.md#verified-inventory-coverage) · reproduced the absent context path. test_amended_context_requires_eligible_sequence and test_absent_inventory_and_replaced_manifest pass. Reading 2/2 contexts and 0 common claims. Panel 4/20 contexts, two identical replays. Fixed source-only example lookup exposed by outside-tree installation. Planner 17 and archives 7 + 4 passed. Full gate passed 309 source and 309 installed, no failures or skips.  Next · M9B-08.

@@ -194,3 +194,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M9B-01** · [Bounded capture](BENCHMARK.md#bounded-panel-capture) verified embedded and separate linkbases without runtime changes.
 
 **M9B-02** · [Annual context checks](PROVIDER-TRIAL.md#annual-presentation-checks) verify two annual layouts separately from normalization.
+
+**M9B-07** · Optional [context verification](BENCHMARK.md#verified-inventory-coverage) uses context_evidence.verify and the shared inline_inventory reader. No new mandatory dependencies. No assertion of claim eligibility.
