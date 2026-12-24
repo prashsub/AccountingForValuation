@@ -381,6 +381,7 @@ def research(
             except (ValueError, KeyError, IndexError, TypeError, StopIteration, ArithmeticError):
                 row["quality"] = None
             if thesis is not None:
+                from .event_evidence import EventGap
                 from .forecast_bridge import evidence, value
                 from .quarter_roles import ERRORS
 
@@ -389,11 +390,19 @@ def research(
                     claim = row["claim"]
                     snapshot = evidence(doc, claim, q, row["quality"], raw, primary, exports)
                     row["thesis_key"] = digest(snapshot)
-                    result = value(snapshot, claim, q, row["ownership"], thesis)
+                    result = value(snapshot, claim, q, row["ownership"], thesis, exports)
                     row["intrinsic"] = result
+                    row["forecast_status"] = result["status"]
+                    if result.get("recovery"):
+                        row["screen"]["reason"] = result["recovery"]
                     if result["model"]:
                         row["screen"] = evaluate(model=result["model"], margin=margin)
+                except EventGap as gap:
+                    row["forecast_status"] = "withheld"
+                    row["forecast_gap"] = str(gap)
+                    row["screen"]["reason"] = str(gap)
                 except ERRORS:
+                    row["forecast_status"] = "withheld"
                     row["forecast_gap"] = (
                         "Verify common book, award and entitlement terms, intervening filings, dated thesis and scenario checks."
                     )

@@ -14,7 +14,6 @@ from .forecast import dated_stub, scenarios
 from .history import digest
 from .inline_inventory import IX, X, contexts, units
 from .observations import amount
-from .purchase import VALUES
 from .quarter_roles import day_label, number, primary, rows, unique
 
 
@@ -134,7 +133,9 @@ def evidence(doc, claim, q, info, annual, path, exports):
     )
 
 
-def interim(review, snapshot):
+def interim(review, snapshot, folder=None, exports=None):
+    from .event_evidence import require, review_events
+
     check(
         review["resolution"] == "same-common" and review["evidence"] == digest(snapshot),
         "unreviewed changes",
@@ -152,18 +153,16 @@ def interim(review, snapshot):
         check(isinstance(review[k], str) and review[k].strip(), "incomplete judgment")
     if review["policy"]["stub"] == "reporting-anchor":
         return None
-    for event in snapshot["events"]:
-        if event["form"] == "10-Q" or (
-            event["form"] == "8-K"
-            and event["items"]
-            and set(event["items"].split(",")) <= {"2.02", "7.01", "9.01", "5.02", "5.07"}
-        ):
-            continue
-        raise ValueError("unverified interim terms")
-    return None
+    require(
+        review.get("event_review"),
+        "unverified interim terms. Supply dated approval, incorporated plan and financing terms.",
+    )
+    return review_events(snapshot, review, folder, exports)
 
 
-def value(snapshot, claim, q, ownership, path):
+def value(snapshot, claim, q, ownership, path, exports=None):
+    from .event_evidence import EventGap
+
     check(
         claim["closing"]
         and claim["id"] == snapshot["claim"]
@@ -172,7 +171,7 @@ def value(snapshot, claim, q, ownership, path):
         "wrong snapshot",
     )
     review = pinned(path)[digest(snapshot)]
-    interim(review, snapshot)
+    effects = interim(review, snapshot, path.parent, exports)
     annual = ownership["equity"]
     shares = ownership["shares"]
     capital = claim["snapshot"]["evidence"]["roll"]["components"][
@@ -212,24 +211,16 @@ def value(snapshot, claim, q, ownership, path):
             review=review,
             forward=scenarios(inputs, review["policy"]),
             model=None,
+            status="retrospective",
         )
-    forward = scenarios(inputs, review["policy"])
-    identity = snapshot["identity"]
-    model = dict(
-        method="residual-equity",
-        session=identity["cutoff"],
-        security=identity["security"],
-        claim="common",
-        split=identity["split"],
-        currency=identity["currency"],
-        basis="raw",
-        source=digest(snapshot),
-        judgments=digest([claim["review"]["id"], review]),
-        forecast=forward["id"],
-        assumptions=digest(review["policy"]),
-        supported=True,
-        available=True,
-        unresolved=False,
-        **{k: forward["paths"][k]["value"] for k in VALUES},
-    )
-    return dict(snapshot=snapshot, review=review, forward=forward, model=model)
+    if effects:
+        return dict(
+            snapshot=snapshot,
+            review=review,
+            forward=scenarios(inputs, review["policy"]),
+            model=None,
+            status="experiment",
+            effects=effects,
+            recovery="Reconcile withholding and net share replacement separately before screening.",
+        )
+    raise EventGap("Require verified interim effects for a dated model.")

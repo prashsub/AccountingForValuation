@@ -10,13 +10,19 @@ def lines(result):
     s = result["snapshot"]
     f = result["forward"]
     stop = s["identity"]["cutoff"]
-    if result["model"]:
+    if result.get("status") == "experiment":
+        yield f"Arithmetic experiment only at {stop} · USD per share. No supported estimate."
+        yield result["recovery"]
+    elif result["model"]:
         yield f"Conditional common value at {stop} · estimated bridge of {s['distribution']['days']} days from {s['period']}. USD per share."
         yield f"Cover at {s['stock']['date']} · {s['stock']['shares']:,} shares. The opening book at the decision date is an estimate."
     else:
         yield f"Retrospective at {s['period']} only · post-declaration claim, USD per share. Unavailable at that date. Comparison at {stop} withheld."
     yield " · ".join(f"{name.capitalize()} ${D(f['paths'][name]['value']):,.2f}" for name in VALUES)
     yield "Analyst experiment pending review. The range is conditional and is not a confidence interval."
+    if result.get("effects"):
+        terms = result["effects"]["plan"]
+        yield f"Plan approved {terms['approved']} and effective {terms['effective']}. New grant capacity {terms['capacity']:,} shares plus eligible carryovers. No issuance on approval. Withheld shares cannot be recycled."
     d = s["distribution"]
     yield f"Declared, record, scheduled payment · {' / '.join(d['dates'])}. USD {d['per_share']} per share. Note {d['note']:,}, equity {s['declared']:,}, cash paid {s['paid']:,} USD. No second deduction."
     yield f"Reinvestment · retained {D(f['retention']):.2%} of economic earnings. Observed return proxy {D(f['observed_return']):.2%}, comparable adjusted growth {D(f['recent_growth']):.2%}. Additional downside loss USD {D(f['stress']):,.0f}."
