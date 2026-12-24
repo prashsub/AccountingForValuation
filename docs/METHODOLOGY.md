@@ -228,3 +228,22 @@ Holding each explicit path fixed, changing the discount rate changes charges and
 Only after freezing the grid, compare an authorized close with the base path under expiry E and flat continuation F. At a fraction w of final operating excess held forever, value is E + w(F − E). This question bounds w between zero and one. The debt runoff is already in both endpoints. A nonzero slope gives at most one admissible solution. An equal endpoint matching price leaves all fractions possible and the parameter unidentified. A price outside the closed interval has no solution. Check the price of an identified fraction before display. The fraction is an implied terminal assumption, not a forecast or a duration. Do not infer a growth rate or investor discount rate from it.
 
 The maximum completed diagnostic value tests whether even a favorable case could reach the minimum downside under the selected policy. It cannot replace an eligible downside. Changing a hurdle, payout or duration does not alter either saved forecast. The experiment cannot establish a predictive edge.
+
+## Reverse residual growth
+
+The [review equation](reviews/10310c9/README.md#what-changed-in-the-valuation) asks a conditional question after freezing the business path. `--residual-growth` implies `--challenge`. Use the freshly eligible matched price only after computing every forward path. Recheck the assessment and report permissions on replay. The reverse question is optional and never changes the purchase screen.
+
+Let E be per-share expiry including all financing runoff. Let F be the value with the same business residual continuing flat and all other cash flows unchanged. Let r be the annual equity hurdle and P the permitted close. Remove financing from the last explicit residual. For five explicit years, K = r(F − E) is the year-five business residual per share discounted five periods. The first continuing residual arrives in year six and equals the undiscounted year-five business residual times (1 + g).
+
+```text
+P = E + K (1 + g) / (r − g)
+g = [r (P − E) − K] / [P − E + K]
+```
+
+Require r > 0, 0 < E < F, P > E and −1 < g < r. The derivative K(1 + r)/(r − g)² is positive. The open range runs from E to infinity, so an admissible solution is unique. At P = F the answer is zero. P = E is excluded. Evaluate at 96 decimal digits and substitute the represented solution into the original equation. Withhold when the absolute error reaches one cent, a denominator degenerates, precision is lost at the boundary or a required input is invalid.
+
+### Finite reinvestment check
+
+Reuse the five explicit years and entire financing schedule, including flows after the business horizon. Independently reprice expiry, finite fade and flat persistence. Extend the original marginal return and declared payout for one additional interval equal to the original fade length, then expire the business spread. This stress keeps direct equity movements, replacement and withholding, the capital charge on opening book and clean surplus. The extra years are an assumption. In particular the extension does not prove fresh award capacity. Check dividends plus discounted terminal book and remaining financing against the residual approach.
+
+For year-five business residual R and retained book I, the first change in residual at incremental return i is (i − r)I. The reverse case would require i = r + gR/I for the first step. This does not make g sustainable. A flat terminal book paying out all earnings has no internal reinvestment to fund a growing residual. Persistent improvements in margins, economic productivity or a different retention and return path would need separate evidence. The implied rate measures growth after the equity charge, distinct from EPS growth, investor beliefs or an expected investment return.

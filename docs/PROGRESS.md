@@ -441,3 +441,7 @@ The standardized reader corroborated 367 of 389 available observations within it
 ## M14-03 attempt 1
 
 2026-12-24 · Implementation · blocked. [Annual anchors and resumption command](BENCHMARK.md#annual-anchor-attempts) · test_annual_precision_checks_exact_against_reported_counts. CVX and CAT reached parent component and gross count checks at both fiscal ends. No additional common valuation. Require the incorporated charters and class descriptions, amendments, split and award economics before testing independent forecasts and dividend parity. No acquisition. Installed unpriced 18 dates, both existing paths unchanged, TXN held, 16 withdrawals, exact replay, Windows output, 1344/375 browser and 12 Costco controls passed. Planner 18, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 + 8 passed. Full gate passed 398 source and 398 installed, no failures or skips.  Next · M14-04 reverse residual growth.
+
+## M14-04 attempt 1
+
+2026-12-24 · Implementation · done. [Growth challenge](BENCHMARK.md#growth-challenge) · test_business_growth_inverse_preserves_the_zero_growth_boundary and test_business_growth_refuses_singular_or_unverified_inputs. Reproduced both inverse checks within a cent, all 108 trials unchanged and 10 added annual bridges. Independent rational checks, permission withdrawal, exact replay, source and wheel equality, Chrome 1344/375 passed. Planner 18, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 + 8 passed. Full gate passed 400 source and 400 installed, no failures or skips.  Next · M14-05 isolated restricted replay and reviewer handoff.

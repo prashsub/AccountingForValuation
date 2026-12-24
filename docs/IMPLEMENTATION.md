@@ -260,3 +260,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M14-02** · [Normalized command](INPUTS.md#normalized-statements-first) · `valuation.statement_first` uses the existing selector and equations with a targeted parent exception. `annual_adapter.Ledger.attribute_parent` shares the original disjoint equity test. The full comparison stays available.
 
 **M14-03** · [Annual ownership preflight](BENCHMARK.md#annual-anchor-attempts) · `--annual-anchors` adds separate period and availability, signed component, holder distribution and treasury movement diagnostics via `valuation.annual_anchor`. No price input or change to eligibility.
+
+**M14-04** · [Residual growth](METHODOLOGY.md#reverse-residual-growth) · `--residual-growth` computes the finite extension before matching prices. `valuation.residual_growth` solves the separate price question after the existing purchase and permission checks.

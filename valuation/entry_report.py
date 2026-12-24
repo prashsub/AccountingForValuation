@@ -29,7 +29,16 @@ def assess(rows, observations, margin, trial=False):
         row = {
             k: v
             for k, v in original.items()
-            if k not in ("change", "screen", "reverse", "assessment", "price_gap", "persistence")
+            if k
+            not in (
+                "change",
+                "screen",
+                "reverse",
+                "assessment",
+                "price_gap",
+                "persistence",
+                "residual_growth",
+            )
         }
         key = row["symbol"], row["cutoff"]
         question, quote = observations.get(key, (None, None))
@@ -98,6 +107,12 @@ def assess(rows, observations, margin, trial=False):
                 solution = implied(row["challenge"], r)
                 if solution:
                     row["persistence"] = solution
+            if "finite" in row and "gap" not in row["finite"]:
+                from .residual_growth import question as growth_question
+
+                growth = growth_question(row["finite"], r)
+                if growth:
+                    row["residual_growth"] = growth
             previous[security] = row
         output.append(row)
     return output
@@ -144,6 +159,10 @@ def explain(row):
         from .challenge import lines as challenge_lines
 
         yield from challenge_lines(row)
+    if "finite" in row:
+        from .residual_growth import lines as growth_lines
+
+        yield from growth_lines(row)
     reverse = row["intrinsic"].get("reversal")
     if reverse:
         yield f"Reinstating the investment effect at this date gives a ${D(reverse['base']):,.2f} base. This sensitivity does not set the purchase limit."

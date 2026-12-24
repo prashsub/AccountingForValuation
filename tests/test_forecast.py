@@ -240,3 +240,40 @@ def test_implied_persistence_requires_a_bounded_identifiable_premium():
         assert inverse(lo, hi, D(hi).next_plus())["status"] == "outside bounds"
         assert inverse(lo, lo, lo)["status"] == "unidentified"
         assert inverse(hi, hi, lo)["status"] == "outside bounds"
+
+
+def test_business_growth_inverse_preserves_the_zero_growth_boundary():
+    from decimal import localcontext
+
+    from valuation.residual_growth import reprice, solve
+
+    # Public expiry, fade and flat sensitivities. No market observations.
+    for e, fade, f in (("92.64", "106.49", "176.09"), ("117.17", "133.52", "215.60")):
+        with localcontext() as context:
+            context.prec = 6
+            assert solve(e, f, ".10", f)["growth"] == "0"
+            lower = solve(e, f, ".10", fade)
+            assert -1 < D(lower["growth"]) < 0
+            assert abs(D(lower["error"])) < D(".01")
+            upper = solve(e, fade, ".10", f)
+            assert 0 < D(upper["growth"]) < D(".10")
+            assert abs(reprice(e, fade, ".10", upper["growth"]) - D(f)) < D(".01")
+
+
+def test_business_growth_refuses_singular_or_unverified_inputs(monkeypatch):
+    from valuation import residual_growth as g
+
+    e, f, r = "92.64", "176.09", ".10"
+    for invalid in (e, "0", "-1", "NaN", "Infinity", None, True, 1.0):
+        with pytest.raises((ValueError, ArithmeticError)):
+            g.solve(e, f, r, invalid)
+    for bounds in ((e, e, r), (f, e, r), ("0", f, r), (e, f, "0"), (e, f, "-1")):
+        with pytest.raises(ValueError):
+            g.solve(*bounds, f)
+    for rate in ("-1", r, f):
+        with pytest.raises(ValueError):
+            g.reprice(e, f, r, rate)
+    assert g.question({}, {"close": f}) is None
+    monkeypatch.setattr(g, "reprice", lambda *args: D(e))
+    with pytest.raises(ValueError, match="Repricing"):
+        g.solve(e, f, r, f)

@@ -329,7 +329,9 @@ def research(
     portable=False,
     blockers=False,
     annual_anchors=False,
+    residual_growth=False,
 ):
+    challenge_economics = challenge_economics or residual_growth
     check(
         not annual_anchors or (portable and market is None),
         "Use the annual control without prices.",
@@ -463,6 +465,15 @@ def research(
             for r in rows:
                 if "analysis" in r:
                     r["challenge"] = challenge(r)
+                    if residual_growth:
+                        from .residual_growth import finite
+
+                        try:
+                            r["finite"] = finite(r["intrinsic"]["forward"])
+                        except (KeyError, ArithmeticError, ValueError, TypeError):
+                            r["finite"] = {
+                                "gap": "Review business residual, financing and finite payout ties."
+                            }
     # Market observations cannot participate in the thesis or cash flows.
     markets = permitted_market(feed, market)
     observations = {}
@@ -482,6 +493,8 @@ def research(
         report = dict(
             version="annual-metrics-1"
             if thesis is None
+            else "common-growth-1"
+            if residual_growth
             else "common-challenge-1"
             if challenge_economics
             else "common-attribution-1"
@@ -828,6 +841,11 @@ def main():
         help="Reconcile reviewed paths and separate changes across comparable dates.",
     )
     p.add_argument(
+        "--residual-growth",
+        action="store_true",
+        help="Add a finite reinvestment check and optional price-implied business residual growth to the challenge.",
+    )
+    p.add_argument(
         "--challenge",
         action="store_true",
         help="Include attribution and predeclared sensitivities before any price-implied question.",
@@ -924,6 +942,7 @@ def main():
         bool(args.portable or args.development or args.annual_anchors),
         args.blockers,
         args.annual_anchors,
+        args.residual_growth,
     )
     if args.development:
         report["development"] = compare(report, population, args.baseline)
