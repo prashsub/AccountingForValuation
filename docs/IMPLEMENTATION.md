@@ -214,3 +214,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M9B-13** · [Reverse earnings](BENCHMARK.md#reverse-earnings-evidence) resolves an optional separate market manifest. Derived measures require both local permissions and a verified claim and session.
 
 **M11-01** · [Read-only mapping comparison](BENCHMARK.md#five-mapping-candidates) confirmed existing selection. Retain current adapters.
+
+**M11-02** · [Impact controls](BENCHMARK.md#output-specific-uncertainty) preserve original precision and exposure groups. No override of missing or contradictory claims.

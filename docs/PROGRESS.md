@@ -317,3 +317,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M11-01 attempt 1
 
 2026-12-23 · Implementation · done. [Dictionary trial](BENCHMARK.md#five-mapping-candidates) · reproduced on unchanged 6a4deeb source and installed wheel. Fourteen original occurrences, ten existing signals, no new selections or dependencies. Direction, claim and later comparative controls passed. Planner 17, subset 16, archives 7 + 4 + 4 + 6 passed. Full gate passed 332 source and 332 installed, no failures or skips.  Next · M11-02.
+
+## M11-02 attempt 1
+
+2026-12-24 · Implementation · done. [Uncertainty](BENCHMARK.md#output-specific-uncertainty) · test_exposure_overlap_and_unbounded_entitlement passed. Verified dated signed differences, conditional location ranges, reversal, refusal and replay. Offline Chrome matched at 1344 and 375 px. Planner 17, subset 16, archives 7 + 4 + 4 + 6 passed. Full gate passed 334 source and 334 installed, no failures or skips.  Next · M11-03.

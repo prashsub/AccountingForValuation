@@ -223,7 +223,7 @@ def price_question(entry, markets, market, hurdles):
         return None
 
 
-def research(feed, manifest, inventory, reviews, hurdles, market=None):
+def research(feed, manifest, inventory, reviews, hurdles, market=None, operating=None):
     hurdles = rates(hurdles)
     check(
         feed.get("synthetic") is False and feed.get("schema") == "annual-feed-1",
@@ -269,6 +269,12 @@ def research(feed, manifest, inventory, reviews, hurdles, market=None):
             row["unresolved"] = sorted(set(a["missing"]) | set(a["issues"]))
             hist = history(doc, ledger)
             row["history"] = hist
+            from .materiality import assess
+
+            try:
+                row["impact"] = assess(doc, ledger, raw, operating)
+            except (ValueError, ArithmeticError, StopIteration, KeyError, TypeError):
+                row["impact"] = None
             row["reason"] = (
                 "Participating securities require a separate forecast."
                 if hist["allocation"]
@@ -323,6 +329,14 @@ def show(row):
         out.append(f"<p>{h(ref['assumption'])}</p>")
     else:
         out.append(f"<p>Reference withheld · {h(row['reason'])}</p>")
+    if row.get("impact"):
+        from .materiality import lines
+
+        out.append(
+            "<details><summary>Accounting uncertainty</summary>"
+            + "".join(f"<p>{h(x)}</p>" for x in lines(row["impact"]))
+            + "</details>"
+        )
     question = row["reverse"]
     if question:
         out.append(
@@ -384,6 +398,9 @@ def main():
     p.add_argument("--rates", required=True, nargs="+")
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--replay")
+    p.add_argument(
+        "--operating", nargs=2, metavar=("RATE", "TAX"), help="Only for conditional lease exposure"
+    )
     p.add_argument("--market", type=Path, help="Private permitted market manifest")
     args = p.parse_args()
     feed = parse((args.inputs / "feed.json").read_text(encoding="utf8"))
@@ -394,6 +411,7 @@ def main():
         parse(args.reviews.read_text(encoding="utf8")),
         args.rates,
         args.market,
+        args.operating,
     )
     publish(report, args.out, args.replay)
 
