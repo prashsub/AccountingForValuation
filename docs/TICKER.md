@@ -48,3 +48,30 @@ For a reversible forecast exception, add `revision` to the selected profile with
 Open the same-date HTML in the configured output directory. The adjacent JSON is its source. The CLI shows the effective date, range, market context and both paths. With no permitted quote the comparison is absent. With no eligible bridge the headline falls back to the fiscal date. With no defensible proxy the command writes the gap and returns 2. A failed configuration or write is a command error. Check the exit code before using the files.
 
 The isolated effect changes one input across the profile's bear and bull settings with other inputs at base. Effects need not add to the scenario spread. Expand the fiscal paths for the residuals and distributions and the last panel for exact values and locators. The changes section compares the last distinct successful snapshot at this date or the closest earlier available date. An unchanged rerun preserves that original comparison. Later filings cannot become the prior for an earlier run. No private quote, source path, extracted evidence or report ships with the package.
+
+## Two original information sets
+
+The research inputs use the original annual accession, statement period, filing date, acceptance, conservative first usable date and exact USD or share unit from locally retained SEC Companyfacts and submissions. The private profile binds both source hashes in `export_hashes` (facts first). New filings require review against the corresponding vintage. Primary receipt observation times are distinct from public availability. The exports are retrospective. The original import time of the combined historical series is unknown. These are public-as-known reconstructions and cannot represent what an earlier installation actually held.
+
+| Decision and target session | Annual close | Filed | Usable | Q1 end | Q1 usable | Original years |
+|---|---|---|---|---|---|---|
+| 2025-12-19 | 2025-06-30 | 2025-07-30 | 2025-07-31 | 2025-09-30 | 2025-10-30 | FY21–25 |
+| 2026-12-18 | 2026-06-30 | 2026-07-29 | 2026-07-30 | 2026-09-30 | 2026-10-29 | FY21–26 |
+
+[First annual filing](https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm) · [Second annual index](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/0001193125-26-323660-index.htm). Earlier original filing acceptances are outside the available recent block. No subsequent comparative substitutes for an absent original. The earlier five original rows reproduce unchanged. Annual flows require matching full-year endpoints. Both accounting identities and current annual ledger overlap are checked. The fiscal forecast starts at June close. The Q1 observation and price are distinct later records.
+
+## Why the frozen path falls
+
+Use `valuation.operating_history.diagnose` on the private frozen intrinsic object for each date. It calls the legacy reproduction function before separating explicit and continuing earnings. The [control](reviews/10310c9/README.md) is historical only. Neither result sets a target.
+
+The earlier experiment started with interim book, an 80-day stub and trailing income of USD 104.912 billion. After the stub, one year's modeled income of 109.107 billion plus the compensation credit, proceeds and direct movements less withholding and repurchase cost left 104.423 billion of economic earnings. Dividing by 7.4324 billion constant shares gives 14.05. This is owner economics under a specific award replacement assumption, distinct from reported basic and diluted EPS. Retaining 74.68% at an incremental 18.83% compounded that figure at about 14.06% to 23.78 in year five.
+
+Year five closes at 121.1584 of book per share. At 10%, the next charge is 12.1158. Full payout holds this book fixed. Each year removes one fifth of year five's 13.4397 residual per share. Years six through ten therefore earn 22.87, 20.18, 17.49, 14.80 and 12.12. The first step also reflects the higher charge on year five's reinvestment. The implied advantage on **all** installed capital expires. The residual earnings identity does not require that loss. For the same explicit economics, expiry, five-year fade and flat persistence gave 92.64, 106.49 and 176.09.
+
+The later control used a 79-day stub and adjusted annual and interim evidence. Year five earned 29.47. Fixed book of 159.74 implies a 15.97 hurdle charge, with separate financing runoff leaving 15.96 in year ten. Expiry, fade and persistence gave 117.17, 133.52 and 215.60. None resolves the open historical rights review. The new experiment should test the erosion of returns on incremental funds separately from any loss of the existing franchise.
+
+## Evidence behind the challenge
+
+During the three years ending at each cutoff's annual close, compound sales growth was 12.42% and 16.12% respectively. Net plant increased by 1.56 and 1.81 dollars per added dollar of annual revenue, compared with equity increases of 2.12 and 1.97. Acquisitions, working capital, leases and timing affect those ratios. Neither is a physical estimate of data-center productivity. Cash capex less reported depreciation absorbed about 40% and 65% of after-tax operating profit using the respective effective tax rate. Cash from operations less cash capex, dividends paid and total repurchase payments still left positive amounts before acquisitions, financing and other uses. No free cash flow entitlement follows.
+
+The original annual MD&A reported cloud revenue growth of 23% and 27% with gross margins of 69% and 66%. These refer to the disclosed cloud measure. A lower cloud gross margin can coexist with a higher consolidated operating margin. Rising capital per incremental sale challenges an assumption of unchanged incremental profitability. The first vintage uses only its own cloud disclosure. The later investment gains and later comparative loss amounts cannot enter the earlier model.

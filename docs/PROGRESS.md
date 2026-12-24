@@ -501,3 +501,7 @@ Reset verification · Planner reports 83/101 complete with R1-01 first, R2-01 in
 ## R1-03 attempt 1
 
 2026-12-24 · Implementation · done. After b89c9ff one assisted issuer, two indicative ranges and two dated matches through the installed CLI. No verified values. Offline Chrome at 375 and 1344 px matched both reports and a no-price case. Keyboard, width and offline assertions passed. `test_report_canonical_order_on_cache_hit` addresses export ordering. First 7.39 s and refresh 4.80 s with identical earlier bytes after the later run. In-place quote withdrawal and restoration left paths and identity fixed. 108 frozen sensitivities and both Costco controls reproduced. Planner 25 and evidence subset 16 passed. Independent archives on source and wheel retained 50 passes and the same three open failures. Full gate passed 416 source and 416 installed, no failures or skips.  Next · R2-01.
+
+## R2-01 attempt 1
+
+2026-12-24 · Implementation · done. After 9eb6d70, rebuilt five and six original annual periods and both legacy controls with the installed modules. Earlier annual series identical. Removed original with later comparative present failed closed. See `test_later_comparative_cannot_rewrite_original`, `test_fixed_book_fade_control` and [economic bridge](TICKER.md#why-the-frozen-path-falls). Planner 25 and evidence subset 16 passed. Independent archives on source and wheel retained 50 passes and the same three open failures. Full gate passed 418 source and 418 installed, no failures or skips.  Next · R2-02.

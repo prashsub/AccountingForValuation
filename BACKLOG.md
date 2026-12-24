@@ -14,7 +14,7 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R1-01 | - | auto | done | [Run one real ticker](ACCEPTANCE.md#r1-01-one-ticker) through the installed CLI to an indicative residual earnings range and saved evidence. | [proof](docs/PROGRESS.md#r1-01-attempt-1) |
 | R1-02 | R1-01 | auto | done | [Prove the limits](ACCEPTANCE.md#r1-02-materiality-and-reuse) with materiality, targeted refusals, profile renewal and price independence. | [proof](docs/PROGRESS.md#r1-02-attempt-1) |
 | R1-03 | R1-02 | auto | done | [Deliver the investor report](ACCEPTANCE.md#r1-03-investor-report) with a dated comparison or explicit gap, explanations and offline refresh. | [proof](docs/PROGRESS.md#r1-03-attempt-1) |
-| R2-01 | - | auto | todo | [Explain Microsoft](ACCEPTANCE.md#r2-01-microsoft-evidence) from two historical snapshots and diagnose the original earnings decline. | - |
+| R2-01 | - | auto | done | [Explain Microsoft](ACCEPTANCE.md#r2-01-microsoft-evidence) from two historical snapshots and diagnose the original earnings decline. | [proof](docs/PROGRESS.md#r2-01-attempt-1) |
 | R2-02 | R2-01 | auto | todo | [Model the business](ACCEPTANCE.md#r2-02-business-forecast) with independent scenario drivers, terminal alternatives and distribution checks. | - |
 | R2-03 | R1-03, R2-02 | auto | todo | [Run Microsoft end to end](ACCEPTANCE.md#r2-03-two-date-demonstration) through the same installed command, challenge the market and explain the change. | - |
 | M0-01 | - | auto | done | Persist ordered selection independently of deduplicated filing content. Test 3000 → 6000 → 3000 after reopen, unchanged retry, timestamp ties and migration from an old database. | [proof](docs/PROGRESS.md#m0-repair-review) |
