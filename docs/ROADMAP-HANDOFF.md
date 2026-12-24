@@ -4,11 +4,11 @@
 
 ## Reproduce and challenge
 
-The Windows suite passed 234 application cases in source and again from an isolated wheel with no skips. The 12 planner tests and seven [archived review cases](reviews/a2b4d59/acceptance_cases.py) ran separately. The 16 earlier historical and boundary cases remain part of the application suite. No live valuation refresh or cloud test was performed. See [environment matrix](../CONTRIBUTING.md#environment-and-failure-reports).
+The Windows suite passed 252 application cases in source and again from an isolated wheel with no skips. The 12 planner tests, seven [archived review cases](reviews/a2b4d59/acceptance_cases.py) and four [follow-up controls](reviews/1676988/acceptance_cases.py) ran separately. The 16 earlier historical and boundary cases remain part of the application suite. No live valuation refresh or cloud test was performed. See [environment matrix](../CONTRIBUTING.md#environment-and-failure-reports).
 
 ### Review follow-up from `fd0e0d1` on 2026-12-23
 
-The baseline passed 182 application tests. Five of seven additional cases failed. The repairs and optional reader work added 34 maintained cases. The later M8 handoff added 18 more. All seven independent cases now pass. Find the final repair with `git log -1 --format=%H -- valuation/watchlist.py` on this checkpoint. See the [task evidence](PROGRESS.md#follow-up-to-fd0e0d1).
+The baseline passed 182 application tests. Five of seven additional cases failed. The repairs and optional reader work added 34 maintained cases. The initial M8 handoff added 18 cases and the accounting follow-up added another 18. All seven independent cases now pass. Find the final repair with `git log -1 --format=%H -- valuation/watchlist.py` on this checkpoint. See the [task evidence](PROGRESS.md#follow-up-to-fd0e0d1).
 
 | Tasks and implementation | What to challenge |
 |---|---|
@@ -32,6 +32,7 @@ python -m pytest -q tools/test_check_plan.py
 python -m pytest -q -ra tests
 python -I -m pytest -q -ra --import-mode=importlib tests
 python -I -m pytest -q --tb=short docs/reviews/a2b4d59/acceptance_cases.py
+python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py
 python -m pip check
 python -I examples/adapter.py
 valuation demo
@@ -54,6 +55,6 @@ Use a new directory for the demo if a previous run exists. For full isolation, b
 
 ## Decision queue
 
-The [independent review](PROGRESS.md#independent-review-1676988) cleared M1-05, M2-04, M4-04 and M5-03 for the documented local scope. M3-03 keeps EdgarTools optional. Follow the [live backlog](../BACKLOG.md) for the [accounting follow-up](CASE.md#independent-accounting-check-at-1676988) before preparing the local release checklist. Deployment and publication remain owner decisions.
+The [independent review](PROGRESS.md#independent-review-1676988) cleared M1-05, M2-04, M4-04 and M5-03 for the documented local scope. M3-03 keeps EdgarTools optional. The [accounting follow-up](CASE.md#lease-allocation-and-replay) verified the historic full deduction as a sensitivity. Exact interest allocation remains unresolved. Consult the [live backlog](../BACKLOG.md) for the release checklist. Deployment and publication remain owner decisions.
 
 The examples are deliberately bounded. The existing SEC scanner has no new broad classification authority. The adapters require complete supplied evidence and explicit mappings. The new calculation paths are independently testable, with no automatic end-to-end conversion from a live filing to a reviewed classification. The two-date attribution and periodic comparison use different timing assumptions. The staged harness establishes local equivalence only. Older strict snapshots require their matching implementation. No stored data migration is required.

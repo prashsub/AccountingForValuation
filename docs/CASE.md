@@ -13,7 +13,7 @@ python -I -m valuation.case replay <private-output>/<first-id>.json
 Replace angle-bracket arguments with paths. The first two inputs use SEC Company Facts and recent submissions schemas. The config holds one independently reviewed statement, mappings, operating checks, distribution evidence, assumptions, quote and times. Keep both configs and outputs outside Git. The command prints only the assessment ID. Pin the matching package for replay. Accessions select the evidence. The snapshot freezes selected facts and their provenance, reviewed references and local assembly time. A content digest detects changes against a retained ID. It does not prove origin.
 
 - `statement` follows `research.check_statement`, with separate sales and fee checks available in the earlier study. Require a consolidated common claim, a single listed symbol, explicit review, no preferred amount outstanding, ending and weighted share evidence, EPS agreement within displayed rounding, balance sheet identity and signed OCI, equity and share rolls. Freeze only the matching accession. Company Facts omits dimensions. The face-statement review is essential. No segment or extension inference.
-- `controls` are independently transcribed USD millions. Check cash, short investments, current and noncurrent long-term debt, operating profit and finance-lease interest against the named US GAAP tags in `valuation/case.py`. Keep leases operating. Reclassify finance-lease interest to operating cost. Classify all cash and short investments as financial assets and remaining obligations outside identified financing as operating. The assumption that all cash is distributable may overstate common value. Require a separate distribution review. Never treat an absent payable tag as evidence of zero.
+- `controls` are independently transcribed USD millions. Check cash, short investments, current and noncurrent long-term debt, operating profit and finance-lease interest against the named US GAAP tags in `valuation/case.py`. Keep leases operating. Reclassify only interest previously outside operating income. Follow the [allocation rule](#lease-allocation-and-replay). Classify all cash and short investments as financial assets and remaining obligations outside identified financing as operating. The assumption that all cash is distributable may overstate common value. Require a separate distribution review. Never treat an absent payable tag as evidence of zero.
 - `cutoff` is the later of filing and UTC acceptance days plus one day. This narrow experiment requires a raw USD close on that session, with source URL. Reject later prices. `retrieved` is the statement review date. `assembled` records actual local assembly with offset. Prices and filings are reconstructed as publicly eligible, without claiming local possession on those dates.
 - `rate` and `tax` are explicit scenarios. Financial assets less debt and distribution payable bridge enterprise to common. Require operating assets less operating liabilities to equal common equity plus net financial obligations. Use actual ending shares for the market comparison. The weighted diluted denominator is a separate sensitivity only.
 
@@ -23,7 +23,7 @@ Two explicit years hold operating profit after the lease reclassification consta
 
 Carry enterprise to the close by F = (1 + r)^(days/365) before the first projected operating distribution. Hold financial balances fixed except matched settlements. With financial assets A, obligations D, price P and ending shares S, common value per share is (F N/r + A − D)/S. The market-implied constant N equals (PS + D − A)r/F. This identifies one conditional expectation. Rate and growth cannot both be inferred. Repeat at ±2 percentage points. Report premium as price less value.
 
-The original fixture has operating capital 120, recurring N of 22.5 and net obligations 20. Enterprise at 10% is 225 and common is 205 before the 37-day carry. The engine and test use dollars in millions and shares in millions.
+The original fixture explicitly assigns all interest outside operating income. It has operating capital 120, recurring N of 22.5 and net obligations 20. Enterprise at 10% is 225 and common is 205 before the 37-day carry. The engine and test use dollars in millions and shares in millions.
 
 ## Private validation record
 
@@ -57,7 +57,7 @@ The isolated tests in `tests/test_case.py` include a synthetic two-date run, inc
 
 ## Independent accounting check at 1676988
 
-**Open sensitivity · [Issue #2](https://github.com/prashsub/AccountingForValuation/issues/2).** The [2026 annual report](https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm) reports $64 million of interest on finance lease liabilities. Footnote (2) to the lease expense table identifies both interest expense and merchandise costs. Merchandise costs already reduce operating income. The reviewed case subtracts all $64 million again from reported operating income and carries the same adjustment into the next trailing period. That is the full-deduction endpoint. The two engines use the same profit and cannot detect double counting in it.
+**Finding at the original checkpoint · [Issue #2](https://github.com/prashsub/AccountingForValuation/issues/2).** The [2026 annual report](https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm) reports $64 million of interest on finance lease liabilities. Footnote (2) to the lease expense table identifies both interest expense and merchandise costs. Merchandise costs already reduce operating income. The reviewed case subtracts all $64 million again from reported operating income and carries the same adjustment into the next trailing period. That is the full-deduction endpoint. The two engines use the same profit and cannot detect double counting in it.
 
 Independent checks in USD millions follow the experiment's cash and financing conventions.
 
@@ -74,3 +74,25 @@ The [quarterly report](https://www.sec.gov/Archives/edgar/data/909832/0000909832
 For M8-04, keep the verified lease total separately from the amount previously outside operating income. Require a supported allocation between zero and the total. If the split is unavailable, show both endpoints as conditional sensitivities and keep the exact normalized point unresolved. For these dates, gross annual operating income spans 11,621 to 11,685 after the lease adjustment. The trailing case after the recovery exclusion spans 11,789 to 11,853 using the annual lease proxy. These are bounds conditional on the proxy, not estimates of the actual split.
 
 At an illustrative 10% hurdle and 25% tax, the spread under the existing flat model is about $1.09 per share at each date. Compute it as 64 × (1 − tax) × (1 + rate)^(lag/365) / (rate × ending shares in millions). These example rates are independent of the private inputs. Preserve old snapshots and label the method and assumptions on new results. Test a partial split, both endpoints, an unsupported split, replay and reversal at both dates. Maintain the same assumptions across methods.
+
+## Lease allocation and replay
+
+M8-03 checks positive opening and closing shares and nonnegative releases and retirements before accepting the net roll. The weighted diluted count must cover the weighted basic count. An issuance late in a period can put actual ending shares above both averages.
+
+M8-04 treats the annual `controls.lease` as a total in USD millions. Check it against `FinanceLeaseInterestExpense`. Supplying this control alone leaves the split unresolved. Where independently supported, also supply `lease_allocation` on the annual config only. The following partial split uses the invented annual fixture.
+
+```json
+{"lease_allocation":{"accession":"0000000123-26-000001","outside":0.75,"inside":1.25,"evidence":"Synthetic note A, operating and financing allocation"}}
+```
+
+The two amounts must be nonnegative and sum exactly to the verified total. Include a specific statement or note reference for independent inspection. The software checks completeness, accession and arithmetic. A reviewer must establish that the cited source supports the split. Never infer it from the lease total or cash paid. The next filing inherits the frozen basis as a proxy and cannot override it.
+
+For a reported operating profit O, a signed recovery adjustment J and interest outside operations X, use O + J − X. Both engines use this profit, including for the continuing value. Each assessment contains `sensitivities.none` with X = 0 and `sensitivities.full` with X equal to the verified total. The latter replicates the historical deduction. The `bounds` table exposes low and high pretax profits, central values and their spread. Without evidence, `lease.outside`, point value, normalized point profit and point change are null. Compare the same endpoint across dates. Differences between endpoints are conditional on the same proxy and rate assumptions.
+
+### Evidence and disposition
+
+The [annual lease note](https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm) identifies both expense lines but gives no numeric allocation. Finance lease interest expense of 64 and cash interest paid on finance leases of 62 measure different things. Total interest expense of 145 also includes other debt. None supplies the split. The [next filing](https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm) likewise gives no separate amount. The exact allocation remains unknown.
+
+On the private rerun both endpoints matched the independent profit bounds above. The full endpoint exactly reproduced both old per-share values. Both dates passed independent Decimal calculations at all three rates, implied-price repricing, statement checks, equity and share rolls, and replay. The recovery exclusion reversed and restored at both endpoints. The ordered changes reconciled within $0.0000000001 per share. HTML agreed with the stored numbers. This demonstrates arithmetic under the assumptions. It cannot resolve classification uncertainty.
+
+Use the commands above with an empty output directory. See [ADR 005](ADR-005.md) for compatibility. The private inputs, individual quotes, original and corrected reports remain outside Git.

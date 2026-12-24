@@ -84,6 +84,7 @@ def consecutive(previous, filings, cfg, meta):
         id=previous["id"],
         annual=old["controls"]["operating"],
         lease=old["controls"]["lease"],
+        allocation=old.get("lease_allocation"),
         accession=a["acc"],
     )
 
@@ -204,7 +205,43 @@ def verify(frozen):
     return checks
 
 
-def economics(frozen):
+def lease_basis(frozen):
+    """Use the same reviewed annual split, if available, for the trailing proxy."""
+    cfg, base = frozen["config"], frozen["base"]
+    if base:
+        require("lease_allocation" not in cfg, "cannot override frozen annual lease allocation")
+        total, allocation, acc = base["lease"], base["allocation"], base["accession"]
+    else:
+        total, allocation, acc = (
+            cfg["controls"]["lease"],
+            cfg.get("lease_allocation"),
+            cfg["statement"]["acc"],
+        )
+    require(dec(total) >= 0, "negative lease interest")
+    outside = None
+    if allocation is not None:
+        require(
+            isinstance(allocation, dict)
+            and set(allocation) == {"outside", "inside", "accession", "evidence"}
+            and allocation["accession"] == acc
+            and isinstance(allocation["evidence"], str)
+            and allocation["evidence"].strip(),
+            "require annual lease allocation evidence",
+        )
+        outside = allocation["outside"]
+        with exact_amounts():
+            x, y = dec(outside), dec(allocation["inside"])
+            require(min(x, y) >= 0 and x + y == dec(total), "lease split must reconcile to total")
+    return dict(
+        total=total,
+        outside=outside,
+        accession=acc,
+        proxy=bool(base),
+        status="unresolved" if outside is None else "reviewed annual allocation",
+    )
+
+
+def economics(frozen, outside):
     cfg, a = frozen["config"], frozen["statement"]
     c = cfg["controls"]
     require(cfg["distribution_source"], "require explicit paid distribution review")
@@ -215,19 +252,17 @@ def economics(frozen):
             and day(a["end"]) < day(cfg["paid"]) <= day(cfg["cutoff"]),
             "verify settlement",
         )
-        profit = base["annual"] + c["operating"] - c["prior"] - base["lease"]
-        lease = base["lease"]
+        profit = base["annual"] + c["operating"] - c["prior"] - outside
     else:
         require(cfg["payable"] == 0, "verify annual distribution review")
-        lease = c["lease"]
-        profit = c["operating"] - lease
+        profit = c["operating"] - outside
     cash = c["cash"] + c["investments"]
     debt = c["current"] + c["debt"] + cfg["payable"]
     oa = a["assets"] / M - cash
     ol = a["liabilities"] / M - debt
     capital = oa - ol
     require(
-        min(oa, ol, c["cash"], c["investments"], c["current"], c["debt"], lease) >= 0
+        min(oa, ol, c["cash"], c["investments"], c["current"], c["debt"], outside) >= 0
         and capital == a["book"] / M + debt - cash,
         "financing bridge mismatch",
     )
@@ -291,34 +326,61 @@ def calculate(e, issuer, end, rate):
     ), methods
 
 
-def assess(frozen):
-    checks = verify(frozen)
-    e = economics(frozen)
+def scenario(frozen, outside, adjustment):
+    e = economics(frozen, outside)
+    e["adjustment"] = adjustment
     cfg = frozen["config"]
     s = cfg["statement"]
-    ledger = []
-    if frozen["base"]:
-        from .case_change import decision
-
-        e["adjustment"], ledger = decision(frozen, 1)
     price = cfg["quote"]["close"]
     r = e["rate"]
     runs = [calculate(e, s["security"], s["end"], rate) for rate in (r - 0.02, r, r + 0.02)]
     grid = [x for x, _ in runs]
     value = grid[1]["value"]
     implied = (price * e["shares"] + e["debt"] - e["cash"]) * r / (1 + r) ** (e["days"] / 365)
-    data = dict(
-        schema="operating-case-1",
-        code=revision(),
-        inputs=frozen,
-        ledger=ledger,
-        checks=checks,
+    return dict(
+        reclassified=outside,
+        normalized_profit=e["profit"] + adjustment,
         economics=e,
         methods=runs[1][1],
         grid=grid,
         value=value,
         premium=price - value,
         implied_nopat=implied,
+    )
+
+
+def assess(frozen):
+    checks = verify(frozen)
+    lease = lease_basis(frozen)
+    adjustment, ledger = 0, []
+    if frozen["base"]:
+        from .case_change import decision
+
+        adjustment, ledger = decision(frozen, 1)
+    endpoints = {
+        name: scenario(frozen, amount, adjustment)
+        for name, amount in (("none", 0), ("full", lease["total"]))
+    }
+    if lease["outside"] is None:
+        point = dict(value=None, normalized_profit=None)
+    else:
+        point = scenario(frozen, lease["outside"], adjustment)
+    data = dict(
+        schema="operating-case-2",
+        code=revision(),
+        inputs=frozen,
+        ledger=ledger,
+        checks=checks,
+        lease=lease,
+        bounds=dict(
+            profit_low=endpoints["full"]["normalized_profit"],
+            profit_high=endpoints["none"]["normalized_profit"],
+            value_low=endpoints["full"]["value"],
+            value_high=endpoints["none"]["value"],
+            spread=endpoints["none"]["value"] - endpoints["full"]["value"],
+        ),
+        sensitivities=endpoints,
+        **point,
     )
     return dict(data, id=digest(data))
 

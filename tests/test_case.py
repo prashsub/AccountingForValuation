@@ -103,6 +103,12 @@ def sample():
         assembled="2026-02-05T21:00:00Z",
         review="single common",
         mapping_source="face and notes",
+        lease_allocation=dict(
+            accession=acc,
+            outside=2,
+            inside=0,
+            evidence="Synthetic note A assigns all lease interest to financing",
+        ),
         controls=dict(cash=25, investments=5, current=10, debt=40, operating=32, lease=2),
         payable=0,
         distribution_source="paid before close",
@@ -203,6 +209,7 @@ def next_sample():
     )
     cfg["quote"].update(date=cfg["cutoff"], close=35)
     cfg["controls"].pop("lease")
+    cfg.pop("lease_allocation")
     cfg["controls"].update(operating=10, prior=8, payable=10)
     for key, value in dict(
         accessionNumber=acc,
@@ -333,3 +340,104 @@ def test_ending_shares_can_exceed_weighted_counts():
         assert method["ending_per_share"] == pytest.approx(method["common"] / 12)
         assert method["diluted_per_share"] == pytest.approx(method["common"] / 10)
     assert result["value"] == pytest.approx((225 * 1.1 ** (37 / 365) - 20) / 12)
+
+
+@pytest.mark.parametrize("outside", [0, 0.75, 2, None])
+def test_lease_scenarios_and_reversible_comparison(tmp_path, outside):
+    raw, sub, cfg = sample()
+    if outside is None:
+        cfg.pop("lease_allocation", None)
+    else:
+        cfg["lease_allocation"] = dict(
+            accession=cfg["statement"]["acc"],
+            outside=outside,
+            inside=2 - outside,
+            evidence="Illustrative note A",
+        )
+    first = case.assess(case.select_inputs(raw, sub, cfg))
+    original = case.save(tmp_path, first)
+    second = case.assess(case.select_inputs(*next_sample(), first))
+    report = case.compare(first, second)
+    html = case.render(report)
+    for i, item in enumerate([first, second]):
+        assert item["lease"]["total"] == 2 and item["lease"]["outside"] == outside
+        assert item["lease"]["proxy"] == bool(i)
+        assert case.replay(case.save(tmp_path, item)) == item
+        low, high = [item["sensitivities"][k] for k in ("full", "none")]
+        assert low["normalized_profit"] == 30 and high["normalized_profit"] == 32
+        e = low["economics"]
+        spread = 2 * 0.75 * (1 + e["rate"]) ** (e["days"] / 365) / (e["rate"] * 10)
+        assert high["value"] - low["value"] == pytest.approx(spread, abs=1e-10)
+        assert item["bounds"]["spread"] == pytest.approx(spread, abs=1e-10)
+        assert all(f"{n:.6f}" in html for n in item["bounds"].values())
+        for endpoint in (low, high):
+            assert f"{endpoint['value']:.6f}" in html
+            assert endpoint["grid"][1]["cash_value"] == pytest.approx(endpoint["value"], abs=1e-10)
+        if outside is None:
+            assert item["value"] is item["normalized_profit"] is None
+            assert report["change"] is None and "unresolved" in html.lower()
+        else:
+            assert item["normalized_profit"] == 32 - outside
+            assert item["value"] == pytest.approx(high["value"] - spread * outside / 2)
+            assert report["restored"] == second["value"] < report["undone"]
+    for key, delta in report["sensitivities"].items():
+        a, b = [x["sensitivities"][key]["value"] for x in (first, second)]
+        assert delta["undone"] > delta["restored"] == b
+        assert sum(delta["ordered"].values()) == pytest.approx(b - a)
+        assert abs(delta["unexplained"]) < 1e-10
+        assert f"{delta['undone']:.6f}" in html
+    assert case.replay(original) == first
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        dict(outside=-1, inside=3),
+        dict(outside=3, inside=-1),
+        dict(outside=True),
+        dict(inside=0.7),
+        dict(evidence=" "),
+        dict(accession="later"),
+    ],
+)
+def test_unsupported_lease_allocation(change):
+    raw, sub, cfg = sample()
+    cfg["lease_allocation"] = (
+        dict(accession=cfg["statement"]["acc"], outside=1, inside=1, evidence="note") | change
+    )
+    with pytest.raises(ValueError):
+        case.assess(case.select_inputs(raw, sub, cfg))
+
+
+def test_followup_cannot_rewrite_annual_lease_split():
+    first = case.assess(case.select_inputs(*sample()))
+    raw, sub, cfg = next_sample()
+    cfg["lease_allocation"] = dict(outside=0, inside=2, evidence="unrelated")
+    with pytest.raises(ValueError, match="lease"):
+        case.assess(case.select_inputs(raw, sub, cfg, first))
+
+
+def test_revert_and_restore_lease_allocation_on_both_dates(tmp_path):
+    raw, sub, cfg = sample()
+
+    def run_pair(outside):
+        cfg["lease_allocation"] = dict(
+            accession=cfg["statement"]["acc"],
+            outside=outside,
+            inside=2 - outside,
+            evidence="Synthetic classification note",
+        )
+        a = case.assess(case.select_inputs(raw, sub, cfg))
+        b = case.assess(case.select_inputs(*next_sample(), a))
+        return [case.save(tmp_path, item) for item in (a, b)]
+
+    partial = run_pair(0.5)
+    undo = run_pair(0)
+    assert run_pair(0.5) == partial
+    for before, after in zip(partial, undo, strict=True):
+        reviewed = case.replay(before)
+        assert (
+            case.replay(after)["value"]
+            == reviewed["sensitivities"]["none"]["value"]
+            > reviewed["value"]
+        )

@@ -73,8 +73,35 @@ def bridge(first, second, calculate):
     for result in (first, second):
         if digest({k: v for k, v in result.items() if k != "id"}) != result["id"]:
             raise ValueError("assessment changed")
-    s = frozen["config"]["statement"]
+    if first["lease"] | {"proxy": True} != second["lease"]:
+        raise ValueError("incompatible lease assumptions")
+    undo, _ = decision(frozen, 2)
+    restore, ledger = decision(frozen, 3)
+    if undo != 0 or ledger[:1] != second["ledger"]:
+        raise ValueError("failed judgment replay")
 
+    def effects(a, b):
+        return scenario_changes(a, b, frozen["config"]["statement"], calculate, undo, restore)
+
+    bounds = {
+        name: effects(first["sensitivities"][name], second["sensitivities"][name])
+        for name in ("none", "full")
+    }
+    point = effects(first, second) if first["lease"]["outside"] is not None else dict(change=None)
+    prices = [x["inputs"]["config"]["quote"]["close"] for x in (first, second)]
+    data = dict(
+        schema="operating-comparison-2",
+        first=first,
+        second=second,
+        quote_change=prices[1] - prices[0],
+        reversals=ledger,
+        sensitivities=bounds,
+        **point,
+    )
+    return dict(data, id=digest(data))
+
+
+def scenario_changes(first, second, s, calculate, undo, restore):
     def value(e):
         return calculate(e, s["security"], s["end"], e["rate"])[0]["value"]
 
@@ -97,28 +124,19 @@ def bridge(first, second, calculate):
         isolated[key] = value(start | changes) - first["value"]
         current = current | changes
     change = second["value"] - first["value"]
-    undo, _ = decision(frozen, 2)
-    restore, ledger = decision(frozen, 3)
     undone = value(dict(end, adjustment=undo))
     restored = value(dict(end, adjustment=restore))
-    if current != end or undo != 0 or restored != second["value"] or ledger[:1] != second["ledger"]:
+    if current != end or restored != second["value"]:
         raise ValueError("failed economic replay")
-    prices = [x["inputs"]["config"]["quote"]["close"] for x in (first, second)]
-    data = dict(
-        schema="operating-comparison-1",
-        first=first,
-        second=second,
+    return dict(
         change=change,
-        quote_change=prices[1] - prices[0],
         ordered=ordered,
         isolated=isolated,
         unexplained=change - fsum(ordered.values()),
         interaction=change - fsum(isolated.values()),
-        reversals=ledger,
         undone=undone,
         restored=restored,
     )
-    return dict(data, id=digest(data))
 
 
 def render(report):
@@ -130,16 +148,64 @@ def render(report):
         "<h1>Two filing dates</h1><p>Private retrospective scenario · USD per ending share unless indicated. No recommendation.</p>",
         f"<small>{h(report['id'])}</small>",
     ]
+    lease = report["first"]["lease"]
+    parts.append(
+        f"<p>Annual finance lease interest {lease['total']:.6f} USD millions. The trailing period uses the annual proxy. Only interest outside operating profit is deducted.</p>"
+    )
+    if lease["outside"] is None:
+        parts.append(
+            "<strong>Lease allocation unresolved. No point estimate. Both endpoints are conditional sensitivities.</strong>"
+        )
+    else:
+        parts.append(
+            f"<h2>Reviewed annual allocation · {lease['outside']:.6f} USD millions outside operations</h2>"
+        )
+        parts.extend(scenario_html(report, None))
+    parts.append(
+        "<h2>Conditional lease bounds</h2><p>Operating profit in USD millions after judgment and central values per ending share. Flat annual profit, zero net investment, constant terminal return, ACT/365 carry.</p>"
+    )
+    rows = []
+    for date_key in ("first", "second"):
+        item = report[date_key]
+        rows.append(
+            [
+                item["inputs"]["config"]["cutoff"],
+                *[
+                    f"{item['bounds'][key]:.6f}"
+                    for key in ("profit_low", "profit_high", "value_low", "value_high", "spread")
+                ],
+            ]
+        )
+    parts.append(
+        table(
+            ["Close date", "Low profit", "High profit", "Low value", "High value", "Spread"], rows
+        )
+    )
+    for label, title in (
+        ("none", "No additional deduction"),
+        ("full", "Full deduction · prior treatment"),
+    ):
+        parts.append(f"<h2>Sensitivity · {title}</h2>")
+        parts.extend(scenario_html(report, label))
+    parts.append(f"<p>{h(report['reversals'][0]['rationale'])}</p></html>")
+    return "".join(parts)
+
+
+def scenario_html(comparison, label):
+    report = comparison if label is None else comparison["sensitivities"][label]
+    parts = []
     for name in ("first", "second"):
-        item = report[name]
-        cfg = item["inputs"]["config"]
+        source = comparison[name]
+        item = source if label is None else source["sensitivities"][label]
+        cfg = source["inputs"]["config"]
         s = cfg["statement"]
         e = item["economics"]
         parts.extend(
             [
                 f"<h2>{h(s['security'])} · {h(cfg['cutoff'])}</h2>",
                 f"<p>{h(s['acc'])} through {h(s['end'])} · {e['days']} days to close · assembled {h(cfg['assembled'])}</p>",
-                f"<small>{h(item['id'])}</small>",
+                f"<small>{h(source['id'])}</small>",
+                f"<p>Reclassified {item['reclassified']:.6f} · operating profit after judgment {item['normalized_profit']:.6f} in USD millions</p>",
                 f"<p>Raw close {cfg['quote']['close']:.6f} · {h(cfg['quote']['provider'])} · price less value {item['premium']:.6f}</p>",
                 f"<p>Constant after-tax operating income implied by price at {e['rate']:.2%} in USD millions {item['implied_nopat']:.6f}</p>",
                 f"<p>Tax {e['tax']:.2%} · operating profit before judgment {e['profit']:.6f} · signed pretax change {e['adjustment']:.6f} in USD millions</p>",
@@ -169,7 +235,7 @@ def render(report):
         table(
             ["Check", "USD"],
             [
-                [label, f"{report[k]:.6f}"]
+                [label, f"{(comparison if k == 'quote_change' else report)[k]:.6f}"]
                 for k, label in [
                     ("change", "Intrinsic change"),
                     ("quote_change", "Quote change"),
@@ -181,5 +247,4 @@ def render(report):
             ],
         )
     )
-    parts.append(f"<p>{h(report['reversals'][0]['rationale'])}</p></html>")
-    return "".join(parts)
+    return parts
