@@ -449,3 +449,9 @@ The standardized reader corroborated 367 of 389 available observations within it
 ## M14-05 attempt 1
 
 2026-12-24 · Implementation · done. [Restricted replay](BENCHMARK.md#restricted-replay) · verified 10310c9 in isolation. Original wheel 392, planner 18 and archives 41 passed. Exact CLI replay, four class and twelve event withdrawals across the two dates, restoration, price revocation, later election reversal, both TXN refusals and ten entry probes passed. Private instructions exercised locally. Re-rendering key-sorted JSON separately changes order. Planner 18, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 + 8 passed. Full gate passed 400 source and 400 installed, no failures or skips.  Next · independent M11-08 and missing class evidence for M14-03. No eligible automatic work remains.
+
+## Review a85733e
+
+[Independent review](reviews/a85733e/README.md) · [Controls](reviews/a85733e/acceptance_cases.py) · [M15](../ACCEPTANCE.md#m15-annual-evidence-and-transfer)
+
+Reviewed `a85733e3fa10dc5d50a51c667f51219572d43d93`. Source and installed wheel each passed 400 application tests and 41 prior archive cases. The planner passed 18. Four new controls reproduced the finite extension and inverse arithmetic. One new overlapping history withdrawal failed on both installations, giving 45 passed and one failed across the expanded independent suite. No evidence of an actual omitted Microsoft event. M11-08 remains open pending repair, independent inspection of the private evidence and economic review. The two-company annual attempt lacks both required documents and an executable transition from portable evidence to an eligible forecast. Keep M14-03 and M9B-04 blocked. PG remains sealed. No additional acquisition or deployment follows.
