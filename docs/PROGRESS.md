@@ -213,3 +213,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M9-04 attempt 1
 
 2026-12-23 · Implementation · blocked. Reran [the unchanged panel](BENCHMARK.md) with installed 7c41de8 following M9-05 and M9-06. All 20 withheld views replayed, zero qualified pairs. Need verified contextual claim and amendment evidence plus dated raw permitted closes. Synthetic Decimal checks across 60 scenarios, ten first-date CLI replays, ten second-date cache hits, Costco and Reading controls passed again. Code unchanged. #3 stays open, #4 awaits completion.  Next · M7-03.
+
+## M7-03 package preparation
+
+2026-12-23 · Active. Reproduced the setuptools 84.2.1 discovery warning under verbose offline wheel build. Explicitly listed the examples namespace and the two original CSVs. Rebuilt without warnings. Four demo-resource and contributor cases passed, including test_demo_from_empty_directory. Next verify this exact packaging commit from a clean clone before the local checklist.

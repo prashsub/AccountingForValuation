@@ -19,10 +19,10 @@ test = ["pytest>=8"]
 version = {attr = "valuation.__version__"}
 
 [tool.setuptools]
-packages = ["valuation"]
+packages = ["valuation", "valuation.examples"]
 
 [tool.setuptools.package-data]
-valuation = ["examples/watchlist.csv", "examples/prices.csv"]
+"valuation.examples" = ["watchlist.csv", "prices.csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
