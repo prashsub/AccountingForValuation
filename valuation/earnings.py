@@ -4,7 +4,16 @@ import argparse
 import hashlib
 import re
 from datetime import date
+from decimal import (
+    ROUND_HALF_EVEN,
+    Context,
+    DivisionByZero,
+    InvalidOperation,
+    Overflow,
+    localcontext,
+)
 from decimal import Decimal as D
+from functools import wraps
 from pathlib import Path
 
 from .annual_adapter import Ledger, adapt, recheck
@@ -33,18 +42,63 @@ COMPONENTS = (
 )
 
 
+def isolated(function):
+    """Keep historical 28-digit divisions and formatting independent of the caller."""
+
+    @wraps(function)
+    def run(*args, **kwargs):
+        with localcontext(
+            Context(
+                prec=28,
+                rounding=ROUND_HALF_EVEN,
+                Emin=-999999,
+                Emax=999999,
+                capitals=1,
+                clamp=0,
+                traps=[InvalidOperation, DivisionByZero, Overflow],
+            )
+        ):
+            return function(*args, **kwargs)
+
+    return run
+
+
 def rates(values):
-    result = [D(x) for x in values]
-    check(
-        result and all(r.is_finite() and r > 0 for r in result) and len(set(result)) == len(result),
-        "supply distinct positive equity rates",
-    )
-    return [str(v.normalize()) for v in result]
+    from .observations import LIMIT, exact_amounts
+
+    with exact_amounts() as ctx:
+        ctx.capitals = 1
+        result = []
+        for value in values:
+            check(
+                isinstance(value, (str, D, int)) and not isinstance(value, bool),
+                "use a decimal equity rate",
+            )
+            try:
+                r = D(value)
+            except InvalidOperation as exc:
+                raise ValueError("invalid equity rate") from exc
+            check(
+                r.is_finite()
+                and r > 0
+                and len(r.as_tuple().digits) <= LIMIT
+                and -LIMIT <= r.as_tuple().exponent <= LIMIT
+                and r.adjusted() <= LIMIT,
+                "unsupported equity rate",
+            )
+            result.append(str(r.normalize()))
+        check(result and len(set(result)) == len(result), "supply distinct positive equity rates")
+        return result
 
 
+@isolated
 def repeat(earnings, closing, hurdles):
+    from .observations import exact_amounts
+
     check(closing > 0 and earnings > 0, "positive earnings and ending shares required")
-    return {r: str(earnings / (closing * D(r))) for r in rates(hurdles)}
+    with exact_amounts():
+        denominators = {r: closing * D(r) for r in rates(hurdles)}
+    return {r: str(earnings / divisor) for r, divisor in denominators.items()}
 
 
 def restore(doc, entry, base, inventory, reviews):
@@ -173,7 +227,8 @@ def reference(doc, ledger, hist, hurdles, code):
 def reverse(close, hurdles):
     from .observations import exact_amounts
 
-    with exact_amounts():
+    with exact_amounts() as ctx:
+        ctx.capitals = 1
         p = D(close)
         check(p.is_finite() and p > 0, "positive raw close required")
         result = {}
@@ -225,6 +280,7 @@ def price_question(entry, markets, market, hurdles):
         return None
 
 
+@isolated
 def research(
     feed,
     manifest,
@@ -417,6 +473,7 @@ def show(row):
     return "".join(out)
 
 
+@isolated
 def render(report):
     rows = report["rows"]
     n = sum(bool(x["history"]) for x in rows)

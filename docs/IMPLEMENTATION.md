@@ -224,3 +224,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M11-06** · [Entry arithmetic](BENCHMARK.md#entry-policy-controls) consumes trusted, validated model outputs. Only refusal is reachable from the installed panel until the common model is available.
 
 **M11-07** · [Operating diagnostics](BENCHMARK.md#operating-review) bind restricted subsets to location dimensions and primary text. Other income and cash conservation controls cannot authorize classification.
+
+**M11-09** · [Rate identity](BENCHMARK.md#rate-identity-and-precision) validates decimal size before exact normalization, preserves all rate keys and isolates report rounding.

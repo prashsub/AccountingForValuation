@@ -36,3 +36,33 @@ def test_no_reverse_for_invalid_close(bad):
 
     with pytest.raises(ValueError):
         reverse(bad, ["0.08"])
+
+
+def test_long_rates_remain_distinct_during_replay():
+    from decimal import ROUND_UP, Inexact, localcontext
+
+    from valuation.earnings import reverse
+    from valuation.history import digest
+
+    pair = [".1", ".1" + "0" * 40 + "1"]
+    args = (D(133749000000), D(7427000000), pair)
+    expected = repeat(*args)
+    with localcontext() as ctx:
+        ctx.prec = 1
+        ctx.capitals = 0
+        ctx.rounding = ROUND_UP
+        ctx.traps[Inexact] = True
+        result = repeat(*args)
+        inverse = reverse("125", pair)  # existing demo close
+        assert list(result) == list(inverse) == ["0" + x for x in pair]
+        assert len(set(inverse.values())) == 2
+        assert digest(expected) == digest(result)
+        assert ctx.prec == 1 and ctx.traps[Inexact] and ctx.rounding == ROUND_UP
+        with pytest.raises(ValueError):
+            rates(["0.10", "1e-1"])
+
+
+@pytest.mark.parametrize("bad", ["1e257", "1e-257", "1" * 257, "", True])
+def test_rate_contract_rejects_unsupported_input(bad):
+    with pytest.raises(ValueError):
+        rates([bad])

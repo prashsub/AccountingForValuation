@@ -345,3 +345,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M11 quarterly authorization
 
 2026-12-24 · Owner authorization recorded for Windows Codex. [Bounded intake](../ACCEPTANCE.md#m11-quarterly-acquisition) covers only the two September Microsoft 10-Q packages needed for M11. Count retries and resumptions against one 30-request budget. No acquisition was performed in this handoff. No task or review gate was closed. Keep the existing planner order and continue independent work if access fails.
+
+## M11-09 attempt 1
+
+2026-12-24 · Implementation · done. [Rate replay](BENCHMARK.md#rate-identity-and-precision) · test_long_rates_remain_distinct_during_replay. Fast-forwarded to 9d45e4d, reproduced two failures and 28 passes. Both repaired. Private legacy amounts, stored identities under changed caller settings, HTML and Chrome at both widths verified. Planner 17, subset 16, archives 7 + 4 + 4 + 6 + 9 passed. Full gate passed 368 source and 368 installed, no failures or skips.  Next · M11-04 and shared authorized quarterly intake.

@@ -456,3 +456,9 @@ Same ten issuers, two historical cuts, original frozen receipts. A pair requires
 | Original full operating and priced assessments | 0 | 0 |
 
 MSFT and TXN are the four assisted observations. Only MSFT reaches the conditional reference, reverse hurdle and trailing parent controls. The annual stress uses FY2026. CAT, CMG, CVX, DHI, JNJ, UNP and WM have staged annual data without reviewed complete movement and claim evidence. PG is untouched after acquisition. No new acquisition or original retry. No actual quote values or derived price metrics are distributed.
+
+## Rate identity and precision
+
+M11-09. Reproduced two independent regressions at 9d45e4d before changing code. At precision one, normalizing 0.12 could replace the 0.1 scenario. At precision nine the repeated annual earnings calculation changed. The parser now accepts positive decimal strings, integers and Decimals up to the observation limit of 256 coefficient digits with exponent between −256 and 256 and adjusted exponent at most 256. It rejects unsupported values and equivalent rates. Use decimal strings for exact input.
+
+Canonicalization, the forward denominator and reverse products use exact arithmetic. Only the reference division uses the historical 28 significant digits and half-even rounding. Rates remain distinct keys even if display values coincide. The research call and HTML formatter isolate their decimal settings. Replayed the private stored report under precision one, upward rounding and an inexact trap. Forward and reverse amounts and historical rows matched the previous wheel at the ordinary rates. The implementation fingerprint changes with the code. Preserve the matching wheel for exact historical runs.
