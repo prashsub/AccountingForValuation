@@ -65,3 +65,7 @@ Use residual earnings with beginning equity as the first method. Forecast taxes,
 4. Test immutable run artifacts and a Delta/Unity Catalog adapter independently. Avoid relying on mutable local database files on shared storage. Validate environment, quota, supported dependencies and network access before any live deployment. Compare semantic IDs, statuses, diagnostics and numerical results with local execution. Record environmental differences separately.
 
 See [architecture decision 002](docs/ADR-002.md) and [acceptance criteria](ACCEPTANCE.md).
+
+## Shared assessment for web and mobile
+
+[Decision 004](docs/ADR-004.md) defines a versioned assessment that the CLI and offline HTML use first. A future hosted service can run the same wheel once per distinct evidence and assumption set, then serve the stored result to every authorized client. Preserve the [M9](ACCEPTANCE.md#m9-ten-industry-watchlist) local path without a server. Keep scheduling, identity, storage and delivery outside the accounting and valuation modules.

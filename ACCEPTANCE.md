@@ -78,3 +78,50 @@ Retain the [Reading International trial](docs/PROVIDER-TRIAL.md) as a negative c
 ## Independent review
 
 The implementer supplies an exact commit, comparison base, changed paths, commands, results, unresolved assumptions and migration steps. An independent reviewer rechecks the published revision and records clearance or scoped findings. Findings become new tasks or reopen the affected task with dependent state reconciled. Approval of one gate does not authorize external actions. Preserve the existing GPL license and separate data permissions.
+
+## M9 Ten-industry watchlist
+
+[Issue #3](https://github.com/prashsub/AccountingForValuation/issues/3) covers one opt-in local workflow. Preserve the M8 accounting controls, existing commands, prior frozen results and independent review of new financial defaults. The user supplies tickers, a cutoff and permitted data sources. The software handles selection, normalization, valuation, comparison and reporting. No cloud setup, paid service or new scheduled job.
+
+### Validation panel
+
+These are test inputs. The questions guide inspection and never select code paths. Freeze the panel before inspecting results. Keep Costco as the M8 control and Reading International as an unresolved-claim control, both outside the ten.
+
+| Ticker | Issuer | Industry | Question to investigate |
+|---|---|---|---|
+| MSFT | Microsoft | Software | How are deferred revenue and investment balances classified? |
+| TXN | Texas Instruments | Semiconductors | How do capital spending and depreciation affect reinvestment? |
+| PG | Procter & Gamble | Household products | Can OCI and distributions be reconciled to equity? |
+| UNP | Union Pacific | Rail freight | How are equipment leases and financing costs separated? |
+| CVX | Chevron | Integrated energy | What happens to impairments and equity-method earnings? |
+| CAT | Caterpillar | Machinery | Can financing operations be separated with sufficient evidence? |
+| CMG | Chipotle Mexican Grill | Restaurants | Do lease adjustments and share bases reconcile? |
+| JNJ | Johnson & Johnson | Pharmaceuticals and medical products | Are litigation charges and their tax effects identifiable? |
+| DHI | D.R. Horton | Homebuilding | How are inventory investment and financing activities distinguished? |
+| WM | Waste Management | Waste services | Where are long-term closure obligations classified? |
+
+### M9-01 Shared result
+
+Implement the in-process boundary and public test fixtures in [ADR 004](docs/ADR-004.md). Adapt existing snapshots, forecasts, engines, assessment and replay. Keep a private audit record separately. Test a priced assessment, a valid forward value without a price, an unresolved claim and a provider failure. Round-trip the versioned view, reject incompatible versions clearly and compare displayed values, reasons, identifiers and units across outputs. Preserve reads of earlier records.
+
+### M9-02 One processing path
+
+- Accept a ticker list or one-column CSV and a common input directory or adapter for filings and dated quotes. Resolve issuer and claim at the cutoff. Start from permitted filing evidence. Reuse the M1–M5 components and the M8 controls. A manually assembled case per company cannot satisfy this task.
+- Select comparable periods using dates, durations, contexts, dimensions, units and filing vintages. Handle fiscal calendars beyond a 52-week retailer, share changes, ordinary distributions without a special dividend, and presentation differences. Distinguish missing, explicitly zero and inapplicable. Preserve conflicts, footnote needs and unsupported claims. Reconcile operating and financing balances, equity movements, tax effects and per-share denominators before publishing a comparison.
+- No routing, overrides, constants or plug-ins keyed by name, ticker, identifier, accession, file path or disguised issuer fingerprint. This includes configuration and templates. Identity belongs in lookup, provenance and test data. Apply documented rules to observable facts. Quarantine ambiguous mappings. Keep optional analyst decisions reversible and label assisted runs separately from unaided coverage.
+- Prove the rule by renaming synthetic issuers and identifiers consistently, permuting input order and introducing an unseen eleventh synthetic issuer after the rules are fixed. Compare economics and reason codes independently of identity. Change a material fact and demonstrate the expected response. Test an amendment, quote-only change, missing evidence, isolated failure, retry and unchanged refresh. Assert which stages reran and replay the original after each change.
+
+### M9-03 Watchlist experience
+
+- Keep `valuation demo` self-contained. Document one installed command for a user watchlist, for example `valuation watch --tickers MSFT,TXN --as-of YYYY-MM-DD --inputs PATH`. Show where to open the local report, completion counts and precise recovery instructions for bad input or unavailable data. No edits to Python or per-company files. Use the same reporting path for the demo and real inputs.
+- Lead with what changed since the last filing. Show the dated price, scenario range, comparison, main driver and freshness. Let users sort and filter by status, then open one company to see assumptions, market-implied expectations when identifiable, sensitivity, reconciled methods, judgment history and source details. Distinguish price movement from a change in value. Explain uncertainty in plain language.
+- Keep withheld, stale, unsupported and failed rows visible with reasons and next steps. Never rank missing values as bargains or replace unknowns with zero. Label synthetic data and historical quotes clearly. Retain the prior successful result with its date if refresh fails.
+- From an empty directory using the installed wheel, exercise first run, no-change rerun, one changed filing and one recoverable failure. Check desktop and 375 px layouts, keyboard operation, visible focus, meaningful headings and labels, status without color and no page-wide horizontal scrolling. Test HTML escaping, offline operation without external assets and agreement with JSON. Record actual browser checks and any gaps. UI work can proceed with synthetic fixtures while real inputs are pending.
+
+### M9-04 Benchmark and handoff
+
+Use one repeatable batch workflow with two consecutive annual filings per issuer and a documented common observation horizon. For each filing freeze a distinct eligible market close after public availability, a raw USD quote of the same claim and basis, and the evidence available then. Record date conventions, receipt time and amendments. Reuse permitted local inputs first. Respect provider terms and access limits. Do not invent historical prices or use today's data to fill a gap.
+
+1. Target 10 issuers across 10 industries and 20 dated assessments through the same path. For each supported case independently compute residual operating income and FCFF on the same explicit forecast, bridge to common and reconcile within $0.01 per share. Independently check one calculation outside the engines. Explain changes and any remainder, replay each first date after ingesting the second and prove an unchanged batch reuses results.
+2. Report actual paired coverage out of ten and dated coverage out of twenty. Separate unassisted, assisted, withheld and failed cases. Show one concise evidence table with public filing references, cutoffs, reconciliation, replay and reasons. Include the command with placeholder paths, policy and engine versions, clean-wheel results and both control outcomes. Exclude private inputs, quotes, caches, credentials, raw filings and generated reports.
+3. Never substitute tickers, count a refusal as a valuation or weaken a safeguard for coverage. If a pair is missing or requires special handling, keep M9-04 and #3 open with the specific gap and resumption condition. Complete independent work. Use the existing review process for any proposed scope or financial policy change. Update the quick start, status and actual support limits before closure.
