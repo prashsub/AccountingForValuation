@@ -1,4 +1,4 @@
-"""Offline earnings evidence and conditional research. No forecast or trade decision."""
+"""Offline earnings evidence and optional common equity research. No trade execution."""
 
 import argparse
 import hashlib
@@ -293,6 +293,7 @@ def research(
     margin=None,
     claims=None,
     primary=None,
+    thesis=None,
 ):
     hurdles = rates(hurdles)
     check(
@@ -302,7 +303,7 @@ def research(
     docs = index([dict(d, cutoff=d["valid_from"]) for d in feed["filings"]])
     sources = index(pinned(manifest))
     check(docs.keys() <= sources.keys(), "unexpected record")
-    markets = permitted_market(feed, market)
+    identities = {}
     code = revision()
     rows = []
     for pair, entry in sorted(sources.items()):
@@ -310,11 +311,10 @@ def research(
         row = dict(
             symbol=symbol,
             cutoff=cutoff,
-            # No verified forecast adapter yet. Never substitute an annual repeat.
             screen=evaluate(margin=margin),
             history=None,
             reference=None,
-            reverse=price_question(entry, markets, market, hurdles),
+            reverse=None,
             operating="withheld",
             reason="No staged annual evidence.",
         )
@@ -332,12 +332,7 @@ def research(
             if not a["review"]:
                 continue
             ledger, raw = restore(doc, entry, manifest.parent, inventory, reviews)
-            question = row["reverse"]
-            if question and (
-                question["security_id"] != doc["security_id"]
-                or question["last_split"] != a["review"]["last_split"]
-            ):
-                row["reverse"] = None
+            identities[pair] = (doc["security_id"], a["review"]["last_split"])
             row["unresolved"] = sorted(set(a["missing"]) | set(a["issues"]))
             hist = history(doc, ledger)
             row["history"] = hist
@@ -385,6 +380,23 @@ def research(
                         )
             except (ValueError, KeyError, IndexError, TypeError, StopIteration, ArithmeticError):
                 row["quality"] = None
+            if thesis is not None:
+                from .forecast_bridge import evidence, value
+                from .quarter_roles import ERRORS
+
+                try:
+                    q = row["quality"]["primary"]
+                    claim = row["claim"]
+                    snapshot = evidence(doc, claim, q, row["quality"], raw, primary, exports)
+                    row["thesis_key"] = digest(snapshot)
+                    result = value(snapshot, claim, q, row["ownership"], thesis)
+                    row["intrinsic"] = result
+                    if result["model"]:
+                        row["screen"] = evaluate(model=result["model"], margin=margin)
+                except ERRORS:
+                    row["forecast_gap"] = (
+                        "Verify common book, award and entitlement terms, intervening filings, dated thesis and scenario checks."
+                    )
         except (
             ValueError,
             KeyError,
@@ -395,6 +407,18 @@ def research(
             OSError,
         ):
             continue
+    # Market observations cannot participate in the thesis or cash flows.
+    markets = permitted_market(feed, market)
+    for row in rows:
+        key = row["symbol"], row["cutoff"]
+        question = price_question(sources[key], markets, market, hurdles)
+        if (
+            question
+            and key in identities
+            and (question["security_id"], question["last_split"]) != identities[key]
+        ):
+            continue
+        row["reverse"] = question
     return dict(version=POLICY, code=code, hurdles=hurdles, rows=rows)
 
 
@@ -408,6 +432,12 @@ th{background:#e3eeeb}summary{cursor:pointer;padding:.65em 0;font-weight:600}sum
 def show(row):
     hist, ref = row["history"], row["reference"]
     out = [f"<article><small>{h(row['cutoff'])} · USD</small><h2>{h(row['symbol'])}</h2>"]
+    if row.get("intrinsic"):
+        from .forecast_report import render as forecast_html
+
+        out.append(forecast_html(row["intrinsic"]))
+    elif row.get("forecast_gap"):
+        out.append(f"<aside>{h(row['forecast_gap'])}</aside>")
     if hist:
         out.append(
             f"<h3>Reported basic EPS · ${h(hist['basic_eps'])}</h3>"
@@ -518,6 +548,7 @@ def render(report):
     )
 
 
+@isolated
 def publish(report, out, replay):
     uid = digest(report)
     if replay:
@@ -541,6 +572,18 @@ def publish(report, out, replay):
             from .quarter_roles import lines as primary_lines
 
             detail = " · ".join(primary_lines(q))
+        if row.get("intrinsic"):
+            from .forecast_report import lines as forecast_lines
+            from .forecast_report import schedules
+
+            print(*forecast_lines(row["intrinsic"]), sep="\n")
+            print("USD and shares in millions")
+            for headings, rows in schedules(row["intrinsic"]):
+                print(*headings)
+                for items in rows:
+                    print(*items)
+        elif row.get("forecast_gap"):
+            print(row["forecast_gap"], row.get("thesis_key", ""))
         allocation = ""
         if row.get("claim"):
             from .common_book import lines as claim_lines
@@ -583,6 +626,11 @@ def main():
         type=Path,
         help="Digest-named quarterly receipt manifest beside the private objects store.",
     )
+    p.add_argument(
+        "--thesis",
+        type=Path,
+        help="Digest-named dated analyst judgments. A directory emits evidence keys only.",
+    )
     args = p.parse_args()
     from .annual_checks import load_exports
 
@@ -599,6 +647,7 @@ def main():
         args.margin,
         args.claims,
         args.primary,
+        args.thesis,
     )
     publish(report, args.out, args.replay)
 

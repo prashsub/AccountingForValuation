@@ -1,0 +1,157 @@
+"""Historical controls from the 95a5563 independent review."""
+
+from decimal import Decimal as D
+
+import pytest
+
+from valuation.forecast import anchors, dated_stub
+
+
+@pytest.mark.parametrize("session,days", [("2025-12-19", 80), ("2026-12-18", 79)])
+def test_stub_uses_original_september_record_and_payment(session, days):
+    y = session[:4]
+    dates = (
+        y + "-09-15",
+        y + "-11-" + ("20" if days == 80 else "19"),
+        y + "-12-" + ("11" if days == 80 else "10"),
+    )
+    assert dated_stub(y + "-09-30", session, *dates) == days
+    with pytest.raises(ValueError):
+        dated_stub(y + "-09-30", dates[1], *dates)
+    with pytest.raises(ValueError):
+        dated_stub(y + "-09-30", session, *reversed(dates))
+
+
+def test_investment_removal_is_an_explicit_election():
+    assert anchors(D("142631"), D("134375"), "strip") == D("134375")
+    assert anchors(D("142631"), D("134375"), "retain") == D("142631")
+    with pytest.raises(ValueError):
+        anchors(D("104912"), None, "strip")
+    with pytest.raises(ValueError):
+        anchors(D("142631"), D("134375"), None)
+
+
+def september_case():
+    # Rounded statement amounts (millions) from 0000950170-25-100235
+    # and 0001193125-25-256321. No share price or implied market inputs.
+    inputs = dict(
+        annual=101832,
+        declared=24677,
+        proceeds=2056,
+        credit=11974,
+        other=-2,
+        issued=31,
+        unit_cost=str(D(18424) / 31),
+        stock=7434,
+        cover="7432.377655",
+        days=80,
+        book=363076,
+        trailing=104912,
+        current_adjustment=3086,
+        prior_adjustment=523,
+        current_core=30833,
+        prior_core=25190,
+    )
+    policy = dict(
+        method="common-reinvestment-1",
+        years=5,
+        rates=[".08", ".10", ".12"],
+        investment="retain",
+        awards="offset-at-annual-cost",
+        oci="no-directional-drift",
+        stub="actual-365-cum",
+        terminal="expire-low-flat-others",
+    )
+    return inputs, policy
+
+
+def test_economic_increment_replacement_and_terminal_distribution():
+    from decimal import Inexact, localcontext
+
+    from valuation.forecast import scenarios
+
+    x, policy = september_case()
+    case = scenarios(x, policy)
+    with localcontext() as ctx:
+        ctx.prec = 1
+        ctx.traps[Inexact] = True
+        assert scenarios(x, policy) == case
+    from valuation.forecast_report import scenario_lines, schedules
+
+    for line in scenario_lines(case):
+        line.encode("cp1252")
+
+    for headings, rows in schedules({"forward": case}):
+        assert len(headings) == 7
+        for row in rows:
+            assert len(row) == len(headings)
+            " ".join(row).encode("cp1252")
+    paths = case["paths"]
+    assert D(paths["downside"]["value"]) < D(paths["base"]["value"]) < D(paths["upside"]["value"])
+    for name, p in paths.items():
+        assert p["value"] == p["expiry" if name == "downside" else "persistent"]
+        assert D(p["value"]).quantize(D(".01")) == D(p["distribution_value"]).quantize(D(".01"))
+        assert D(p["sensitivity"]["0.08"]) > D(p["value"]) > D(p["sensitivity"]["0.12"])
+        assert p["stub"]["dividends"] == "0"
+        assert p["stub"]["shares_out"] == x["cover"]
+        prev = p["stub"]
+        for row in p["years"]:
+            assert row["opening"] == prev["closing"]
+            assert row["issued"] == row["retired"]
+            assert row["shares_in"] == row["shares_out"] == x["cover"]
+            assert D(row["growth"]) <= D(case["recent_growth"])
+            if "year" in prev:
+                with localcontext() as ctx:
+                    ctx.prec = 50
+                    assert D(prev["incremental_earnings"]) == D(prev["reinvested"]) * D(
+                        p["increment"]
+                    )
+                    assert D(row["opening"]) == D(prev["opening"]) + D(prev["reinvested"])
+            prev = row
+        with localcontext() as ctx:
+            ctx.prec = 50
+            normal = D(prev["closing"]) * D(p["rate"])
+            assert D(p["terminal_income"]) == (
+                normal if name == "downside" else normal + D(prev["residual"])
+            )
+
+
+def test_thesis_requires_supported_economics():
+    from valuation.forecast import scenarios
+
+    x, p = september_case()
+    for edit in (
+        dict(investment="strip"),
+        dict(years=1),
+        dict(rates=p["rates"][::-1]),
+        dict(awards=""),
+        dict(terminal=""),
+        dict(stub="reporting-anchor"),
+    ):
+        with pytest.raises(ValueError):
+            scenarios(x, dict(p, **edit))
+
+
+def test_intervening_offering_blocks_roll_to_december():
+    from valuation.forecast_bridge import interim
+    from valuation.history import digest
+
+    event = dict(form="424B2", acc="0001193125-26-437008", items="", name="d150456d424b2.htm")
+    snapshot = {"events": [event]}
+    review = dict(
+        evidence=digest(snapshot),
+        resolution="same-common",
+        policy={"stub": "actual-365-cum"},
+        class_scope="Common",
+        awards="Equity",
+        events="Terms missing",
+        financing="Unresolved",
+        persistence="Strip",
+        distributions="Declared",
+        reinvestment="See path",
+        uncertainty="Offering",
+    )
+    with pytest.raises(ValueError, match="interim terms"):
+        interim(review, snapshot)
+    with pytest.raises(ValueError, match="unreviewed"):
+        interim(review, {"events": []})

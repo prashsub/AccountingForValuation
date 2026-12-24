@@ -232,3 +232,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M11-03** · [Quarterly roles](BENCHMARK.md#quarterly-common-evidence) use private primary receipts, submission metadata, EdgarTools and original table columns. The signed sensitivity is reversible. Parent balances are separate from ownership.
 
 **M11-04** · [Annual common allocation](BENCHMARK.md#annual-common-allocation) now rechecks the dated instrument and amendment assessment before releasing reported balances. Economic participation remains separate.
+
+**M11-05** · [Dated forecast trial](BENCHMARK.md#dated-forecast-trial) adds optional `--thesis`. `forecast_bridge` binds class, awards, dividend calendar and event scope. `forecast` projects owner earnings, validates against `model.project` and discounts distributions independently. `forecast_report` shares narrative and schedules between CLI and HTML. The reporting anchor never supplies a dated model.

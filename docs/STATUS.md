@@ -2,11 +2,11 @@
 
 This branch contains the 0.1.1.dev1 Python implementation. See the [local release candidate](RELEASE-CANDIDATE.md) for the exact build, checks and release limits. **Implemented** means a callable path exists. **Partial** identifies a narrower contract than the long-term objective. **Tested** refers to automated synthetic cases. **Experimental** marks an observed result with separately supplied inputs or a limited trial. **Planned** and **blocked** are outside the current runtime.
 
-See the [roadmap handoff](ROADMAP-HANDOFF.md) for the current 370 application and 17 planner checks plus 30 separate review cases. The original ledger below describes the M0 baseline. The [implementation notes](IMPLEMENTATION.md#incremental-roadmap-interfaces) and [progress entries](PROGRESS.md) track subsequent changes, including local staging and the installed demo.
+See the [roadmap handoff](ROADMAP-HANDOFF.md) for the current 377 application and 17 planner checks plus 30 separate review cases. The original ledger below describes the M0 baseline. The [implementation notes](IMPLEMENTATION.md#incremental-roadmap-interfaces) and [progress entries](PROGRESS.md) track subsequent changes, including local staging and the installed demo.
 
 ## Real filing status
 
-See [the dated coverage matrix](BENCHMARK.md#updated-coverage) for the assisted evidence trial. The earnings, materiality, quality, ownership, purchase and operating review modules are opt-in diagnostics. The UI can explain a refusal. Quarterly common earnings are verified at both historical cutoffs. Economic ownership, sustainable earnings and two forecast-backed purchase comparisons remain unverified.
+See [the dated coverage matrix](BENCHMARK.md#dated-forecast-trial) for the assisted evidence trial. The earnings, materiality, quality, ownership, purchase and operating review modules are opt-in diagnostics. The UI can explain a refusal. Quarterly common earnings are verified at both historical cutoffs. Both annual common allocations are verified at filing precision. The experimental equity model in `valuation/forecast.py` has one conditional decision-date result and one retrospective anchor. See `tests/test_forecast.py` and the [method and limits](METHODOLOGY.md#conditional-common-reinvestment). The intervening financing review and paired purchase demonstration remain open.
 
 ## Capability ledger
 

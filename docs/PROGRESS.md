@@ -361,3 +361,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M11-04 attempt 3
 
 2026-12-24 · Implementation · done. [Annual common allocation](BENCHMARK.md#annual-common-allocation) · test_ownership_review_requires_matching_period_and_security passed. Both annual rolls and 16 private refusals verified. TXN withheld. Exact installed replay and offline Chrome 1344/375 passed. Planner 17, subset 16, archives 7 + 4 + 4 + 6 + 9 passed. Full gate passed 371 source and 371 installed, no failures or skips.  Next · M11-05.
+
+## M11-05 attempt 1
+
+2026-12-24 · Implementation · blocked. [Dated forecast trial](BENCHMARK.md#dated-forecast-trial) · test_economic_increment_replacement_and_terminal_distribution and test_intervening_offering_blocks_roll_to_december passed. One assisted cutoff and one September-only anchor. No paired claim. Reproduced and fixed Windows CLI encoding. Exact installed replay, offline browser 1344/375, unchanged unpriced identities, private policy boundary, permission loss and Costco preservation verified. Planner 17, subset 16, archives 7 + 4 + 4 + 6 + 9 passed. Full gate passed 377 source and 377 installed, no failures or skips.  Next · obtain permitted terms for the October and November 2026 securities events and validate ownership, financing and timing before rerunning M11-05. M11-06 awaits the pair.

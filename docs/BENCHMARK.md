@@ -507,3 +507,32 @@ The owner extended the bounded intake to the two incorporated instruments for th
 Both annual exhibit indexes incorporate the 2016 articles (3.1, Article IV) and the 2024 securities description (annual index 4.26 then 4.24). The latter describes common and debt, voting and residual participation subject to preferences. Authorization of 100 million preferred is not issuance. Series terms must be filed before issuance. The original annual statements present the registered common class with contributed capital, retained income and parent AOCI. Each component independently rolls through issues, buybacks, compensation, other capital changes, declarations, comprehensive income and gross share movements. Award increments explain the diluted denominator. No separate reported allocation emerges from those statements, the reviewed rights or the EPS notes. July 2025 item 5.03 ties to the bylaw exhibit. Recheck the submissions vintage and event list for each period.
 
 Reported MSFT common at filing precision, USD millions · June 2024 268,477 → June 2025 343,479 → June 2026 442,387. Parent scope excludes outside interests. This conclusion neither certifies legal absence of preferred or redeemable rights nor prices future awards. Withhold economic conclusions pending a separate bridge. TXN allocations of 24 and 28 still refuse the single-class path. Sixteen private refusal checks across the two dates included missing charter, stale URL, wrong class, missing category, changed event list, mistaken outside scope, altered hash and failed citation. Reported annual allocation coverage 2/20, one pair. Operating admission unchanged.
+
+## Dated forecast trial
+
+Run the installed private research command in the offline reader environment. Use a fresh output folder and the [verified holdings](#annual-common-allocation).
+
+```text
+python -I -m valuation.earnings INPUTS MANIFEST INVENTORY REVIEWS --rates 0.08 0.10 0.12 --quarterly FACTS SUBMISSIONS --primary PRIVATE/Q_ID.json --claims PRIVATE/C_ID.json --thesis PRIVATE/T_ID.json --out OUT
+```
+
+Use a directory for `--thesis` to identify eligible evidence keys before writing a separate, digest-named private review. Review the original annual and interim statements and the submissions index within the decision cutoff. The key binds the claim ID, interim roles, award table, cover stock, declared and paid flows, entitlement note and event list. Map each key to an object containing `evidence` equal to that key, `resolution` of `same-common` only after verifying continuity, and individual reasoned judgments in `class_scope`, `awards`, `events`, `financing`, `persistence`, `distributions`, `reinvestment` and `uncertainty`. This requires a trusted analyst. Hashes enforce identity, not judgment quality.
+
+The policy object uses [common-reinvestment-1](METHODOLOGY.md#conditional-common-reinvestment) as `method`. For this trial `years` is 5, `rates` are the three decimal strings in the command, `awards` is `offset-at-annual-cost`, `oci` is `no-directional-drift` and `terminal` is `expire-low-flat-others`. Select `investment` of `retain` or `strip` and `stub` of `actual-365-cum` or `reporting-anchor` separately at each date. No terminal growth, investment recurrence or price is inferred. Add `--market MARKET` only with existing price permission. Replay with identical arguments and `--replay REPORT_ID`. Omit the thesis to disable. Preserve old wheels and outputs.
+
+| Assisted stage | Dates / 20 | Pairs / 10 |
+| --- | ---: | ---: |
+| Annual common EPS roles including TXN | 4 | 2 |
+| Reported common allocation | 2 | 1 |
+| Interim common earnings and parent balances | 2 | 1 |
+| Signed investment removal | 1 | 0 |
+| Decision-date common forecast | 1 | 0 |
+| Retrospective reporting anchor only | 1 | 0 |
+| Installed two-date purchase workflow | 0 | 0 |
+| Legacy operating admission | 0 | 0 |
+
+**2025-12-19** · The recorded September declaration precedes November 20 entitlement and scheduled December 11 payment. The October 23 cover updates the share estimate. The 80-day bridge assumes even accrual and models the change in count. September Note 17 reports the October recapitalization. Keep the equity-method investment, ongoing funding and risk in consolidated economics. Do not add a separate gain or capitalize a purchase commitment. Retain the original trailing losses. Review the sensitivity to award costs, governance disclosures, investment returns and new distribution timing. This is an assisted conditional forecast pending review.
+
+**2026-12-18** · The September claim is retrospective, with a distinct investment removal election, no October count substitution and no quote comparison. The 79-day bridge is blocked. The submissions index identifies 8-K accessions 0001193125-26-436149 and 0001193125-26-447173, prospectus 0001193125-26-437008, FWP 0001193125-26-439794 and filing fees 0001193125-26-442618. Index entries cannot identify settlement, seniority, conversion rights, proceeds or carry. Obtain permitted verified terms, reconcile any claim and financing impacts, rebind the assessment and rerun the command. Do not assume debt, equity or immateriality. The later annual comparative cannot change an earlier original distribution. No PG, operating retry, new quote, issue closure or policy adoption.
+
+**Checks** · Original installation and fresh wheel, separate unpriced and priced runs, changed and missing judgments, suppression of rights, access loss, signed investment reversal, exact replay, Chrome at 1344 and 375 pixels. The existing entry evaluator was separately exercised on the one eligible date under the 20% test policy. This private check cannot complete M11-06. Twelve outside-panel Costco checks and both original assessments still replay. See [progress](PROGRESS.md#m11-05-attempt-1).
