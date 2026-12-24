@@ -27,6 +27,7 @@ REASONS = {
     "restricted_price": "Price and price-derived measures are restricted.",
     "restricted_metrics": "This view has no permission to display the estimates.",
     "missing": "Supply the missing statement observations.",
+    "inapplicable": "Review nonapplicable fields before using the common model.",
     "conflict": "Resolve conflicting facts or filing versions.",
     "context": "Verify scope, units, dimensions and reporting periods.",
     "equity": "Reconcile the equity roll and signed movements.",

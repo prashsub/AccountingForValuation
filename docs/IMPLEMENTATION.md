@@ -158,3 +158,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M8-04** · M8 v2 outputs keep the annual lease total and a separately supported allocation. Without a split, `case.assess` withholds a point and `case_change.bridge` compares the two endpoints separately. [Output contract](ADR-005.md).
 
 **M9-01** · `valuation.assessment.evaluate` pins a resolved request, caches the two-method grid, stores private attempts and emits the [versioned display contract](WATCH.md). `valuation show` reads the immutable view by ID.
+
+**M9-02** · `batch.refresh` selects by economic period and effective date, binds accepted evidence, reuses normalized snapshots and advances local pointers for successful forward assessments. `annual_feed` reuses M1 claims and the direct SEC metadata reader. [Feed requirements](WATCH.md#annual-evidence-input).
