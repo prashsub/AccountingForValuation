@@ -54,3 +54,23 @@ def test_no_automatic_work():
 def test_invalid_plans(rows):
     with pytest.raises(ValueError):
         plan(*rows)
+
+
+def test_real_data_and_chapter_audit_can_progress_independently():
+    ready, gates, blocked = plan(
+        f"M9-07|-|auto|done|baseline|{PROOF}",
+        f"M9B-01|M9-07|auto|blocked|filings|{PROOF}",
+        "M9B-02|M9-07|auto|todo|context|-",
+        "M9B-03|M9-07|auto|todo|prices|-",
+        "M9B-06|M9B-01,M9B-02|auto|todo|panel|-",
+        "M9-04|M9B-03,M9B-06|auto|todo|benchmark|-",
+        "M10-01|M9-07|auto|todo|audit|-",
+    )
+    assert ready == ["M9B-02", "M9B-03", "M10-01"]
+    assert gates == [] and blocked == ["M9B-01"]
+
+
+@pytest.mark.parametrize("key", ["M9BB-01", "M9b-01", "M9B-1", "MB-01"])
+def test_invalid_milestone_suffix(key):
+    with pytest.raises(ValueError, match="invalid or duplicate ID"):
+        plan(f"{key}|-|auto|todo|invalid|-")

@@ -143,13 +143,61 @@ Use one repeatable batch workflow with two consecutive annual filings per issuer
 2. Report actual paired coverage out of ten and dated coverage out of twenty. Separate unassisted, assisted, withheld and failed cases. Show one concise evidence table with public filing references, cutoffs, reconciliation, replay and reasons. Include the command with placeholder paths, policy and engine versions, clean-wheel results and both control outcomes. Exclude private inputs, quotes, caches, credentials, raw filings and generated reports.
 3. Never substitute tickers, count a refusal as a valuation or weaken a safeguard for coverage. If a pair is missing or requires special handling, keep M9-04 and #3 open with the specific gap and resumption condition. Complete independent work. Use the existing review process for any proposed scope or financial policy change. Update the quick start, status and actual support limits before closure.
 
+## M9B Real filing coverage
+
+[Issue #5](https://github.com/prashsub/AccountingForValuation/issues/5) starts from the [recorded run](docs/BENCHMARK.md) at [45a258c](https://github.com/prashsub/AccountingForValuation/commit/45a258c17aea0bd420035be432aca6cbec49e858). Eighteen dates lacked staged reports and two lacked claim proof. No matching permitted closes were available. A missing input is a reason to work on acquisition. Repeating the empty run does not establish progress.
+
+Keep the [same ten issuers](#validation-panel), two consecutive annual reports and New York cutoffs of 2025-12-19 and 2026-12-18. Use the installed watchlist workflow and a fresh private working directory. Every task requires evidence from actual filings or actual prices. Preserve offline regression tests. Do not create another artificial company, sample panel or invented financial scenario. Start a regression from a real discrepancy. Keep restricted reproductions private and use permitted references, invariants or redacted structural checks in public tests.
+
+### M9B-01 Acquire filings
+
+Start with the two Microsoft accessions already identified and a different reporting layout from the panel. Use [the acquisition helper](tools/fetch_pilot.py) and existing readers where useful. Automate discovery and retrieval of the actual primary inline filings and necessary exhibits, taxonomy or linkbase files for the full panel. Company Facts and submission metadata help locate and cross-check reports. Neither establishes the complete filing context.
+
+Honor [SEC access guidance](https://www.sec.gov/about/developer-resources), the configured identification and provider limits. Use permitted local copies first, then bounded, explicit on-demand retrieval. Cache privately, back off on limits, resume individual failures and verify integrity on reuse. Never fabricate contact details or bypass access controls. If online access is unavailable, process previously obtained packages and identify the precise missing input.
+
+For each issuer and cutoff freeze issuer identity, fiscal period, accession, accepted time, public eligibility, amendment chain and scope, source references, hashes and actual retrieval times. Handle partial amendments without discarding unaffected disclosures. Keep retrospective retrieval separate from what was known locally. Demonstrate both vintages for at least two panel issuers, an unchanged offline reread and a recorded outcome for every requested filing. Index links alone do not count.
+
+### M9B-02 Extract contexts
+
+Use available real filing packages immediately, even if panel retrieval is incomplete. Revisit the [existing reader trial](docs/PROVIDER-TRIAL.md) and [reuse assessment](docs/REUSE.md) before writing a parser. Prefer a proven optional reader when it preserves required evidence. Verify extraction against the human-readable statements for at least two different panel issuers and retain the existing amendment control.
+
+Preserve issuer, class, taxonomy namespace and version, concept, original context, period, axes and members, units, scale, sign, rounding precision, nil status and source location. Distinguish unknown dimensions from confirmed consolidated scope. Test a real instance of a difference between presentations. Expose duplicate conflicts and extension concepts without forcing a match. Identify share rights and splits from dated evidence. A single symbol alone cannot prove the common claim.
+
+### M9B-03 Acquire closes independently
+
+Attempt the twenty required issuer and session combinations without waiting for normalization. Implement repeatable retrieval from a permitted zero-incremental-cost source or bulk import of existing permitted records. Verify provider terms for local use and derived outputs. No subscriptions, redistribution, guessed permissions or manual price entry by ticker.
+
+Preserve security identity, source, market session, currency, raw close basis, split history, receipt time and permissions. Check both dates for at least one real panel security against corroborating source evidence. Reject adjusted or ambiguous closes, substituted days, conflicting records and mismatched claims. Prove repeat import and an exact dated join. Record uncovered dates and the next viable source. A missing price blocks the market comparison only. Continue work on forward values.
+
+### M9B-04 Normalize reporting differences
+
+Compare actual disclosures side by side before adding a rule. Record the source concepts, contexts, economic meaning, compatibility checks, reconciliation and reason for rejecting alternatives. Use one shared mapping path based on evidence. No company branches, ticker-specific configuration, hard-coded values, extension-name guesses or hand-assembled valuation feeds.
+
+Investigate alternative tags and extensions, combined versus separate line items, signs and scale, calendar versus 52/53-week years, segment versus consolidated totals, equity movements, share counts and operating versus financing items. Verify that components are disjoint before summing them. Never count a parent and its components twice. Preserve absent, nil, inapplicable and explicit zero separately. Keep unsupported cases visible for review. Never plug a difference or silently change financial policy.
+
+Demonstrate at least two materially different real presentations producing reconciled inputs, with source-to-field traces and an independent check against each statement. For each rule show where it applies and where it must abstain. Exercise the existing forward engines independently of quote availability. Record every residual and retain the existing accounting and review gates.
+
+### M9B-05 Expose coverage by stage
+
+Use the real failed panel as the starting case. Show, for each issuer and date, acquisition, context extraction, selection, claim proof, reconciliation, forward value, quote eligibility and priced assessment. Track the quote path separately so an earlier failure cannot hide missing prices. Distinguish failed, withheld and unattempted stages. Show the blocking field, relevant source or missing context, reason and recovery step. Preserve multiple blockers and successful peers on retry.
+
+Report actual counts out of 20 dates and 10 complete pairs. Reconcile counts to individual outcomes and compare the next real run against the recorded baseline. Keep private evidence, raw quotes, provider payloads, identifiers subject to restrictions and generated reports outside Git. Summarize safe evidence in [the benchmark record](docs/BENCHMARK.md).
+
+### M9B-06 Generalize and retry
+
+Run one real pair end to end as soon as possible. Expand to a different presentation, then to a third panel issuer reserved before designing the mappings. Apply the unchanged rules to the held-out issuer first. Record the first result, including any refusal. If a rule must change, retain the failure, generalize the rule, retest previous issuers and choose a fresh holdout. Keep the panel fixed.
+
+Run all ten through the same installed command. Demonstrate a reconciled two-date forward pair, different reporting layouts and an independent held-out success. Prove prior-view replay and unchanged rerun. Show priced results wherever authorized quotes exist. If price access is blocked, complete the forward work independently. Keep missing quotes explicit. Publish only safe source references, versions, counts, gaps, recovery steps, reproducible commands and check results. Close #5 only after all six tasks have real evidence and the remote checkpoint is verified.
+
+The [full benchmark](#m9-04-benchmark-and-handoff) remains with #3. Retry it automatically after M9B price and filing work. Any remaining gaps keep #3 open. Report the exact acquisition or mapping obstacle and continue independent work. Never count a withheld case, synthetic run or assisted override toward unaided coverage.
+
 ## M10 Penman methodology audit
 
-[Issue #4](https://github.com/prashsub/AccountingForValuation/issues/4) covers one audit after M9-04. Compare Stephen H. Penman's *Accounting for Value* with the implementation a user actually runs. The audit may add original tests and documentation. Keep production decisions, financial defaults, stored results and existing regression expectations intact.
+[Issue #4](https://github.com/prashsub/AccountingForValuation/issues/4) covers an independent audit. Neither starting nor closing M10 requires M9B or M9-04. The benchmark retains its own real-company gates. Compare Stephen H. Penman's *Accounting for Value* with the implementation a user actually runs. The audit may add original tests and documentation. Keep production decisions, financial defaults, stored results and existing regression expectations intact.
 
 ### Source and scope
 
-- At M10-01, pin the completed M9 implementation SHA, installed version, configuration and benchmark evidence. Use this same baseline throughout. If relevant code changes, identify and recheck the affected findings against the newer SHA before reporting them as current.
+- At M10-01, pin the current published implementation SHA, installed version and configuration. Record which real cases were available. Use the existing Costco filing control and Reading International refusal where relevant. State which paths those controls cover. Mark missing real-world verification as a gap. Use this same baseline throughout. If relevant code changes, identify and recheck the affected findings against the newer SHA before reporting them as current.
 - On Windows use the owner's authorized, signed-in CUP Reader to examine each chapter in the normal reading interface. Confirm the title and edition. Use the introduction and notes as needed. Record chapter and stable section or page locators where available. The contents page, prior notebook, summaries and existing code cannot establish fidelity.
 - Keep reader text, images, tables, worked examples and exports out of the repository, logs and issues. Use original explanations and invented test data. Never extract reader files or work around access controls. If access is interrupted, preserve completed work, record the next chapter and missing access in the existing progress entry, and leave the affected row blocked until access returns. Never mark an unread chapter verified.
 
@@ -179,16 +227,16 @@ For each definition record the following, grouping shared conventions where usef
 - Stable ID, display name, definition version, economic meaning and classification as reported, adjusted, assumed, calculated or market-implied.
 - Equation or derivation, source fields and dependencies, sign, currency, scale, units, issuer or claim scope, period, denominator timing and aggregation rule.
 - Applicability, missing or invalid input behavior, relevant chapter locator and any project-specific convention or departure. Mark a missing implementation explicitly.
-- Implemented path and function, consuming output, and an original test or independently checked example. If two paths disagree, record the difference and its consequence.
+- Implemented path and function, consuming output, and an existing check or an independent calculation from a permitted real case. If two paths disagree, record the difference and its consequence.
 
 Trace at least common book value, residual earnings, net operating assets, after-tax operating income, return on net operating assets, residual operating income, free cash flow to the firm, per-share value and market-implied operating income. Check opening versus average capital, ending versus weighted shares, and reported versus implied profit. Explain how to recompute a ratio at the intended scope. Keep unsupported concepts visible as gaps without introducing a new calculation.
 
-At M10-04 check that each material metric maps to a definition or documented gap, references resolve and one shared measure can be followed from source inputs through two consumers. Record any discrepancy for review. Preserve the reader restrictions and existing financial defaults.
+At M10-04 check that each material metric maps to a definition or documented gap, references resolve and one shared measure is traced from available real inputs through two consumers or its precise evidence gap is documented. Record any discrepancy for review. Preserve the reader restrictions and existing financial defaults.
 
 ### Evidence and closure
 
 Maintain one concise `docs/PENMAN-AUDIT.md` as the work proceeds. For each chapter record the source locator, principle in original words, applicable path and function, observed output or test, disposition, and investor consequence. Separate supported, partial, divergent, missing and out-of-scope behavior. Explain any noncomputational principle through a concrete report or workflow check, or justify why it has no implementation implication. Distinguish intentional extensions and approximations from defects. Check the live watchlist as well as the individual calculation functions. A formula in documentation alone is insufficient.
 
-For material calculations derive expected values independently of the production functions, using original offline examples. Reuse sound existing tests. Include a normal case and a counterexample or boundary where applicable. State units, timing, assumptions and tolerances. Compare against actual results, including withholding behavior. Distinguish agreement between engines from evidence of fidelity to the source. Preserve evidence of any discrepancy through a reproducible diagnostic with expected and observed values. Never bless a known error as the expected result or weaken a passing test.
+For material calculations derive expected values independently from permitted real observations where available. Reuse sound existing tests for regression checks. Do not create new synthetic company examples or infer empirical validation from them. Where real inputs are missing, document the limitation and continue the source and implementation review. Include a normal case and a counterexample or boundary where applicable. State units, timing, assumptions and tolerances. Compare against actual results, including withholding behavior. Distinguish agreement between engines from evidence of fidelity to the source. Preserve evidence of any discrepancy through a reproducible diagnostic with expected and observed values. Never bless a known error as the expected result or weaken a passing test.
 
 At M10-04 account for chapters 1 through 10 explicitly, check all evidence links, run the applicable public and installed-wheel checks and link the report from [methodology](docs/METHODOLOGY.md). Summarize which conclusions are justified and rank gaps by impact on eligibility, value, implied expectations or interpretation. Identify the smallest next correction and a regression check for each material gap. Use the existing queue for actionable follow-up and independent review for financial changes. Keep one sprint issue. Close it only after publication is verified and all chapters were actually examined. Findings may remain open. Audit completion conveys no approval of financial defaults or blanket fidelity claim.

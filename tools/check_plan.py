@@ -37,7 +37,7 @@ def parse(text):
 
     tasks = {}
     for key, requires, mode, state, outcome, evidence in rows[2:]:
-        if not re.fullmatch(r"M[0-9]+-[0-9]{2}", key) or key in tasks:
+        if not re.fullmatch(r"M[0-9]+[A-Z]?-[0-9]{2}", key) or key in tasks:
             raise ValueError(f"invalid or duplicate ID {key}")
         if mode not in {"auto", "review", "owner"}:
             raise ValueError(f"{key} invalid mode")
