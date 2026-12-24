@@ -397,3 +397,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M12-01 attempt 1
 
 2026-12-24 · Implementation · done. [Frozen forecast challenge](BENCHMARK.md#frozen-forecast-challenge) · test_dated_parts_reconcile_and_reject_a_changed_dividend passed. Recovered both frozen forecasts with and without price evidence, six direct payment ties, three reconciled changes, quote-only rollback, earlier-after-later restore, CLI replay and 1344/375 offline Chrome. Planner 18, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 passed. Full gate passed 385 source and 385 installed, no failures or skips.  Next · M12-02 using the declared alternatives, then M13. Preserve M11-08.
+
+## M12-02 attempt 1
+
+2026-12-24 · Implementation · done. [Conditional competition grid](BENCHMARK.md#conditional-competition-grid) · test_implied_persistence_requires_a_bounded_identifiable_premium passed. 108 matched scenarios, six forward inversion controls, frozen source and wheel grid equality, unchanged original forecasts, access suppression, exact CLI replay and Chrome 1344/375. R&D and independent operating methods remain unsupported. Planner 18, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 passed. Full gate passed 386 source and 386 installed, no failures or skips.  Next · M13-01 common inputs. Keep M11-08 independent.

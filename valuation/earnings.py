@@ -323,6 +323,7 @@ def research(
     thesis=None,
     trial=False,
     attribute_change=False,
+    challenge_economics=False,
 ):
     hurdles = rates(hurdles)
     check(
@@ -442,11 +443,17 @@ def research(
             OSError,
         ):
             continue
-    if attribute_change:
+    if attribute_change or challenge_economics:
         from .common_attribution import annotate
 
         check(thesis is not None, "Attribution requires a thesis.")
         annotate(rows)
+        if challenge_economics:
+            from .challenge import challenge
+
+            for r in rows:
+                if "analysis" in r:
+                    r["challenge"] = challenge(r)
     # Market observations cannot participate in the thesis or cash flows.
     markets = permitted_market(feed, market)
     observations = {}
@@ -463,7 +470,11 @@ def research(
     if thesis is not None:
         rows = entry_report.assess(rows, observations, margin, trial)
         return dict(
-            version="common-attribution-1" if attribute_change else "common-screen-2",
+            version="common-challenge-1"
+            if challenge_economics
+            else "common-attribution-1"
+            if attribute_change
+            else "common-screen-2",
             code=code,
             hurdles=hurdles,
             rows=rows,
@@ -487,6 +498,14 @@ def show(row):
     out = [f"<article><small>{h(row['cutoff'])} · USD</small><h2>{h(row['symbol'])}</h2>"]
     if "assessment" in row:
         out.append(entry_report.render(row))
+        if "challenge" in row:
+            from .challenge import grid
+
+            out.append(
+                "<details><summary>Compare reinvestment, hurdle and competition</summary>"
+                + table(*grid(row["challenge"]))
+                + "</details>"
+            )
     if row.get("intrinsic"):
         from .forecast_report import render as forecast_html
 
@@ -647,6 +666,13 @@ def publish(report, out, replay):
                 row["screen"].get("whole_cent", "unset"),
             )
             print(*entry_report.explain(row), sep="\n")
+            if "challenge" in row:
+                from .challenge import grid
+
+                header, tests = grid(row["challenge"])
+                print(*header)
+                for test in tests:
+                    print(*test)
         if row.get("intrinsic"):
             from .forecast_report import lines as forecast_lines
             from .forecast_report import schedules
@@ -693,6 +719,11 @@ def main():
         action="store_true",
         help="Reconcile reviewed paths and separate changes across comparable dates.",
     )
+    p.add_argument(
+        "--challenge",
+        action="store_true",
+        help="Include attribution and predeclared sensitivities before any price-implied question.",
+    )
     choice = p.add_mutually_exclusive_group()
     choice.add_argument(
         "--demo-margin", action="store_true", help="Use 20% on downside for demonstration only."
@@ -734,6 +765,7 @@ def main():
         args.thesis,
         args.demo_margin,
         args.attribute,
+        args.challenge,
     )
     publish(report, args.out, args.replay)
 

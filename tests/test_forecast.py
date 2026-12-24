@@ -219,3 +219,24 @@ def test_dated_parts_reconcile_and_reject_a_changed_dividend():
             altered["years"][0]["dividends"] = altered["years"][1]["dividends"]
             with pytest.raises(ValueError):
                 components(altered, 5)
+
+
+def test_implied_persistence_requires_a_bounded_identifiable_premium():
+    from decimal import localcontext
+
+    from valuation.challenge import inverse
+    from valuation.common_forecast import forecast
+
+    with localcontext() as ctx:
+        ctx.prec = 50
+        data, _ = september_case()
+        x = {k: D(v) for k, v in data.items()}
+        path = forecast(x, x["trailing"], D(".10"), D(".10"), 5, "fade", 5, None)
+        lo, hi = path["expiry"], path["persistent"]
+        assert inverse(lo, hi, lo)["fraction"] == "0"
+        assert inverse(lo, hi, hi)["fraction"] == "1"
+        fit = inverse(lo, hi, path["value"])
+        assert fit["status"] == "unique" and abs(D(fit["error"])) < D(".01")
+        assert inverse(lo, hi, D(hi).next_plus())["status"] == "outside bounds"
+        assert inverse(lo, lo, lo)["status"] == "unidentified"
+        assert inverse(hi, hi, lo)["status"] == "outside bounds"
