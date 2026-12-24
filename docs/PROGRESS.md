@@ -269,3 +269,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M9B-07 attempt 1
 
 2026-12-23 · Implementation · done. [Inventory replay](BENCHMARK.md#verified-inventory-coverage) · reproduced the absent context path. test_amended_context_requires_eligible_sequence and test_absent_inventory_and_replaced_manifest pass. Reading 2/2 contexts and 0 common claims. Panel 4/20 contexts, two identical replays. Fixed source-only example lookup exposed by outside-tree installation. Planner 17 and archives 7 + 4 passed. Full gate passed 309 source and 309 installed, no failures or skips.  Next · M9B-08.
+
+## M9B-08 attempt 1
+
+2026-12-23 · Implementation · done. [Field comparison](BENCHMARK.md#normalization-comparison) · four vintages, ten fields, 20 direct statement ties, four equity and four share rolls. EdgarTools generic reverse index and xbrl-normalize confirmed control totals. XUSSS version and rights limits recorded. Inventory and claim checks 11 passed. No new mappings or holdout use.  Next · M9B-04.
