@@ -48,6 +48,8 @@ def evaluate(model=None, quote=None, margin=None, *, trial=False):
     try:
         if not (
             model
+            and model.get("purchase_eligible", True) is True
+            and not str(model.get("schema", "")).startswith("indicative-")
             and model.get("supported") is True
             and model.get("available") is True
             and model.get("unresolved") is False

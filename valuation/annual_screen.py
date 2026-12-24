@@ -1,9 +1,11 @@
 """ADR 011. Establish a conditional annual proxy without certifying event history."""
 
+import re
+from decimal import Decimal
 from pathlib import Path
 
 from . import earnings, ownership
-from .annual_notes import text
+from .annual_notes import primary_xml, text
 from .bundles import check
 from .common_book import CATEGORIES, inspect
 from .coverage import index, pinned
@@ -146,6 +148,14 @@ def annual(cfg, profile, cutoff, out):
         raw, doc["end"], values["repurchased_shares"], values["buybacks"]
     )
     settlement.pop("schedule")
+    # Use the actual displayed note unit, including trailing decimal places.
+    (amount,) = re.findall(
+        r"excludes shares repurchased to settle employee tax withholding related to the vesting of stock awards of \$ ([\d.]+) billion",
+        text(primary_xml(raw)),
+    )
+    settlement["half_unit"] = float(
+        Decimal(10) ** Decimal(amount).as_tuple().exponent * 500_000_000
+    )
     out["proxy"] = dict(
         terms=terms,
         settlement=settlement,

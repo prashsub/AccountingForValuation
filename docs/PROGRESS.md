@@ -493,3 +493,7 @@ Reset verification · Planner reports 83/101 complete with R1-01 first, R2-01 in
 ## R1-01 attempt 1
 
 2026-12-24 · Implementation · done. Installed `valuation evaluate MSFT --as-of 2025-12-19` and 2026-12-18 outside checkout with local lxml. One assisted issuer, two fiscal ranges, no prices or strict admissions. 4.60 and 3.51 seconds respectively after profile setup. Test `test_annual_screen_reconciles_residuals` and [baseline IDs and setup](TICKER.md). Planner 25 and evidence subset 16 passed. Independent archives on source and wheel retained 50 passes and the same three open failures. Full gate passed 412 source and 412 installed, no failures or skips.  Next · R1-02.
+
+## R1-02 attempt 1
+
+2026-12-24 · Implementation · done. After 0e7617b the installed two-date screen survived loss of price permission and interim-only withdrawal. Metric revocation and missing manifest, terms or inventory withheld the range. Reversal restored the identical row, including after a later filing. 3.87 s initial and 3.38 s unchanged with no analyst edits. Both TXN allocations withheld, both Costco controls reproduced. Test `test_claim_bounds_and_policy_isolation`. Combined one-off differences below one cent per share on both dates. Full vesting moved both bases by more than one dollar. Planner 25 and evidence subset 16 passed. Independent archives on source and wheel retained 50 passes and the same three open failures. Full gate passed 414 source and 414 installed, no failures or skips.  Next · R1-03.

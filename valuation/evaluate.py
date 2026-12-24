@@ -8,6 +8,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from . import history
+from . import screen_context as context
 from .annual_screen import annual, read
 from .bundles import check
 from .decisions import day
@@ -74,9 +75,53 @@ def forward(values, profile):
     return paths
 
 
-def assess(cfg, symbol, cutoff):
+def assumptions(p):
+    check(
+        set(p)
+        <= set(
+            "symbol issuer security year_end accession source mapping since through version basis assistance rationale cases revision quarter distribution_scope".split()
+        ),
+        "unknown profile field",
+    )
+    edit = p.get("revision")
+    if "revision" not in p:
+        return p
+    original = {k: v for k, v in p.items() if k != "revision"}
+    check(
+        set(edit) == {"replaces", "accession", "through", "rationale", "cases"}
+        and edit["replaces"] == history.digest(original)
+        and edit["accession"] == p["accession"]
+        and edit["through"] == p["through"]
+        and edit["rationale"].strip(),
+        "stale exception",
+    )
+    return dict(p, cases=edit["cases"])
+
+
+def compute(report, profile, values, db):
+    # Even on a hit, evidence was reopened, restaged and scoped above.
+    selected = assumptions(profile)
+    uid = history.digest(
+        [history.revision(), profile, values, report["proxy"], report["statement"]["identity"]]
+    )
+    if db is not None:
+        hit = db.execute("SELECT body FROM forecasts WHERE id=?", [uid]).fetchone()
+        if hit:
+            cached = json.loads(hit[0])
+            check(history.digest([uid, cached["paths"]]) == cached["proof"], "corrupt forecast")
+            return uid, cached["paths"]
+    paths = forward(values, selected)
+    if db is not None:
+        body = history.encode(dict(paths=paths, proof=history.digest([uid, paths])))
+        db.execute("INSERT INTO forecasts VALUES (?,?)", [uid, body])
+    return uid, paths
+
+
+def assess(cfg, symbol, cutoff, db=None, level="screening"):
     report = dict(
-        schema="indicative-1",
+        schema="indicative-2",
+        requested=level,
+        achieved="none",
         symbol=symbol,
         cutoff=cutoff,
         claim="common",
@@ -89,12 +134,16 @@ def assess(cfg, symbol, cutoff):
         profile = select(cfg["profiles"], symbol, cutoff)
         reason = "Verify metric permission, annual evidence, dated security and claim. The filed proxy requires reconciled balances, instruments and share movements."
         values = annual(cfg, profile, cutoff, report)
-        reason = "Review the scoped assumptions and scenario order."
-        paths = forward(values, profile)
+        report["achieved"] = "statement"
+        reason = "Review profile scope, equity differences, dilution and scenario order."
+        uid, paths = compute(report, profile, values, db)
+        uncertainty = context.uncertainty(report, values, paths)
         report.update(
             profile=profile,
             paths=paths,
-            valuation_id=history.digest([report, profile, paths]),
+            valuation_id=uid,
+            uncertainty=uncertainty,
+            achieved="screening",
             status="indicative",
             economic_date=report["statement"]["identity"]["closing"],
         )
@@ -105,6 +154,23 @@ def assess(cfg, symbol, cutoff):
                 "Future OCI and other direct changes assumed nonrecurring. Payment and declaration differences retained in the statement.",
             ]
         )
+        if level != "screening":
+            report["warnings"].append(
+                "Higher level withheld. Verify instruments, event continuity, economics and operating classifications."
+            )
+        try:
+            report["bridge"] = context.bridge(cfg, report)
+        except ERRORS:
+            report["warnings"].append(
+                "No dated bridge. Check interim filing, dividend coverage and share basis."
+            )
+        else:
+            try:
+                report["comparison"] = context.market(cfg, report)
+            except ERRORS:
+                report["warnings"].append(
+                    "No compatible permitted close. Check permissions, session, issuer, currency and split history."
+                )
     except ERRORS as exc:
         if isinstance(exc, ImportError):
             reason = "Install the optional lxml filing reader."
@@ -138,6 +204,9 @@ def main():
     )
     parser.add_argument("symbol", type=str.upper)
     parser.add_argument("--as-of", type=day, required=True)
+    parser.add_argument(
+        "--level", choices=["screening", "fundamental", "deep"], default="screening"
+    )
     parser.add_argument("--config", type=Path, default=os.getenv("AFV_PROFILE"))
     import sys
 
@@ -146,7 +215,8 @@ def main():
         parser.error("Supply a ticker and --config or AFV_PROFILE")
     try:
         cfg = read(args.config)
-        report = assess(cfg, args.symbol, args.as_of.isoformat())
+        with history.connect(Path(cfg["output"])) as db:
+            report = assess(cfg, args.symbol, args.as_of.isoformat(), db, args.level)
         path = publish(Path(cfg["output"]), report)
     except ERRORS:
         parser.error("Check private configuration and output directory")

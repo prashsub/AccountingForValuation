@@ -24,3 +24,50 @@ def test_unknown_or_duplicate_vintage_refused():
     for rows in ([], [row, row]):
         with pytest.raises(ValueError):
             select(rows, "MSFT", "2025-12-19")
+
+
+def test_claim_bounds_and_policy_isolation():
+    import json
+
+    from valuation.purchase import UNKNOWN, evaluate
+    from valuation.screen_context import classify, limits
+
+    v = scenario(343479, 101832, 7434, 0.10, 0.4, 0.18)["value"]
+    interval = limits(v, 7434, 82, 1 + 4 + 24)
+    assert interval["low"] < v < interval["high"]
+    assert classify(v, interval, interval) == "uncertain"
+    low, high = [
+        scenario(343479, 101832, 7434, r, 0.4, i)["value"] for r, i in ((0.12, 0.12), (0.08, 0.25))
+    ]
+    for name, quote in [("below", low), ("inside", v), ("above", high)]:
+        assert (
+            classify(
+                quote,
+                interval if name == "below" else limits(low, 7434, 82, 29),
+                interval if name == "above" else limits(high, 7434, 82, 29),
+            )
+            == name
+        )
+    obj = dict(schema="indicative-1", status="indicative", purchase_eligible=False)
+    assert evaluate(json.loads(json.dumps(obj)))["outcome"] == UNKNOWN
+    from valuation.evaluate import assumptions
+    from valuation.history import digest
+
+    p = dict(symbol="MSFT", accession="0000950170-25-100235", through="2025-12-19")
+    edit = dict(
+        replaces=digest(p),
+        accession=p["accession"],
+        through=p["through"],
+        rationale="stress",
+        cases={},
+    )
+    assert assumptions(dict(p, revision=edit))["cases"] == {}
+    with pytest.raises(ValueError):
+        assumptions(dict(p, through="2026-12-18", revision=edit))
+
+
+def test_profile_expiry():
+    row = dict(symbol="MSFT", since="2025-07-31", through="2025-12-19")
+    assert select([row], "MSFT", row["through"]) == row
+    with pytest.raises(ValueError):
+        select([row], "MSFT", "2026-12-18")
