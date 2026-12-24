@@ -165,8 +165,8 @@ def _replay(doc, adjustment, shares):
                 doc["security_id"],
                 "common",
                 adjustment["source"],
-                "annual EPS sensitivity",
-                doc["end"],
+                "trailing persistence" if "period" in adjustment else "annual EPS sensitivity",
+                adjustment.get("period", doc["end"]),
                 cutoff,
                 None,
                 "persistence",
@@ -215,9 +215,16 @@ def lines(info):
     if q:
         yield f"Trailing parent income through {q['quarter']['end']} · USD {q['annual_net']:,} + {q['current']['val']:,} − {q['prior']['val']:,} = {q['net']:,}."
         yield f"{q['quarter']['acc']} · available {q['quarter']['available']}. Ending shares {q['ending']['val']:,} vs basic weighted {q['weighted']['val']:,}."
-        yield q["warning"]
+        if not info.get("primary"):
+            yield q["warning"]
     else:
         yield info.get("gap", "No verified interim bridge.")
+    if info.get("primary_gap"):
+        yield info["primary_gap"]
+    if info.get("primary"):
+        from .quarter_roles import lines as primary_lines
+
+        yield from primary_lines(info["primary"])
     a = info["issuer"]
     if a:
         yield f"Annual only · issuer adjustment USD {a['adjustment']:,} after tax. Adjusted net income USD {a['issuer_adjusted']:,}."

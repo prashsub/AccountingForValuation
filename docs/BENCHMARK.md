@@ -472,3 +472,30 @@ The cover registers the selected common security and exchange. Both MSFT stateme
 The evidence key binds accession, primary digest, reviewed source, parent result, EPS role, cutoff, security, split, class, movements and current exhibit-index links. A separate analyst judgment must allocate each endpoint at filing precision. A trusted digest-named manifest maps those keys to records checked in `valuation.common_book.rights`. Each record has its own digest, dated scope, class, terms history, evidence of amendments and per-category conclusions with unique passage citations to both original instruments across each date. Receipt hashes and exact incorporation targets must match. Citation checks cannot authenticate an analyst's interpretation. Independent review remains mandatory. A reported allocation would still require separate economic analysis of awards, tax, payouts, conversions and claim priority.
 
 Both annual exhibit indexes reference the [2016 articles](https://www.sec.gov/Archives/edgar/data/789019/000119312516782569/d305147dex31.htm) and the [2024 securities description](https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-ex4_26.htm), through items 4.26 and 4.24 respectively for the description. The earlier generic voting reference cannot establish current priority. The July 2025 8-K item 5.03 is associated with the bylaws in both indexes. Review its effect separately if relevant to the selected claim. Neither a capital sum nor the investment portfolio proves the outstanding preferred rights.
+
+## Quarterly common evidence
+
+M11-03, second attempt • `common-quarter-1`. The [bounded intake](../ACCEPTANCE.md#m11-quarterly-acquisition) found no matching holdings. Two requests in total retrieved the two primary documents. Originals, counters, digests, receipts and generated outputs stay private. All subsequent work was offline. No quote downloads, holdout inspection or use of review tables as runtime inputs.
+
+Reproduce with the [installed command](#conditional-common-earnings) using local permissioned exports and the pinned optional reader. Append `--quarterly FACTS SUBMISSIONS --primary FOLDER/ID.json`. Omit `--market` for price independence. Use `--claims FOLDER` for ownership diagnostics only. Replay with the same arguments and `--replay REPORT_ID`. ID is the digest of the quarterly manifest, an array of objects with `accession`, `receipt` (Capture format) and `submissions` (SHA-256). Store by URL under the corresponding private objects directory. The annual source, reviewed roles, security and first-quarter alignment must already pass.
+
+The two September 10-Qs supply Note 2, the balance sheet, stockholders' equity, cash flows and the management reconciliations. Use the [2025 original](https://www.sec.gov/Archives/edgar/data/789019/000119312525256321/msft-20250930.htm) for the earlier window and the [2026 original](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm) for the later window. Conservative availability dates are October 30, 2025 and October 29, 2026. The reader matches local submission metadata, URL, issuer, period, accessions and hashes. It checks the current and prior physical columns, reported signs and units against inline facts transformed by EdgarTools and retains row locators. This route reads only the observed presentation. It does not claim the separate SEC instance checks of the annual inventory. A new format requires review.
+
+| Control in USD millions except shares in millions | September 2025 | September 2026 |
+|---|---:|---:|
+| Annual common + quarter − prior quarter | 101,832 + 27,747 − 24,667 | 133,749 + 36,629 − 27,747 |
+| Trailing common | 104,912 | 142,631 |
+| Ending / weighted basic / diluted shares | 7,434 / 7,433 / 7,466 | 7,427 / 7,426 / 7,446 |
+| Common capital / retained / AOCI | 110,964 / 254,873 / −2,761 | 119,571 / 354,795 / −3,857 |
+| Closing parent book | 363,076 | 470,509 |
+| Declared / cash paid | 6,764 / 6,169 | 7,277 / 6,757 |
+| Issuer-adjusted quarter / comparative | 30,833 / 25,190 | 36,422 / 30,833 |
+| Trailing investment sensitivity | Withheld | 134,375 |
+
+The later after-tax change is −4,963 − 207 − 3,086 = −8,256. Removing the prior loss addback reverses its sign. Independent subtotal route · 128,786 + 36,422 − 30,833 = 134,375. Both quarterly presentations of the prior September agree. A retrospective analyst event applies the change once and the superseding event restores 142,631. The earlier annual report does not support the same adjustment. Do not backfill a later disclosure.
+
+A persistence case would need recurring gains or replacement earnings. Excluding the effect still leaves investment capital and associated tax, income and obligations to assess. The reported and adjusted levels are controls only. A forecast requires economic ownership, explicit recurrence assumptions and distributions through the decision date. September books are parent balances, not December common books.
+
+### Updated coverage
+
+Relative to the [first diagnostic run](#coverage-after-m11-diagnostics), primary quarterly common flows and September parent movements now cover 2/20 observations, 1/10 pairs. A verified signed trailing adjustment covers 1/20, zero pairs. Earlier operating, forecast and price-screen counts remain zero. The two annual capitalization and reverse controls remain distinct from intrinsic value.

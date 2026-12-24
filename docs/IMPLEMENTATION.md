@@ -228,3 +228,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M11-09** · [Rate identity](BENCHMARK.md#rate-identity-and-precision) validates decimal size before exact normalization, preserves all rate keys and isolates report rounding.
 
 **M11-04** · [Common attribution](BENCHMARK.md#source-bound-common-attribution) adds a versioned opt-in claim review separate from parent and economic outcomes. Positive allocation awaits verified instruments.
+
+**M11-03** · [Quarterly roles](BENCHMARK.md#quarterly-common-evidence) use private primary receipts, submission metadata, EdgarTools and original table columns. The signed sensitivity is reversible. Parent balances are separate from ownership.

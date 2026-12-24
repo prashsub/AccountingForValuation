@@ -292,6 +292,7 @@ def research(
     exports=None,
     margin=None,
     claims=None,
+    primary=None,
 ):
     hurdles = rates(hurdles)
     check(
@@ -370,6 +371,18 @@ def research(
 
             try:
                 row["quality"] = quality(doc, hist, row["reference"], raw, exports)
+                if primary and row["quality"]["interim"]:
+                    from .quarter_roles import ERRORS, normalize
+
+                    try:
+                        row["quality"]["primary"] = normalize(
+                            doc, hist, raw, row["ownership"], row["quality"], primary, exports
+                        )
+                    except ERRORS:
+                        row["quality"]["primary"] = None
+                        row["quality"]["primary_gap"] = (
+                            "Verify the primary receipt, filing date, period columns, units and common EPS roles."
+                        )
             except (ValueError, KeyError, IndexError, TypeError, StopIteration, ArithmeticError):
                 row["quality"] = None
         except (
@@ -517,12 +530,19 @@ def publish(report, out, replay):
     check(page.read_bytes() == content, "report changed")
     print(page)
     for row in report["rows"]:
+        q = (row.get("quality") or {}).get("primary")
+        detail = ""
+        if q:
+            from .quarter_roles import lines as primary_lines
+
+            detail = " · ".join(primary_lines(q))
         print(
             row["symbol"],
             row["cutoff"],
             row["reason"] or "Conditional reference",
             " · ".join(screen_lines(row["screen"])),
             row["claim"]["reason"] if row.get("claim") else "",
+            detail,
         )
 
 
@@ -548,6 +568,11 @@ def main():
         type=Path,
         help="Pinned private class review manifest. Use a directory for diagnostics only.",
     )
+    p.add_argument(
+        "--primary",
+        type=Path,
+        help="Digest-named quarterly receipt manifest beside the private objects store.",
+    )
     args = p.parse_args()
     from .annual_checks import load_exports
 
@@ -563,6 +588,7 @@ def main():
         load_exports(args.quarterly) if args.quarterly else None,
         args.margin,
         args.claims,
+        args.primary,
     )
     publish(report, args.out, args.replay)
 

@@ -8,7 +8,7 @@ What earnings would justify a share price? This local Python application starts 
 
 ## Real filing research
 
-The [current evidence matrix](docs/BENCHMARK.md#coverage-after-m11-diagnostics) distinguishes historical basic EPS, conditional earnings capitalization, a price-implied earnings requirement and forecast-backed intrinsic value. The installed [private research command](docs/BENCHMARK.md#conditional-common-earnings) takes separately authorized local evidence. It does not retrieve new filings. The [entry rule](docs/ADR-008.md) uses a conservative scenario and an explicit margin. No panel date yet supports the full forecast, so the real report withholds every purchase decision. The public demo below exercises different, illustrative inputs.
+The [current evidence matrix](docs/BENCHMARK.md#updated-coverage) distinguishes historical basic EPS, conditional earnings capitalization, a price-implied earnings requirement and forecast-backed intrinsic value. The [quarterly bridge](docs/BENCHMARK.md#quarterly-common-evidence) verifies two trailing common flows, two parent balances and a reversible investment sensitivity. The installed [private research command](docs/BENCHMARK.md#conditional-common-earnings) takes separately authorized local evidence. It does not retrieve new filings. The [entry rule](docs/ADR-008.md) uses a conservative scenario and an explicit margin. No panel date yet supports the full forecast, so the real report withholds every purchase decision. The public demo below exercises different, illustrative inputs.
 
 ## Run the offline demonstration
 
