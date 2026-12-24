@@ -178,3 +178,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M9B-01** · `valuation.bundles` collects recent SEC annual packages in a private store with separate retrieval receipts, accession chains and immutable run manifests. [Limits](BENCHMARK.md#m9b-acquisition-and-independent-checks). No live acquisition proof for the panel yet.
 
 **M9B-02** · Optional offline `examples/inline_inventory.py` compares EdgarTools transformations with captured numeric SEC instances. [Scope and exclusions](PROVIDER-TRIAL.md#m9b-numeric-inventory).
+
+**M9B-03** · `valuation.market_observations` imports reviewed SEC closing evidence privately and independently of valuation eligibility. [Boundaries](BENCHMARK.md#independent-close-acquisition). No automatic display authorization or filling of missing dates.

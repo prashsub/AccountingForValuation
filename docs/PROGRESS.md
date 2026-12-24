@@ -233,3 +233,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M9B-02 attempt 1
 
 2026-12-23 · Implementation · blocked. [Real inventory](PROVIDER-TRIAL.md#m9b-numeric-inventory) · test_inline_and_instance_qname_equivalence follows an actual unprefixed XML share-unit parsing failure. Reading yielded 1134 and 1248 matched occurrences with seven conflicts per filing, distinct class axes and original restatement checks intact. No valuation inference. Need two annual panel issuers with inline, instance, human statement ties and class evidence. Planner 17 and archives 7 + 4 passed. Full gate passed 304 source and 304 installed, no failures or skips.  Next · M9B-03.
+
+## M9B-03 attempt 1
+
+2026-12-23 · Implementation · done. [Private market verification and sources](BENCHMARK.md#independent-close-acquisition) · attempted all twenty, corroborated MSFT on both sessions and repeated bulk import with identical IDs. Checked exact date and claim joins. Rejected missing corroboration, adjusted basis, incompatible claim, receipt timing, substituted day and conflicting observed closes. test_joint_filers_are_not_independent_quotes guards against repeated accessions. Eighteen dates remain uncovered. Planner 17 and archives 7 + 4 passed. Full gate passed 306 source and 306 installed, no failures or skips.  Next · M9B-05.
