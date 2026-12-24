@@ -381,3 +381,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M11-05 attempt 2
 
 2026-12-24 · Implementation · done. [Conditional December pair](BENCHMARK.md#conditional-december-pair) · test_separate_replacement_fades_and_freezes_the_unit_count and test_net_proceeds_match_debt_not_common passed. One assisted forecast pair, exact unpriced source and wheel equality, identical paths with prices, 26 negative event checks, independent geometric distributions, TXN refusal, unpriced replay and 1344/375 Chrome. No operating change. Planner 17, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 passed. Full gate passed 381 source and 381 installed, no failures or skips.  Next · M11-06.
+
+## M12 and M13 handoff
+
+2026-12-24 · Reviewer planning on top of d578ce71410eea58ec35d5045f5d09b7f1f61744. Preserve the new two-date forecast checkpoint and complete the Microsoft screen first. The [new tasks](../BACKLOG.md) start after M11-06. [M12](../ACCEPTANCE.md#m12-methodology-challenge) challenges the valuation and [M13](../ACCEPTANCE.md#m13-provider-reuse-and-coverage) compares complete statement inputs and measures transfer. [ADR 010](ADR-010.md) records reuse boundaries. All 18 planner tests passed, including a rehearsal against the live queue with pending review, blocked provider work and a sealed holdout. This handoff changes no financial code, results, data rights or approval status. No new acquisition. The original operating, holdout and ten-pair proofs remain required.
