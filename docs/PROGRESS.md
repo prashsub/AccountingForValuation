@@ -293,3 +293,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M9B-11 attempt 1
 
 2026-12-23 · Implementation · done. [Distribution vintages and lease controls](BENCHMARK.md#obligations-and-lease-review) · test_comparative_observation_has_distinct_release_and_digest passed. Two orders, first cutoff, later comparison and removal verified. Both quarter controls tied to local exports. Second deductions and unsupported lease substitutions rejected. Original Costco replay, reversals and 12 quote-free controls passed. No positive allocation or verified settlement. Planner 17, subset 16, archives 7 + 4 + 4 passed. Full gate passed 322 source and 322 installed, no failures or skips.  Next · one bounded M9B-04 retry.
+
+## M9B-04 attempt 2
+
+2026-12-23 · Implementation · blocked. [Bounded retry](BENCHMARK.md#bounded-retry-after-annual-review) at 290e8a5. All 48 package modules matched the clean build. Replayed 20 views. Context and selection 18/20, four EPS traces, two closes, no complete claim or eligible pair. All 18 quote-free checks retained the same blockers. No holdout access. No more retries without evidence or review. Planner 17, subset 16, archives 7 + 4 + 4 passed. Full gate passed 322 source and 322 installed, no failures or skips.  Next · independent review of competing claims, distribution obligations and lease classification before reopening M9B-04.

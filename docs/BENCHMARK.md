@@ -281,3 +281,37 @@ June declarations were included in other current liabilities. The annual notes g
 **Finance leases.** Annual expense was 1,417 and 2,547. Cash interest was 1,372 and 2,547. Nonoperating interest totals were 2,385 and 3,051. Management connects higher lease interest with interest expense and separately discusses capitalization. Neither the narrative nor identical expense and cash in the second year ties location. UNP also separates interest expense (5 in each year) from cash (6 and 4). No disjoint recognized expense locations were found. The annual adapter still has no supported positive split. Missing components, overlapping evidence, mixed periods and cash substitutions were rejected.
 
 If all reported lease interest is expensed and the only uncertainty is operating location, the existing full-outside and none-outside endpoints give conditional MSFT operating profit of 127,111 to 128,528 and 152,690 to 155,237. These are classification sensitivities only. Require reconciled recognized expense, capitalized amounts, liability scope and separate inside and outside locations before subtracting the outside component. Prefer continued abstention over classifying the whole total below operating profit on narrative evidence. No endpoint is a valuation or price verdict.
+
+## Bounded retry after annual review
+
+Ran once against [290e8a5](https://github.com/prashsub/AccountingForValuation/commit/290e8a5b79338d1f5660098ac55946dcfaeeb573) with the original cutoffs (2025-12-19 and 2026-12-18). Used the clean installed application, stored evidence and the [adapter, watch and coverage commands](#annual-evidence-adapter) followed by the [private diagnostic command](#obligations-and-lease-review). No network data, new prices or changed policies. All 48 package source modules matched the installed build. The [independent review archive](reviews/7280434/README.md) is unchanged.
+
+Stage | Dates passing / 20 | Complete pairs / 10 | Remaining dates
+---|---:|---:|---
+Acquisition | 20 | 10 | Existing manifest
+Verified context | 18 | 9 | Two unattempted
+Selection | 18 | 9 | Two withheld
+Claim | 0 | 0 | 16 withheld, four unattempted
+Full accounting reconciliation | 0 | 0 | 20 unattempted
+Residual and FCFF forward checks | 0 | 0 | 20 unattempted
+Independent close | 2 | 1 | 18 withheld
+Priced | 0 | 0 | 20 withheld
+
+No provider failures. At each cutoff there were eight claim refusals, one dividend conflict and one reserved issuer without staged inputs. All 18 selected accessions and inventory proofs match the original run. All 20 new views and the previous 18 selected views replayed. Repreparing the 18 selected documents without prices preserved evidence IDs and accounting refusals. No basis for a valuation change attribution. The two outside-panel Costco dates still pass all 12 price-independent endpoint and rate checks. They do not enter this matrix.
+
+**Field changes and residual blockers.** Current-period common income candidates increased from four to six of 18. Both weighted denominators are present on 18, gross issuance on four, total equity on ten, NCI on eight and preferred balance on nine. Only four dates have assisted EPS roles, reviewed split basis and tied gross count and reported equity rolls. These are partial controls. Missing counts below refer to the adapter's required fields and review flags, separate from conflicting or unsupported evidence.
+
+Issuer | Missing at first / second cutoff | Change or reason to abstain on both dates
+---|---:|---
+MSFT | 6 / 6 | Common numerator recovered on each date. Still need total equity, NCI, preferred, payable and both lease locations. Note conflict persists. Verified closes remain unused.
+TXN | 4 / 4 | Both basic allocation bridges explain the gap. Missing lease total, payable, NCI and total equity. Single-class policy still excludes participation.
+CAT | 14 / 14 | Gross share conflicts and outstanding payable. NCI nonzero in first year.
+CMG | 15 / 19 | Gross movements and financing components unresolved.
+CVX | 13 / 13 | Parent tie now explains NCI, which remains nonzero. Distribution difference persists.
+DHI | 16 / 16 | Tax and attribution reconcile separately. Nonzero NCI, operating and share evidence gaps.
+JNJ | 14 / 14 | Group equity ties. Parent book and operating scope unresolved.
+UNP | 17 / 17 | Expense differs from payment. No verified location split or gross movements.
+WM | 15 / 16 | NCI explains the parent gap. Competing claim and conflicting shares.
+PG | Reserved | No inventory extraction or use in rule design.
+
+**Smallest next review.** No selected date has both an admissible payable and supported lease treatment. Sixteen lack a directly matched payable and two report a positive one. Four have a nonzero lease total without a split, while 14 lack a verified annual total. No quote purchase can fix this. Prioritize evidence for a single class and the financing bridge before another run. For the closest priced case, review the signed disclosure revision, liability roll, record and settlement dates and ex-distribution price basis alongside an explicit lease classification. For the closest unpriced case, decide whether a participating-claim allocation is in scope and obtain its ownership and financing evidence. See the [earnings](#basic-earnings-and-ownership) and [obligations](#obligations-and-lease-review) alternatives. Maintain abstention until supported evidence or independent policy review changes a blocker. Do not open the holdout or repeat on unchanged evidence.

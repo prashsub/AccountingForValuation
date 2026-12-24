@@ -4,7 +4,7 @@
 
 ## Reproduce and challenge
 
-The Windows suite passed 314 application cases in source and again from an isolated wheel with no skips. The 17 planner tests, seven [archived review cases](reviews/a2b4d59/acceptance_cases.py) and four [follow-up controls](reviews/1676988/acceptance_cases.py) ran separately. The 16 earlier historical and boundary cases remain part of the application suite. No live valuation refresh or cloud test was performed. See [environment matrix](../CONTRIBUTING.md#environment-and-failure-reports).
+The Windows suite passed 322 application cases in source and again from an isolated wheel with no skips. The 17 planner tests, seven [archived review cases](reviews/a2b4d59/acceptance_cases.py), four [follow-up controls](reviews/1676988/acceptance_cases.py) and four [annual review cases](reviews/7280434/acceptance_cases.py) ran separately. The 16 earlier historical and boundary cases remain part of the application suite. No live valuation refresh or cloud test was performed. See [environment matrix](../CONTRIBUTING.md#environment-and-failure-reports).
 
 ### Review follow-up from `fd0e0d1` on 2026-12-23
 
@@ -55,7 +55,7 @@ Use a new directory for the demo if a previous run exists. For full isolation, b
 
 ## Annual watchlist
 
-After the pinned release candidate, M9-07 added nine [input recovery](WATCH.md#recover-a-rejected-command) cases. The [local watchlist](WATCH.md) supports permitted contextual inputs, offline reporting and pinned replay. See [pinned identity, receipt history and attribution](ADR-006.md). Read [the actual panel result](BENCHMARK.md) before evaluating coverage. The first run lacked evidence. [Independent quote and stage checks](BENCHMARK.md#coverage-by-stage) now cover two closes. The [annual trial](BENCHMARK.md#annual-evidence-adapter) captured 20 packages and selected 18 dates. Resume [M9B](../ACCEPTANCE.md#m9b-real-filing-coverage) with verified rights and reviewed treatment of outstanding distributions or participating claims before the holdout. Read the [completed chapter audit](PENMAN-AUDIT.md) and its [ranked findings](PENMAN-AUDIT.md#findings-for-independent-review) before changing financial assumptions.
+After the pinned release candidate, M9-07 added nine [input recovery](WATCH.md#recover-a-rejected-command) cases. The [local watchlist](WATCH.md) supports permitted contextual inputs, offline reporting and pinned replay. See [pinned identity, receipt history and attribution](ADR-006.md). Read [the actual panel result](BENCHMARK.md) before evaluating coverage. The first run lacked evidence. [Independent quote and stage checks](BENCHMARK.md#coverage-by-stage) now cover two closes. The [bounded retry](BENCHMARK.md#bounded-retry-after-annual-review) captured 20 packages and selected 18 dates. Resume [M9B](../ACCEPTANCE.md#m9b-real-filing-coverage) with verified rights and reviewed treatment of outstanding distributions or participating claims before the holdout. Read the [completed chapter audit](PENMAN-AUDIT.md) and its [ranked findings](PENMAN-AUDIT.md#findings-for-independent-review) before changing financial assumptions.
 
 ## Decision queue
 
