@@ -51,17 +51,61 @@ def selected_usd(raw, meta, tag, start, end):
     return dict(tag=tag, unit="USD", start=start, end=end, val=selected[0]["val"])
 
 
-def select_inputs(raw, sub, cfg):
+def consecutive(previous, filings, cfg, meta):
+    old = previous["inputs"]["config"]
+    a, s = old["statement"], cfg["statement"]
+    require(
+        previous == assess(previous["inputs"]) and a["form"] == "10-K" and meta["form"] == "10-Q",
+        "invalid first assessment",
+    )
+    require(
+        a["security"] == s["security"]
+        and a["cik"] == s["cik"]
+        and old["cutoff"] < cfg["cutoff"]
+        and instant(old["assembled"]) <= instant(cfg["assembled"]),
+        "wrong series",
+    )
+    require(a["book"] == s["opening"] and a["shares"] == s["opening_shares"], "opening mismatch")
+    require(
+        (day(s["start"]) - day(a["end"])).days == 1
+        and a["start"] == s["prior_start"]
+        and 77 <= (day(s["end"]) - day(s["start"])).days + 1 <= 105
+        and day(s["end"]) - day(s["start"]) == day(s["prior_end"]) - day(s["prior_start"]),
+        "noncomparable quarters",
+    )
+    seen = {
+        x["acc"]
+        for x in filings.values()
+        if x["form"].startswith(("10-K", "10-Q"))
+        and old["cutoff"] <= x["available"] <= cfg["cutoff"]
+    }
+    require(seen == {a["acc"], s["acc"]}, "expected consecutive annual and quarterly filings")
+    return dict(
+        id=previous["id"],
+        annual=old["controls"]["operating"],
+        lease=old["controls"]["lease"],
+        accession=a["acc"],
+    )
+
+
+def select_inputs(raw, sub, cfg, previous=None):
     s = cfg["statement"]
     acc = s["acc"]
     filings = edgar.filings(sub, s["cik"])
     meta = filings[acc]
-    require(
-        meta["form"] == "10-K"
-        and meta["available"] == cfg["cutoff"]
-        and (day(meta["end"]) - day(s["start"])).days == 363,
-        "wrong filing or eligibility",
-    )
+    require(meta["available"] == cfg["cutoff"], "wrong filing eligibility")
+    if previous is None:
+        require(
+            meta["form"] == "10-K" and (day(meta["end"]) - day(s["start"])).days == 363,
+            "require a 52-week annual filing",
+        )
+        require(
+            not {"exclusion", "paid", "rationale", "evidence"}.intersection(cfg),
+            "unexpected annual decision or settlement",
+        )
+        base = None
+    else:
+        base = consecutive(previous, filings, cfg, meta)
     require(
         sub["tickers"] == [s["security"]] and cfg["review"] == "single common", "unverified claim"
     )
@@ -89,16 +133,27 @@ def select_inputs(raw, sub, cfg):
         taxonomy="us-gaap",
         facts=facts,
     )
-    statement = annual(doc, dict(net_is_common=True), period_start=s["start"])
+    statement = annual(
+        doc,
+        dict(net_is_common=True),
+        interval="quarter" if base else "annual",
+        period_start=s["start"],
+    )
     extra = {
         k: selected_usd(
             raw, meta, tag, s["start"] if k in ("operating", "lease") else None, s["end"]
         )
         for k, tag in TAGS.items()
+        if not base or k != "lease"
     }
+    if base:
+        extra["prior"] = selected_usd(
+            raw, meta, TAGS["operating"], s["prior_start"], s["prior_end"]
+        )
+        extra["payable"] = selected_usd(raw, meta, "DividendsPayableCurrent", None, s["end"])
     q = quotes_for([cfg["quote"]], s["security"], day(cfg["cutoff"]))
     require(q["date"] == cfg["cutoff"] and q.get("url"), "require exact close and reference")
-    return dict(config=dict(cfg, quote=q), statement=statement, extra=extra)
+    return dict(config=dict(cfg, quote=q), statement=statement, extra=extra, base=base)
 
 
 def dec(x):
@@ -148,17 +203,27 @@ def verify(frozen):
 def economics(frozen):
     cfg, a = frozen["config"], frozen["statement"]
     c = cfg["controls"]
-    require(
-        cfg["payable"] == 0 and cfg["distribution_source"],
-        "require explicit paid distribution review",
-    )
+    require(cfg["distribution_source"], "require explicit paid distribution review")
+    base = frozen["base"]
+    if base:
+        require(
+            cfg["payable"] == c["payable"] > 0
+            and day(a["end"]) < day(cfg["paid"]) <= day(cfg["cutoff"]),
+            "verify settlement",
+        )
+        profit = base["annual"] + c["operating"] - c["prior"] - base["lease"]
+        lease = base["lease"]
+    else:
+        require(cfg["payable"] == 0, "verify annual distribution review")
+        lease = c["lease"]
+        profit = c["operating"] - lease
     cash = c["cash"] + c["investments"]
     debt = c["current"] + c["debt"] + cfg["payable"]
     oa = a["assets"] / M - cash
     ol = a["liabilities"] / M - debt
     capital = oa - ol
     require(
-        min(oa, ol, c["cash"], c["investments"], c["current"], c["debt"], c["lease"]) >= 0
+        min(oa, ol, c["cash"], c["investments"], c["current"], c["debt"], lease) >= 0
         and capital == a["book"] / M + debt - cash,
         "financing bridge mismatch",
     )
@@ -176,7 +241,7 @@ def economics(frozen):
         cash=cash,
         shares=a["shares"] / M,
         diluted=a["diluted"] / M,
-        profit=c["operating"] - c["lease"],
+        profit=profit,
         rate=cfg["rate"],
         tax=cfg["tax"],
         days=lag,
@@ -185,7 +250,8 @@ def economics(frozen):
 
 
 def calculate(e, issuer, end, rate):
-    flow = Period(e["profit"], e["profit"] * e["tax"] - e["adjustment"], 0)
+    profit = e["profit"] + e["adjustment"]
+    flow = Period(profit, profit * e["tax"], 0)
     path = Operations(
         issuer, end, "USD", e["capital"], (flow, flow), rate, 0, flow.nopat / e["capital"]
     )
@@ -215,6 +281,11 @@ def assess(frozen):
     e = economics(frozen)
     cfg = frozen["config"]
     s = cfg["statement"]
+    ledger = []
+    if frozen["base"]:
+        from .case_change import decision
+
+        e["adjustment"], ledger = decision(frozen, 1)
     price = cfg["quote"]["close"]
     r = e["rate"]
     runs = [calculate(e, s["security"], s["end"], rate) for rate in (r - 0.02, r, r + 0.02)]
@@ -225,6 +296,7 @@ def assess(frozen):
         schema="operating-case-1",
         code=revision(),
         inputs=frozen,
+        ledger=ledger,
         checks=checks,
         economics=e,
         methods=runs[1][1],
@@ -258,15 +330,41 @@ def read(path):
     return parse(Path(path).read_text(encoding="utf8"))
 
 
+def compare(first, second):
+    from .case_change import bridge
+
+    return bridge(first, second, calculate)
+
+
+def render(report):
+    from .case_change import render as html
+
+    return html(report)
+
+
 def main(mode, *args):
     if mode == "first":
         facts, sub, config, folder = args
         result = assess(select_inputs(read(facts), read(sub), read(config)))
         save(Path(folder), result)
+    elif mode == "next":
+        facts, sub, config, first_path, folder = args
+        first = replay(Path(first_path))
+        result = assess(select_inputs(read(facts), read(sub), read(config), first))
+        save(Path(folder), result)
+        report = compare(replay(Path(first_path)), result)
+        path = save(Path(folder), report).with_suffix(".html")
+        html = render(report)
+        if path.exists():
+            require(path.read_text(encoding="utf8") == html, "stored HTML changed")
+        else:
+            with path.open("x", encoding="utf8") as out:
+                out.write(html)
+        print(report["id"])
     elif mode == "replay":
         result = replay(Path(args[0]))
     else:
-        raise ValueError("expected first or replay")
+        raise ValueError("expected first, next or replay")
     print(result["id"])
 
 

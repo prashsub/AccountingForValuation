@@ -2,7 +2,7 @@
 
 This branch contains the 0.1.1.dev1 Python implementation. **Implemented** means a callable path exists. **Partial** identifies a narrower contract than the long-term objective. **Tested** refers to automated synthetic cases. **Experimental** marks an observed result with separately supplied inputs or a limited trial. **Planned** and **blocked** are outside the current runtime.
 
-See the [roadmap handoff](ROADMAP-HANDOFF.md) for the current 216 application and 12 planner checks plus seven separate review cases. The original ledger below describes the M0 baseline. The [implementation notes](IMPLEMENTATION.md#incremental-roadmap-interfaces) and [progress entries](PROGRESS.md) track subsequent changes, including local staging and the installed demo.
+See the [roadmap handoff](ROADMAP-HANDOFF.md) for the current 234 application and 12 planner checks plus seven separate review cases. The original ledger below describes the M0 baseline. The [implementation notes](IMPLEMENTATION.md#incremental-roadmap-interfaces) and [progress entries](PROGRESS.md) track subsequent changes, including local staging and the installed demo.
 
 ## Capability ledger
 
@@ -45,3 +45,5 @@ Start with [HANDOFF.md](HANDOFF.md). See [milestones](SPRINT.md) for the earlier
 M1-01 through M1-04 add opt-in observations, three vintage modes, claim checks and an interim snapshot. Run `python -m pytest -q tests/test_observations.py tests/test_selection.py tests/test_claims.py tests/test_snapshot.py`. See [implementation](IMPLEMENTATION.md#incremental-roadmap-interfaces) and [methodology](METHODOLOGY.md#opt-in-interim-normalization-m1-04). Production classification and study defaults remain unchanged. Independent review M1-05 is open.
 
 M2-01 through M2-03 cover typed judgments, sidecar verification and a public [two-date example](METHODOLOGY.md#two-date-research-example-m2-03). M3-01 supplies the offline provider comparison. M3-04 and M3-02 verified the [Reading International pair](PROVIDER-TRIAL.md) with two optional reader paths. M3-03 awaits independent review of adoption and rights. M4-01 through M4-03 separate the annual interfaces and add [operating methods](METHODOLOGY.md#unlevered-annual-experiment-m4-02). The [review follow-up](ROADMAP-HANDOFF.md) covers exact rolls, effective release dates, E2-only attribution, issuer isolation and accepted filing keys. Review gates remain open. See [progress](PROGRESS.md) for exact tests and [backlog](../BACKLOG.md) for current dependencies.
+
+M8-01 and M8-02 are an opt-in [two-filing operating experiment](CASE.md) in `valuation/case.py` and `valuation/case_change.py`. Eighteen offline cases in `tests/test_case.py` complement the private Costco comparison. The experiment requires direct statement review, explicit mapping controls and a separate judgment for the follow-up. No general stock-selection or updated investment call follows.

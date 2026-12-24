@@ -166,3 +166,137 @@ def test_case_abstains(problem):
         rows.clear()
     with pytest.raises(ValueError):
         case.assess(case.select_inputs(raw, sub, cfg))
+
+
+def next_sample():
+    raw, sub, cfg = sample()
+    s = cfg["statement"]
+    acc = "0000000123-26-000002"
+    start, end, filed = "2025-12-29", "2026-03-29", "2026-04-15"
+    s.update(
+        acc=acc,
+        form="10-Q",
+        accepted=filed + "T20:00:00Z",
+        filed=filed,
+        start=start,
+        end=end,
+        index=link(s["cik"], acc),
+        source=link(s["cik"], acc).rsplit("/", 1)[0] + "/q.htm",
+        prior_start="2024-12-30",
+        prior_end="2025-03-30",
+        opening_shares=10,
+        released=1,
+        opening=100,
+        movements=dict(oci=1, dividends=-21),
+        ordinary_dps=1,
+        retrieved="2026-04-18",
+    )
+    cfg.update(
+        cutoff="2026-04-16",
+        assembled="2026-04-18T18:00:00Z",
+        payable=10,
+        paid="2026-04-06",
+        exclusion=2,
+        evidence=s["source"] + " expense recovery",
+        rationale="test gross exclusion",
+        rate=0.11,
+    )
+    cfg["quote"].update(date=cfg["cutoff"], close=35)
+    cfg["controls"].pop("lease")
+    cfg["controls"].update(operating=10, prior=8, payable=10)
+    for key, value in dict(
+        accessionNumber=acc,
+        form="10-Q",
+        reportDate=end,
+        filingDate=filed,
+        acceptanceDateTime=s["accepted"],
+        primaryDocument="q.htm",
+    ).items():
+        sub["filings"]["recent"][key].append(value)
+    g = raw["facts"]["us-gaap"]
+    for tag, entry in g.items():
+        if tag == "FinanceLeaseInterestExpense":
+            continue
+        rows = next(iter(entry["units"].values()))
+        x = dict(rows[0], end=end, form="10-Q", filed=filed, accn=acc)
+        if "start" in x:
+            x["start"] = start
+        if tag == "OperatingIncomeLoss":
+            x["val"] = 10000000
+            rows.append(dict(x, start=s["prior_start"], end=s["prior_end"], val=8000000))
+        rows.append(x)
+    f = dict(form="10-Q", filed=filed, accn=acc, end=end)
+    g["DividendsPayableCurrent"] = dict(units={"USD": [dict(f, val=10000000)]})
+    g["CommonStockDividendsPerShareDeclared"] = dict(
+        units={"USD/shares": [dict(f, start=start, val=1)]}
+    )
+    return raw, sub, cfg
+
+
+def test_frozen_pair_and_reversal(tmp_path):
+    first = case.assess(case.select_inputs(*sample()))
+    path = case.save(tmp_path, first)
+    raw, sub, cfg = next_sample()
+    second = case.assess(case.select_inputs(raw, sub, cfg, first))
+    report = case.compare(first, second)
+    assert report["quote_change"] == 5
+    assert report["unexplained"] == pytest.approx(0, abs=1e-10)
+    assert sum(report["ordered"].values()) == pytest.approx(second["value"] - first["value"])
+    assert report["interaction"] == pytest.approx(
+        report["change"] - sum(report["isolated"].values())
+    )
+    assert second["grid"][1]["nopat"] == pytest.approx((32 + 10 - 8 - 2 - 2) * 0.75)
+    assert second["economics"]["debt"] == 60
+    assert report["undone"] > report["restored"] == second["value"]
+    assert case.replay(case.save(tmp_path, second)) == second
+    assert case.replay(path) == first
+    assert case.assess(case.select_inputs(raw, sub, sample()[2])) == first
+    html = case.render(report)
+    for item in (first, second):
+        assert item["id"] in html and f"{item['value']:.6f}" in html
+    for value in report["ordered"].values():
+        assert f"{value:.6f}" in html
+    with pytest.raises(ValueError):
+        case.render(dict(report, change=0))
+
+
+@pytest.mark.parametrize(
+    "error", ["window", "opening", "settlement", "overlap", "early", "wrong_identity"]
+)
+def test_reject_unsafe_followup(error):
+    first = case.assess(case.select_inputs(*sample()))
+    raw, sub, cfg = next_sample()
+    if error == "window":
+        cfg["statement"]["prior_start"] = "2024-12-31"
+    if error == "opening":
+        cfg["statement"]["opening_shares"] = 12
+    if error == "settlement":
+        cfg["payable"] = 0
+    if error == "overlap":
+        cfg["paid"] = "2026-05-01"
+    if error == "early":
+        cfg["quote"]["date"] = "2026-04-14"
+    if error == "wrong_identity":
+        cfg["statement"]["security"] = "OTHER"
+    with pytest.raises(ValueError):
+        case.assess(case.select_inputs(raw, sub, cfg, first))
+
+
+def test_exclusion_provenance_and_private_precision():
+    from decimal import Inexact, localcontext
+
+    first = case.assess(case.select_inputs(*sample()))
+    raw, sub, cfg = next_sample()
+    cfg["exclusion"] = 1.23
+    frozen = case.select_inputs(raw, sub, cfg, first)
+    expected = case.assess(frozen)
+    with localcontext() as context:
+        context.prec = 3
+        context.traps[Inexact] = True
+        assert case.assess(frozen) == expected
+        case.compare(first, expected)
+    cfg["evidence"] = ""
+    with pytest.raises(ValueError, match="gross"):
+        case.assess(case.select_inputs(raw, sub, cfg, first))
+    with pytest.raises(ValueError):
+        case.select_inputs(*sample()[:2], dict(sample()[2], exclusion=5))

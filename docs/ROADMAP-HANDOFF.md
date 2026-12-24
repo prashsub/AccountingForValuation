@@ -4,11 +4,11 @@
 
 ## Reproduce and challenge
 
-The Windows suite passed 216 application cases in source and again from an isolated wheel with no skips. The 12 planner tests and seven [archived review cases](reviews/a2b4d59/acceptance_cases.py) ran separately. The 16 earlier historical and boundary cases remain part of the application suite. No live valuation refresh or cloud test was performed. See [environment matrix](../CONTRIBUTING.md#environment-and-failure-reports).
+The Windows suite passed 234 application cases in source and again from an isolated wheel with no skips. The 12 planner tests and seven [archived review cases](reviews/a2b4d59/acceptance_cases.py) ran separately. The 16 earlier historical and boundary cases remain part of the application suite. No live valuation refresh or cloud test was performed. See [environment matrix](../CONTRIBUTING.md#environment-and-failure-reports).
 
 ### Review follow-up from `fd0e0d1` on 2026-12-23
 
-The baseline passed 182 application tests. Five of seven additional cases failed. The repairs add 34 maintained cases. All seven independent cases now pass. Find the final repair with `git log -1 --format=%H -- valuation/watchlist.py` on this checkpoint. See the [task evidence](PROGRESS.md#follow-up-to-fd0e0d1).
+The baseline passed 182 application tests. Five of seven additional cases failed. The repairs and optional reader work added 34 maintained cases. The later M8 handoff added 18 more. All seven independent cases now pass. Find the final repair with `git log -1 --format=%H -- valuation/watchlist.py` on this checkpoint. See the [task evidence](PROGRESS.md#follow-up-to-fd0e0d1).
 
 | Tasks and implementation | What to challenge |
 |---|---|
@@ -16,6 +16,10 @@ The baseline passed 182 application tests. Five of seven additional cases failed
 | M2-05 `585a931` | Try an E1 adjustment when earnings match across years. The narrow E2 example must reject it. Check undo and the original 50.870983 premium change. |
 | M3-04 `d5ca2cc` and M3-02 `d4cc4a0` | [Reproduce the pair](PROVIDER-TRIAL.md) with permitted private inputs. Both optional readers matched the 12 scoped facts. The amendment has no effect on the inferred earlier quarter. No common-class conclusion follows. |
 | M5-04 `4faf4b6` and M5-05 | Run `tests/test_watchlist.py` with the malformed issuer first and last. Rejected shares allow a first valid retry. A missing close cannot release an accepted binding. Preserve earlier batches as evidence. |
+
+### Real-company follow-up from `a19c0e6`
+
+See the [two-filing experiment](CASE.md) and [issue #1](https://github.com/prashsub/AccountingForValuation/issues/1). The first implementation is `279bf79`. Recreate both cases from inputs using the final build. The Costco comparison is retrospective, based on an explicitly reviewed common claim. Both dated closes were available and both methods matched. Review the operating lease treatment, lease interest proxy, cash assumption, gross recovery exclusion, distribution settlement and time attribution. Private inputs are required for this run. The Reading International case remains withheld. Use `tests/test_case.py` to reproduce the same calculation paths offline with invented data.
 
 The reviewer observed a setuptools package discovery warning for `valuation.examples`. The wheel includes both CSVs and the empty-directory demo passes. Revisit package discovery before release.
 

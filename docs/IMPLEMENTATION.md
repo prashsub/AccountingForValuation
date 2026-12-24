@@ -150,3 +150,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M5-05** · `watchlist.calculate` validates filing identifiers, finite operating inputs, positive shares and positive opening and closing capital before accepting a source. A rejected candidate with a computable fingerprint retains `rejected_id` and a reason in its own batch. Forecast and quote failures leave accepted bindings intact. Preserve earlier batches separately. Old bindings are never erased automatically, including those created by earlier builds. Rebuild from inputs in a separate history if an earlier build accepted invalid data.
 
 **M8-01** · `python -m valuation.case first` selects one reviewed annual filing from local inputs, calls the existing statement checks and both enterprise methods and freezes the comparison for strict replay. [Boundaries and source assumptions](CASE.md).
+
+**M8-02** · `valuation.case next` consumes a frozen annual ID, a consecutive quarter and a separate quote and decision. `case_change` applies retrospective adjustments and renders the comparison using stored values. Replay requires matching code. [Commands and limits](CASE.md).
