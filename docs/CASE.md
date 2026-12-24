@@ -54,3 +54,23 @@ The [next 10-Q](https://www.sec.gov/Archives/edgar/data/909832/00009098322600018
 The second case passed 11 face comparisons and both exact rolls. Matched method gaps and the unallocated ordered difference were zero in this run. A separate decimal perpetuity check used a 25-day carry. Implied operating earnings repriced the raw close. Reversing and restoring the adjustment recovered the same economic result. Both frozen assessments replayed after the second run. The [Reading International negative control](PROVIDER-TRIAL.md) still withholds common value. Neither issuer establishes broad provider coverage.
 
 The isolated tests in `tests/test_case.py` include a synthetic two-date run, inconsistent opening shares, changed forecast rate, rejection of invalid dates and distributions, tampering, restoration and unchanged selection from a feed containing later observations. This experiment is local and deliberately narrow. No new production mappings, license changes or cloud execution.
+
+## Independent accounting check at 1676988
+
+**Open sensitivity · [Issue #2](https://github.com/prashsub/AccountingForValuation/issues/2).** The [2026 annual report](https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm) reports $64 million of interest on finance lease liabilities. Footnote (2) to the lease expense table identifies both interest expense and merchandise costs. Merchandise costs already reduce operating income. The reviewed case subtracts all $64 million again from reported operating income and carries the same adjustment into the next trailing period. That is the full-deduction endpoint. The two engines use the same profit and cannot detect double counting in it.
+
+Independent checks in USD millions follow the experiment's cash and financing conventions.
+
+| Check | August 30, 2026 | November 22, 2026 |
+|---|---:|---:|
+| Reported annual or trailing operating profit | 11,685 | 11,685 + 2,920 − 2,463 = 12,142 |
+| Cash plus short investments | 21,301 | 23,198 |
+| Current and noncurrent debt plus payable | 6,162 | 19,475 |
+| Common book plus net financial obligations | 20,664 | 20,143 |
+| Ending shares in millions | 443.266 | 443.801 |
+
+The [quarterly report](https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm) identifies $289 million of operating recovery and $16 million of interest. Under full removal of the operating recovery, trailing profit before the lease adjustment is 11,853. Do not deduct the interest component from operating profit. The $13,314 million dividend payable enters the bridge once. Settlement reduces cash and the payable equally.
+
+For M8-04, keep the verified lease total separately from the amount previously outside operating income. Require a supported allocation between zero and the total. If the split is unavailable, show both endpoints as conditional sensitivities and keep the exact normalized point unresolved. For these dates, gross annual operating income spans 11,621 to 11,685 after the lease adjustment. The trailing case after the recovery exclusion spans 11,789 to 11,853 using the annual lease proxy. These are bounds conditional on the proxy, not estimates of the actual split.
+
+At an illustrative 10% hurdle and 25% tax, the spread under the existing flat model is about $1.09 per share at each date. Compute it as 64 × (1 − tax) × (1 + rate)^(lag/365) / (rate × ending shares in millions). These example rates are independent of the private inputs. Preserve old snapshots and label the method and assumptions on new results. Test a partial split, both endpoints, an unsupported split, replay and reversal at both dates. Maintain the same assumptions across methods.

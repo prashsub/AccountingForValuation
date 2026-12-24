@@ -54,6 +54,6 @@ Use a new directory for the demo if a previous run exists. For full isolation, b
 
 ## Decision queue
 
-Independent reviewers can now assess **M1-05** and **M3-03**. Assess the available-date rule, current and prior periods and competing claims before adopting any new defaults. M2-04 depends on that review, then M4-04 depends on M2-04. For M3-03 decide whether to adopt, defer or propose a synthetic upstream fixture after assessing the reader limitations and rights. M5-03 needs both the method and provider decisions. M7-03 is a later local checklist contingent on M5-03. The owner retains M6-02 and M7-04.
+The [independent review](PROGRESS.md#independent-review-1676988) cleared M1-05, M2-04, M4-04 and M5-03 for the documented local scope. M3-03 keeps EdgarTools optional. Follow the [live backlog](../BACKLOG.md) for the [accounting follow-up](CASE.md#independent-accounting-check-at-1676988) before preparing the local release checklist. Deployment and publication remain owner decisions.
 
 The examples are deliberately bounded. The existing SEC scanner has no new broad classification authority. The adapters require complete supplied evidence and explicit mappings. The new calculation paths are independently testable, with no automatic end-to-end conversion from a live filing to a reviewed classification. The two-date attribution and periodic comparison use different timing assumptions. The staged harness establishes local equivalence only. Older strict snapshots require their matching implementation. No stored data migration is required.
