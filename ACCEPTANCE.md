@@ -125,3 +125,38 @@ Use one repeatable batch workflow with two consecutive annual filings per issuer
 1. Target 10 issuers across 10 industries and 20 dated assessments through the same path. For each supported case independently compute residual operating income and FCFF on the same explicit forecast, bridge to common and reconcile within $0.01 per share. Independently check one calculation outside the engines. Explain changes and any remainder, replay each first date after ingesting the second and prove an unchanged batch reuses results.
 2. Report actual paired coverage out of ten and dated coverage out of twenty. Separate unassisted, assisted, withheld and failed cases. Show one concise evidence table with public filing references, cutoffs, reconciliation, replay and reasons. Include the command with placeholder paths, policy and engine versions, clean-wheel results and both control outcomes. Exclude private inputs, quotes, caches, credentials, raw filings and generated reports.
 3. Never substitute tickers, count a refusal as a valuation or weaken a safeguard for coverage. If a pair is missing or requires special handling, keep M9-04 and #3 open with the specific gap and resumption condition. Complete independent work. Use the existing review process for any proposed scope or financial policy change. Update the quick start, status and actual support limits before closure.
+
+## M10 Penman methodology audit
+
+[Issue #4](https://github.com/prashsub/AccountingForValuation/issues/4) covers one audit after M9-04. Compare Stephen H. Penman's *Accounting for Value* with the implementation a user actually runs. The audit may add original tests and documentation. Keep production decisions, financial defaults, stored results and existing regression expectations intact.
+
+### Source and scope
+
+- At M10-01, pin the completed M9 implementation SHA, installed version, configuration and benchmark evidence. Use this same baseline throughout. If relevant code changes, identify and recheck the affected findings against the newer SHA before reporting them as current.
+- On Windows use the owner's authorized, signed-in CUP Reader to examine each chapter in the normal reading interface. Confirm the title and edition. Use the introduction and notes as needed. Record chapter and stable section or page locators where available. The contents page, prior notebook, summaries and existing code cannot establish fidelity.
+- Keep reader text, images, tables, worked examples and exports out of the repository, logs and issues. Use original explanations and invented test data. Never extract reader files or work around access controls. If access is interrupted, preserve completed work, record the next chapter and missing access in the existing progress entry, and leave the affected row blocked until access returns. Never mark an unread chapter verified.
+
+### Chapter checks
+
+Use these questions to guide inspection. Determine each actual requirement from the reader. Do not attribute a project convention or an illustrative example to the author as a general rule.
+
+| Task | Chapter | Question to verify in code and user-facing output |
+|---|---|---|
+| M10-01 | 1 | Which reported fundamentals anchor the assessment, and which inputs depend on forecasts or judgment? |
+| M10-01 | 2 | Are the common claim, opening book, earnings, distributions, direct equity movements and residual earnings aligned in time and units? |
+| M10-01 | 3 | Which assumptions are held fixed when challenging the price? Does the inferred expectation reproduce the price, and when is it indeterminate? |
+| M10-02 | 4 | Can leverage raise equity returns while operating performance stays fixed? Are debt, interest and lease effects counted once? |
+| M10-02 | 5 | Does the model distinguish growth from value creation after charging for incremental operating investment? |
+| M10-02 | 6 | Can the user see the required return assumption, its uncertainty and the effect of changing it? |
+| M10-02 | 7 | How much of the comparison depends on growth, persistence and continuing value? What would reverse it? |
+| M10-03 | 8 | How are recognized remeasurements treated in book value and subsequent earnings? Where could double counting occur? |
+| M10-03 | 9 | Can the analyst trace reported amounts through normalization, challenge a classification and reverse a judgment? |
+| M10-03 | 10 | Does the final report distinguish what is known, assumed and unresolved, including reasons to withhold a conclusion? |
+
+### Evidence and closure
+
+Maintain one concise `docs/PENMAN-AUDIT.md` as the work proceeds. For each chapter record the source locator, principle in original words, applicable path and function, observed output or test, disposition, and investor consequence. Separate supported, partial, divergent, missing and out-of-scope behavior. Explain any noncomputational principle through a concrete report or workflow check, or justify why it has no implementation implication. Distinguish intentional extensions and approximations from defects. Check the live watchlist as well as the individual calculation functions. A formula in documentation alone is insufficient.
+
+For material calculations derive expected values independently of the production functions, using original offline examples. Reuse sound existing tests. Include a normal case and a counterexample or boundary where applicable. State units, timing, assumptions and tolerances. Compare against actual results, including withholding behavior. Distinguish agreement between engines from evidence of fidelity to the source. Preserve evidence of any discrepancy through a reproducible diagnostic with expected and observed values. Never bless a known error as the expected result or weaken a passing test.
+
+At M10-04 account for chapters 1 through 10 explicitly, check all evidence links, run the applicable public and installed-wheel checks and link the report from [methodology](docs/METHODOLOGY.md). Summarize which conclusions are justified and rank gaps by impact on eligibility, value, implied expectations or interpretation. Identify the smallest next correction and a regression check for each material gap. Use the existing queue for actionable follow-up and independent review for financial changes. Keep one sprint issue. Close it only after publication is verified and all chapters were actually examined. Findings may remain open. Audit completion conveys no approval of financial defaults or blanket fidelity claim.

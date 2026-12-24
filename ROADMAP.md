@@ -14,13 +14,19 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 | M7 · Contributor preview | A new contributor can install, reproduce and extend a worked example | Verify empty-directory installation, an extension guide and release evidence. Publication is a separate owner decision. |
 | M8 · Real-company validation | Trace what changed between two filings for one operating company | [Issue #1](https://github.com/prashsub/AccountingForValuation/issues/1) · Reproduce both dated valuations, explain the difference and show when to withhold. |
 | M9 · Ten-industry watchlist | Enter tickers once, compare dated assessments and inspect changes on desktop or phone | [#3](https://github.com/prashsub/AccountingForValuation/issues/3) · Run the [M9](ACCEPTANCE.md#m9-ten-industry-watchlist) panel with no issuer logic, prove replay and show actionable reasons for missing results. |
+| M10 · Penman methodology audit | See exactly which principles the implementation supports and where it departs from the book | [#4](https://github.com/prashsub/AccountingForValuation/issues/4) · Trace all ten chapters of *Accounting for Value* to the pinned implementation, original checks and prioritized findings under the [audit criteria](ACCEPTANCE.md#m10-penman-methodology-audit). |
 
 ## Priorities
 
-After the M8 accounting repairs, prioritize the local M9 watchlist. Keep new policies opt-in pending independent review. [Shared delivery](docs/ADR-004.md) is a separate design direction. M9 establishes its data contract. A hosted service, native clients and Databricks deployment are outside M9.
+The first two priorities have dedicated milestones. The rest guide the choice of subsequent work. Preserve existing controls and local usability throughout.
 
-Protect historical trust first. Establish observation and judgment semantics before migrating stores. Prototype models on synthetic economic paths while optional provider access is pending. Use the first two-filing example as the product demonstration. Keep deployment outside the local release prerequisites.
+1. **Generalize across issuers (M9).** Demonstrate two dated assessments for each of ten companies across industries. Keep the same processing path and disclose unsupported cases.
+2. **Check Penman fidelity (M10).** After the M9 benchmark, compare the actual implementation with each chapter. Distinguish source principles, project conventions, approximations and defects before expanding valuation coverage.
+3. **Strengthen accounting.** Address material findings first. Show how complex disclosures, restatements, financing and reversible judgments affect the common claim and prior assessments. Require independent review before changing financial defaults.
+4. **Prove engine extensibility.** Have a contributor implement another method against the shared fundamentals and forecasts without changing ingestion, storage, reporting or deployment. Reconcile matched economics and explain genuine differences.
+5. **Improve research usability.** Make it easy to trace an assessment to evidence, understand price-implied expectations, challenge an assumption and explain changes between filings.
+6. **Prepare for open-source contributors.** Keep clean installation, free offline examples, executable extension guidance, documented limitations and reproducible release evidence. Preserve license and data permissions. Publication remains an owner decision.
 
-For a research-preview recommendation, require independently verified M0 repairs, clean installation, clear coverage limits and a runnable evidence trail. For a broader scanner claim, require M1–M5 with the actual supported coverage documented. Avoid claims of exclusive market capability, full book fidelity, universal issuer coverage or deployment readiness without evidence.
+[Shared delivery](docs/ADR-004.md) remains optional and deferred. Keep local Python and the shared assessment contract independent of hosting, native clients and Databricks. No cloud deployment is a prerequisite for the research workflow.
 
-Future work includes additional sectors, maintenance investment estimates, evidence-backed quality assessments, more valuation engines and broader data coverage. Add a task only when it has a concrete use case, owner, tests and a place in the dependency graph.
+For a research preview, require independently verified M0 repairs, a clean installation and a runnable evidence trail. Require M1–M5 and documented coverage before claiming broader scanner support. A completed audit can identify important gaps. Avoid claims of complete fidelity, exclusive capability, universal issuer support or deployment readiness without proof.
