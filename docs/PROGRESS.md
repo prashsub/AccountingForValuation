@@ -241,3 +241,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M9B-05 attempt 1
 
 2026-12-23 · Implementation · done. [Stage results](BENCHMARK.md#coverage-by-stage) · test_baseline_unavailable_and_unresolved_claim checks the original counts. Two installed runs on the actual panel retained all 20 views and generated identical coverage IDs. Two accession selections, two corroborated closes, zero priced comparisons. Panel extraction unattempted for lack of packages. Planner 17 and archives 7 + 4 passed. Full gate passed 307 source and 307 installed, no failures or skips.  Next · M10-01 while M9B-01 and M9B-02 await permitted packages.
+
+## M10-01 attempt 1
+
+2026-12-23 · Implementation · done. [Audit](PENMAN-AUDIT.md) pinned 2b7501a and CUP edition. Examined chapters 1–3. Installed checks 38 + 39 passed including test_bridge, test_chapter3 and test_return. Recomputed both Costco equity rolls and endpoints, verified replay and MSFT withheld twice. No real equity forecast validation.  Next · M10-02.
