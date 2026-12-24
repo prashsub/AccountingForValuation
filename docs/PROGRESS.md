@@ -321,3 +321,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M11-02 attempt 1
 
 2026-12-24 · Implementation · done. [Uncertainty](BENCHMARK.md#output-specific-uncertainty) · test_exposure_overlap_and_unbounded_entitlement passed. Verified dated signed differences, conditional location ranges, reversal, refusal and replay. Offline Chrome matched at 1344 and 375 px. Planner 17, subset 16, archives 7 + 4 + 4 + 6 passed. Full gate passed 334 source and 334 installed, no failures or skips.  Next · M11-03.
+
+## M11-03 attempt 1
+
+2026-12-24 · Implementation · blocked. [Interim controls](BENCHMARK.md#interim-and-annual-earnings-quality) · test_signed_annual_adjustment_reversal. Two trailing parent totals, one annual stress and reversal. Earlier cutoff and permission removal, installed replay and both browser widths verified. Missing both quarterly allocation roles and signed investment disclosures. Planner 17, subset 16, archives 7 + 4 + 4 + 6 passed. Full gate passed 336 source and 336 installed, no failures or skips.  Next · M11-04. Resume the interim command with local primary Q1 roles and signed after-tax columns.

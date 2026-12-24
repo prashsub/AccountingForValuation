@@ -216,3 +216,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M11-01** · [Read-only mapping comparison](BENCHMARK.md#five-mapping-candidates) confirmed existing selection. Retain current adapters.
 
 **M11-02** · [Impact controls](BENCHMARK.md#output-specific-uncertainty) preserve original precision and exposure groups. No override of missing or contradictory claims.
+
+**M11-03** · [Interim controls](BENCHMARK.md#interim-and-annual-earnings-quality) use edgar trailing and after-tax judgment replay behind valuation.earnings. Preserve annual age and withhold unsupported trailing adjustments.

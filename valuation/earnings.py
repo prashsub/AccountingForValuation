@@ -223,7 +223,9 @@ def price_question(entry, markets, market, hurdles):
         return None
 
 
-def research(feed, manifest, inventory, reviews, hurdles, market=None, operating=None):
+def research(
+    feed, manifest, inventory, reviews, hurdles, market=None, operating=None, exports=None
+):
     hurdles = rates(hurdles)
     check(
         feed.get("synthetic") is False and feed.get("schema") == "annual-feed-1",
@@ -282,6 +284,12 @@ def research(feed, manifest, inventory, reviews, hurdles, market=None, operating
             )
             row["reference"] = reference(doc, ledger, hist, hurdles, code)
             row["reason"] = None
+            from .quality import quality
+
+            try:
+                row["quality"] = quality(doc, hist, row["reference"], raw, exports)
+            except (ValueError, KeyError, IndexError, TypeError, StopIteration, ArithmeticError):
+                row["quality"] = None
         except (
             ValueError,
             KeyError,
@@ -329,6 +337,14 @@ def show(row):
         out.append(f"<p>{h(ref['assumption'])}</p>")
     else:
         out.append(f"<p>Reference withheld · {h(row['reason'])}</p>")
+    if row.get("quality"):
+        from .quality import lines as quality_lines
+
+        out.append(
+            "<details><summary>Earnings quality</summary>"
+            + "".join(f"<p>{h(x)}</p>" for x in quality_lines(row["quality"]))
+            + "</details>"
+        )
     if row.get("impact"):
         from .materiality import lines
 
@@ -402,7 +418,12 @@ def main():
         "--operating", nargs=2, metavar=("RATE", "TAX"), help="Only for conditional lease exposure"
     )
     p.add_argument("--market", type=Path, help="Private permitted market manifest")
+    p.add_argument(
+        "--quarterly", nargs=2, action="append", type=Path, metavar=("FACTS", "SUBMISSIONS")
+    )
     args = p.parse_args()
+    from .annual_checks import load_exports
+
     feed = parse((args.inputs / "feed.json").read_text(encoding="utf8"))
     report = research(
         feed,
@@ -412,6 +433,7 @@ def main():
         args.rates,
         args.market,
         args.operating,
+        load_exports(args.quarterly) if args.quarterly else None,
     )
     publish(report, args.out, args.replay)
 
