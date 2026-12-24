@@ -40,6 +40,7 @@ class Sources:
         )
         self.sources = decision["sources"]
         self.used = {}
+        self.links = {}
         self.decision = decision
 
     def read(self, role, form, *, attachment=False):
@@ -78,6 +79,7 @@ class Sources:
             raw = member(self.folder, receipt)
             tree = html.fromstring(raw, parser=html.HTMLParser(no_network=True))
             body = text(tree)
+            self.links[role] = set(tree.xpath("//a/@href"))
             if form in ("DEF 14A", "8-K") and not attachment:
                 check(body.startswith(form.lower() + " ") and self.issuer in body[:200], "issuer")
             if form == "8-K" and not attachment:
@@ -162,6 +164,62 @@ def plan(sources):
         ) from exc
 
 
+def governance(src):
+    officer = src.read("officer", "8-K")
+    votes = src.read("votes", "8-K")
+    recast = src.read("recast", "8-K")
+    require(
+        "decision not to stand for re-election" in officer
+        and "continue to serve as a director until the annual meeting" in officer
+        and "on " + day_label(src.used["officer"]["report"]) in officer,
+        "Check the director change and service period for new rights.",
+    )
+    ballots = votes.split("the shareholders: ")[1].split("inspector of election")[0]
+    actions = re.split(r"\(\d+\) ", ballots)[1:]
+    require(
+        len(actions) >= 3
+        and actions[0].startswith("voted to elect")
+        and actions[1].startswith("approved, on an advisory basis, the compensation")
+        and actions[2].startswith("voted to ratify")
+        and "independent auditor" in actions[2]
+        and all(s.startswith("did not approve") for s in actions[3:])
+        and "on " + day_label(src.used["votes"]["report"]) in votes,
+        "Reconcile every shareholder resolution to the vote filing.",
+    )
+    require(
+        "changes in segment reporting" in recast
+        and "does not amend or restate our audited consolidated financial statements" in recast
+        and "year ended " + day_label(src.snapshot["identity"]["closing"]) in recast,
+        "Recheck the recast against the consolidated earnings and opening book.",
+    )
+    return dict(
+        officer="director departure at meeting",
+        votes="elections, advisory pay and auditor only",
+        recast="segments only, retain consolidated vintage",
+    )
+
+
+def effects(src):
+    from .financing import offering
+
+    terms = plan(src)
+    filings = src.snapshot["events"]
+    out = dict(plan=terms)
+    if any(e["form"].startswith(("424", "FWP")) for e in filings):
+        out["governance"] = governance(src)
+        out["financing"] = offering(src)
+    seen = {event["acc"] for event in filings}
+    require(
+        all(
+            x["acc"] in seen
+            for x in src.used.values()
+            if x["filed"] > src.snapshot["period"] and x["form"] != "DEF 14A"
+        ),
+        "Link every subsequent economic event to the original submission.",
+    )
+    return dict(out, sources=src.used)
+
+
 def review_events(snapshot, review, folder, exports):
     decision = review.get("event_review")
     require(
@@ -176,14 +234,27 @@ def review_events(snapshot, review, folder, exports):
             snapshot["events"] == events(exports[src.issuer][1], snapshot["period"], src.cutoff),
             "Rebuild the complete event list for this cutoff.",
         )
-        terms = plan(src)
+        try:
+            out = effects(src)
+        except EventGap:
+            raise
+        except (ValueError, IndexError, TypeError) as exc:
+            raise EventGap(
+                "Reconcile all series in the pricing, definitive and issuance documents."
+            ) from exc
+        terms = out["plan"]
         require(
             decision["award_terms"] == terms
             and decision["award_effect"] == "model-net-settlement"
             and decision["status"] == "resolved",
             "Review grant capacity, vesting, withholding and replacement purchases separately.",
         )
-        verified = {src.used["approval"]["acc"]}
+        if "economics" in review or "financing" in out:
+            require(
+                decision.get("terms_id") == digest(out),
+                "Review every primary event effect under the current thesis.",
+            )
+        verified = {v["acc"] for v in src.used.values()}
         for event in snapshot["events"]:
             if event["acc"] in verified:
                 continue
@@ -205,7 +276,7 @@ def review_events(snapshot, review, folder, exports):
                 f"Verify primary terms and common-claim effect for {event['acc']} before screening."
             )
         require(set(src.used) == set(src.sources), "Reconcile unused evidence to the dated events.")
-        return dict(plan=terms, sources=src.used)
+        return out
     except EventGap:
         raise
     except (ValueError, KeyError, IndexError, TypeError, AttributeError, OSError) as exc:

@@ -49,22 +49,43 @@ def roll(b, income, fraction, x, *, stub=False):
     # Recurring equity compensation is already expensed. Buy back only the new
     # shares. Offset issuance and direct credits once against that gross spend.
     scale = income / x["annual"]
-    issued = x["issued"] * scale
+    separate = "replacement" in x
+    units = (x["days"] / 365 if stub else D(1)) if separate else scale
+    issued = x["issued"] * units
     proceeds = x["proceeds"] * scale
     compensation = x["credit"] * scale
     other = x["other"] * scale
     reduction = x["stock"] - x["cover"] if stub else D(0)
     retired = issued + reduction
-    buy = retired * x["unit_cost"]
+    if separate:
+        # Hold annual unit volumes steady. Let per-unit cash costs scale with earnings.
+        buy = x["replacement"] * scale + reduction * x["unit_cost"]
+    else:
+        buy = retired * x["unit_cost"]
     dividend = D(0) if stub else income * fraction
     owner_income = income + compensation + other + proceeds - issued * x["unit_cost"]
+    if separate:
+        owner_income = (
+            income
+            + compensation
+            + other
+            + proceeds
+            - x["replacement"] * scale
+            - x["withholding"] * scale
+        )
     retained = owner_income - dividend - reduction * x["unit_cost"]
     end = b + retained
     check(
         0 < retained < income and issued > 0 and retired > 0 and end > b,
         "retention or share policy",
     )
-    verify(b + income + proceeds + compensation + other - buy - dividend, end)
+    extra = {}
+    if separate:
+        cash = x["withholding"] * scale
+        extra = dict(withholding=cash, vested=x["vested"] * units, espp=x["espp"] * units)
+        verify(b + income + proceeds + compensation + other - buy - cash - dividend, end)
+    else:
+        verify(b + income + proceeds + compensation + other - buy - dividend, end)
     opening_shares = x["stock"] if stub else x["cover"]
     verify(opening_shares + issued - retired, x["cover"])
     return strings(
@@ -82,6 +103,7 @@ def roll(b, income, fraction, x, *, stub=False):
         issued=issued,
         retired=retired,
         shares_out=x["cover"],
+        **extra,
     )
 
 
@@ -91,6 +113,10 @@ def path(x, initial, rate, increment, years, expire):
     stub = None
     if "days" in x:
         stub = roll(x["book"], initial * x["days"] / 365, fraction, x, stub=True)
+        if "stub_carry" in x:
+            for field in ("owner_earnings", "earnings", "closing", "reinvested"):
+                stub[field] = amount(D(stub[field]) + x["stub_carry"])
+            stub["financing_net"] = amount(x["stub_carry"])
         start = b = D(stub["closing"])
         stub_rate = (1 + rate) ** (x["days"] / 365) - 1
         stub.update(

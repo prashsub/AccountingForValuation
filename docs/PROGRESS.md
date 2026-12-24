@@ -377,3 +377,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M11-10 attempt 1
 
 2026-12-24 · Implementation · done. [Material event validation](BENCHMARK.md#material-event-validation) · test_plan_approval_requires_more_than_event_codes_and_nonempty_text failed before and passed after. Twelve private refusals, arithmetic comparisons, historical and installed replay, 1344/375 Chrome and source suppression passed. Prior results remain experimental. Planner 17, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 passed. Full gate passed 377 source and 377 installed, no failures or skips.  Next · M11-05.
+
+## M11-05 attempt 2
+
+2026-12-24 · Implementation · done. [Conditional December pair](BENCHMARK.md#conditional-december-pair) · test_separate_replacement_fades_and_freezes_the_unit_count and test_net_proceeds_match_debt_not_common passed. One assisted forecast pair, exact unpriced source and wheel equality, identical paths with prices, 26 negative event checks, independent geometric distributions, TXN refusal, unpriced replay and 1344/375 Chrome. No operating change. Planner 17, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 passed. Full gate passed 381 source and 381 installed, no failures or skips.  Next · M11-06.

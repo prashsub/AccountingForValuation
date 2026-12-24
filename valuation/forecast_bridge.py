@@ -160,7 +160,7 @@ def interim(review, snapshot, folder=None, exports=None):
     return review_events(snapshot, review, folder, exports)
 
 
-def value(snapshot, claim, q, ownership, path, exports=None):
+def value(snapshot, claim, q, ownership, path, exports=None, annual_raw=None, quarter_path=None):
     from .event_evidence import EventGap
 
     check(
@@ -212,6 +212,55 @@ def value(snapshot, claim, q, ownership, path, exports=None):
             forward=scenarios(inputs, review["policy"]),
             model=None,
             status="retrospective",
+        )
+    if effects and review.get("economics"):
+        from .common_forecast import run
+        from .purchase import VALUES
+        from .quarter_roles import primary
+        from .settlement import settlement
+
+        identity = snapshot["identity"]
+        cutoff = identity["cutoff"]
+        _, tree, item, _ = primary(
+            quarter_path, identity["issuer"], exports, q["roles"]["source"]["accession"], cutoff
+        )
+        check(item == q["roles"]["source"], "changed quarter")
+        with localcontext(Context(prec=50)):
+            awards = settlement(
+                annual_raw,
+                tree,
+                snapshot,
+                inputs,
+                effects["plan"],
+                review["policy"]["years"],
+                -int(shares["repurchased_shares"]["value"]),
+                -v("buybacks"),
+            )
+        forward = run(inputs, review["policy"], review["economics"], effects, awards, cutoff)
+        model = dict(
+            method="residual-equity",
+            session=cutoff,
+            security=identity["security"],
+            claim="common",
+            split=identity["split"],
+            currency=identity["currency"],
+            basis="raw",
+            source=digest([snapshot, effects["sources"]]),
+            judgments=digest([claim["review"]["id"], review]),
+            forecast=forward["id"],
+            assumptions=digest([review["policy"], review["economics"]]),
+            supported=True,
+            available=True,
+            unresolved=False,
+            **{k: forward["paths"][k]["value"] for k in VALUES},
+        )
+        return dict(
+            snapshot=snapshot,
+            review=review,
+            forward=forward,
+            model=model,
+            status="conditional",
+            effects=effects,
         )
     if effects:
         return dict(

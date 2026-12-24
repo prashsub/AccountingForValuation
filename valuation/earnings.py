@@ -390,7 +390,9 @@ def research(
                     claim = row["claim"]
                     snapshot = evidence(doc, claim, q, row["quality"], raw, primary, exports)
                     row["thesis_key"] = digest(snapshot)
-                    result = value(snapshot, claim, q, row["ownership"], thesis, exports)
+                    result = value(
+                        snapshot, claim, q, row["ownership"], thesis, exports, raw, primary
+                    )
                     row["intrinsic"] = result
                     row["forecast_status"] = result["status"]
                     if result.get("recovery"):

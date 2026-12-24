@@ -155,3 +155,46 @@ def test_intervening_offering_blocks_roll_to_december():
         interim(review, snapshot)
     with pytest.raises(ValueError, match="unreviewed"):
         interim(review, {"events": []})
+
+
+def test_separate_replacement_fades_and_freezes_the_unit_count():
+    from decimal import localcontext
+
+    from valuation.common_forecast import forecast
+
+    # FY2025 common movements and employee note. Amounts in millions.
+    with localcontext() as ctx:
+        ctx.prec = 50
+        data, _ = september_case()
+        x = {k: D(v) for k, v in data.items()}
+        x.update(
+            unit_cost=D(13000) / 31,
+            replacement=D(13000),
+            withholding=D(5400),
+            vested=D(38),
+            espp=D(6),
+        )
+        rate = D(".10")
+        v = forecast(x, x["trailing"], rate, rate, 5, "fade", 5, None)
+        assert D(v["expiry"]) < D(v["value"]) == D(v["fade"]) < D(v["persistent"])
+        assert abs(D(v["value"]) - D(v["distribution_value"])) < D("1e-12")
+        for row in v["years"]:
+            assert D(row["issued"]) == D(row["retired"]) == 31
+            assert D(row["withholding"]) > 0
+
+            def a(key):
+                return D(row[key])
+
+            assert abs(
+                a("closing")
+                - (
+                    a("opening")
+                    + a("earnings")
+                    + a("compensation")
+                    + a("other")
+                    + a("issues")
+                    - a("repurchases")
+                    - a("withholding")
+                    - a("dividends")
+                )
+            ) < D("1e-12")
