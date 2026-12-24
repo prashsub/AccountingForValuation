@@ -250,3 +250,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M13-02** · [Local statements](INPUTS.md#standardized-statement-comparison) · valuation.standardized exports the pinned generic reader output. --statements passes the seal to valuation.statement_comparison through the existing field ledger. All three arms use identical selectors and financial checks.
 
 **M13-03** · [Historical metrics](INPUTS.md#additional-annual-common-presentations) · --portable reads issuer-independent note roles via annual_notes, then common_metrics verifies parent attribution and basic earnings. Legacy control replay is callable separately. Annual metrics confer no new screen eligibility.
+
+**M13-04** · [Panel command](INPUTS.md#measure-the-development-panel) · `valuation/development.py` checks the segregated roster and original bindings, compares verified fields and reports the highest result and next evidence by date. `valuation/earnings.py` distinguishes additional EPS results from historical counts.

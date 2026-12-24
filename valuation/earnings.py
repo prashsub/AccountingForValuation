@@ -633,6 +633,24 @@ def show(row):
     return "".join(out)
 
 
+def development_html(info):
+    from .development import render
+
+    return render(info)
+
+
+def research_summary(report):
+    caption = entry_report.summary(report["counts"])
+    if any("additional_common" in row for row in report["rows"]):
+        extra = sum(
+            bool((row.get("additional_common") or {}).get("common"))
+            for row in report["rows"]
+            if not row.get("history")
+        )
+        caption = f"{extra} additional annual EPS results · " + caption
+    return caption
+
+
 def measurement_html(measurement):
     from .field_audit import lines
 
@@ -656,11 +674,12 @@ def render(report):
     if "counts" in report:
         heading = "Common equity research"
         extra = entry_report.STYLE
-        caption = entry_report.summary(report["counts"])
+        caption = research_summary(report)
     return (
         '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f"<title>{heading}</title><style>{STYLE}{extra}</style><main><header><small>Accounting for Valuation · Private research</small>"
         f"<h1>{heading}</h1><p>{caption}</p></header>"
+        + (development_html(report["development"]) if "development" in report else "")
         + (measurement_html(report["measurement"]) if "measurement" in report else "")
         + "".join(show(r) for r in sorted(rows, key=lambda r: not r["history"]))
         + "</main></html>"
@@ -684,12 +703,18 @@ def publish(report, out, replay):
             f.write(content)
     check(page.read_bytes() == content, "report changed")
     print(page)
+    if "development" in report:
+        from .development import lines
+
+        print(*lines(report["development"]), sep="\n")
+        for case in report["development"]["dates"]:
+            print(case["symbol"], case["cutoff"], case["highest"], case["reason"])
     if "measurement" in report:
         from .field_audit import lines as metric_lines
 
         print(*metric_lines(report["measurement"]), sep="\n")
     if "counts" in report:
-        print(entry_report.summary(report["counts"]))
+        print(research_summary(report))
     for row in report["rows"]:
         q = (row.get("quality") or {}).get("primary")
         detail = ""
@@ -783,9 +808,20 @@ def main():
         action="store_true",
         help="Check alternate annual common presentations without inferring forward eligibility.",
     )
+    p.add_argument(
+        "--development",
+        nargs=4,
+        metavar=("PANEL", "RESERVED", "FIRST", "SECOND"),
+        help="Check segregated identities and report both dates.",
+    )
+    p.add_argument(
+        "--baseline",
+        type=Path,
+        help="Pinned private development field report for a like-for-like check.",
+    )
     choice = p.add_mutually_exclusive_group()
     choice.add_argument(
-        "--demo-margin", action="store_true", help="Use 20% on downside for demonstration only."
+        "--demo-margin", action="store_true", help="Use 20%% on downside for demonstration only."
     )
     choice.add_argument(
         "--margin", help="Explicit decimal margin for the research entry policy. Unset by default."
@@ -809,6 +845,11 @@ def main():
     from .annual_checks import load_exports
 
     feed = parse((args.inputs / "feed.json").read_text(encoding="utf8"))
+    check(not args.baseline or args.development, "Specify the panel to use a baseline.")
+    if args.development:
+        from .development import compare, guard
+
+        population = guard(args, feed)
     report = research(
         feed,
         args.manifest,
@@ -827,8 +868,10 @@ def main():
         args.challenge,
         args.measure,
         args.statements,
-        args.portable,
+        bool(args.portable or args.development),
     )
+    if args.development:
+        report["development"] = compare(report, population, args.baseline)
     publish(report, args.out, args.replay)
 
 

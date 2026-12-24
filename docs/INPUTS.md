@@ -76,3 +76,15 @@ python -I -m valuation.earnings INPUTS DEVELOPMENT_MANIFEST INVENTORY REVIEWS --
 `annual_notes.portable_roles` reads the original primary table and connects the numerator to basic common earnings by an explicit role or formula. The basic and diluted weighted counts and EPS must occupy distinct verified positions. An allocation to participating securities blocks this simpler path. `common_metrics.reconcile` separately checks parent attribution, signed outside interests, the ordered denominators and basic EPS to reported precision. With a normalized export the applicable C fields must agree with the note and retain their own references. Current reporting eligibility does not establish the current share balance, a forward common claim, split continuity or future allocation. Leave the additional rows separate from existing historical calculations for baseline comparison.
 
 The shared forecast policy validator retains the dated model's stress, rate, share, payout and input restrictions. `common_forecast.replay_legacy` exposes the original arithmetic separately. If the old method refuses a reviewed path, its identifier is unavailable and the report explains the failure. Never suppress the new method's own financial checks to make a comparison.
+
+## Measure the development panel
+
+Run in the installed reader environment. Supply the segregated files from the earlier steps and use paths in place of the uppercase arguments. The baseline is the immutable M13-01 report named by its digest. From the project root:
+
+```text
+python -I -m valuation.earnings INPUTS DEVELOPMENT_MANIFEST INVENTORY REVIEWS --rates 0.08 0.10 0.12 --market PERMITTED_SUBSET --operating 0.10 0.25 --quarterly FACTS SUBMISSIONS --claims CLAIMS --primary QUARTERS --thesis THESIS --demo-margin --measure --statements EXPORT/SEAL.manifest --portable --development examples/panel.csv PG 2025-12-19 2026-12-18 --baseline ORIGINAL.json --out NEW_PRIVATE_FOLDER
+```
+
+Repeat with `--replay REPORT_ID` and the same output folder. This command compares authorized local inputs only. The issuer list supplies identities, including the reserved identity. Before opening individual filings the command matches the development manifest, staged metadata and selected export to the development population. Prepare segregated inputs beforehand. No analyst memo can substitute for a source binding. A changed binding requires a separate comparison.
+
+Omit both `--market` and the priced `--baseline` for an unpriced run. Omit `--demo-margin` to leave the policy unset. Use `development.stages` and `development.fields` for the combined result. The original counters and `measurement.totals` retain their original meanings. See [observed counts](BENCHMARK.md#development-transfer-results).

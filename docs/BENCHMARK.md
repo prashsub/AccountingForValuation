@@ -651,3 +651,53 @@ The [additional annual path](INPUTS.md#additional-annual-common-presentations) r
 Both later basic amounts declined. The history method requires no positive spread or investment election. A changed parent and a diluted denominator fail the controls. A verified participation allocation continues to require its own forecast, including when the treasury-share roll shows net issuance in one window and a decrease in the next. The two no-dividend disclosures in 0001058090-25-000014 and 0001058090-26-000009 establish payment history only. No positive payout was imposed and no zero declaration or common allocation inferred. None of the other annual filings establishes by absence that a special investment is economically inapplicable to a forecast.
 
 The two new pairs do not establish closing common book, current award burden, subsequent events or a supported valuation. Next verify closing class rights, the reconciled equity and share movement schedules and dated interim evidence. For the other five development issuers lacking a basic result, first locate an unambiguous primary EPS numerator with weighted share and signed attribution evidence. Disabling the adapter restores the earlier path. In both reviewed forecasts a forced legacy arithmetic refusal preserved all three current paths. Restoring the historical control restored the original result identity.
+
+## Development transfer results
+
+Run the [installed comparison](INPUTS.md#measure-the-development-panel) with the same source bindings and original denominators as M13-01. The dates are 2025-12-19 and 2026-12-18. Attempted 18 of 20 dates and nine of ten pairs. Both dates within each pair reached the same stage. Two PG dates remain unattempted at every stage. No execution failures on attempted dates. Count an entire date as assisted when a review or manual claim determination entered the workflow, even at an earlier stage.
+
+| Result | Unassisted dates | Assisted dates | Withheld dates | Unassisted non-MSFT companies on both dates |
+|---|---:|---:|---:|---:|
+| Standardized statement intake | 14 | 4 | 0 | 7 |
+| At least one reconciled statement field | 14 | 4 | 0 | 7 |
+| Annual basic common earnings | 4 | 4 | 10 | 2 |
+| Conditional earnings reference | 0 | 2 | 16 | 0 |
+| Common residual earnings forecast before price | 0 | 2 | 16 | 0 |
+| Matched price | 0 | 2 | 16 | 0 |
+| Demonstration decision | 0 | 2 | 16 | 0 |
+| M9 operating eligibility | 0 | 0 | 18 | 0 |
+
+- CAT and CVX advanced from statement checks to [annual common results](#portable-earnings-trial). Neither establishes a current common book and award schedule. TXN retains both assisted histories with a participation forecast gap. MSFT retains both assisted screens.
+- CMG, DHI, JNJ, UNP and WM reached statement checks. Ten dates lack the accepted basic earnings role and denominator combination. The highest shared barrier after annual earnings is evidence of ownership, changes since the filing and an applicable forward thesis. Sixteen dates lacked matched price evidence. No inference about market availability or redistribution rights follows. No external vendor rights assumed.
+- Of 88 basic EPS slots, checks rose from 18 to 34. All four additional dates tied numerator, both weights and basic EPS. No inferred allocation. Cash-flow checks rose from 0 to 36 of 54 because twelve complete change and exchange bridges validated all three components. Other original use totals stayed fixed. Eight original count conflicts remain, split evenly between opening and closing shares. Do not resolve those using weighted averages.
+- No issuer-specific code or configuration changes for either additional company. Four of 18 dates consumed prior assistance. Active minutes, median minutes, manual source preparation effort and total interventions are unknown. No known false acceptances in the checked comparisons. This is a shared-source experiment. It cannot measure undetected filing errors.
+- Removing the additional annual results restores the four prior histories. The [statement trial](#standardized-statement-trial) tested amendment isolation. An unavailable provider arm affected its own coverage without altering independent results. Substituting the reserved identity failed the manifest check. The complete offline rerun reproduced the same report.
+
+### Field reuse
+
+Each field below has 18 required checks. Read the first number as the observed reuse numerator over 18. The remaining columns separate targeted filing work from unresolved or absent evidence. Different definitions may be alternatives. A recovered slot alone does not certify an equation.
+
+| Field keys | Standardized and corroborated | Filing exception | Missing |
+|---|---:|---:|---:|
+| `assets`, `cash_change`, `cf_financing`, `cf_investing`, `cf_operating`, `liabilities`, `resources`, `tax` | 18 | 0 | 0 |
+| `all_cash`, `opening_cash` | 17 | 0 | 1 |
+| `net` | 16 | 2 | 0 |
+| `basic`, `diluted` | 14 | 4 | 0 |
+| `comprehensive`, `pretax` | 14 | 0 | 4 |
+| `operating`, `sales` | 12 | 0 | 6 |
+| `cost_goods` | 10 | 2 | 6 |
+| `total_equity` | 10 | 0 | 8 |
+| `preferred` | 9 | 0 | 9 |
+| `exchange_continuing`, `gross`, `outside`, `revenue` | 8 | 0 | 10 |
+| `debt` | 6 | 2 | 10 |
+| `gross_profit` | 6 | 0 | 12 |
+| `current` | 4 | 4 | 10 |
+| `cost`, `exchange`, `investments` | 4 | 0 | 14 |
+| `income` | 2 | 4 | 12 |
+| `payable` | 2 | 0 | 16 |
+| `cash`, `oci` | 0 | 16 | 2 |
+| `book`, `buybacks`, `dividends`, `opening` | 0 | 14 | 4 |
+| `opening_shares`, `shares` | 0 | 13 | 5 |
+| `minority`, `repurchased_shares` | 0 | 8 | 10 |
+| `direct` | 0 | 6 | 12 |
+| `issued_shares`, `issues`, `lease`, `split` | 0 | 4 | 14 |

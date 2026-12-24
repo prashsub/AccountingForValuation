@@ -413,3 +413,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M13-03 attempt 1
 
 2026-12-24 · Implementation · done. [Portable earnings trial](BENCHMARK.md#portable-earnings-trial) · test_parent_and_basic_numerator_are_separate_controls passed on two presentations. Four new historical metrics with or without the provider and no thesis. Legacy failure isolation and restoration passed. TXN stayed withheld. Source and wheel, CLI replay and Chrome at 1344/375 matched. Planner 18, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 passed. Full gate passed 390 source and 390 installed, no failures or skips.  Next · M13-04 development panel measurement.
+
+## M13-04 attempt 1
+
+2026-12-24 · Implementation · done. [Development transfer results](BENCHMARK.md#development-transfer-results) · test_development_roster_never_admits_reserved_rows and test_earnings_help_has_demo_policy_and_development_flags. Installed panel 18/20, nine pairs, seven unaided statement pairs and two unaided annual common pairs. One assisted forecast pair. Sealed PG. Pinned baseline, exact source and wheel report, unchanged replay, 19 provider negatives, rollback, isolation and offline 1344/375 browser checks passed. Planner 18, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 passed. Full gate passed 392 source and 392 installed, no failures or skips.  Next · M13-05 freeze and readiness assessment.
