@@ -328,7 +328,12 @@ def research(
     statements=None,
     portable=False,
     blockers=False,
+    annual_anchors=False,
 ):
+    check(
+        not annual_anchors or (portable and market is None),
+        "Use the annual control without prices.",
+    )
     hurdles = rates(hurdles)
     check(
         feed.get("synthetic") is False and feed.get("schema") == "annual-feed-1",
@@ -491,7 +496,15 @@ def research(
             from .field_audit import measure
 
             report["measurement"] = measure(
-                feed, manifest, inventory, reviews, rows, statements, portable, blockers
+                feed,
+                manifest,
+                inventory,
+                reviews,
+                rows,
+                statements,
+                portable,
+                blockers,
+                annual_anchors,
             )
         return report
     check(
@@ -514,6 +527,10 @@ th{background:#e3eeeb}summary{cursor:pointer;padding:.65em 0;font-weight:600}sum
 def show(row):
     hist, ref = row["history"], row["reference"]
     out = [f"<article><small>{h(row['cutoff'])} · USD</small><h2>{h(row['symbol'])}</h2>"]
+    if row.get("annual_anchor"):
+        from .annual_anchor import describe as explain_anchor
+
+        out.append("<h3>Annual evidence</h3><p>" + h(explain_anchor(row["annual_anchor"])) + "</p>")
     if row.get("additional_common"):
         from .common_metrics import describe
 
@@ -768,6 +785,10 @@ def publish(report, out, replay):
                     print(*items)
         elif row.get("forecast_gap"):
             print(row["forecast_gap"], row.get("thesis_key", ""))
+        if row.get("annual_anchor"):
+            from .annual_anchor import describe as explain_anchor
+
+            print(row["symbol"], explain_anchor(row["annual_anchor"]))
         if row.get("additional_common"):
             from .common_metrics import describe
 
@@ -820,6 +841,11 @@ def main():
         "--statements",
         type=Path,
         help="Compare a pinned private standardized statement export with the original annual evidence.",
+    )
+    p.add_argument(
+        "--annual-anchors",
+        action="store_true",
+        help="Review annual equity and gross shares separately without prices.",
     )
     p.add_argument(
         "--portable",
@@ -895,8 +921,9 @@ def main():
         args.challenge,
         args.measure,
         args.statements,
-        bool(args.portable or args.development),
+        bool(args.portable or args.development or args.annual_anchors),
         args.blockers,
+        args.annual_anchors,
     )
     if args.development:
         report["development"] = compare(report, population, args.baseline)

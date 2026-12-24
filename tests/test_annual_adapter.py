@@ -111,3 +111,41 @@ def test_basic_and_diluted_measures_remain_separate():
     assert measure(BASIC) == measure(DILUTED)
     assert measure(PART) == measure(COMMON)
     assert measure(COMMON) != measure(BASIC) != measure(EPS)
+
+
+def test_annual_precision_checks_exact_against_reported_counts():
+    from decimal import Decimal
+
+    from valuation.annual_anchor import precision_equal
+
+    # Treasury purchases, 0000018230-25-000008 and 0000018230-26-000008.
+    earlier, later = map(Decimal, ("23417282", "14078415"))
+    for exact, stated in ((earlier, Decimal("23.4e6")), (later, Decimal("14.1e6"))):
+        assert precision_equal(exact, stated, "-5")
+        assert not precision_equal(exact, stated, "INF")
+        assert not precision_equal(exact, stated, "-4")
+    assert not precision_equal(earlier, Decimal("14.1e6"), "-5")
+
+
+def test_annual_ownership_preflight_excludes_market_inputs():
+    import pytest
+
+    from valuation.earnings import research
+
+    with pytest.raises(ValueError, match="without prices"):
+        research(None, None, None, None, None, market=object(), portable=True, annual_anchors=True)
+
+
+def test_annual_control_is_printable_in_redirected_windows_output():
+    from valuation.annual_anchor import describe
+
+    report = dict(
+        date="2024-12-31",
+        available="2025-02-22",
+        accession="0000093410-25-000009",
+        shares=dict(
+            opening="1865647804", issued="3809078", purchased="100444608", closing="1769012274"
+        ),
+        gaps=[],
+    )
+    assert b"1769012274" in describe(report).encode("cp1252")

@@ -261,7 +261,15 @@ def dependencies(row, doc, prices, metrics):
 
 
 def measure(
-    feed, manifest, inventory, reviews, rows, statements=None, portable=False, diagnose_fields=False
+    feed,
+    manifest,
+    inventory,
+    reviews,
+    rows,
+    statements=None,
+    portable=False,
+    diagnose_fields=False,
+    annual_anchors=False,
 ):
     import hashlib
     import json
@@ -384,6 +392,10 @@ def measure(
                     else "Check annual role evidence and filed precision."
                 )
             research[pair]["additional_common"] = outcome
+        if annual_anchors and metrics:
+            from .annual_anchor import inspect as annual_check
+
+            research[pair]["annual_anchor"] = annual_check(research[pair], doc, ledger, primary)
     check(len({tuple(sorted(x)) for x in by_symbol.values()}) == 1, "Unbalanced population")
     return dict(
         version="development-1",
