@@ -423,12 +423,21 @@ def research(
                 row["quality"] = None
             if thesis is not None:
                 from .event_evidence import EventGap
-                from .forecast_bridge import evidence, value
+                from .filing_history import FilingGap, window
+                from .forecast_bridge import evidence, selected_events, value
                 from .quarter_roles import ERRORS
 
                 try:
                     q = row["quality"]["primary"]
                     claim = row["claim"]
+                    issuer = doc["issuer"]
+                    _, sub, ids = exports[issuer]
+                    audit = window(sub, issuer, q["period"], cutoff, ids[1])
+                    row["event_search"] = dict(
+                        proof=audit.proof, events=selected_events(audit, q["period"])
+                    )
+                    if not claim.get("closing"):
+                        raise FilingGap(claim["reason"])
                     snapshot = evidence(doc, claim, q, row["quality"], raw, primary, exports)
                     row["thesis_key"] = digest(snapshot)
                     result = value(
@@ -436,7 +445,7 @@ def research(
                     )
                     row["intrinsic"] = result
                     row["forecast_status"] = result["status"]
-                except EventGap as gap:
+                except (EventGap, FilingGap) as gap:
                     row["forecast_status"] = "withheld"
                     row["forecast_gap"] = str(gap)
                 except ERRORS:
@@ -597,6 +606,11 @@ def show(row):
             "<h3>Intrinsic value and entry rule</h3><aside>"
             + "".join(f"<p>{h(x)}</p>" for x in screen_lines(row["screen"]))
             + "</aside>"
+        )
+    if row.get("event_search"):
+        audit = row["event_search"]
+        out.append(
+            f"<p>Interim filing candidates through {h(audit['proof']['cutoff'])} · {len(audit['events'])}. Review effects separately.</p>"
         )
     if row.get("claim"):
         from .common_book import lines as claim_lines
@@ -908,6 +922,11 @@ def main():
         type=Path,
         help="Digest-named dated analyst judgments. A directory emits evidence keys only.",
     )
+    p.add_argument(
+        "--filing-history",
+        type=Path,
+        help="Digest-named submissions receipts and local history pages.",
+    )
     args = p.parse_args()
     from .annual_checks import load_exports
 
@@ -929,7 +948,7 @@ def main():
         args.rates,
         args.market,
         args.operating,
-        load_exports(args.quarterly) if args.quarterly else None,
+        load_exports(args.quarterly, args.filing_history) if args.quarterly else None,
         args.margin,
         args.claims,
         args.primary,

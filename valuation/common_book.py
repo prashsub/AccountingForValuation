@@ -8,6 +8,7 @@ from .annual_adapter import CAPITAL, COMP, RETAINED
 from .annual_notes import primary_xml, text
 from .bundles import check
 from .coverage import pinned
+from .filing_history import FilingGap, amendments
 from .history import digest
 from .inline_inventory import member
 from .ownership import describe
@@ -197,24 +198,7 @@ def rights(folder, snapshot, exports=None):
     check(digest(body) == record["id"], "changed review")
     identity = snapshot["identity"]
     check(scope_matches(record, identity), "class date")
-    review = record["amendments"]
-    if isinstance(review, dict):
-        # Reproduce the amendment search on the same submissions vintage.
-        _, sub, ids = exports[identity["issuer"]]
-        rows = sub["filings"]["recent"]
-        events = [
-            [day, rows["accessionNumber"][i], rows["items"][i]]
-            for i, day in enumerate(rows["filingDate"])
-            if identity["opening"] <= day <= identity["cutoff"]
-            and rows["form"][i] in ("8-K", "8-K/A")
-            and {"3.02", "3.03", "5.03"}.intersection(rows["items"][i].split(","))
-        ]
-        check(
-            ids[1] == review["source"] and events == review["events"] and review["assessment"],
-            "amendment review",
-        )
-    else:
-        check(False, "require dated submissions review")
+    proof = amendments(snapshot, record, exports, identity["closing"])
     documents = {}
     for name, link in snapshot["links"].items():
         receipt = record["documents"][name]
@@ -254,7 +238,7 @@ def rights(folder, snapshot, exports=None):
         record["amendments"] and record["identity_basis"],
         "rights history",
     )
-    return record
+    return record, proof
 
 
 def attribute(doc, ledger, raw, hist, parent, folder, exports=None):
@@ -273,7 +257,9 @@ def attribute(doc, ledger, raw, hist, parent, folder, exports=None):
     )
     if "links" in snapshot:
         try:
-            record = rights(folder, snapshot, exports)
+            record, proof = rights(folder, snapshot, exports)
+        except FilingGap as gap:
+            result["reason"] = str(gap)
         except ERRORS:
             pass
         else:
@@ -281,6 +267,8 @@ def attribute(doc, ledger, raw, hist, parent, folder, exports=None):
                 opening=parent["equity"]["opening"]["value"],
                 closing=parent["equity"]["book"]["value"],
                 review=record,
+                coverage=proof,
+                version="reported-common-2",
                 reason="Reported allocation only. Review economic dilution, awards and distributions before forecasting.",
             )
     return dict(result, id=digest(result))
@@ -297,7 +285,7 @@ def lines(result):
                 yield f"{day} · {category} · {finding['scope']}. {finding['rationale']} {finding['economic']}"
     else:
         yield "Reported common book withheld."
-        if "evidence" in result["snapshot"]:
+        if "evidence" in result["snapshot"] and result["reason"].startswith("Verify current"):
             yield "The class, three component rolls and award count tie. Obtain both incorporated documents and a dated allocation review."
     yield result["reason"]
     for link in result["snapshot"].get("links", {}).values():

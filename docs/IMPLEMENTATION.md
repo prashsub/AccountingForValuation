@@ -264,3 +264,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M14-04** · [Residual growth](METHODOLOGY.md#reverse-residual-growth) · `--residual-growth` computes the finite extension before matching prices. `valuation.residual_growth` solves the separate price question after the existing purchase and permission checks.
 
 **M14-05** · [Original checkpoint verification](BENCHMARK.md#restricted-replay) used the retained installation and segregated development manifests. Only a separate reviewer can close M11-08.
+
+**M15-01** · [Submission windows](BENCHMARK.md#filing-history-recheck) bind rights and intervening events to local sources before approval. Missing coverage suppresses dependent claims. Existing freeze requires its original installation.

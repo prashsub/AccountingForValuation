@@ -2,11 +2,11 @@
 
 This branch contains the 0.1.1.dev1 Python implementation. See the [local release candidate](RELEASE-CANDIDATE.md) for the exact build, checks and release limits. **Implemented** means a callable path exists. **Partial** identifies a narrower contract than the long-term objective. **Tested** refers to automated synthetic cases. **Experimental** marks an observed result with separately supplied inputs or a limited trial. **Planned** and **blocked** are outside the current runtime.
 
-See the [roadmap handoff](ROADMAP-HANDOFF.md) for the current 400 application and 18 planner checks plus 41 separate review cases. The original ledger below describes the M0 baseline. The [implementation notes](IMPLEMENTATION.md#incremental-roadmap-interfaces) and [progress entries](PROGRESS.md) track subsequent changes, including local staging and the installed demo.
+See the [roadmap handoff](ROADMAP-HANDOFF.md) for the current 403 application and 18 planner checks plus 46 separate review cases. The original ledger below describes the M0 baseline. The [implementation notes](IMPLEMENTATION.md#incremental-roadmap-interfaces) and [progress entries](PROGRESS.md) track subsequent changes, including local staging and the installed demo.
 
 ## Real filing status
 
-The [development comparison](BENCHMARK.md#development-transfer-results) checks 18 of 20 dates. Eight have annual common earnings, including four derived without an issuer memo. Two have assisted common-equity forecasts. PG remains reserved.
+The [development comparison](BENCHMARK.md#development-transfer-results) checks 18 of 20 dates. Eight have annual common earnings, including four derived without an issuer memo. Two frozen assisted forecasts reproduce. Both current screens are withheld after the [filing history recheck](BENCHMARK.md#filing-history-recheck). PG remains reserved.
 
 See [the dated coverage matrix](BENCHMARK.md#paired-purchase-demonstration) for the assisted evidence trial. The earnings, materiality, quality, ownership, purchase and operating review modules are opt-in diagnostics. The UI can explain a refusal. Quarterly common earnings are verified at both historical cutoffs. Both annual common allocations are verified at filing precision. The [conditional forecast pair](BENCHMARK.md#conditional-december-pair) uses verified events and explicit assumptions. See `valuation/common_forecast.py`, `valuation/entry_report.py`, `tests/test_forecast.py` and `tests/test_purchase.py`. The two assisted comparisons exercise the [entry policy](ADR-008.md) with independently permitted inputs. M11-08 remains open. Neither the operating panel nor default financial policy changes.
 

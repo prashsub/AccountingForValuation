@@ -348,11 +348,13 @@ def inspect(folder, manifest, inventory, exports):
     return sorted(results, key=lambda x: x["source"])
 
 
-def load_exports(pairs):
+def load_exports(pairs, history=None):
+    from .filing_history import Submissions
+
     exports = {}
     for pair in pairs:
         raw = [p.read_bytes() for p in pair]
-        facts, sub = map(json.loads, raw)
+        facts, sub = json.loads(raw[0]), Submissions(raw[1], history)
         issuer = str(int(facts["cik"])).zfill(10)
         require(int(sub["cik"]) == int(issuer) and issuer not in exports, "check quarterly issuer")
         exports[issuer] = facts, sub, [hashlib.sha256(b).hexdigest() for b in raw]

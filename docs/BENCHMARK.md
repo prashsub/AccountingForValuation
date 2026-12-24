@@ -842,3 +842,22 @@ An isolated archive of [10310c9](https://github.com/prashsub/AccountingForValuat
 Counts are per date. The later event records include multiple documents for the same financing. Each injected missing read blocked the affected claim or event step. Restoring access reproduced both full forecasts. Rechecking local permission flags, dated instruments and resolved market sources reproduced the demonstration. Withdrawing price permission removed the price comparison and preserved both forward paths. At each exact unrounded threshold and just below it, the screen passed. Just above it, the screen failed. The whole-cent floor passed and the next cent failed. These are arithmetic probes only.
 
 The restricted reviewer instructions, test driver, installation and receipts stay local. The reviewer needs continuing permission, the original private records and access to the isolated copy. Independently inspect source terms, claim applicability and custody. Plan approvals and historical settlements leave future replacement costs uncertain. Debt terms do not determine future resets or deployment returns. Challenge investment persistence, reinvestment and terminal returns independently. The [review gate](../ACCEPTANCE.md#m11-08-independent-review) remains open. No change to acquisition scope, financial defaults or the holdout.
+
+## Filing history recheck
+
+The [original independent failure](reviews/a85733e/acceptance_cases.py) reproduced in source and wheel at c5d5a8c. The missing page returned a clean event list. The new search rejects unavailable overlapping history even when the recent block contains filings. A disjoint page needs no local copy. Reproduce with `python -m pytest -q --import-mode=importlib tests/test_filing_history.py docs/reviews/a85733e/acceptance_cases.py`.
+
+Use the [segregated development workflow](INPUTS.md#measure-the-development-panel) without comparing changed decision dependencies to a fixed totals baseline. Keep original source objects. The optional `--filing-history` argument accepts a digest-named JSON object keyed by ten-digit issuer. Each value is the original submissions receipt (`url`, `sha256`, offset-aware `observed`) with `pages` keyed by declared filenames. Store each page with its corresponding URL, digest and time receipt under the existing local objects convention. Retain independent evidence of custody. A new observation of an old file cannot establish its original retrieval date.
+
+A search checks original bytes, issuer, declared ranges and counts, required pages, column lengths and matching accession metadata. It includes the start filing day and applies the original day-after filing and UTC acceptance rule through cutoff. Later acceptance metadata can bound the age of an undated import. No later filing enters the economic assessment. The class search starts at the earliest applicable instrument or effective date. It checks the reporting horizon separately from later developments. A new coverage identity requires a newly bound review before using the dated model.
+
+| Microsoft check | December 2025 | December 2026 |
+|---|---|---|
+| Original private replay | 3 candidates | 9 candidates |
+| Current interim search | 4 candidates | 9 seen through Dec 15, completeness through Dec 18 unknown |
+| Original charter history | Missing overlapping page | Same missing page |
+| Current dated result | Withheld | Withheld |
+
+- The charter dates to December 2016. The declared page from 2008-10-01 through 2020-11-24 is unavailable. The recent block also contains the 2023-07-03 item 5.03 accession 0001193125-23-181341 before both openings. The original amendment memo addresses July 2025 only. Obtain complete coverage and review the actual effects before restoring attribution.
+- The 2025 search adds 0001193125-25-225125, filed September 30 and available October 1. Verify the item 5.02 effect against the original terms before updating the thesis. No economic impact is inferred from its code. For 2026 the import lacks a retrieval receipt establishing the remaining interval. There is no evidence here that any additional filing occurred.
+- Parent controls, historical earnings and separate required EPS survive. Both previous assisted forecasts, matched comparisons and entry screens are withheld for new use. Keep [original replay](#restricted-replay), sensitivity arithmetic and current admission distinct. No second issuer acquired adequate rights evidence.

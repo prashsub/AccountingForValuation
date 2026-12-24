@@ -6,6 +6,7 @@ from datetime import datetime
 from .annual_notes import text
 from .bundles import check
 from .edgar import available
+from .filing_history import window
 from .history import digest
 from .inline_inventory import member
 from .observations import instant
@@ -29,7 +30,17 @@ class Sources:
         self.issuer = identity["issuer"]
         self.cutoff = identity["cutoff"]
         _, sub, hashes = exports[self.issuer]
-        self.rows = sub["filings"]["recent"]
+        self.covered = window(sub, self.issuer, snapshot["period"], self.cutoff, hashes[1])
+        require(
+            snapshot["filing_coverage"] == self.covered.proof,
+            "Verify the intervening filing history.",
+        )
+        # A referenced plan or proxy can predate the interim reporting period.
+        rights = window(
+            sub, self.issuer, snapshot["rights_coverage"]["start"], self.cutoff, hashes[1]
+        )
+        require(rights.proof == snapshot["rights_coverage"], "Verify the original class history.")
+        self.rows = rights.rows
         require(
             str(sub["cik"]).zfill(10) == self.issuer
             and decision["submissions"] == hashes[1]
@@ -50,8 +61,7 @@ class Sources:
             entry = self.sources[role]
             acc = entry["acc"]
             check(re.fullmatch(r"\d{10}-\d{2}-\d{6}", acc), "accession")
-            (i,) = [j for j, a in enumerate(self.rows["accessionNumber"]) if a == acc]
-            fields = {k: v[i] for k, v in self.rows.items()}
+            fields = self.rows[acc]
             accepted = fields["acceptanceDateTime"]
             filed = fields["filingDate"]
             day = available(filed, accepted)
@@ -227,11 +237,11 @@ def review_events(snapshot, review, folder, exports):
         "Supply the dated stock plan approval and incorporated proxy. Reconcile intervening financing and class effects before screening.",
     )
     try:
-        from .forecast_bridge import events
+        from .forecast_bridge import selected_events
 
         src = Sources(folder, snapshot, exports, decision)
         require(
-            snapshot["events"] == events(exports[src.issuer][1], snapshot["period"], src.cutoff),
+            snapshot["events"] == selected_events(src.covered, snapshot["period"]),
             "Rebuild the complete event list for this cutoff.",
         )
         try:

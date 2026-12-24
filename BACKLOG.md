@@ -96,7 +96,7 @@ Use `todo`, `active`, `blocked` or `done`. Use a dash for no dependencies or no 
 | M14-03 | M13-05, M12-02 | auto | blocked | [Value another issuer](ACCEPTANCE.md#m14-03-second-issuer) at two annual anchors with the same installed engine and no quotes. | [proof](docs/PROGRESS.md#m14-03-attempt-1) |
 | M14-04 | M12-02 | auto | done | [Challenge persistence](ACCEPTANCE.md#m14-04-growth-challenge) at both dates with a separate inverse and a finite reinvestment test. | [proof](docs/PROGRESS.md#m14-04-attempt-1) |
 | M14-05 | M11-06 | auto | done | [Prepare restricted replay](ACCEPTANCE.md#m14-05-review-evidence) for a separate reviewer using the original checkpoint. Leave M11-08 open. | [proof](docs/PROGRESS.md#m14-05-attempt-1) |
-| M15-01 | M14-05 | auto | todo | [Verify filing coverage](ACCEPTANCE.md#m15-01-filing-coverage) before concluding the amendment or event search is complete. Run the independent withdrawal case. | - |
+| M15-01 | M14-05 | auto | done | [Verify filing coverage](ACCEPTANCE.md#m15-01-filing-coverage) before concluding the amendment or event search is complete. Run the independent withdrawal case. | [proof](docs/PROGRESS.md#m15-01-attempt-1) |
 | M15-02 | M14-01 | auto | todo | [Connect annual evidence](ACCEPTANCE.md#m15-02-annual-evidence) to common allocation and identify the precise missing instruments and economic evidence on four dates. | - |
 | M15-03 | M14-04 | auto | todo | [Separate annual forecasts](ACCEPTANCE.md#m15-03-annual-forecasts) from decision-date and case-specific inputs, preserving admission checks and original results. | - |
 | M15-04 | M14-02 | auto | todo | [Measure provider reuse](ACCEPTANCE.md#m15-04-provider-reuse) for the same annual outputs on both paths and trace downstream consumption. | - |

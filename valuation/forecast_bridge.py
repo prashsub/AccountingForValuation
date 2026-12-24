@@ -10,6 +10,7 @@ from .bundles import check
 from .common_book import registered
 from .coverage import pinned
 from .edgar import available
+from .filing_history import FilingGap, amendments, window
 from .forecast import dated_stub, scenarios
 from .history import digest
 from .inline_inventory import IX, X, contexts, units
@@ -61,28 +62,25 @@ def shares(tree, issuer, end, available_day):
 
 
 def events(sub, end, cutoff):
-    recent = sub["filings"]["recent"]
-    events = []
-    for i, form in enumerate(recent["form"]):
-        filed = recent["filingDate"][i]
-        if not end < filed <= cutoff or not form.startswith(
-            ("8-K", "424", "FWP", "S-3", "S-1", "10-")
-        ):
-            continue
-        accepted = recent["acceptanceDateTime"][i]
-        check(accepted, "interim availability")
-        day = available(filed, accepted)
-        if day <= cutoff:
-            events.append(
-                dict(
-                    form=form,
-                    day=day,
-                    acc=recent["accessionNumber"][i],
-                    items=recent["items"][i],
-                    name=recent["primaryDocument"][i],
+    if not hasattr(sub, "sha"):
+        raise FilingGap("Require original submissions with verified history.")
+    covered = window(sub, str(sub.get("cik", "")).zfill(10), end, cutoff, sub.sha)
+    return selected_events(covered, end)
+
+
+def selected_events(covered, end):
+    records = []
+    for acc, row in covered.rows.items():
+        form = row["form"]
+        if form.startswith(("8-K", "424", "FWP", "S-3", "S-1", "10-")):
+            day = available(row["filingDate"], row["acceptanceDateTime"])
+            if day > end:
+                records.append(
+                    dict(
+                        form=form, day=day, acc=acc, items=row["items"], name=row["primaryDocument"]
+                    )
                 )
-            )
-    return events
+    return records
 
 
 def evidence(doc, claim, q, info, annual, path, exports):
@@ -113,7 +111,10 @@ def evidence(doc, claim, q, info, annual, path, exports):
         in text(tree),
         "review awards",
     )
-    filings = events(exports[issuer][1], period, cutoff)
+    rights = amendments(claim["snapshot"], claim["review"], exports, cutoff)
+    _, sub, ids = exports[issuer]
+    covered = window(sub, issuer, period, cutoff, ids[1])
+    filings = selected_events(covered, period)
     check(
         [e["acc"] for e in filings if e["form"].startswith("10-")] == [meta["acc"]],
         "intervening financials",
@@ -130,6 +131,8 @@ def evidence(doc, claim, q, info, annual, path, exports):
         declared=equity["declared"],
         paid=equity["paid"],
         events=filings,
+        filing_coverage=covered.proof,
+        rights_coverage=rights,
     )
 
 
