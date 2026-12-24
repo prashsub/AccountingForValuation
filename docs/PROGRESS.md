@@ -301,3 +301,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## Independent financial review f619c10
 
 2026-12-23 · [Review](reviews/f619c10/README.md) of [f619c10](https://github.com/prashsub/AccountingForValuation/commit/f619c1041be44819c5a34a80ce0bdc09cdd4979d). Accepted M9B-09 through M9B-11 in scope. Application 322, planner 17, earlier archives 15 and new arithmetic cases 6 passed. Private panel and wheel not rerun here. [ADR 007](ADR-007.md) records two independent opt-in research calculations. M9B-04 remains blocked. No new full valuation, permission, contact use or holdout inspection.
+
+## M11 planning handoff
+
+2026-12-23 · [Archived the full normalization review](reviews/2f939df/AFV-Penman-Normalization-Review.md) at the [reviewed baseline](https://github.com/prashsub/AccountingForValuation/commit/2f939df6a2413568ded422d1af647fa64bd779a7), retaining the original wording and normalizing whitespace only. Added [M11 acceptance](../ACCEPTANCE.md#m11-intrinsic-value-and-entry-price) and the [intrinsic value and entry policy](ADR-008.md). No runtime change. All 65 previous rows preserved. Planner simulations confirmed the normal order and continued independent work with evidence gaps. Application 322, planner 17 and archived cases 21 passed. The 16 boundary checks passed on a separate rerun. Private panel and wheel not rerun. Next · M9B-12, then follow the planner.

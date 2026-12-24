@@ -2,29 +2,45 @@
 
 The [current system](docs/IMPLEMENTATION.md) already has a working local CLI, accounting functions and two persistence paths. This document guides incremental changes. [Status](docs/STATUS.md) records what actually runs. Preserve existing public commands while extracting the smallest independently testable interfaces.
 
+The first product decision is whether a verified common share trades at a sufficient discount to a defensible intrinsic value. The calculation is separable from the earnings benchmark, the market’s implied expectations and the operating cross-check. Each result carries its own evidence and status. See [ADR 007](docs/ADR-007.md) and [ADR 008](docs/ADR-008.md).
+
 ```mermaid
 flowchart TD
-    SEC["SEC reader"] --> Obs["Versioned observations"]
-    Alt["Optional filing reader"] --> Obs
-    Obs --> Select["Cutoff and claim selection"]
-    Select --> Snap["Reported financial snapshot"]
-    Snap --> Normalize["Accounting adjustments"]
-    Ledger["Judgment history"] --> Normalize
-    Normalize --> Forecast["Economic forecast"]
-    Ledger --> Forecast
-    Forecast --> Equity["Residual earnings"]
-    Forecast --> Cash["Operating cash flow"]
-    Equity --> Check["Reconciliation"]
-    Cash --> Check
-    Check --> Assess["Assessment policy"]
-    Quote["Dated quote"] --> Assess
-    Quote --> Reverse["Inverse valuation"]
-    Forecast --> Reverse
-    Reverse --> Assess
-    Assess --> Record["Immutable assessment"]
-    Record --> Compare["Replay and change report"]
-    Prior["Prior assessment"] --> Compare
+    Sources["Pinned filings and optional readers"] --> Facts["Reported facts and candidate mappings"]
+    Facts --> Scope["Select by date, scope and claim"]
+    Scope --> Evidence["Reconciled evidence with unresolved items"]
+    Evidence --> History["Historical and trailing earnings"]
+    Evidence --> Research["Conditional earnings benchmark"]
+    Evidence --> Inputs["Reviewed adjustments and ownership"]
+    History --> Inputs
+    Inputs --> Forecast["Explicit business scenarios"]
+    Forecast --> Equity["Common equity intrinsic value"]
+    Forecast --> Operating["Operating valuation and cash flow"]
+    Equity --> Compare["Check comparable claims and dates"]
+    Operating -.-> Compare
+    Quote["Permitted dated quote"] --> Reverse["Implied expectations"]
+    Quote --> Screen["Margin-of-safety screen"]
+    Compare --> Screen
+    Policy["Investor policy"] --> Screen
+    Screen --> Output["Versioned investor report"]
+    Research --> Output
+    Reverse --> Output
+    History --> Output
+    Compare --> Output
 ```
+
+The dashed edge is conditional. An unavailable operating cross-check stays visible. A genuine inconsistency in shared evidence affects both paths. Every output enforces its own required permissions, including historical replay.
+
+## How evidence reaches a decision
+
+1. **Reuse parsing and mappings.** Preserve the pinned filing, original tag and dimensions, source locator, scale, decimals, reporting role and vintage. Let external libraries propose candidates. Keep the original evidence alongside normalized labels and record conflicting alternatives. Support company-specific evidence through generic rules. Compare replacements against actual filings before retiring working code.
+2. **Record what each method needs.** At the existing Python boundaries, declare required inputs, acceptable scope, source cutoff, exclusions and a reason for withholding. Distinguish an absent disclosure from an unsupported context or an unimplemented rule. Keep reported, derived, estimated and unknown values separate. A reviewed estimate requires explicit assumptions and must never overwrite a reported fact.
+3. **Apply materiality to the affected output.** Check identity, provenance, permissions, time, sign, units and double counting first. For comparable facts preserve exact differences and evaluate documented reporting precision. Show sensitivity to uncertain amounts and combined effects. Escalate a possible reversal of the investment conclusion. Never create a balancing zero or hide an unresolved amount behind a global tolerance.
+4. **Update the earnings base.** Keep the last annual statement frozen. Construct comparable trailing flows from the latest eligible interim and matching prior interim when available. Trace one-time gains, recurring expenses, tax and share-based compensation separately. Each normalization is reversible. Never substitute a reported or adjusted historical number for the forecast without an explicit scenario.
+5. **Separate forward and inverse work.** Freeze common ownership, opening book and dated forecast assumptions before reading the quote. Compute equity residuals from opening capital. Reconcile direct movements and distribution economics. For operations, tie each asset to the corresponding income, restrictions, claims and taxes. Compare methods only on the same economic basis. Keep the flat reference, price-only hurdle and forecast-conditioned inverse distinct.
+6. **Make the decision inspectable.** The [purchase policy](docs/ADR-008.md) consumes supported scenario values, a compatible quote and the investor's margin. Persist base value, range, ceiling, status, reason, price and assumption that would switch the decision, subject to access rights. HTML, JSON and future clients display the same stored calculation. Explain changes between dates without recalculating earlier results under a new policy.
+
+Use the [normalization review](docs/reviews/2f939df/AFV-Penman-Normalization-Review.md) as evidence for these choices. Keep the public archive outside runtime dependencies. The quarterly arithmetic and sensitivity results in it are independent checks, never valuation inputs.
 
 ## Contracts and ownership
 
@@ -53,7 +69,7 @@ The application coordinates these steps. CLI, database, file system, SDKs and cl
 
 ## Financial boundaries
 
-Start with a single consolidated operating issuer. Prove the common claim and reconcile equity, OCI, issues, buybacks, distributions and other direct entries. For flows use comparable periods. Ending shares, basic weighted shares and diluted weighted shares have distinct roles. A missing preferred or minority-interest tag alone cannot establish zero.
+Start the full operating model with a single consolidated operating issuer. For a forecast-backed common equity valuation, prove the common claim and reconcile equity, OCI, issues, buybacks, distributions and other direct entries. For flows use comparable periods. Ending shares, basic weighted shares and diluted weighted shares have distinct roles. A missing preferred or minority-interest tag alone cannot establish zero.
 
 Use residual earnings with beginning equity as the first method. Forecast taxes, reinvestment and financing explicitly for the operating path. Compare enterprise and equity values only after bridging nonoperating assets, debt, other claims and dilution to the same date. Preserve differences when assumptions do not match. The existing matched distribution calculation shares terminal assumptions and is a useful identity check. An independent second valuation requires its own implementation and terminal calculation.
 
@@ -64,7 +80,7 @@ Use residual earnings with beginning equity as the first method. Forecast taxes,
 3. Keep a single installable wheel with local DuckDB and file adapters. Use a staged synthetic input for an optional Databricks bundle with one serverless job, explicit input/output paths and parameterized catalog/schema. No workspace identifiers or secrets in code.
 4. Test immutable run artifacts and a Delta/Unity Catalog adapter independently. Avoid relying on mutable local database files on shared storage. Validate environment, quota, supported dependencies and network access before any live deployment. Compare semantic IDs, statuses, diagnostics and numerical results with local execution. Record environmental differences separately.
 
-See [architecture decision 002](docs/ADR-002.md) and [acceptance criteria](ACCEPTANCE.md).
+See [architecture decision 002](docs/ADR-002.md) and [acceptance criteria](ACCEPTANCE.md). M11 adds no hosted dependency, automatic scheduling, new database or deployment requirement.
 
 ## Shared assessment for web and mobile
 

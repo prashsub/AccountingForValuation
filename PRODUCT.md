@@ -1,6 +1,6 @@
 # The question behind the scanner
 
-A long-term investor wants to know what today’s price requires a business to earn, which accounting judgments make that plausible and why the answer changed since the previous filing.
+A long-term investor wants to know what one common share is worth under defensible assumptions, what price would leave a sufficient margin of safety, and whether the current quote qualifies. Show the earnings the market price requires and why the answer changed since the previous filing.
 
 The first audience is an individual maintaining a small watchlist. A second analyst should be able to challenge one assumption, rerun the comparison offline and independently reproduce the original result.
 
@@ -9,8 +9,12 @@ The first audience is an individual maintaining a small watchlist. A second anal
 1. **Evidence.** Issuer, share class, fiscal period, as-of date, publication and observation times, units, filing references, quote date and unresolved conflicts.
 2. **Judgment.** Reported and adjusted amounts side by side, rationale, taxes, effects on retained equity or operating capital, and a way to reverse the change.
 3. **Expectations.** Explicit forecast and reinvestment assumptions, applicable methods, sensitivity to hurdle and continuation, and the growth or return implied by the price when identifiable.
-4. **Decision.** Below, within or above a stated scenario range, or a reason to withhold. Disclose the threshold and which assumption would reverse the assessment. A range is a sensitivity analysis. It carries no probability guarantee.
+4. **Decision.** Show the dated intrinsic value per share, downside and upside scenarios, matching quote, discount or premium, required margin of safety and maximum entry price. Explain whether the investor’s rule passes, fails or lacks evidence. Show what would change that result. A scenario range carries no probability guarantee. See the planned [purchase screen](docs/ADR-008.md).
 5. **Change.** Reproduce the prior result, then isolate filing revisions, judgments, share changes, time, forecast, price and policy. Show unsupported attribution as unexplained.
+
+## Next real-company demonstration
+
+Use two historical cutoffs for the same company. Start with verified earnings, update through any eligible interim, challenge persistence, value the common claim independently of price and then apply the investor’s rule. Show the next unresolved input if a step is unavailable. Demonstrate a different issuer where a competing claim limits the conclusion. Keep research outputs and qualifying full valuations separately counted. See [M11](ACCEPTANCE.md#m11-intrinsic-value-and-entry-price).
 
 ## First public demonstration
 
