@@ -4,7 +4,7 @@
 
 ## Reproduce and challenge
 
-The Windows suite passed 384 application cases in source and again from an isolated wheel with no skips. The 17 planner tests, seven [archived review cases](reviews/a2b4d59/acceptance_cases.py), four [follow-up controls](reviews/1676988/acceptance_cases.py), four [annual review cases](reviews/7280434/acceptance_cases.py), six [earnings controls](reviews/f619c10/acceptance_cases.py), nine [precision and statement controls](reviews/95a5563/acceptance_cases.py) and three [event and dividend controls](reviews/4c63284/acceptance_cases.py) ran separately. The 16 earlier historical and boundary cases remain part of the application suite. No live valuation refresh or cloud test was performed. See [environment matrix](../CONTRIBUTING.md#environment-and-failure-reports).
+The Windows suite passed 384 application cases in source and again from an isolated wheel with no skips. The 18 planner tests, seven [archived review cases](reviews/a2b4d59/acceptance_cases.py), four [follow-up controls](reviews/1676988/acceptance_cases.py), four [annual review cases](reviews/7280434/acceptance_cases.py), six [earnings controls](reviews/f619c10/acceptance_cases.py), nine [precision and statement controls](reviews/95a5563/acceptance_cases.py) and three [event and dividend controls](reviews/4c63284/acceptance_cases.py) ran separately. The 16 earlier historical and boundary cases remain part of the application suite. No live valuation refresh or cloud test was performed. See [environment matrix](../CONTRIBUTING.md#environment-and-failure-reports).
 
 ### Independent review after efd3c54
 

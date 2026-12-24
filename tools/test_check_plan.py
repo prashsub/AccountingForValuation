@@ -1,6 +1,7 @@
 """Offline tests for queue selection, run separately from valuation tests."""
 
 import runpy
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -74,3 +75,56 @@ def test_real_data_and_chapter_audit_can_progress_independently():
 def test_invalid_milestone_suffix(key):
     with pytest.raises(ValueError, match="invalid or duplicate ID"):
         plan(f"{key}|-|auto|todo|invalid|-")
+
+
+def test_microsoft_handoff_and_transfer_order():
+    """Rehearse the real queue in memory without marking any work complete on disk."""
+    tasks = planner["parse"]((planner["ROOT"] / "BACKLOG.md").read_text(encoding="utf-8"))
+    targets = {
+        "M11-05", "M11-06", "M11-08", "M12-01", "M12-02", "M13-01", "M13-02",
+        "M13-03", "M13-04", "M13-05", "M9B-04", "M9B-06", "M9-04",
+    }
+    # Other milestones are outside this simulation. Treat their inputs as satisfied.
+    tasks = {
+        key: replace(task, state="todo", needs=tuple(n for n in task.needs if n in targets))
+        for key, task in tasks.items()
+        if key in targets
+    }
+    tasks["M9B-04"] = replace(tasks["M9B-04"], state="blocked")
+
+    def finish(*keys):
+        for key in keys:
+            tasks[key] = replace(tasks[key], state="done")
+
+    def ready():
+        return planner["eligible"](tasks)[0]
+
+    assert tasks["M11-08"].mode == "review"
+    assert ready() == ["M11-05"]
+    finish("M11-05")
+    assert ready() == ["M11-06"]
+    finish("M11-06")
+    assert ready() == ["M12-01", "M13-01"]
+    assert "M11-08 (review)" in planner["eligible"](tasks)[1]
+    finish("M12-01")
+    assert ready() == ["M12-02", "M13-01"]
+    tasks["M12-02"] = replace(tasks["M12-02"], state="blocked")
+    assert ready() == ["M13-01"]
+    finish("M13-01")
+    assert ready() == ["M13-02", "M13-03", "M13-04"]
+    tasks["M13-02"] = replace(tasks["M13-02"], state="blocked")
+    assert ready() == ["M13-03", "M13-04"]
+    finish("M13-03", "M13-04")
+    assert not ready()
+    finish("M13-02")
+    finish("M9B-04")
+    assert ready() == ["M13-05"]
+    tasks["M9B-04"] = replace(tasks["M9B-04"], state="blocked")
+    finish("M13-05")
+    assert not ready()
+    tasks["M9B-04"] = replace(tasks["M9B-04"], state="todo")
+    assert ready() == ["M9B-04"]
+    finish("M9B-04")
+    assert ready() == ["M9B-06"]
+    finish("M9B-06")
+    assert ready() == ["M9-04"]

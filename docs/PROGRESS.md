@@ -385,3 +385,11 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M11-06 attempt 2
 
 2026-12-24 · Implementation · done. [Paired purchase demonstration](BENCHMARK.md#paired-purchase-demonstration) · test_tradable_limit_uses_exact_floor_even_when_caller_rounds and test_reprice_verified_rows_without_inheriting_a_revoked_comparison passed. Two dated forecasts, two compatible comparisons and two opt-in screens. Both exact boundaries, adjacent perturbations, access loss, investment reversal and restoration, unpriced identities, installed CLI replay and 1344/375 Chrome matched. TXN withheld, original Costco preserved and PG sealed. Planner 17, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 passed. Full gate passed 384 source and 384 installed, no failures or skips.  Next · M11-08 independent review. No remaining eligible automatic work. Keep M9B-04 blocked pending new evidence satisfying the original gates.
+
+## M12 and M13 handoff
+
+2026-12-24 · Reviewer planning on top of d578ce71410eea58ec35d5045f5d09b7f1f61744. Preserve the new two-date forecast checkpoint and complete the Microsoft screen first. The [new tasks](../BACKLOG.md) start after M11-06. [M12](../ACCEPTANCE.md#m12-methodology-challenge) challenges the valuation and [M13](../ACCEPTANCE.md#m13-provider-reuse-and-coverage) compares complete statement inputs and measures transfer. [ADR 010](ADR-010.md) records reuse boundaries. All 18 planner tests passed, including a rehearsal against the live queue with pending review, blocked provider work and a sealed holdout. This handoff changes no financial code, results, data rights or approval status. No new acquisition. The original operating, holdout and ten-pair proofs remain required.
+
+## Screen and reviewer integration
+
+2026-12-24 · Preserved both same-branch tips a1dfb45 and 452ae82. The reviewer queue supersedes the earlier empty planner result. Combined gates passed 384 source, 384 installed, 18 planner and 33 archived cases. All 64 installed modules matched the screen build. The installed pair reproduced identical private HTML and JSON. Next · M12-01 after verifying publication, then continue in planner order. M11-08 remains independent.
