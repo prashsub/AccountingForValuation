@@ -315,3 +315,24 @@ WM | 15 / 16 | NCI explains the parent gap. Competing claim and conflicting shar
 PG | Reserved | No inventory extraction or use in rule design.
 
 **Smallest next review.** No selected date has both an admissible payable and supported lease treatment. Sixteen lack a directly matched payable and two report a positive one. Four have a nonzero lease total without a split, while 14 lack a verified annual total. No quote purchase can fix this. Prioritize evidence for a single class and the financing bridge before another run. For the closest priced case, review the signed disclosure revision, liability roll, record and settlement dates and ex-distribution price basis alongside an explicit lease classification. For the closest unpriced case, decide whether a participating-claim allocation is in scope and obtain its ownership and financing evidence. See the [earnings](#basic-earnings-and-ownership) and [obligations](#obligations-and-lease-review) alternatives. Maintain abstention until supported evidence or independent policy review changes a blocker. Do not open the holdout or repeat on unchanged evidence.
+
+## Conditional common earnings
+
+M9B-12 uses [ADR 007](ADR-007.md), the original M9B-04 attempt 2 inputs and the pinned optional reader in the installed environment. Use the matching build for each replay. No live refresh. For example, with the private paths from the [adapter run](#annual-evidence-adapter) and an empty local output folder, run
+
+```powershell
+python -I -m valuation.earnings INPUTS MANIFEST INVENTORY REVIEWS --rates 0.08 0.10 0.12 --out OUT
+```
+
+Append `--replay ID` with the printed filename stem and the original arguments. The same inputs, implementation, rights and report digest must still match. No access to old values through a failed replay. Keep private exports protected separately. A withdrawn right cannot retract an already exported offline file. Roll back by omitting the opt-in command and retaining the original wheel, inputs and directories.
+
+The installed `annual-repeat-1` run produced four assisted historical EPS results across two issuers and two conditional references across one. Original operating eligibility remained zero. Common earnings candidates alone do not qualify. Both reported equity ties in the [independent controls](reviews/f619c10/README.md) reproduced from the combined capital, retained earnings and signed AOCI instants with zero residual. This is a cross-check on the parent total only. No preferred or minority zero was inferred.
+
+Fiscal anchor | Public from | December cutoff | Basic EPS on weighted shares | Reference per ending share at 8% / 10% / 12%
+---|---|---|---:|---
+MSFT 2025-06-30 | 2025-07-31 | 2025-12-19 | 13.70 | 171.23 / 136.98 / 114.15
+MSFT 2026-06-30 | 2026-07-30 | 2026-12-18 | 18.00 | 225.11 / 180.08 / 150.07
+TXN 2024-12-31 | See pinned accession | 2025-12-19 | 5.24 | Withheld for participation
+TXN 2025-12-31 | See pinned accession | 2026-12-18 | 5.47 | Withheld for participation
+
+These USD references mechanically repeat the reported common numerator with a full net payout, fixed closing count and no other future book movement. No second interest or dividend deduction. They neither update through December nor predict sustainable earnings. The original disclosure differences and financing exclusions persist. Changing weighted for closing shares, role, source vintage, period, security rights, split attestation, duplicated facts, stale evidence or basis failed the respective controls. Removing all prices left the reference and ID identical. Removing metrics permission withheld the research.

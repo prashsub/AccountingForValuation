@@ -305,3 +305,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M11 planning handoff
 
 2026-12-23 · [Archived the full normalization review](reviews/2f939df/AFV-Penman-Normalization-Review.md) at the [reviewed baseline](https://github.com/prashsub/AccountingForValuation/commit/2f939df6a2413568ded422d1af647fa64bd779a7), retaining the original wording and normalizing whitespace only. Added [M11 acceptance](../ACCEPTANCE.md#m11-intrinsic-value-and-entry-price) and the [intrinsic value and entry policy](ADR-008.md). No runtime change. All 65 previous rows preserved. Planner simulations confirmed the normal order and continued independent work with evidence gaps. Application 322, planner 17 and archived cases 21 passed. The 16 boundary checks passed on a separate rerun. Private panel and wheel not rerun. Next · M9B-12, then follow the planner.
+
+## M9B-12 attempt 1
+
+2026-12-23 · Implementation · done. Integrated 8c222db. [Earnings evidence](BENCHMARK.md#conditional-common-earnings) · test_reported_annual_denominators passed. Verified four EPS roles, two assisted references, 18 mutations, quote removal, replay and Chrome at 1344 and 375 px. No operating promotion. Planner 17, subset 16, archives 7 + 4 + 4 + 6 passed. Full gate passed 327 source and 327 installed, no failures or skips.  Next · M9B-13.

@@ -208,3 +208,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M9B-11** · [Private obligation controls](BENCHMARK.md#obligations-and-lease-review) in `annual_checks.py` bind declaration vintages and aggregate payments. Shared `case.py` helpers test conditional settlement and lease endpoints without changing annual admission.
 
 **M9B-04** · [Installed retry](BENCHMARK.md#bounded-retry-after-annual-review) used the 290e8a5 wheel unchanged. Diagnostics preserve original evidence and cannot authorize pricing.
+
+**M9B-12** · [Opt-in earnings research](BENCHMARK.md#conditional-common-earnings) restores pinned roles and inventory from the staged batch. Immutable annual-repeat-1 results require explicit rates.

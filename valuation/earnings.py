@@ -1,0 +1,325 @@
+"""Offline earnings evidence and conditional research. No forecast or trade decision."""
+
+import argparse
+import hashlib
+import re
+from datetime import date
+from decimal import Decimal as D
+from pathlib import Path
+
+from .annual_adapter import Ledger, adapt, recheck
+from .annual_feed import release
+from .assessment import load, store
+from .bundles import check
+from .context_evidence import validate_chain
+from .coverage import index, pinned
+from .history import digest, revision
+from .inline_inventory import READER, address, key, member
+from .report import h, table
+from .review import parse
+
+POLICY = "annual-repeat-1"
+ASSUMPTION = (
+    "Repeat annual common earnings once as next year's level, then hold flat. "
+    "Fixed ending shares, no new dilution, full net payout and no other book movements. "
+    "Investment gains, taxes and future awards can change earnings. No sustainability estimate."
+)
+COMPONENTS = (
+    "CommonStocksIncludingAdditionalPaidInCapital",
+    "RetainedEarningsAccumulatedDeficit",
+    "AccumulatedOtherComprehensiveIncomeLossNetOfTax",
+)
+
+
+def rates(values):
+    result = [D(x) for x in values]
+    check(
+        result and all(r.is_finite() and r > 0 for r in result) and len(set(result)) == len(result),
+        "supply distinct positive equity rates",
+    )
+    return [str(v.normalize()) for v in result]
+
+
+def repeat(earnings, closing, hurdles):
+    check(closing > 0 and earnings > 0, "positive earnings and ending shares required")
+    return {r: str(earnings / (closing * D(r))) for r in rates(hurdles)}
+
+
+def restore(doc, entry, base, inventory, reviews):
+    """Rebuild against the separately pinned row, reviewed rights and inventory."""
+    validate_chain(entry)
+    proof = doc["normalization"]["proof"]
+    source = key(entry)
+    link = parse((inventory / address(entry)).read_text(encoding="utf8"))
+    check(
+        source == link["source"] == proof["source"]
+        and link["reader"] == READER
+        and link["accessions"] == entry["accessions"],
+        "source link",
+    )
+    (report,) = entry["chain"]
+    (uid,) = link["inventories"]
+    check(
+        re.fullmatch("[0-9a-f]{64}", uid) and uid == proof["reports"][0]["inventory"], "inventory"
+    )
+    blob = (inventory / (uid + ".json")).read_bytes()
+    check(hashlib.sha256(blob).hexdigest() == uid, "inventory hash")
+    data = parse(blob.decode())
+    raw = member(base, report["files"][report["primary"]])
+    cutoff = entry["cutoff"]
+    check(
+        data["accession"] == doc["accession"] == report["acc"] and release(doc) <= cutoff,
+        "availability",
+    )
+    recheck(doc, cutoff)
+    check(
+        reviews.get(source) and adapt(entry, proof, data, reviews[source], primary=raw) == doc,
+        "restage",
+    )
+    ledger = Ledger(data, entry["cik"], doc["end"])
+    ledger.reconcile(raw)
+    return ledger, raw
+
+
+def component_tie(ledger):
+    parts = [ledger.read(k, stock=ledger.end) for k in COMPONENTS]
+    book = ledger.fields.get("book")
+    if not book or not all(parts):
+        return None
+    return dict(
+        components=[str(x.value) for x in parts],
+        ordinals=[list(x.ids) for x in parts],
+        reported=str(book.value),
+        residual=str(sum(x.value for x in parts) - book.value),
+    )
+
+
+def history(doc, ledger):
+    a = doc["normalization"]
+    role = a["basic_role"]
+    check(role and role == ledger.basic_role and role["claim"] == "common", "basic presentation")
+    rows = role["roles"]
+    f = ledger.fields
+    for k, label in (("income", "numerator"), ("basic", "basic"), ("diluted", "diluted")):
+        check(
+            rows[label]["ordinal"] in f[k].ids and D(rows[label]["row"]["value"]) == f[k].value,
+            "role",
+        )
+    earnings = f["income"].value
+    weighted = f["basic"].value
+    eps = rows["basic_eps"]["row"]
+    digits = int(eps["decimals"])
+    check(
+        0 < weighted <= f["diluted"].value
+        and (earnings / weighted).quantize(D(1).scaleb(-digits)) == D(eps["value"]),
+        "EPS tie",
+    )
+    allocation = rows.get("allocation")
+    if allocation:
+        check(a["residuals"]["participation"] == "0", "participating allocation")
+    else:
+        check(a["residuals"]["common_income"] == "0", "attribution")
+    return dict(
+        start=doc["start"],
+        end=doc["end"],
+        available=release(doc),
+        observed=doc["observed"],
+        accession=doc["accession"],
+        source=a["proof"]["source"],
+        role=role["id"],
+        days=(date.fromisoformat(doc["valid_from"]) - date.fromisoformat(doc["end"])).days,
+        common=str(earnings),
+        gross=str(f["net"].value),
+        weighted=str(weighted),
+        diluted=str(f["diluted"].value),
+        basic_eps=format(D(eps["value"]), f".{digits}f"),
+        allocation=allocation["row"]["value"] if allocation else None,
+        locators={k: [v["row"]["locator"], v["row"]["decimals"]] for k, v in rows.items()},
+        component_tie=component_tie(ledger),
+        assisted=True,
+    )
+
+
+def reference(doc, ledger, hist, hurdles, code):
+    a = doc["normalization"]
+    check(hist["allocation"] is None and "common_income" not in a["issues"], "participation")
+    check(not (set(a["issues"]) - {"note_less_declared", "payable"}), "unresolved evidence")
+    check(
+        all(
+            a["residuals"].get(k) == "0"
+            for k in ("reported_counts", "reported_equity", "comprehensive", "common_income")
+        ),
+        "roll",
+    )
+    check(not hist["component_tie"] or D(hist["component_tie"]["residual"]) == 0, "equity")
+    shares = ledger.fields["shares"]
+    check(shares.value > 0 and ledger.fields["opening_shares"].value > 0, "denominator")
+    result = dict(
+        policy=POLICY,
+        code=code,
+        scope=a["scope_id"],
+        basis="raw",
+        currency="USD",
+        closing=str(shares.value),
+        ordinals=list(shares.ids),
+        assumption=ASSUMPTION,
+        values=repeat(D(hist["common"]), shares.value, hurdles),
+    )
+    return dict(result, id=digest(result))
+
+
+def research(feed, manifest, inventory, reviews, hurdles):
+    hurdles = rates(hurdles)
+    check(
+        feed.get("synthetic") is False and feed.get("schema") == "annual-feed-1",
+        "actual staged evidence required",
+    )
+    docs = index([dict(d, cutoff=d["valid_from"]) for d in feed["filings"]])
+    sources = index(pinned(manifest))
+    check(docs.keys() <= sources.keys(), "unexpected record")
+    code = revision()
+    rows = []
+    for pair, entry in sorted(sources.items()):
+        symbol, cutoff = pair
+        row = dict(
+            symbol=symbol,
+            cutoff=cutoff,
+            history=None,
+            reference=None,
+            reason="No staged annual evidence.",
+        )
+        rows.append(row)
+        if pair not in docs:
+            continue
+        if feed.get("metrics_allowed") is not True:
+            row["reason"] = "Research permission required."
+            continue
+        doc = docs[pair].copy()
+        del doc["cutoff"]
+        row["reason"] = "Verify source, annual role, rights and split evidence."
+        try:
+            a = doc["normalization"]
+            if not a["review"]:
+                continue
+            ledger, raw = restore(doc, entry, manifest.parent, inventory, reviews)
+            row["unresolved"] = sorted(set(a["missing"]) | set(a["issues"]))
+            hist = history(doc, ledger)
+            row["history"] = hist
+            row["reason"] = (
+                "Participating securities require a separate forecast."
+                if hist["allocation"]
+                else "Reconcile share and equity movements or resolve conflicting evidence."
+            )
+            row["reference"] = reference(doc, ledger, hist, hurdles, code)
+            row["reason"] = None
+        except (
+            ValueError,
+            KeyError,
+            TypeError,
+            ArithmeticError,
+            IndexError,
+            AttributeError,
+            OSError,
+        ):
+            continue
+    return dict(version=POLICY, code=code, hurdles=hurdles, rows=rows)
+
+
+STYLE = """*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#172d33;font:16px/1.52 system-ui;overflow-wrap:anywhere}main{max-width:68rem;margin:auto;padding:clamp(12px,3vw,34px)}
+header{background:#12343b;color:white;padding:1.45rem;border-radius:14px}h1,h2,h3,p{margin:.45em 0}h1{line-height:1.12;font-size:clamp(26px,5vw,44px)}small{letter-spacing:.1em;text-transform:uppercase;font-weight:bold}
+article{background:white;padding:clamp(14px,2vw,26px);border:1px solid #ccd6d2;border-radius:12px;margin:1rem 0}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse}th,td{text-align:right;padding:.45em;border-bottom:1px solid #cedada}th:first-child,td:first-child{text-align:left}
+th{background:#e3eeeb}summary{cursor:pointer;padding:.65em 0;font-weight:600}summary:focus-visible,.scroll:focus-visible{outline:3px solid #16796c}.scroll{overflow:auto}aside{color:#6d3907;background:#fff3df;border-left:4px solid #bb7c35;padding:.7em;margin-top:.8em}h3{color:#165e57}"""
+
+
+def show(row):
+    hist, ref = row["history"], row["reference"]
+    out = [f"<article><small>{h(row['cutoff'])} · USD</small><h2>{h(row['symbol'])}</h2>"]
+    if hist:
+        out.append(
+            f"<h3>Reported basic EPS · ${h(hist['basic_eps'])}</h3>"
+            f"<p>Year ended {h(hist['end'])} · available {h(hist['available'])} · {hist['days']} days since close of fiscal year</p>"
+            f"<p>Common earnings ${D(hist['common']):,.0f} / {D(hist['weighted']):,.0f} basic weighted shares. "
+            f"Diluted weighted shares {D(hist['diluted']):,.0f}.</p>"
+        )
+        if hist["allocation"]:
+            out.append(
+                f"<p>Gross ${D(hist['gross']):,.0f} less ${D(hist['allocation']):,.0f} allocated to participants.</p>"
+            )
+    if ref:
+        out.append(
+            f"<h3>Conditional reference · {h(hist['end'])}</h3><p>Common earnings / (equity rate × {D(ref['closing']):,.0f} ending shares).</p>"
+        )
+        out.append(
+            table(
+                ["Equity rate", "USD per closing share"],
+                [(f"{D(k):g}", f"{D(v):,.2f}") for k, v in ref["values"].items()],
+            )
+        )
+        out.append(f"<p>{h(ref['assumption'])}</p>")
+    else:
+        out.append(f"<p>Reference withheld · {h(row['reason'])}</p>")
+    if hist:
+        out.append(
+            f"<details><summary>Assisted evidence · {h(hist['accession'])}</summary><p>Observed {h(hist['observed'])} · EPS role {h(hist['role'])}</p><p>Unresolved · {h(', '.join(row['unresolved']))}</p></details>"
+        )
+    out.append(
+        "<aside>Full operating assessment withheld in this trial. No intrinsic value or purchase verdict follows from earnings alone.</aside></article>"
+    )
+    return "".join(out)
+
+
+def render(report):
+    rows = report["rows"]
+    n = sum(bool(x["history"]) for x in rows)
+    m = sum(bool(x["reference"]) for x in rows)
+    return (
+        '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        f"<title>Common earnings review</title><style>{STYLE}</style><main><header><small>Accounting for Valuation · Private research</small>"
+        f"<h1>Common earnings review</h1><p>{n} historical presentations · {m} conditional references · {len(rows)} observations</p></header>"
+        + "".join(show(r) for r in sorted(rows, key=lambda r: not r["history"]))
+        + "</main></html>"
+    )
+
+
+def publish(report, out, replay):
+    uid = digest(report)
+    if replay:
+        check(
+            uid == replay and load(out, "earnings", uid) == report,
+            "replay requires unchanged inputs, permissions and implementation",
+        )
+    else:
+        store(out, "earnings", report)
+    page = out / "earnings" / (uid + ".html")
+    content = render(report).encode()
+    if not page.exists():
+        with page.open("xb") as f:
+            f.write(content)
+    check(page.read_bytes() == content, "report changed")
+    print(page)
+    for row in report["rows"]:
+        print(row["symbol"], row["cutoff"], row["reason"] or "Conditional reference")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("inputs", "manifest", "inventory", "reviews"):
+        p.add_argument(name, type=Path)
+    p.add_argument("--rates", required=True, nargs="+")
+    p.add_argument("--out", required=True, type=Path)
+    p.add_argument("--replay")
+    args = p.parse_args()
+    feed = parse((args.inputs / "feed.json").read_text(encoding="utf8"))
+    report = research(
+        feed,
+        args.manifest,
+        args.inventory,
+        parse(args.reviews.read_text(encoding="utf8")),
+        args.rates,
+    )
+    publish(report, args.out, args.replay)
+
+
+if __name__ == "__main__":
+    main()
