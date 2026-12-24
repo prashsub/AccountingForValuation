@@ -202,3 +202,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M9B-04** · [Annual adapter](BENCHMARK.md#annual-evidence-adapter) · `python -I -m valuation.annual_adapter` verifies individual inventories, records review scope and signed component controls, then stages a private annual feed. `annual_feed.admission` withholds unresolved evidence ahead of the original gates. The CLI displays allowlisted recovery text. No policy changes.
 
 **M9B-09** · [Annual review admission](BENCHMARK.md#reopening-staged-evidence) rechecks security, period, cutoff, split proof and scope digest before relying on staged inputs. Existing views remain readable.
+
+**M9B-10** · [EPS note controls](BENCHMARK.md#basic-earnings-and-ownership) in `annual_notes.py` use verified local XML locators. `Ledger.ownership` separates consolidated, parent and common roles. No change to eligibility.

@@ -285,3 +285,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M9B-09 attempt 1
 
 2026-12-23 · Implementation · done. Integrated bae9ce1. Reproduced 1 pass and 3 failures on the unchanged 7280434 source. [Reopened evidence](BENCHMARK.md#reopening-staged-evidence) · test_incomplete_scope_review_is_not_a_claim and test_all_required_fields_have_individual_recovery pass. Rejected 112 real document variants, preserved all original refusals and replayed 18 selected views. Planner 17, subset 16, archives 7 + 4 + 4 passed. Full gate passed 317 source and 317 installed, no failures or skips.  Next · M9B-10.
+
+## M9B-10 attempt 1
+
+2026-12-23 · Implementation · done. [Basic roles](BENCHMARK.md#basic-earnings-and-ownership) · test_common_role_requires_basic_reference_and_separate_denominator passed. Four numerators anchored, two exact participating bridges, 20 invalid note variants rejected. Ten consolidated, six parent balance and eight profit attribution ties. Missing competing-claim evidence and the single-class limit remain. Planner 17, subset 16, archives 7 + 4 + 4 passed. Full gate passed 319 source and 319 installed, no failures or skips.  Next · M9B-11.

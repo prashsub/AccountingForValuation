@@ -232,3 +232,24 @@ split, scope_review | Dated review of unchanged units plus original statement an
 lease_inside, lease_outside | Required for nonzero total interest. No verified production component mapping. Both gaps have individual recovery messages.
 
 Private reproduction used each of the four reviewed filings in original and freshly staged form. In separate copies change issuer, accession, claim, security, start, expiry, basis, observed time, review completeness, through date, proof source, split context, rights and statement locator one at a time. All 112 variants failed admission. Intact variants retained their original accounting refusals. All 18 selected historical views replayed. `test_all_required_fields_have_individual_recovery` and `test_all_annual_recovery_steps_render_without_private_details` check specific and combined failures. Only allowlisted guidance enters watch HTML and JSON.
+
+## Basic earnings and ownership
+
+M9B-10. The [annual adapter](../valuation/annual_adapter.py) now verifies an EPS presentation against the same primary bytes and numeric inventory at staging. The [note reader](../valuation/annual_notes.py) does not take amounts from the reviewer table. Follow the [installed commands](#annual-evidence-adapter) and inspect `normalization.basic_role` in each private annual record. This assisted trace binds the version, source digest, exact tag, context, unit, locator, annual interval, class and row digest. The note and face can point to the same fact. They never contribute twice to earnings.
+
+[Four filing controls](reviews/7280434/README.md#public-filing-checks) in USD millions.
+
+Filing | Parent net | Signed adjustment | Basic numerator | Evidence
+---|---:|---:|---:|---
+MSFT 2025 | 101,832 | Direct equality | 101,832 | Note 2 numerator A, basic A/B, diluted A/C
+MSFT 2026 | 133,749 | Direct equality | 133,749 | Same role in a separate accession
+TXN 2024 | 4,799 | −24 | 4,775 | Basic allocation to RSUs, separate diluted section
+TXN 2025 | 5,001 | −28 | 4,973 | Basic allocation to RSUs, separate diluted section
+
+Both shared-tag numerator locators belong to the source IDs for gross net income. For the two-class disclosures subtract the positively tagged allocation once, using the signed presentation and independently tagged basic subtotal as controls. A zero participation residual explains history. It does not clear the common-income difference. Retain full parent net in the equity roll. All four reported count and equity rolls still tie. Weighted denominators are distinct from the closing count. Removing the numerator locator, changing its period, replacing its role, changing its unit or substituting a diluted locator independently prevented each of the four role confirmations (20 checks on copies).
+
+**Scope correction.** This supersedes the parent and tax diagnostic labels in the earlier trial. Compare assets less liabilities to independently reported total equity, then subtract reported NCI to compare with parent book. Check senior equity separately. Compare pretax less tax to consolidated profit where supported and reconcile profit less signed outside earnings to parent earnings. Missing scope yields an unavailable control. Do not infer a zero NCI, a zero senior claim or total equity from cross-scope arithmetic.
+
+Over 18 dates, ten consolidated balance checks, six separate parent equity checks, eight profit attribution checks and four consolidated tax checks tied. CVX, DHI and WM tie parent ownership on both dates with nonzero NCI. CAT ties attributable profit on both. None of these facts supplies class rights. In both MSFT and TXN years the explicit total and NCI evidence is missing under the supported path. TXN reports a zero preferred balance. MSFT requires issuer-side senior claim evidence. Preferred investments cannot supply it.
+
+**For review.** Seek a dated statement or equity note establishing the whole group and each competing claim. Retain single-class abstention in the interim. For participation, compare a separately reviewed rights-based forecast with continued exclusion. A historical EPS haircut or an extra liability would misstate the allocation. Recommend modeling vesting, dividend rights, settlement and dilution together before allocating forward common value. No such policy is enabled.

@@ -14,11 +14,13 @@ from decimal import Decimal
 from pathlib import Path
 
 from .annual_feed import MAP
+from .annual_notes import PART, basic_role
 from .bundles import check
 from .context_evidence import ATTRIBUTION, verify
 from .coverage import index, pinned
 from .edgar import duration
 from .history import digest, encode
+from .inline_inventory import member as read_member
 from .observations import amount, exact_amounts, instant
 from .report import h, table
 
@@ -264,7 +266,53 @@ class Ledger:
             (-1, f("book")),
         )
 
-    def reconcile(self):
+    def ownership(self, raw):
+        f = self.fields.get
+        gross = self.read("ProfitLoss")
+        outside = self.read("NetIncomeLossAttributableToNoncontrollingInterest")
+        self.check_roll(
+            "consolidated_balance",
+            (1, f("assets")),
+            (-1, f("liabilities")),
+            (-1, f("total_equity")),
+        )
+        self.check_roll(
+            "parent_balance", (1, f("total_equity")), (-1, f("minority")), (-1, f("book"))
+        )
+        self.check_roll("income_tax", (1, f("pretax")), (-1, f("tax")), (-1, gross))
+        self.check_roll("profit_attribution", (1, gross), (-1, outside), (-1, f("net")))
+        for field in ("preferred", "minority"):
+            if f(field) and f(field).value != 0:
+                self.issues[field] = "annual policy excludes competing claims"
+        self.basic_role = basic_role(raw, self) if raw is not None else None
+        allocation = self.read(PART)
+        if self.basic_role:
+            roles = self.basic_role["roles"]
+            parts = {"basic": f("basic"), "diluted": f("diluted")}
+            if "allocation" in roles:
+                parts.update(numerator=f("income"), allocation=allocation, gross=f("net"))
+            else:
+                parts.update(numerator=f("net"))
+            if any(
+                cell is None or roles[k]["ordinal"] not in cell.ids for k, cell in parts.items()
+            ):
+                self.issues["income"] = "unverified EPS inputs"
+            elif "allocation" not in roles:
+                row = roles["numerator"]["row"]
+                self.choose(
+                    "income",
+                    f("income"),
+                    Cell(Decimal(row["value"]), (row["ordinal"],), "basic EPS common numerator"),
+                )
+        if allocation:
+            self.check_roll("participation", (1, f("net")), (-1, allocation), (-1, f("income")))
+            if allocation.value != 0:
+                self.issues["common_income"] = (
+                    "participating securities require independent claim review"
+                )
+        self.check_roll("common_income", (1, f("net")), (-1, f("income")))
+
+    def reconcile(self, raw=None):
         for field, tag in DIRECT.items():
             self.choose(
                 field,
@@ -291,9 +339,7 @@ class Ledger:
                 self.choose("net", parent)
             else:
                 self.issues["net"] = "verify attribution in equity statement"
-        self.check_roll("parent_balance", (1, f("assets")), (-1, f("liabilities")), (-1, f("book")))
-        self.check_roll("income_tax", (1, f("pretax")), (-1, f("tax")), (-1, f("net")))
-        self.check_roll("common_income", (1, f("net")), (-1, f("income")))
+        self.ownership(raw)
         self.stocks()
         self.equity()
         required = set(DIRECT) | set(
@@ -386,6 +432,27 @@ def recheck(doc, cutoff):
     )
     if "captured" in audit or "scope_id" in audit:
         check(audit["captured"] and audit["scope_id"] == scope_id(doc), "staged binding")
+    if any(f.get("rule") == "basic EPS common numerator" for f in doc["facts"]):
+        role = audit["basic_role"]
+        check(
+            role["version"] == "basic-role-1"
+            and role["claim"] == "common"
+            and role["start"] == start
+            and role["end"] == end
+            and role["id"] == digest({k: v for k, v in role.items() if k != "id"}),
+            "EPS evidence",
+        )
+        numerator = role["roles"]["numerator"]["row"]
+        (income,) = [f for f in doc["facts"] if f["tag"] == "income"]
+        check(
+            income["inputs"] == [numerator["ordinal"]]
+            and numerator == audit["refs"][str(numerator["ordinal"])]["row"]
+            and income["value"] == numerator["value"]
+            and income["unit"] == "USD"
+            and income["start"] == start
+            and income["end"] == end,
+            "EPS role",
+        )
     (split,) = [f for f in doc["facts"] if f["tag"] == "split"]
     check(
         split["start"] == start
@@ -477,12 +544,12 @@ def candidates(ledger, reviewed):
     return facts
 
 
-def adapt(entry, proof, data, review=None):
+def adapt(entry, proof, data, review=None, *, primary=None):
     (report,) = entry["chain"]
     end = report["end"]
     with exact_amounts():
         ledger = Ledger(data, entry["cik"], end)
-        missing = ledger.reconcile()
+        missing = ledger.reconcile(primary)
         checked = reviewed_basis(review, proof, ledger.start, entry["cutoff"])
         if checked:
             missing.remove("split")
@@ -496,6 +563,7 @@ def adapt(entry, proof, data, review=None):
         audit = dict(
             version=VERSION,
             proof=proof,
+            basic_role=ledger.basic_role,
             review=review,
             missing=missing,
             issues=ledger.issues,
@@ -547,9 +615,14 @@ def stage(manifest, folder, reviews):
             (report,) = proof["reports"]
             raw = (folder / (report["inventory"] + ".json")).read_bytes()
             check(hashlib.sha256(raw).hexdigest() == report["inventory"], "changed inventory")
-            doc = adapt(entry, proof, json.loads(raw), reviews.get(proof["source"]))
+            filing = entry["chain"][0]
+            primary = read_member(manifest.parent, filing["files"][filing["primary"]])
+            doc = adapt(
+                entry, proof, json.loads(raw), reviews.get(proof["source"]), primary=primary
+            )
             audit = doc["normalization"]
             row.update(
+                basic_role=(audit["basic_role"] or {}).get("id"),
                 accession=doc["accession"],
                 source=proof["source"],
                 fields=len(doc["facts"]),

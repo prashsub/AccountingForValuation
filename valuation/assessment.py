@@ -319,6 +319,10 @@ def recovery(req, reason):
     flags = set(issues) | {k for k in missing if isinstance(k, str)}
     if "payable" in issues:
         messages["payable"] = "Annual policy excludes outstanding distributions."
+    if "minority" in issues:
+        messages["minority"] = "Annual policy excludes a nonzero noncontrolling interest."
+    if "preferred" in issues:
+        messages["preferred"] = "Annual policy excludes a senior equity claim."
     if "common_income" in flags:
         messages["common_income"] += " Annual policy requires a single common claim."
     if reason == "context":

@@ -91,3 +91,23 @@ def test_all_required_fields_have_individual_recovery():
     assert "total equity" in message("total_equity")
     for field in ("lease_inside", "lease_outside"):
         assert "lease" in message(field)
+
+
+def test_common_role_requires_basic_reference_and_separate_denominator():
+    from valuation.annual_notes import common_formula
+
+    role = "net income available for common shareholders (a)"
+    basic, diluted = "basic (a/b)", "diluted (a/c)"
+    assert common_formula(role, basic, diluted)
+    assert not common_formula("net income", basic, diluted)
+    assert not common_formula(role, diluted, basic)
+    assert not common_formula(role, basic, basic)
+
+
+def test_basic_and_diluted_measures_remain_separate():
+    from valuation.annual_notes import BASIC, COMMON, DEPS, DILUTED, EPS, PART, measure
+
+    assert BASIC != DILUTED and EPS != DEPS
+    assert measure(BASIC) == measure(DILUTED)
+    assert measure(PART) == measure(COMMON)
+    assert measure(COMMON) != measure(BASIC) != measure(EPS)
