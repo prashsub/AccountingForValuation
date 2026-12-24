@@ -471,3 +471,11 @@ Reviewed `a85733e3fa10dc5d50a51c667f51219572d43d93`. Source and installed wheel 
 ## M15-04 attempt 1
 
 2026-12-24 · Implementation · done. [Equivalent annual execution](BENCHMARK.md#equivalent-annual-execution) · test_signed_outside_loss_is_consumed_only_at_original_scope and test_revocation_precedes_annual_export_lookup. Source and wheel JSON and HTML matched. Exact financial parity, 28 corroborated roles and eight exceptions on eight dates, ten excluded. No savings, 2,417,997 extra bytes. Cold export and staging reproduced. Replayed and rolled back, zero observed false acceptances. Chrome at 1344/375, TXN, Costco and 108 frozen scenarios passed. No change to class or economic coverage. Planner 18, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 + 8 + 5 passed. Full gate passed 410 source and 410 installed, no failures or skips.  Next · no eligible automatic work. Require the documented evidence before M14-03 or M15-03 resumption. Preserve the independent M11-08 gate.
+
+## Review a3d1fcf
+
+[Review and findings](reviews/a3d1fcf/README.md) · [Additional controls](reviews/a3d1fcf/acceptance_cases.py) · [M16](../ACCEPTANCE.md#m16-restore-evidence-and-test-transfer)
+
+Reviewed `a3d1fcfffd0a2a1029363da6332291887cd29939`. Source and wheel each passed 410 application tests and 46 previous independent cases. The planner passed 18. The expanded independent suite passed 50 and failed three in both installations. Two failures concern portable lookups of older linked filings and one concerns amendment token spacing. The original withdrawal defect is fixed. Both Microsoft dates remain ineligible for new screens. M11-08 remains open.
+
+M16-04 requires the two technical repairs and new permitted evidence for missing history or a separately authorized, bounded retrieval. No new intake granted by this review. The M15 equivalent-output provider path added work with no additional valuation. Keep it optional. Retain PG and all independent, financial and owner gates.
