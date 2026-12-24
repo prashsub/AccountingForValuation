@@ -72,6 +72,8 @@ def evaluate(model=None, quote=None, margin=None, *, trial=False):
         if out["margin"] is not None:
             ceiling = low * (1 - m)
             out["ceiling"] = amount(ceiling)
+            whole, _, fraction = out["ceiling"].partition(".")
+            out["whole_cent"] = whole + "." + (fraction + "00")[:2]
         try:
             if not (
                 quote
@@ -96,6 +98,7 @@ def evaluate(model=None, quote=None, margin=None, *, trial=False):
             relative="below" if p < base else "above" if p > base else "equal",
             range="below" if p < low else "above" if p > high else "within",
             discount=ratio(base - p, base),
+            premium=ratio(p - base, base),
             upside_to_base=ratio(base - p, p),
             cushion=ratio(low - p, low),
             largest_margin=ratio(low - p, low) if p <= low else None,
@@ -137,3 +140,29 @@ def lines(r):
         yield f"Ceiling less close {r['distance']}. Required conservative value {r['minimum_low']}. Ratios approximate."
     if "reason" in r:
         yield r["reason"]
+
+
+def transition(previous, current):
+    """Additive threshold-distance bridge. Value changes are not a causal attribution."""
+    result = dict(changed=changes(previous, current))
+    if not all("forward" in r for r in (previous, current)):
+        return result
+    with exact_amounts():
+
+        def delta(k):
+            return D(current[k]) - D(previous[k])
+
+        result.update({k: amount(delta(k)) for k in VALUES})
+        if all("ceiling" in r for r in (previous, current)):
+            value_effect = delta("downside") * (1 - D(previous["margin"]))
+            policy_effect = -D(current["downside"]) * delta("margin")
+            if value_effect + policy_effect != delta("ceiling"):
+                raise ValueError("ceiling bridge")
+            result.update(value_effect=amount(value_effect), policy_effect=amount(policy_effect))
+            if all("close" in r for r in (previous, current)):
+                if value_effect + policy_effect - delta("close") != delta("distance"):
+                    raise ValueError("distance bridge")
+                result.update(
+                    price_effect=amount(-delta("close")), distance=amount(delta("distance"))
+                )
+    return result

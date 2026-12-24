@@ -16,6 +16,7 @@ from decimal import Decimal as D
 from functools import wraps
 from pathlib import Path
 
+from . import entry_report
 from .annual_adapter import Ledger, adapt, recheck
 from .annual_feed import release
 from .assessment import load, store
@@ -252,7 +253,7 @@ def permitted_market(feed, market):
         return {}
 
 
-def price_question(entry, markets, market, hurdles):
+def resolved_close(entry, markets, market):
     from .market_observations import TERMS, join, resolve
 
     symbol, issuer, session = entry["symbol"], entry["cik"], entry["cutoff"]
@@ -266,7 +267,6 @@ def price_question(entry, markets, market, hurdles):
         check(q == resolve(proof), "evidence changed")
         instrument = proof["instrument"]
         return dict(
-            version="required-eps-1",
             session=session,
             source=item["source"],
             security_id=issuer + ":" + instrument["exchange"] + ":common",
@@ -274,10 +274,37 @@ def price_question(entry, markets, market, hurdles):
             observed=q["observed"],
             basis="raw",
             currency="USD",
-            required=reverse(q["close"], hurdles),
+            close=q["close"],
         )
     except (KeyError, ValueError, TypeError, OSError, ArithmeticError, AttributeError):
         return None
+
+
+def questions(entry, markets, market, hurdles):
+    evidence = resolved_close(entry, markets, market)
+    if not evidence:
+        return None, None
+    close = evidence.pop("close")
+    quote = dict(
+        session=evidence["session"],
+        source=evidence["source"],
+        claim="common",
+        security=evidence["security_id"],
+        currency=evidence["currency"],
+        basis=evidence["basis"],
+        split=evidence["last_split"],
+        permitted=True,
+        available=True,
+        close=close,
+    )
+    try:
+        return dict(evidence, version="required-eps-1", required=reverse(close, hurdles)), quote
+    except (ArithmeticError, ValueError, TypeError):
+        return None, quote
+
+
+def price_question(entry, markets, market, hurdles):
+    return questions(entry, markets, market, hurdles)[0]
 
 
 @isolated
@@ -294,6 +321,7 @@ def research(
     claims=None,
     primary=None,
     thesis=None,
+    trial=False,
 ):
     hurdles = rates(hurdles)
     check(
@@ -395,14 +423,9 @@ def research(
                     )
                     row["intrinsic"] = result
                     row["forecast_status"] = result["status"]
-                    if result.get("recovery"):
-                        row["screen"]["reason"] = result["recovery"]
-                    if result["model"]:
-                        row["screen"] = evaluate(model=result["model"], margin=margin)
                 except EventGap as gap:
                     row["forecast_status"] = "withheld"
                     row["forecast_gap"] = str(gap)
-                    row["screen"]["reason"] = str(gap)
                 except ERRORS:
                     row["forecast_status"] = "withheld"
                     row["forecast_gap"] = (
@@ -420,16 +443,29 @@ def research(
             continue
     # Market observations cannot participate in the thesis or cash flows.
     markets = permitted_market(feed, market)
+    observations = {}
     for row in rows:
         key = row["symbol"], row["cutoff"]
-        question = price_question(sources[key], markets, market, hurdles)
+        question, quote = questions(sources[key], markets, market, hurdles)
         if (
             question
             and key in identities
             and (question["security_id"], question["last_split"]) != identities[key]
         ):
             continue
-        row["reverse"] = question
+        observations[key] = (question, quote)
+    if thesis is not None:
+        rows = entry_report.assess(rows, observations, margin, trial)
+        return dict(
+            version="common-screen-2",
+            code=code,
+            hurdles=hurdles,
+            rows=rows,
+            counts=entry_report.counts(rows),
+        )
+    check(not trial, "The demonstration requires an explicit thesis.")
+    for row in rows:
+        row["reverse"] = observations.get((row["symbol"], row["cutoff"]), (None, None))[0]
     return dict(version=POLICY, code=code, hurdles=hurdles, rows=rows)
 
 
@@ -443,6 +479,8 @@ th{background:#e3eeeb}summary{cursor:pointer;padding:.65em 0;font-weight:600}sum
 def show(row):
     hist, ref = row["history"], row["reference"]
     out = [f"<article><small>{h(row['cutoff'])} · USD</small><h2>{h(row['symbol'])}</h2>"]
+    if "assessment" in row:
+        out.append(entry_report.render(row))
     if row.get("intrinsic"):
         from .forecast_report import render as forecast_html
 
@@ -473,7 +511,7 @@ def show(row):
         out.append(f"<p>{h(ref['assumption'])}</p>")
     else:
         out.append(f"<p>Reference withheld · {h(row['reason'])}</p>")
-    if row.get("screen"):
+    if row.get("screen") and "assessment" not in row:
         out.append(
             "<h3>Intrinsic value and entry rule</h3><aside>"
             + "".join(f"<p>{h(x)}</p>" for x in screen_lines(row["screen"]))
@@ -550,10 +588,19 @@ def render(report):
     rows = report["rows"]
     n = sum(bool(x["history"]) for x in rows)
     m = sum(bool(x["reference"]) for x in rows)
+    heading = "Common earnings review"
+    extra = ""
+    caption = (
+        f"{n} historical presentations · {m} conditional references · {len(rows)} observations"
+    )
+    if "counts" in report:
+        heading = "Common equity research"
+        extra = entry_report.STYLE
+        caption = entry_report.summary(report["counts"])
     return (
         '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        f"<title>Common earnings review</title><style>{STYLE}</style><main><header><small>Accounting for Valuation · Private research</small>"
-        f"<h1>Common earnings review</h1><p>{n} historical presentations · {m} conditional references · {len(rows)} observations</p></header>"
+        f"<title>{heading}</title><style>{STYLE}{extra}</style><main><header><small>Accounting for Valuation · Private research</small>"
+        f"<h1>{heading}</h1><p>{caption}</p></header>"
         + "".join(show(r) for r in sorted(rows, key=lambda r: not r["history"]))
         + "</main></html>"
     )
@@ -576,6 +623,8 @@ def publish(report, out, replay):
             f.write(content)
     check(page.read_bytes() == content, "report changed")
     print(page)
+    if "counts" in report:
+        print(entry_report.summary(report["counts"]))
     for row in report["rows"]:
         q = (row.get("quality") or {}).get("primary")
         detail = ""
@@ -583,6 +632,15 @@ def publish(report, out, replay):
             from .quarter_roles import lines as primary_lines
 
             detail = " · ".join(primary_lines(q))
+        if "assessment" in row:
+            print(
+                row["symbol"],
+                row["cutoff"],
+                row["screen"]["outcome"],
+                "Maximum whole-cent entry",
+                row["screen"].get("whole_cent", "unset"),
+            )
+            print(*entry_report.explain(row), sep="\n")
         if row.get("intrinsic"):
             from .forecast_report import lines as forecast_lines
             from .forecast_report import schedules
@@ -624,7 +682,11 @@ def main():
     p.add_argument(
         "--quarterly", nargs=2, action="append", type=Path, metavar=("FACTS", "SUBMISSIONS")
     )
-    p.add_argument(
+    choice = p.add_mutually_exclusive_group()
+    choice.add_argument(
+        "--demo-margin", action="store_true", help="Use 20% on downside for demonstration only."
+    )
+    choice.add_argument(
         "--margin", help="Explicit decimal margin for the research entry policy. Unset by default."
     )
     p.add_argument(
@@ -659,6 +721,7 @@ def main():
         args.claims,
         args.primary,
         args.thesis,
+        args.demo_margin,
     )
     publish(report, args.out, args.replay)
 

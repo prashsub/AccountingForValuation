@@ -237,6 +237,25 @@ def value(snapshot, claim, q, ownership, path, exports=None, annual_raw=None, qu
                 -v("buybacks"),
             )
         forward = run(inputs, review["policy"], review["economics"], effects, awards, cutoff)
+        reversal = None
+        if review["policy"]["investment"] == "strip":
+            # Re-run only the persistence election before opening the market evidence.
+            try:
+                alternative = run(
+                    inputs,
+                    dict(review["policy"], investment="retain"),
+                    review["economics"],
+                    effects,
+                    awards,
+                    cutoff,
+                )
+                reversal = dict(
+                    election="retain",
+                    id=alternative["id"],
+                    **{k: alternative["paths"][k]["value"] for k in VALUES},
+                )
+            except (ValueError, ArithmeticError):
+                reversal = None
         model = dict(
             method="residual-equity",
             session=cutoff,
@@ -260,6 +279,7 @@ def value(snapshot, claim, q, ownership, path, exports=None, annual_raw=None, qu
             forward=forward,
             model=model,
             status="conditional",
+            reversal=reversal,
             effects=effects,
         )
     if effects:

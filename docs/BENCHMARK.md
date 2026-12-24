@@ -563,3 +563,23 @@ Annual program cost plus separately disclosed withholding challenges the blended
 Reproduce with the [private command](#dated-forecast-trial) in a fresh folder. Use the original annual, quarterly, claim and inventory inputs. Add a newly pinned thesis with the [event review](#material-event-validation), including `terms_id` over the verified dispositions. Require `policy.method` and `economics.version` of `reviewed-common-2`, `actual-365-cum` stub, `program-plus-withholding` awards and `expiry-fade-flat` continuation. Retain the previously disclosed investment elections and rates. Record the settlement evidence ID, five fade years and the explicit economic elections checked in `valuation/common_forecast.py`. Verify both dates without a quote before using a market manifest. To undo the sensitivity, retain the original judgment, write a new digest-named thesis with the other supported investment election and replay each with its own inputs.
 
 Source and installed unpriced reports matched exactly. The 12 private event tests, suppression of each of ten required documents and four definitive-supplement substitutions prevented unsupported comparisons. No holding, quote, report or derived purchase result is included here.
+
+## Paired purchase demonstration
+
+The [conditional December pair](#conditional-december-pair) now feeds the opt-in [ADR 008](ADR-008.md) screen. This is assisted local evidence for one issuer. All dates use the original ten-issuer denominator. Each pair requires both cutoffs from the same issuer. Stages overlap.
+
+| Stage | Dates / 20 | Pairs / 10 |
+|---|---:|---:|
+| Annual basic EPS history | 4 | 2 |
+| Conditional capitalization reference | 2 | 1 |
+| Required EPS from a permitted price | 2 | 1 |
+| Forecast-backed common equity | 2 | 1 |
+| Compatible price comparison | 2 | 1 |
+| Completed demonstration screen | 2 | 1 |
+| Original operating benchmark | 0 | 0 |
+
+Keep the same private inputs, rates and thesis as the unpriced run. Add `--market` with the original permitted manifest and `--demo-margin` to `python -m valuation.earnings`. Run `--replay` with the saved report ID and the identical arguments. The 20% margin is a demonstration only. Omit both margin switches to leave the personal screen unset. To test an explicit investor election, use `--margin` with a decimal fraction instead of `--demo-margin`. Keep the original wheel and report directory for earlier experiments. The source and installed CLI used the same observations. Price and policy updates preserved both forward identities. Replay matched exactly.
+
+On each date, compare at the exact ceiling, at ±10⁻⁵⁵ around it, at the whole-cent floor and one cent higher. These perturbations test the arithmetic only. Remove price permission and recompute. Two common values remain with no price comparison, reverse requirement or verdict. Removing research permission also suppresses the common values. Restore the authorized inputs and confirm the same assessment. Reversing the later investment election reproduced the retained path, then restoring it reproduced the original. Suppressing the final supplement withheld eligibility. Browser checks compared all 20 rows, displayed schedules and price fields with local JSON, including keyboard expansion at widths 1344 and 375. Private materials and price-derived results remain outside this repository.
+
+TXN still requires a participating claim forecast. The separate Costco control retained both original assessments and all twelve quote-free scenarios. PG remains sealed. This pair does not reopen the operating benchmark or authorize new financial defaults.

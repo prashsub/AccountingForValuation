@@ -120,3 +120,58 @@ def test_refuse_mismatched_or_denied_close(bad):
 def test_unsupported_thesis(bad):
     out = evaluate(dict(forward, **bad), price, ".2")
     assert out["outcome"] == UNKNOWN and "close" not in out and "ceiling" not in out
+
+
+def test_tradable_limit_uses_exact_floor_even_when_caller_rounds():
+    with localcontext() as ctx:
+        ctx.prec = 2
+        at = evaluate(forward, price, ".20", trial=True)
+        assert at["whole_cent"] == "120.00"
+        # Perturb only margin precision on the existing boundary control.
+        under = evaluate(forward, price, ".2" + "0" * 40 + "1")
+        assert under["whole_cent"] == "119.99"
+        assert under["forward"] == at["forward"]
+        assert "whole_cent" not in evaluate(forward, price, None)
+
+
+def test_reassessment_attribution_redacts_a_missing_observation():
+    from valuation.purchase import transition
+
+    a = evaluate(forward, price, ".20", trial=True)
+    b = evaluate(forward, dict(price, close="120"), "0")
+    bridge = transition(a, b)
+    assert bridge["value_effect"] == "0" and bridge["price_effect"] == "5"
+    assert bridge["policy_effect"] == "30" and bridge["distance"] == "35"
+    denied = evaluate(forward, dict(price, permitted=False), ".20", trial=True)
+    assert "price_effect" not in transition(a, denied)
+    assert "distance" not in transition(a, denied)
+
+
+def test_reprice_verified_rows_without_inheriting_a_revoked_comparison():
+    from valuation.entry_report import assess, counts, render
+
+    key = session["security"], session["session"]
+    row = dict(symbol=key[0], cutoff=key[1], intrinsic=dict(status="conditional", model=forward))
+    obs = {key: ({"source": price["source"]}, price)}
+    demo = assess([row], obs, None, trial=True)
+    first = demo[0]
+    assert first["screen"]["outcome"] == "NO-GO"
+    assert first["screen"]["whole_cent"] == "120.00"
+    assert "Demonstration only" in render(first)
+    unset = assess(demo, obs, None)
+    assert counts(unset)["comparisons"] == 1 and counts(unset)["screens"] == 0
+    assert "ceiling" not in unset[0]["screen"]
+    zero = assess(unset, obs, "0")[0]
+    assert zero["screen"]["outcome"] == "GO"
+    assert zero["assessment"] != first["assessment"]
+    revoked = assess(demo, {}, None, trial=True)
+    assert counts(revoked)["forecasts"] == 1
+    assert counts(revoked)["comparisons"] == counts(revoked)["required"] == 0
+    assert revoked[0]["reverse"] is None and revoked[0]["screen"]["outcome"] == UNKNOWN
+    assert "close" not in revoked[0]["screen"] and "125.00" not in render(revoked[0])
+    for r in (zero, unset[0], revoked[0]):
+        assert r["intrinsic"] is row["intrinsic"]
+        assert r["screen"]["forward"] == first["screen"]["forward"]
+    assert assess(revoked, obs, None, trial=True) == demo
+    experiment = dict(row, intrinsic=dict(row["intrinsic"], status="experiment"))
+    assert counts(assess([experiment], obs, None, trial=True))["forecasts"] == 0

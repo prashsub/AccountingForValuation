@@ -381,3 +381,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M11-05 attempt 2
 
 2026-12-24 · Implementation · done. [Conditional December pair](BENCHMARK.md#conditional-december-pair) · test_separate_replacement_fades_and_freezes_the_unit_count and test_net_proceeds_match_debt_not_common passed. One assisted forecast pair, exact unpriced source and wheel equality, identical paths with prices, 26 negative event checks, independent geometric distributions, TXN refusal, unpriced replay and 1344/375 Chrome. No operating change. Planner 17, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 passed. Full gate passed 381 source and 381 installed, no failures or skips.  Next · M11-06.
+
+## M11-06 attempt 2
+
+2026-12-24 · Implementation · done. [Paired purchase demonstration](BENCHMARK.md#paired-purchase-demonstration) · test_tradable_limit_uses_exact_floor_even_when_caller_rounds and test_reprice_verified_rows_without_inheriting_a_revoked_comparison passed. Two dated forecasts, two compatible comparisons and two opt-in screens. Both exact boundaries, adjacent perturbations, access loss, investment reversal and restoration, unpriced identities, installed CLI replay and 1344/375 Chrome matched. TXN withheld, original Costco preserved and PG sealed. Planner 17, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 passed. Full gate passed 384 source and 384 installed, no failures or skips.  Next · M11-08 independent review. No remaining eligible automatic work. Keep M9B-04 blocked pending new evidence satisfying the original gates.
