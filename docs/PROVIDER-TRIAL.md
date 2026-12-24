@@ -60,3 +60,17 @@ The original index records acceptance on 2024-08-14 at 20:56:53 UTC and the amen
 ### Reader limitations
 
 `XBRL.from_files` on the extracted instance with schema and four linkbases exposed the needed US GAAP concepts. Feeding the inline HTML as its instance instead exposed inline tag names such as `ix:nonFraction` in this trial. Use `parse_inline_xbrl_set` for the primary document. It preserved the two restatement members and scaled amounts here. Namespace and context validation relies on the direct reader as well. No extension mapping, general filing coverage or adoption is inferred. See [reuse evidence](REUSE.md) for the independent decision still required.
+
+## M9B numeric inventory
+
+`examples/inline_inventory.py` is an optional, offline inventory of numeric nonFraction facts. Run with the isolated EdgarTools 6.7.0 interpreter above and its lxml dependency (tested with 6.2.1). Supply the private capture root, the manifest printed by [acquisition](BENCHMARK.md#m9b-acquisition-and-independent-checks) including the JSON extension and a separate private output directory.
+
+```powershell
+& $env:EDGAR_PYTHON -I examples/inline_inventory.py STORE MANIFEST OUTPUT
+```
+
+The script also accepts an individual captured report. It verifies member hashes, uses EdgarTools for inline numeric transformations and compares against the extracted SEC XML. Preserve the full context IDs, periods, explicit axes, expanded namespace URIs, measure types, decimals, scale, sign, nil flags, source hash, ordinal and inline ID. An unprefixed QName such as the share measure in the SEC instance must be resolved against its default namespace. Treat a missing binding as an error. An undimensioned context alone cannot establish consolidated scope. Unknown dimensions, inconsistent values or ambiguous units require review. Numeric matches do not resolve class rights, custom concept meaning, signs of economic flows or splits. Non-numeric disclosures, typed dimensions and multi-document inline sets require further review. No production dependency or automatic feed promotion.
+
+The two real 10-Q captures above yielded 379 and 391 contexts, 1141 and 1255 numeric occurrences, 178 and 190 issuer extension occurrences and five nil occurrences each. 1134 and 1248 numeric occurrences passed the cross-check. Seven in each were quarantined across cash, held-for-sale assets and a debt instrument. Different displayed precisions can explain unequal point values. The reader does not assume equivalence or sum them. All 28 and 46 previously retained inline candidates for the two control concepts matched by concept, context and amount and agreed with the separate instance path. These include repeated disclosures. The cover share disclosures distinguish two common classes on different observation dates and do not prove a single claim at the balance sheet date.
+
+These are out-of-panel quarterly controls. The two different **annual panel** presentations and their human-readable statement ties remain outstanding. Preserve the earlier receipt records, reviewer controls and unsuccessful extractions. Resume with the captured 10-K packages, starting with the two development issuers in the benchmark.

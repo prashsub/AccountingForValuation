@@ -176,3 +176,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M9-07** · `cli.watch` rejects unused overrides before refresh. `watch_report` shows priced coverage and the existing permitted recovery text in collapsed rows. [Input troubleshooting](WATCH.md#recover-a-rejected-command) documents how to rerun earlier commands. No new data rules or financial assumptions.
 
 **M9B-01** · `valuation.bundles` collects recent SEC annual packages in a private store with separate retrieval receipts, accession chains and immutable run manifests. [Limits](BENCHMARK.md#m9b-acquisition-and-independent-checks). No live acquisition proof for the panel yet.
+
+**M9B-02** · Optional offline `examples/inline_inventory.py` compares EdgarTools transformations with captured numeric SEC instances. [Scope and exclusions](PROVIDER-TRIAL.md#m9b-numeric-inventory).

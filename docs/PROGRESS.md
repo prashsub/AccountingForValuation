@@ -229,3 +229,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M9B-01 attempt 1
 
 2026-12-23 · Implementation · blocked. Fast-forwarded a52396d. [Acquisition record](BENCHMARK.md#m9b-acquisition-and-independent-checks) · test_fixed_panel_and_public_reference, test_missing_package_no_network and test_no_anonymous_online_access. Verified unchanged offline reread of both real Reading bundles and the annual selection manifest. MSFT needs both inline packages, nine more need submissions and packages. SEC identification unset and alternate sites denied access. Resume on permitted evidence. PG reserved. Planner 17, archives 7 + 4 passed. Full gate passed 302 source and 302 installed, no failures or skips.  Next · M9B-02.
+
+## M9B-02 attempt 1
+
+2026-12-23 · Implementation · blocked. [Real inventory](PROVIDER-TRIAL.md#m9b-numeric-inventory) · test_inline_and_instance_qname_equivalence follows an actual unprefixed XML share-unit parsing failure. Reading yielded 1134 and 1248 matched occurrences with seven conflicts per filing, distinct class axes and original restatement checks intact. No valuation inference. Need two annual panel issuers with inline, instance, human statement ties and class evidence. Planner 17 and archives 7 + 4 passed. Full gate passed 304 source and 304 installed, no failures or skips.  Next · M9B-03.
