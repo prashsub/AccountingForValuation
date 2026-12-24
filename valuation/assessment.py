@@ -267,17 +267,42 @@ def attribute(req, previous, current, price, value, root, code):
 
 def recovery(req, reason):
     base = REASONS.get(reason)
-    if reason not in ("claim", "conflict", "financing", "missing"):
+    if reason not in ("claim", "conflict", "financing", "missing", "context"):
         return base
     audit = (req.audit or {}).get("source", {}).get("normalization")
-    if not audit or audit.get("version") != "annual-inventory-1":
+    if not isinstance(audit, dict) or audit.get("version") != "annual-inventory-1":
         return base
     # No provider text, private references, amounts or unvalidated field names.
     messages = {
         "common_income": "Common earnings differ from net income.",
         "note_less_declared": "Dividend disclosures disagree.",
         "payable": "Verify the distribution liability.",
-        "lease_inside": "Obtain the lease interest allocation.",
+        "lease_inside": "Inside lease interest needs a verified allocation path.",
+        "lease_outside": "Outside lease interest needs a verified allocation path.",
+        "assets": "Check consolidated assets at closing.",
+        "liabilities": "Check consolidated liabilities at closing.",
+        "total_equity": "Verify total equity including other owners.",
+        "book": "Check closing parent equity.",
+        "opening": "Check opening parent equity.",
+        "cash": "Locate closing cash and equivalents.",
+        "investments": "Verify short-term investments.",
+        "current": "Verify current long-term debt.",
+        "debt": "Verify noncurrent long-term debt.",
+        "net": "Reconcile profit attributable to the parent.",
+        "operating": "Locate annual operating profit.",
+        "pretax": "Check annual pretax earnings scope.",
+        "tax": "Verify the annual tax expense.",
+        "comprehensive": "Reconcile comprehensive income.",
+        "basic": "Locate basic weighted average shares.",
+        "diluted": "Locate diluted weighted average shares.",
+        "opening_shares": "Verify opening outstanding shares.",
+        "issued_shares": "Verify gross shares issued or released.",
+        "repurchased_shares": "Verify gross shares repurchased.",
+        "oci": "Check other comprehensive income.",
+        "issues": "Reconcile issuance amounts in equity.",
+        "dividends": "Locate declared common dividends in equity.",
+        "buybacks": "Verify reductions in equity from buybacks.",
+        "direct": "Verify other direct equity movements.",
         "lease": "Verify the lease interest total.",
         "split": "Check split history through the cutoff.",
         "scope_review": "Review operating scope and security rights.",
@@ -288,7 +313,16 @@ def recovery(req, reason):
         "reported_counts": "Reconcile gross share movements.",
         "reported_equity": "Check signed changes in equity.",
     }
-    flags = set(audit["issues"]) | set(audit["missing"])
+    issues, missing = audit.get("issues"), audit.get("missing")
+    if not isinstance(issues, dict) or not isinstance(missing, list):
+        return base
+    flags = set(issues) | {k for k in missing if isinstance(k, str)}
+    if "payable" in issues:
+        messages["payable"] = "Annual policy excludes outstanding distributions."
+    if "common_income" in flags:
+        messages["common_income"] += " Annual policy requires a single common claim."
+    if reason == "context":
+        base += " Recheck the staged source, security, review dates and split evidence."
     return " ".join([base] + [v for k, v in messages.items() if k in flags])
 
 

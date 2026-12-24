@@ -135,13 +135,24 @@ def check(reasons):
         raise ValueError("claim")
 
 
-def admission(doc):
+def admission(doc, cutoff=None):
     """New adapter controls supplement, never replace, the existing annual checks."""
     audit = doc.get("normalization")
     if audit is None:
         return
-    require(audit["version"] == "annual-inventory-1", "context")
-    require(audit["review"] and audit["review"]["source"] == audit["proof"]["source"], "claim")
+    from .annual_adapter import recheck
+
+    require(isinstance(audit, dict) and audit.get("version") == "annual-inventory-1", "context")
+    require(
+        isinstance(audit.get("issues"), dict) and isinstance(audit.get("missing"), list), "context"
+    )
+    require(audit.get("review"), "claim")
+    try:
+        recheck(doc, doc["valid_from"] if cutoff is None else cutoff)
+    except (ValueError, KeyError, TypeError, ArithmeticError, AttributeError, IndexError):
+        # Older refusal-only records may lack the document. Never admit them.
+        if "facts" in doc or not audit["issues"]:
+            raise ValueError("context") from None
     require("common_income" not in audit["issues"], "claim")
     require("payable" not in audit["issues"], "financing")
     require(not audit["issues"], "conflict")
@@ -149,7 +160,7 @@ def admission(doc):
 
 
 def normalize(doc, cutoff):
-    admission(doc)
+    admission(doc, cutoff)
     issuer, start, end = doc["issuer"], doc["start"], doc["end"]
     require(doc.get("claim") == "common" and issuer, "claim")
     require(doc.get("kind") == "operating", "unsupported")

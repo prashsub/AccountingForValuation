@@ -281,3 +281,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## Independent annual review 7280434
 
 2026-12-23 · [Review and controls](reviews/7280434/README.md) at [7280434](https://github.com/prashsub/AccountingForValuation/commit/7280434c36da6ba414ca4a67a0bb00f84062a4e4). Source and planner 331 passed, earlier archives 11 passed. New explicit archive one passed and three failed. Confirmed common EPS evidence, a changed prior-year dividend comparison and two historical participating allocations. Lease component producers are missing and positive distributions remain excluded. Private panel not rerun. M9B-09 through M9B-11 precede a bounded M9B-04 retry. No gate cleared or financial default changed.
+
+## M9B-09 attempt 1
+
+2026-12-23 · Implementation · done. Integrated bae9ce1. Reproduced 1 pass and 3 failures on the unchanged 7280434 source. [Reopened evidence](BENCHMARK.md#reopening-staged-evidence) · test_incomplete_scope_review_is_not_a_claim and test_all_required_fields_have_individual_recovery pass. Rejected 112 real document variants, preserved all original refusals and replayed 18 selected views. Planner 17, subset 16, archives 7 + 4 + 4 passed. Full gate passed 317 source and 317 installed, no failures or skips.  Next · M9B-10.

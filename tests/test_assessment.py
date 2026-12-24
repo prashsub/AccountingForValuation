@@ -102,3 +102,23 @@ def test_price_permissions_and_pinned_history(tmp_path):
         api.read(tmp_path, "../other")
     with pytest.raises(ValueError):
         api.decode(json.dumps(dict(first, value="0")))
+
+
+def test_all_annual_recovery_steps_render_without_private_details(tmp_path):
+    trace = dict(
+        version="annual-inventory-1",
+        missing=["total_equity", "lease_inside", "lease_outside", "private-reference"],
+        issues={"payable": "private-text"},
+    )
+    req = replace(
+        request(),
+        audit={"source": {"normalization": trace}},
+        reason="missing",
+        economics=None,
+        quote=None,
+    )
+    view = api.evaluate(req, tmp_path)
+    for text in (api.render(view), json.dumps(view)):
+        for phrase in ("total equity", "Inside lease", "Outside lease", "policy excludes"):
+            assert phrase in text
+        assert "private-" not in text

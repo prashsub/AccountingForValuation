@@ -335,6 +335,98 @@ def reviewed_basis(review, proof, start, cutoff):
     return digest(review)
 
 
+def scope_id(doc):
+    """Bind staged metadata and evidence across feed sorting. Not a signature."""
+    audit = doc["normalization"]
+    return digest(
+        dict(
+            doc,
+            facts=sorted(doc["facts"], key=encode),
+            normalization={k: v for k, v in audit.items() if k != "scope_id"},
+        )
+    )
+
+
+def recheck(doc, cutoff):
+    """Recheck structural evidence, not the truth of human attestations."""
+    from .inline_inventory import READER
+
+    audit = doc["normalization"]
+    proof, review = audit["proof"], audit["review"]
+    start, end = doc["start"], doc["end"]
+    token = reviewed_basis(review, proof, start, cutoff)
+    check(token and doc["security_id"] == review["security_id"], "security")
+    check(
+        doc["claim"] == "common"
+        and doc["kind"] == "operating"
+        and doc.get("share_basis", "raw") == "raw",
+        "class",
+    )
+    check(
+        doc["form"] == "10-K"
+        and duration(start, end) == "annual"
+        and end <= doc["filed"] <= cutoff == doc["valid_from"] == doc["valid_until"],
+        "period",
+    )
+    (report,) = proof["reports"]
+    check(
+        report["end"] == end
+        and report["accession"] == doc["accession"]
+        and re.fullmatch("[0-9a-f]{64}", report["inventory"])
+        and re.fullmatch("[0-9a-f]{64}", proof["source"])
+        and proof["reader"] == READER,
+        "source",
+    )
+    check(
+        instant(doc["accepted"])
+        <= instant(audit.get("captured", doc["observed"]))
+        <= instant(doc["observed"])
+        == instant(review["observed"]),
+        "chronology",
+    )
+    if "captured" in audit or "scope_id" in audit:
+        check(audit["captured"] and audit["scope_id"] == scope_id(doc), "staged binding")
+    (split,) = [f for f in doc["facts"] if f["tag"] == "split"]
+    check(
+        split["start"] == start
+        and split["end"] == end
+        and split["value"] == "1"
+        and split["scale"] == 0
+        and split["unit"] == "ratio"
+        and split["context"] == token
+        and not split["dimensions"]
+        and split["scope"] == "consolidated",
+        "split",
+    )
+    controls = report["controls"]
+    check(
+        {"Assets", "Liabilities"} <= controls.keys()
+        and ("NetIncomeLoss" in controls or set(ATTRIBUTION) <= controls.keys()),
+        "scope",
+    )
+    for name, hits in controls.items():
+        check(hits, "empty controls")
+        for hit in hits:
+            ref = audit["refs"][str(hit["ordinal"])]
+            row, ctx = ref["row"], ref["context"]
+            check(
+                row["accession"] == doc["accession"]
+                and all(hit[k] == row[k] for k in ("concept", "ordinal", "context", "unit"))
+                and row["concept"].endswith("}" + name)
+                and ctx["entity"] == doc["issuer"]
+                and not ctx["axes"]
+                and ctx["scope"] == "undimensioned"
+                and not row["nil"]
+                and not row["reason"]
+                and ref["measure"] == [[X + "unit", USD]],
+                "control identity",
+            )
+            if name in ("Assets", "Liabilities"):
+                check(ctx["instant"] == end, "instant")
+            else:
+                check(ctx["start"] == start and ctx["end"] == end, "interval")
+
+
 def candidates(ledger, reviewed):
     """Translate verified components to base units once, preserving every source reference."""
     facts = []
@@ -397,6 +489,7 @@ def adapt(entry, proof, data, review=None):
         else:
             missing.append("scope_review")
         observed = max(instant(x["observed"]) for x in [report["index"], *report["files"].values()])
+        captured = observed
         if checked:
             check(instant(review["observed"]) >= observed, "review before capture")
             observed = instant(review["observed"])
@@ -433,6 +526,8 @@ def adapt(entry, proof, data, review=None):
             facts=candidates(ledger, checked),
             normalization=audit,
         )
+        audit["captured"] = captured
+        audit["scope_id"] = scope_id(doc)
         return doc
 
 

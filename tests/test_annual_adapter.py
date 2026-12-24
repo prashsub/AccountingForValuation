@@ -60,3 +60,34 @@ def test_attribution_rejects_incomplete_or_mixed_vintages():
         assert not attributed_income(seen)
         seen[tag] = later
         assert not attributed_income(seen)
+
+
+def test_incomplete_scope_review_is_not_a_claim():
+    trace = dict(
+        version="annual-inventory-1",
+        proof={"source": "redacted"},
+        review={"source": "redacted"},
+        issues={},
+        missing=[],
+    )
+    with pytest.raises(ValueError, match="context"):
+        admission(dict(normalization=trace))
+
+
+def test_all_required_fields_have_individual_recovery():
+    from valuation.annual_adapter import DIRECT
+
+    required = set(DIRECT) | set(
+        "opening opening_shares shares issued_shares repurchased_shares minority split oci issues dividends buybacks direct lease_inside lease_outside scope_review".split()
+    )
+
+    def message(field):
+        trace = dict(version="annual-inventory-1", issues={}, missing=[field])
+        return recovery(SimpleNamespace(audit={"source": {"normalization": trace}}), "missing")
+
+    instructions = {message(f) for f in required}
+    assert len(instructions) == len(required)
+    assert message("unknown") not in instructions
+    assert "total equity" in message("total_equity")
+    for field in ("lease_inside", "lease_outside"):
+        assert "lease" in message(field)

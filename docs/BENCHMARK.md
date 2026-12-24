@@ -211,3 +211,24 @@ Priced assessment | 0 | 0 | 20 withheld
 Zero failed providers. Two runs in separate output directories produced identical JSON, HTML and view IDs. Read all 20 stored views and recomputed the coverage totals, pairs, inventory links and HTML against the JSON. Preparing all 18 staged records with quotes disabled returned the same evidence IDs and refusal reasons. No attempt to explain price or value movements is supported.
 
 Separately reran the preserved [Costco case](CASE.md) with its original evidence. Both forward methods matched without price inputs across two dates, two lease treatments and three rates (12 checks). Also verified both reversals, attribution bridges, original endpoint, HTML and JSON and legacy replay. This outside-panel control cannot qualify a benchmark date. Keep M9B-04 blocked and preserve the holdout until the first pair passes.
+
+## Reopening staged evidence
+
+M9B-09. At 7280434, the [independent cases](reviews/7280434/acceptance_cases.py) had one pass and three failures. Rerun separately with `python -m pytest -q docs/reviews/7280434/acceptance_cases.py`. Use the [installed commands above](#annual-evidence-adapter) with retained private inputs and new output paths. This is a read-only check of the original filings.
+
+The annual adapter now binds new staged records to the last receipt timestamp and a canonical digest independent of fact ordering. `admission` invokes the same review and split checks as staging. It compares class, security, basis, interval, review date, validity, accession, issuer, original controls and their inventory references. A digest detects accidental edits. It does not authenticate a reviewer. Validate references against the actual filings at staging and protect the originals separately. Older records lack the new receipt and digest, so checks on them are limited to the existing evidence. Older stored views replay directly. Unrelated feed formats retain their checks.
+
+The actual producer inventory for `annual-inventory-1` follows. A producer may exist without a usable observation in a particular filing.
+
+Fields | Evidence path and limits
+---|---
+assets, liabilities, book, total_equity, preferred, cash, investments, current, debt, payable | Closing USD instants in `DIRECT`. Parent and consolidated equity are distinct. Positive payable is excluded by policy.
+opening, minority | Opening StockholdersEquity and closing MinorityInterest. No zero default.
+net, income, operating, pretax, tax, lease, comprehensive | Annual USD durations in `DIRECT`. The signed attribution route for absent net requires independent checks. Common earnings differing from net block single-claim use.
+basic, diluted | Separate weighted average share tags.
+opening_shares, shares, issued_shares, repurchased_shares | `Ledger.stocks` uses direct or independently tied treasury movements.
+oci, issues, buybacks, dividends, direct | `Ledger.equity` uses annual income and disjoint equity components. Separate cash controls.
+split, scope_review | Dated review of unchanged units plus original statement and rights references. No automatic split inference.
+lease_inside, lease_outside | Required for nonzero total interest. No verified production component mapping. Both gaps have individual recovery messages.
+
+Private reproduction used each of the four reviewed filings in original and freshly staged form. In separate copies change issuer, accession, claim, security, start, expiry, basis, observed time, review completeness, through date, proof source, split context, rights and statement locator one at a time. All 112 variants failed admission. Intact variants retained their original accounting refusals. All 18 selected historical views replayed. `test_all_required_fields_have_individual_recovery` and `test_all_annual_recovery_steps_render_without_private_details` check specific and combined failures. Only allowlisted guidance enters watch HTML and JSON.
