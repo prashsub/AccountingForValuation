@@ -174,3 +174,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M7-03** · [Local candidate](RELEASE-CANDIDATE.md) pins version 0.1.1.dev1, the explicit examples namespace and exact wheel contents. The following checklist commit changes only documentation and queue state.
 
 **M9-07** · `cli.watch` rejects unused overrides before refresh. `watch_report` shows priced coverage and the existing permitted recovery text in collapsed rows. [Input troubleshooting](WATCH.md#recover-a-rejected-command) documents how to rerun earlier commands. No new data rules or financial assumptions.
+
+**M9B-01** · `valuation.bundles` collects recent SEC annual packages in a private store with separate retrieval receipts, accession chains and immutable run manifests. [Limits](BENCHMARK.md#m9b-acquisition-and-independent-checks). No live acquisition proof for the panel yet.
