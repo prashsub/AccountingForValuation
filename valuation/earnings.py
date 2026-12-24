@@ -291,6 +291,7 @@ def research(
     operating=None,
     exports=None,
     margin=None,
+    claims=None,
 ):
     hurdles = rates(hurdles)
     check(
@@ -342,6 +343,10 @@ def research(
             from .ownership import reconcile
 
             row["ownership"] = reconcile(doc, ledger, hist)
+            if claims is not None:
+                from .common_book import attribute
+
+                row["claim"] = attribute(doc, ledger, raw, hist, row["ownership"], claims)
             from .materiality import assess
 
             try:
@@ -419,6 +424,14 @@ def show(row):
             "<h3>Intrinsic value and entry rule</h3><aside>"
             + "".join(f"<p>{h(x)}</p>" for x in screen_lines(row["screen"]))
             + "</aside>"
+        )
+    if row.get("claim"):
+        from .common_book import lines as claim_lines
+
+        out.append(
+            "<details><summary>Common allocation at reporting precision</summary>"
+            + "".join(f"<p>{h(x)}</p>" for x in claim_lines(row["claim"]))
+            + "</details>"
         )
     if row.get("ownership"):
         from .ownership import lines as ownership_lines
@@ -509,6 +522,7 @@ def publish(report, out, replay):
             row["cutoff"],
             row["reason"] or "Conditional reference",
             " · ".join(screen_lines(row["screen"])),
+            row["claim"]["reason"] if row.get("claim") else "",
         )
 
 
@@ -529,6 +543,11 @@ def main():
     p.add_argument(
         "--margin", help="Explicit decimal margin for the research entry policy. Unset by default."
     )
+    p.add_argument(
+        "--claims",
+        type=Path,
+        help="Pinned private class review manifest. Use a directory for diagnostics only.",
+    )
     args = p.parse_args()
     from .annual_checks import load_exports
 
@@ -543,6 +562,7 @@ def main():
         args.operating,
         load_exports(args.quarterly) if args.quarterly else None,
         args.margin,
+        args.claims,
     )
     publish(report, args.out, args.replay)
 

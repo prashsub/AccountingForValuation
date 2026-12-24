@@ -226,3 +226,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M11-07** · [Operating diagnostics](BENCHMARK.md#operating-review) bind restricted subsets to location dimensions and primary text. Other income and cash conservation controls cannot authorize classification.
 
 **M11-09** · [Rate identity](BENCHMARK.md#rate-identity-and-precision) validates decimal size before exact normalization, preserves all rate keys and isolates report rounding.
+
+**M11-04** · [Common attribution](BENCHMARK.md#source-bound-common-attribution) adds a versioned opt-in claim review separate from parent and economic outcomes. Positive allocation awaits verified instruments.

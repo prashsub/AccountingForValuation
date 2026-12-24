@@ -349,3 +349,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M11-09 attempt 1
 
 2026-12-24 · Implementation · done. [Rate replay](BENCHMARK.md#rate-identity-and-precision) · test_long_rates_remain_distinct_during_replay. Fast-forwarded to 9d45e4d, reproduced two failures and 28 passes. Both repaired. Private legacy amounts, stored identities under changed caller settings, HTML and Chrome at both widths verified. Planner 17, subset 16, archives 7 + 4 + 4 + 6 + 9 passed. Full gate passed 368 source and 368 installed, no failures or skips.  Next · M11-04 and shared authorized quarterly intake.
+
+## M11-04 attempt 2
+
+2026-12-24 · Implementation · blocked. [Reported attribution](BENCHMARK.md#source-bound-common-attribution) · test_incorporated_description_rejects_obsolete_security_reference. Verified MSFT movement, security and incorporation controls, altered accessions, TXN refusal, installed replay and two browser widths. No affirmative pair. Both referenced instruments are missing from permitted local holdings. Current priority and redeemable terms remain unresolved for opening and closing balances. Shared intake captured only the two quarterly primaries in two attempts. Planner 17, subset 16, archives 7 + 4 + 4 + 6 + 9 passed. Full gate passed 369 source and 369 installed, no failures or skips.  Next · M11-03. Resume M11-04 with the actual incorporated charter and description, amendments and pinned per-date review via --claims.
