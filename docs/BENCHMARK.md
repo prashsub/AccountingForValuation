@@ -601,3 +601,24 @@ Verified 54 combinations per date with both residual earnings and a separate pay
 The dominant question is whether competition erodes excess returns after five explicit years. A longer-lived advantage could make the finite base conservative. The measured upper return applied to every retained dollar also assumes the business can scale unusually attractive investments. Neither a recent quarter nor the accounting bridge establishes that ability. The observed payout substitution had a smaller effect than duration at both dates. The withholding proxy and incremental debt sensitivities did not resolve this uncertainty.
 
 No independent operating value is asserted. Supplier restriction and corresponding investment income, tax allocation and disjoint lease expense remain unresolved. An R&D asset requires contemporaneous surviving expenditure cohorts, supported useful lives, amortization and tax effects. No such schedule was verified, so GAAP remains intact. Earlier investment adjustment detail remains unavailable. The [method](METHODOLOGY.md#competition-and-reinvestment-challenge) defines the bounds and access controls.
+
+## Development field baseline
+
+See the [input dictionary](INPUTS.md). Original nine development companies, 18 dates, both December cutoffs. Derived separate digest manifests by the staged population keys before reading evidence. No reserved financial evidence. The original offline stage at cb5b2bd reproduced all 18 staged documents exactly. In the measured build use the same input directory, separate development manifest and market subset, quarterly and thesis evidence, `--demo-margin --measure` and a new output folder. Compare `measurement.population`, issuer, date and binding before comparing deltas.
+
+| Use | Checked / required | First unresolved check by field |
+|---|---:|---|
+| Annual statement | 140 / 558 | 207 accounting, 197 mapping, 14 claim |
+| Cash activity totals | 0 / 54 | 54 accounting |
+| Basic EPS | 18 / 88 | 70 claim |
+| Common attribution | 6 / 54 | 48 claim |
+| Earnings reference | 32 / 90 | 58 claim |
+| Quarter bridge | 12 / 108 | 84 claim, 12 vintage |
+| Common forecast | 48 / 448 | 256 claim, 96 method, 32 vintage, 16 source |
+| Price requirement | 28 / 108 | 80 matching |
+| Entry comparison | 26 / 90 | 48 method, 16 matching |
+| Original annual operating input set | 0 / 594 | 462 claim, 112 accounting, 20 mapping |
+
+Of 558 statement slots, 304 were direct candidates, 29 derived, 10 zero, four reviewed split factors, 188 absent, eight conflicting and 15 unsupported. The 140 checks include 136 amounts or counts participating in tied identities plus the four reviewed factors. All 54 cash activity labels were present but lacked a cash roll here. No assumed zeroes. Earlier analyst scope judgments assisted four dates. Two dates had a complete forecast thesis. Active minutes and the number of individual historical interventions were not recorded. Do not infer savings from tag counts.
+
+The conditional participation field left the denominator twice and two forecast-specific requirements were inapplicable at the earlier supported date. All other unresolved conditional fields remain. The original operating adapter separately refused 16 dates at claim admission and two at conflict. The separate common screen retained its one pair. The holdout and independent review gates are unchanged.

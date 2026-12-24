@@ -324,6 +324,7 @@ def research(
     trial=False,
     attribute_change=False,
     challenge_economics=False,
+    measure_fields=False,
 ):
     hurdles = rates(hurdles)
     check(
@@ -469,7 +470,7 @@ def research(
         observations[key] = (question, quote)
     if thesis is not None:
         rows = entry_report.assess(rows, observations, margin, trial)
-        return dict(
+        report = dict(
             version="common-challenge-1"
             if challenge_economics
             else "common-attribution-1"
@@ -480,6 +481,12 @@ def research(
             rows=rows,
             counts=entry_report.counts(rows),
         )
+        if measure_fields:
+            from .field_audit import measure
+
+            report["measurement"] = measure(feed, manifest, inventory, reviews, rows)
+        return report
+    check(not measure_fields, "Field coverage requires the thesis workflow.")
     check(not trial, "The demonstration requires an explicit thesis.")
     for row in rows:
         row["reverse"] = observations.get((row["symbol"], row["cutoff"]), (None, None))[0]
@@ -608,6 +615,16 @@ def show(row):
     return "".join(out)
 
 
+def measurement_html(measurement):
+    from .field_audit import lines
+
+    return (
+        "<section><h2>Input checks by use</h2><p>Statement ties are arithmetic controls only. Missing evidence remains in the denominator.</p>"
+        + "".join(f"<p>{h(line)}</p>" for line in lines(measurement))
+        + "</section>"
+    )
+
+
 @isolated
 def render(report):
     rows = report["rows"]
@@ -626,6 +643,7 @@ def render(report):
         '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f"<title>{heading}</title><style>{STYLE}{extra}</style><main><header><small>Accounting for Valuation · Private research</small>"
         f"<h1>{heading}</h1><p>{caption}</p></header>"
+        + (measurement_html(report["measurement"]) if "measurement" in report else "")
         + "".join(show(r) for r in sorted(rows, key=lambda r: not r["history"]))
         + "</main></html>"
     )
@@ -648,6 +666,10 @@ def publish(report, out, replay):
             f.write(content)
     check(page.read_bytes() == content, "report changed")
     print(page)
+    if "measurement" in report:
+        from .field_audit import lines as metric_lines
+
+        print(*metric_lines(report["measurement"]), sep="\n")
     if "counts" in report:
         print(entry_report.summary(report["counts"]))
     for row in report["rows"]:
@@ -724,6 +746,11 @@ def main():
         action="store_true",
         help="Include attribution and predeclared sensitivities before any price-implied question.",
     )
+    p.add_argument(
+        "--measure",
+        action="store_true",
+        help="Recheck a segregated development manifest and count required inputs by use.",
+    )
     choice = p.add_mutually_exclusive_group()
     choice.add_argument(
         "--demo-margin", action="store_true", help="Use 20% on downside for demonstration only."
@@ -766,6 +793,7 @@ def main():
         args.demo_margin,
         args.attribute,
         args.challenge,
+        args.measure,
     )
     publish(report, args.out, args.replay)
 

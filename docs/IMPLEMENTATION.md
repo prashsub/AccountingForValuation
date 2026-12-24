@@ -244,3 +244,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M12-01** · [Frozen attribution](METHODOLOGY.md#frozen-common-attribution) · valuation.common_attribution rebuilds reviewed scenarios, then reconciles payments and isolated changes with --attribute. Price differences are rebuilt on authorized comparisons only. Omit the switch to disable.
 
 **M12-02** · [Sensitivity grid](METHODOLOGY.md#competition-and-reinvestment-challenge) · --challenge runs valuation.challenge on unpriced rows after attribution, then checks a bounded persistence fraction separately with permitted closes. No feedback into the original forecast.
+
+**M13-01** · [Field ledger](INPUTS.md) · --measure restages evidence against the development-only manifest and reports use-specific aggregate and detailed results. valuation.field_audit leaves all admission gates intact.
