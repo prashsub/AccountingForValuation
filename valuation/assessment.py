@@ -104,7 +104,11 @@ def decode(text):
         raise ValueError("unsupported assessment version")
     uid = obj.pop("id", None)
     require(
-        set(obj) == FIELDS
+        set(obj) in (FIELDS, FIELDS | {"judgments"})
+        and all(
+            set(x) == {"recorded", "effective", "effect", "replaces"}
+            for x in obj.get("judgments", [])
+        )
         and set(obj["methods"]) == set(METHODS)
         and set(obj["change"]) == {"driver", "value", "price"}
         and all(set(r) == {"rate", "value", "cash_value", "nopat"} for r in obj["grid"])
@@ -239,6 +243,20 @@ def evaluate(req, root, *, previous=None, trace=None):
                     )
                     status = "priced"
                     trace.append("comparison")
+    judgments = []
+    if grid and req.decisions:
+        records = {digest(x): x for x in (req.audit or {}).get("decisions", [])}
+        if records:
+            for i, uid in enumerate(req.decisions):
+                row = records[uid]
+                judgments.append(
+                    dict(
+                        recorded=day(row["recorded"]).isoformat(),
+                        effective=day(row["effective"]).isoformat(),
+                        effect=amount(Decimal(str(row["pretax_millions"]))),
+                        replaces=i or None,
+                    )
+                )
     delta = {"value": None, "price": None, "driver": None}
     if previous and value is not None and previous["value"] is not None:
         delta["value"] = number(value - float(previous["value"]))
@@ -247,6 +265,11 @@ def evaluate(req, root, *, previous=None, trace=None):
         delta["driver"] = (
             "filing"
             if req.accession != previous["filing"]
+            else "judgment"
+            if judgments != previous.get("judgments", [])
+            else "timing"
+            if assumptions["days"] != previous["assumptions"]["days"]
+            and all(k == "days" or v == previous["assumptions"][k] for k, v in assumptions.items())
             else "assumptions"
             if fid != previous["forward_id"]
             else "quote"
@@ -288,6 +311,7 @@ def evaluate(req, root, *, previous=None, trace=None):
         assumptions=assumptions,
         prior=pins["prior"],
         change=delta,
+        judgments=judgments,
         judgment_count=len(req.decisions) if grid else None,
     )
     uid = store(root, "views", view)

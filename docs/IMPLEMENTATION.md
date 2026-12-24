@@ -160,3 +160,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M9-01** · `valuation.assessment.evaluate` pins a resolved request, caches the two-method grid, stores private attempts and emits the [versioned display contract](WATCH.md). `valuation show` reads the immutable view by ID.
 
 **M9-02** · `batch.refresh` selects by economic period and effective date, binds accepted evidence, reuses normalized snapshots and advances local pointers for successful forward assessments. `annual_feed` reuses M1 claims and the direct SEC metadata reader. [Feed requirements](WATCH.md#annual-evidence-input).
+
+**M9-03** · The `watch` dispatch in `cli.main` and the default `watch_demo.example` both use `batch.refresh` then `watch_report.publish` for local annual HTML and JSON. `assessment` identifies changes and projects optional signed judgment history. Prior views still read. See [usage and limits](WATCH.md).

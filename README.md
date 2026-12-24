@@ -23,6 +23,16 @@ Use the installed executable. This relative path assumes the repository root.
 
 On macOS or Linux use `.venv/bin/python` and `.venv/bin/valuation`. With the environment active the command is `valuation demo`. The demo reads the two packaged synthetic CSVs from any writable working directory. Override either with `--watchlist FILE` or `--prices FILE`. Other commands below use the checkout examples. Open `private/demo/watchlist.html` in a browser, expand DEMO and compare the projection with `private/demo/watchlist.json`. The local DuckDB file retains prior runs.
 
+The default demo also writes a six-company [annual watchlist](docs/WATCH.md) to `private/demo/annual.html`. Open ALTO for an amended filing or FERN for a recoverable provider failure. Read the reason before interpreting a missing comparison.
+
+For your own staged annual evidence, activate the environment and run one command. Substitute your input directory, symbols and eligible historical session.
+
+```powershell
+valuation watch --tickers MSFT,TXN --as-of 2026-07-30 --inputs PATH
+```
+
+Open `private/watch/annual.html`. The [input contract](docs/WATCH.md#annual-evidence-input) requires contextual filing observations and permitted raw closes for a priced comparison. Tickers alone cannot supply these. Plain SEC Company Facts support triage only. No network fetch runs.
+
 | Synthetic example | What to expect |
 |---|---|
 | DEMO | Book $100, annual earnings $15 and $16, net payouts $5 and $6. At 10% the flat residual value is $150. Expiry gives $108.68. |

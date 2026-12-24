@@ -92,3 +92,33 @@ def panel(symbols):
             )
         )
     return feed
+
+
+def example(root):
+    from copy import deepcopy
+
+    from .batch import refresh
+    from .watch_report import publish
+
+    names = ["ALTO", "BRIO", "DUNE", "ECHO", "FERN", "GROVE"]
+    feed = panel(names)
+    symbols = ",".join(names)
+    feed["filings"][3]["claim"] = None
+    feed["filings"][5]["end"] = "2024-12-31"
+    refresh(symbols, "2026-02-03", feed, root)
+    change = deepcopy(feed["filings"][0])
+    change.update(
+        form="10-K/A",
+        accession="0000000001-26-000002",
+        filed="2026-02-03",
+        accepted="2026-02-03T21:00:00Z",
+    )
+    next(f for f in change["facts"] if f["tag"] == "OperatingIncomeLoss")["value"] += 4
+    feed["filings"].append(change)
+    feed["filings"][4]["error"] = True
+    for q in feed["quotes"]:
+        q["date"] = "2026-02-04"
+    feed["quotes"][0]["close"] += 2
+    feed["quotes"][1]["close"] -= 3
+    feed["quotes"].pop(2)
+    publish(root, refresh(symbols, "2026-02-04", feed, root))

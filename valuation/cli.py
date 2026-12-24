@@ -119,17 +119,40 @@ def main():
         sys.stdout.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(description="Local annual residual income research")
     parser.add_argument(
-        "command", choices=["demo", "scan", "refresh", "explain", "replay", "compare", "show"]
+        "command",
+        choices=["demo", "scan", "refresh", "explain", "replay", "compare", "show", "watch"],
     )
     parser.add_argument("security", nargs="?")
     parser.add_argument("--watchlist")
     parser.add_argument("--prices")
+    parser.add_argument("--tickers")
+    parser.add_argument("--inputs")
     parser.add_argument("--out")
     parser.add_argument("--config")
     parser.add_argument("--decisions", help="Reviewed synthetic decisions JSON (scan only)")
     parser.add_argument("--as-of")
     parser.add_argument("--offline", action="store_true")
     args = parser.parse_args()
+    if args.command == "watch":
+        from .batch import csv_symbols, read_feed, refresh
+        from .watch_report import publish
+
+        if not args.inputs or not args.as_of or bool(args.tickers) == bool(args.watchlist):
+            parser.error(
+                "watch requires --inputs DIRECTORY --as-of YYYY-MM-DD and either --tickers A,B or --watchlist FILE"
+            )
+        root = Path(args.out or "private/watch")
+        try:
+            names = args.tickers or csv_symbols(Path(args.watchlist))
+            feed = read_feed(Path(args.inputs))
+            publish(root, refresh(names, args.as_of, feed, root))
+            return
+        except (OSError, ValueError, TypeError, KeyError, csv.Error, AttributeError):
+            parser.error(
+                "Check --inputs for valid feed.json or paired SEC files, quote headers, a writable --out directory, YYYY-MM-DD and unique tickers or a ticker CSV. See docs/WATCH.md."
+            )
+    if args.inputs or args.tickers:
+        parser.error("--inputs and --tickers require watch")
     if args.command == "show":
         from .assessment import read as read_view
 
@@ -162,6 +185,10 @@ def main():
     try:
         with ExitStack() as stack:
             if args.command == "demo":
+                if not any((args.watchlist, args.prices, args.as_of, args.config)):
+                    from .watch_demo import example
+
+                    example(Path(args.out))
                 examples = files("valuation").joinpath("examples")
                 for option in ("watchlist", "prices"):
                     if getattr(args, option) is None:

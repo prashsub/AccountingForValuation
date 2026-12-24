@@ -150,7 +150,16 @@ def test_decision_undo_and_later_input(tmp_path):
     feed["decisions"].append(
         dict(change, id="restore", sequence=2, supersedes="remove", pretax_millions=2)
     )
-    assert run(tmp_path, feed)[0]["view"]["value"] == original["value"]
+    restored = run(tmp_path, feed)[0]
+    assert restored["view"]["value"] == original["value"]
+    assert restored["view"]["change"]["driver"] == "judgment"
+    events = restored["view"]["judgments"]
+    assert [x["effect"] for x in events] == ["-2", "2"]
+    assert events[1]["replaces"] == 1
+    from valuation.watch_report import detail
+
+    page = detail(restored)
+    assert "Judgment history" in page and "restore" not in page and "stress" not in page
     assert assessment.read(tmp_path, original["id"]) == original
 
 

@@ -193,3 +193,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M9-02 attempt 1
 
 2026-12-23 · Implementation · done. `test_stage_reuse_retry_and_immutable_history` and `test_permutation_rename_and_unseen` cover 10 invented symbols plus an unseen identity. The initial binding and future-period controls failed before correction. Fifteen maintained batch cases now pass including amendment, split, alias, tax, lease, missing evidence, undo and isolated retry. No real coverage inferred. Independent archives 7 and 4 passed. Full gate passed 272 source and 272 installed, no failures or skips.  Next · M9-03.
+
+## M9-03 attempt 1
+
+2026-12-23 · Implementation · done. test_watch_command_and_parity, test_annual_demo_accessibility_and_replay and test_missing_input_recovery first failed on missing interface. test_decision_undo_and_later_input exposed a mislabeled reversal. Fresh wheel from an empty Windows directory verified two priced first runs, selection-only reuse, one amendment, isolated failure, retained prior, recovery and CLI replay. Offline Chrome at 1344 and 375 px passed keyboard, focus, filter, sort, native expansion and page width checks without page errors or external requests. See [scope](WATCH.md#run-inspect-and-retry). Planner 12 and separate archived controls 7 + 4 passed. Full gate passed 275 source and 275 installed, no failures or skips.  Next · M9-04.

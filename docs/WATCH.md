@@ -31,3 +31,18 @@ Use one private input directory for the whole batch. The calculation path is `ba
 - Operating assets exclude cash and short investments. Operating liabilities exclude current and noncurrent long-term debt. Other claims or unresolved financing require review. The zero-net-investment scenario repeats operating profit after lease allocation. Forecast tax of 25% is separate from the reported income tax tie-out. The opt-in central rate is 10%, with 8% and 12% stress cases. No new production defaults. Annual results older than 364 days from period end are stale.
 - Optional signed pretax changes in USD millions use a separate `decisions` history. Pin issuer, accession, target digest of the canonical filing, id, sequence, effective and recorded dates, supersedes, rationale and evidence. Reverse a decision with the opposite amount and the previous ID. See `test_decision_undo_and_later_input`. Never encode routing rules in a decision. Flag every affected result as assisted.
 - Only successful forward assessments advance a latest pointer. Selection runs every time. Snapshot normalization is keyed by the canonical filing and code. A quote-only change reruns the comparison, a filing change recomputes the forecast, and an identical refresh returns the saved ID. Keep a separate history for each dataset. The tests rename issuers, reverse input order and introduce an unseen identifier without changing the application rules.
+
+## Run, inspect and retry
+
+With the installed environment active, run `valuation demo` from a writable directory. Open `private/demo/annual.html`. The six invented issuers exercise an amendment, a close move, a missing close, an unresolved claim, a failed refresh and stale evidence. The original equity demo remains in `watchlist.html`. Custom overrides target that earlier demo.
+
+```powershell
+valuation watch --tickers MSFT,TXN --as-of 2026-07-30 --inputs PATH --out private/watch
+valuation show ID --out private/watch
+```
+
+Replace PATH with the staged directory and ID with the assessment identifier under Evidence and replay. Alternatively replace `--tickers MSFT,TXN` with `--watchlist names.csv` using one column headed `ticker`. Use one issuer per line, without duplicates. Check the printed counts and recovery messages. Open the printed HTML file locally. `annual.json` contains the matching views, comparison bases and stages. Both overview files are replaced on refresh. Preserve the directory to replay by ID. Correct missing evidence or restore the provider, then rerun the same command. A failed attempt retains the last successful value and date where available.
+
+Filter by status, sort by ticker or status and open a row with Enter. Priced means both a valid estimate and an eligible close. Forward lacks a usable comparison. Withheld and failed rows have no estimate. A dash is unknown. Premium is the raw close less central value. The change column compares the last successful assessment, which can include a same-filing refresh. Driver labels identify the first changed category (filing, judgment, timing, other forecast inputs, quote). They do not apportion simultaneous effects. Check the input table and price move separately. Ordered judgment entries show dates, supersession and signed effects only. Earlier views without this optional list remain readable.
+
+Browser scope covers local Chrome with scripts enabled and a simulated mobile viewport. Without scripting all records and native disclosure controls remain available. Sorting and filtering require JavaScript. Physical devices, screen readers and other browser engines remain unverified.
