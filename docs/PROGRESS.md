@@ -337,3 +337,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M11-07 attempt 1
 
 2026-12-24 · Implementation · done. [Operating review](BENCHMARK.md#operating-review) · test_restricted_is_subset_not_addition. Both income ties, restriction-axis removal, cash-only conservation, duplicate refusals and withheld values verified. Replayed Costco including 12 price-free calculations and 16 preserved file checks. Exact private replay and expanded Chrome views at 1344 and 375 px passed. [Coverage](BENCHMARK.md#coverage-after-m11-diagnostics) unchanged for the full gate. Planner 17, subset 16, archives 7 + 4 + 4 + 6 passed. Full gate passed 362 source and 362 installed, no failures or skips.  Next · No eligible automatic work. Independent examination of claim priority and interim evidence before model work, operating classification review separately. Keep issues #3 and #5 open.
+
+## Review 95a5563
+
+2026-12-24 · Independent review · [Findings and public controls](reviews/95a5563/README.md) · [Opt-in claim method](ADR-009.md). Reviewed 95a5563b596ae70ba58e74bb721404a73fd87184. Public checks passed 362 application, 17 planner and 21 prior archive cases. Of nine new independent cases seven passed and two exposed caller-dependent rate normalization and replay. Repair under M11-09. Resume M11-04 and M11-03 separately using existing permitted evidence. M11-06 integration waits for M11-05. No valuation, evidence waiver, new acquisition or M11-08 sign-off. Private execution remains implementation-reported.
