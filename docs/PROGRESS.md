@@ -341,3 +341,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## Review 95a5563
 
 2026-12-24 · Independent review · [Findings and public controls](reviews/95a5563/README.md) · [Opt-in claim method](ADR-009.md). Reviewed 95a5563b596ae70ba58e74bb721404a73fd87184. Public checks passed 362 application, 17 planner and 21 prior archive cases. Of nine new independent cases seven passed and two exposed caller-dependent rate normalization and replay. Repair under M11-09. Resume M11-04 and M11-03 separately using existing permitted evidence. M11-06 integration waits for M11-05. No valuation, evidence waiver, new acquisition or M11-08 sign-off. Private execution remains implementation-reported.
+
+## M11 quarterly authorization
+
+2026-12-24 · Owner authorization recorded for Windows Codex. [Bounded intake](../ACCEPTANCE.md#m11-quarterly-acquisition) covers only the two September Microsoft 10-Q packages needed for M11. Count retries and resumptions against one 30-request budget. No acquisition was performed in this handoff. No task or review gate was closed. Keep the existing planner order and continue independent work if access fails.
