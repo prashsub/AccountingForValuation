@@ -433,3 +433,7 @@ The standardized reader corroborated 367 of 389 available observations within it
 ## M14-01 attempt 1
 
 2026-12-24 · Implementation · done. [Blocking inputs](BENCHMARK.md#blocking-inputs) · test_repair_sets_preserve_alternatives_without_double_counting_pairs. Reviewer baseline 392 source and wheel, planner 18 and archives 41. Reproduced all 846 slots, 152/174 outside the mapping. Withdrew and restored all 541 observations and 20 annual inputs. Matched frozen outputs and original operating gaps, exact installed replay and 1344/375 browser. No new M9B-04 evidence. Planner 18, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 + 8 passed. Full gate passed 393 source and 393 installed, no failures or skips.  Next · M14-02 provider reuse.
+
+## M14-02 attempt 1
+
+2026-12-24 · Implementation · done. [Normalized execution](BENCHMARK.md#normalized-statement-execution) · test_provider_first_revocation_precedes_financial_reads and test_provider_first_never_uses_a_changed_presentation_sign. Exact 38/38 matched checks with original extraction disabled. Measured 18 upstream parses and two targeted inventory reads. Source and installed, 203 rejection checks, export rebuild, replay, rollback and Chrome at 1344/375 passed. Planner 18, subset 16, archives 7 + 4 + 4 + 6 + 9 + 3 + 8 passed. Full gate passed 395 source and 395 installed, no failures or skips.  Next · M14-03 quote-independent annual equity attempts.

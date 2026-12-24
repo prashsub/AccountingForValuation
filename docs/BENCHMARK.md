@@ -774,3 +774,24 @@ for record in report["measurement"]["records"]:
         changed[field] = saved
         assert calculate(changed) == arm
 ```
+
+## Normalized statement execution
+
+`statement-first-1` uses the [opt-in command](INPUTS.md#normalized-statements-first). All 18 development dates reproduced the same consolidated net assets. Twelve reproduced cash after investing and eight tied attributed parent income. The latter eight are comparisons with the original income equation, not eight more basic earnings histories. Both CAT and CVX dates passed all three checks. CAT required a signed allocation bridge on both dates. CVX had a direct parent role. No new manual selections, no measured wrong acceptances among 38 matched results. The same filing underlies both readers. No independent vendor accuracy claim.
+
+| Observed execution over 18 dates | Frozen field comparison | Narrow normalized run |
+|---|---:|---:|
+| Export files including seal | 19 | 19 |
+| Development manifest | 1 | 1 |
+| Inventory links and objects | 18 + 18 | 2 + 2 |
+| Primary documents opened | 18 | 0 |
+| Annual inventory indexes | 36 | 2 |
+| Full ledger reconciliations | 36 | 0 |
+| Original comparison snapshots | 18 | 0 |
+| Logical evidence bytes read | 103,498,883 | 9,754,123 |
+
+Instrumented Python file opens by source directory and counted call sites in the isolated reader environment. Both measurements start after loading the shared 733,603-byte staged feed, with existing receipts and upstream export. The original measure also checks more fields and annual roles. The narrow path avoided 93,744,760 logical bytes in this comparison. Both targeted exceptions still read and index their whole inventory. No claim about operating system cache hits or wall time. Repeating the narrow run read the same files. There is no additional warm in-process saving.
+
+Recreating the generic export offline consumed 18 package parses and 100 member reads (129,282,742 bytes including its manifest), yielding the identical seal. Both comparison workflows require this work on a cold export. Prior staging, native capture, source review and generation of the original inventories have not been eliminated. No measured saving on acquisition, upstream preparation, analyst time or complete valuation.
+
+Disabled original snapshot construction, primary extraction and full ledger reconciliation during the new run. Checked 203 adverse conditions including revisions, withheld permissions, altered values and units, lost scope, duplicate conflicts, missing totals and unavailable targeted evidence. Separately rejected ambiguous presentation signs. The eight prior share conflicts remain outside these three outputs. Source, installed wheel, offline replay and restoration of the full original comparison agreed. Zero extra eligible forecasts.

@@ -312,19 +312,7 @@ class Ledger:
                 )
         self.check_roll("common_income", (1, f("net")), (-1, f("income")))
 
-    def reconcile(self, raw=None):
-        for field, tag in DIRECT.items():
-            self.choose(
-                field,
-                self.read(
-                    tag,
-                    stock=self.end if field in MONEY else None,
-                    shares=field in ("basic", "diluted"),
-                ),
-            )
-        self.choose("opening", self.read("StockholdersEquity", stock=self.open))
-        self.choose("minority", self.read("MinorityInterest", stock=self.end))
-        f = self.fields.get
+    def attribute_parent(self):
         if ("NetIncomeLoss", "", (self.start, self.end)) not in self.buckets:
             whole, nci, _ = ATTRIBUTION
             outside = self.read(nci)
@@ -339,6 +327,21 @@ class Ledger:
                 self.choose("net", parent)
             else:
                 self.issues["net"] = "verify attribution in equity statement"
+
+    def reconcile(self, raw=None):
+        for field, tag in DIRECT.items():
+            self.choose(
+                field,
+                self.read(
+                    tag,
+                    stock=self.end if field in MONEY else None,
+                    shares=field in ("basic", "diluted"),
+                ),
+            )
+        self.choose("opening", self.read("StockholdersEquity", stock=self.open))
+        self.choose("minority", self.read("MinorityInterest", stock=self.end))
+        f = self.fields.get
+        self.attribute_parent()
         self.ownership(raw)
         self.stocks()
         self.equity()

@@ -256,3 +256,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M13-05** · [Frozen rules](BENCHMARK.md#frozen-development-run) · The installed workflow at 88d59d4 remains unchanged. See [one-company onboarding](INPUTS.md#onboard-one-development-company) and [future transfer protocol](ROADMAP-HANDOFF.md#next-unseen-sample-protocol).
 
 **M14-01** · [Blocking inputs](BENCHMARK.md#blocking-inputs) · `--blockers` adds a conditional evidence audit to the development comparison. Source, output, scope and alternative routes stay separate.
+
+**M14-02** · [Normalized command](INPUTS.md#normalized-statements-first) · `valuation.statement_first` uses the existing selector and equations with a targeted parent exception. `annual_adapter.Ledger.attribute_parent` shares the original disjoint equity test. The full comparison stays available.

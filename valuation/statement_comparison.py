@@ -133,7 +133,7 @@ def match_cell(rows, field, start, end, unit):
     return dict(status="direct", value=amount(found.pop()), refs=sorted(ids))
 
 
-def standard_rows(payload):
+def standard_rows(payload, *, strict=()):
     index = defaultdict(list)
     for field, tag in TAGS.items():
         index["us-gaap_" + tag].append(field)
@@ -167,6 +167,13 @@ def standard_rows(payload):
                     start, end = period[1:]
                 else:
                     continue
+                if field in strict:
+                    check(
+                        type(c.get("sign")) is int
+                        and c["sign"] == 1
+                        and c.get("decimals") is not None,
+                        "Verify native amount and presentation sign.",
+                    )
                 u = c["unit"]
                 unit = (
                     "USD"
@@ -186,6 +193,17 @@ def standard_rows(payload):
                     refs = []
                 out.append(
                     dict(
+                        **(
+                            dict(
+                                decimals=c["decimals"],
+                                sign=c["sign"],
+                                concept=line["native"],
+                                role=role,
+                                label=line["standard"],
+                            )
+                            if field in strict
+                            else {}
+                        ),
                         field=field,
                         start=start,
                         end=end,
@@ -200,7 +218,7 @@ def standard_rows(payload):
     return out
 
 
-def provider(folder, entry, seal):
+def provider(folder, entry, seal, *, strict=()):
     source = key(entry)
     check(
         seal.get("metrics_allowed") is True and seal.get("local_only") is True, "Restricted export"
@@ -222,7 +240,7 @@ def provider(folder, entry, seal):
         "Source access, lineage or revision mismatch",
     )
     if payload["version"] == READER:
-        return standard_rows(payload)
+        return standard_rows(payload, strict=strict)
     check(
         payload["version"] == "portable-1"
         and payload.get("provider")

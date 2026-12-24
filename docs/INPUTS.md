@@ -98,3 +98,15 @@ python -I -m valuation.earnings CAT_FOLDER CAT_MANIFEST INVENTORY REVIEWS --rate
 ```
 
 Read `rows[].additional_common` and the corresponding card. Both dates reproduce filed basic earnings. Both withhold a purchase decision. Repeating with the corresponding DHI subset returns a specific gap identifying the primary note that must establish the basic numerator and denominator. Both cases replay with `--replay REPORT_ID`. Do not add a default allocation or alter the rules for a new symbol.
+
+## Normalized statements first
+
+With the original segregated staged development feed, original annual manifest, matching [sealed generic export](#standardized-statement-comparison) and existing inventory, use a fresh local output directory:
+
+```text
+python -I -m valuation.statement_first INPUTS DEVELOPMENT_MANIFEST EXPORT/SEAL.manifest INVENTORY --development examples/panel.csv PG 2025-12-19 2026-12-18 --out NEW_PRIVATE_FOLDER
+```
+
+Add `--replay ID` with the printed identifier and same directory. Read the companion HTML or `statements/ID.json`. Keep both local. Return to the [full development comparison](#measure-the-development-panel) to restore the original route. Recheck permissions and the corresponding original manifests before replay. A digest checks integrity relative to a trusted capture and cannot authenticate a new provider. The optional command is limited to the pinned generic export. No new source or portable vendor export is qualified.
+
+The selector takes native, entity-wide amounts first. Preserve the original period, scale, units, native sign, decimals, normalized role, statement context references and source digest. Require the unflipped presentation used by these selected roles. Reject other signs, conflicts and invalid scope. Check assets against the liabilities-plus-equity total and cross-check staged amounts, including consolidated equity when present. Reconcile the opening and closing inclusive cash series to both the change and component bridge. Require an explicit exchange effect. The parent-income tie requires profit less signed outside income. Only a missing parent role can trigger a targeted lookup of both profit allocations in the original equity statement. Failure leaves the parent tie unavailable. None of these outputs establishes common earnings, distributable cash, operating capital or a valuation.

@@ -41,3 +41,33 @@ def test_annual_income_rejects_dimension_loss_units_and_duplicates():
     assert select(fact, fact)["value"] == fact["value"]
     with pytest.raises(ValueError):
         match_cell([], "net", "2025-04-01", fact["end"], "USD")
+
+
+def test_provider_first_never_uses_a_changed_presentation_sign():
+    from valuation.statement_comparison import standard_rows
+    from valuation.statement_first import FIELDS
+
+    # Same annual parent observation as above. Sign must be established before
+    # reading its amount or using a targeted exception.
+    cell = {"period": "duration_2024-07-01_2025-06-30", "decimals": -6}
+    line = dict(
+        dimension=False,
+        native="us-gaap_NetIncomeLoss",
+        standard="NetIncome",
+        statement="IncomeStatement",
+        cells=[cell],
+    )
+    for sign in (-1, None, True):
+        cell["sign"] = sign
+        with pytest.raises(ValueError, match="presentation sign"):
+            standard_rows({"lines": [line]}, strict=FIELDS)
+
+
+def test_provider_first_revocation_precedes_financial_reads():
+    from pathlib import Path
+
+    from valuation.statement_first import run
+
+    panel = Path(__file__).resolve().parents[1] / "examples" / "panel.csv"
+    with pytest.raises(ValueError, match="permission"):
+        run({"metrics_allowed": False}, None, None, None, (panel, "PG", "2025-12-19", "2026-12-18"))
