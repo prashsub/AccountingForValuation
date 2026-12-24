@@ -38,6 +38,17 @@ def canonical(doc):
     return dict(doc, facts=sorted(doc["facts"], key=encode))
 
 
+def evidence(doc):
+    """A filing is independent of ticker assignment and local receipt."""
+    return digest(
+        {
+            k: v
+            for k, v in doc.items()
+            if k not in {"symbol", "valid_from", "valid_until", "observed", "error"}
+        }
+    )
+
+
 def choose(documents, cutoff):
     if any(d.get("error") for d in documents):
         raise ValueError("provider")
@@ -55,6 +66,17 @@ def choose(documents, cutoff):
         if d["issuer"] in issuer
         and d.get("valid_from", "") <= cutoff <= d.get("valid_until", "9999-12-31")
     ]
+    require(
+        len(
+            {
+                (d.get("claim"), d.get("security_id"))
+                for d in eligible
+                if d["end"] == max(x["end"] for x in eligible)
+            }
+        )
+        == 1,
+        "claim",
+    )
     rank = max((d["end"], release(d)) for d in eligible)
     winners = {digest(d): d for d in eligible if (d["end"], release(d)) == rank}
     require(len(winners) == 1, "conflict")
@@ -210,7 +232,9 @@ def normalize(doc, cutoff):
             ).items()
         }
     return dict(
-        economics=economics, references={k: sel.fact.id for k, sel in claim.selections + selected}
+        split=str(v["split"].normalize()),
+        economics=economics,
+        references={k: sel.fact.id for k, sel in claim.selections + selected},
     )
 
 

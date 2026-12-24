@@ -60,6 +60,41 @@ class Request:
     decisions: tuple[str, ...] = ()
     price_allowed: bool | None = None
     metrics_allowed: bool | None = None
+    share_basis: str = "raw"
+    security_id: str | None = None
+    evidence_id: str | None = None
+    split: str = "1"
+
+
+def continuity(req, previous, root):
+    """Check the pinned request even for a caller-supplied predecessor."""
+    old = load(root, "requests", previous["request_id"])
+    if not (
+        req.issuer
+        and req.issuer == old["issuer"]
+        and req.claim == old["claim"] == "common"
+        and req.share_basis
+        and req.share_basis == old.get("share_basis", "raw")
+        and req.security_id == old.get("security_id")
+        and (
+            req.split == "1" if req.period != old["period"] else req.split == old.get("split", "1")
+        )
+        and req.cutoff >= old["cutoff"]
+        and req.synthetic is old["synthetic"]
+        and req.metrics_allowed is old["metrics_allowed"]
+        and req.price_allowed is old["price_allowed"]
+    ):
+        return False
+    return bool(
+        req.symbol == old["symbol"]
+        or req.security_id
+        or (
+            req.accession
+            and req.accession == old["accession"]
+            and req.evidence_id
+            and req.evidence_id == old.get("evidence_id")
+        )
+    )
 
 
 def number(x):
@@ -162,7 +197,7 @@ def evaluate(req, root, *, previous=None, trace=None):
     if previous is not None:
         previous = read(root, previous)
         require(
-            previous["symbol"] == req.symbol and previous["cutoff"] <= req.cutoff,
+            continuity(req, previous, root),
             "invalid comparison",
         )
     pins = asdict(req)
@@ -229,6 +264,12 @@ def evaluate(req, root, *, previous=None, trace=None):
                 reason = "missing_close"
             else:
                 try:
+                    require(
+                        req.quote.get("share_basis", "raw") == req.share_basis
+                        and req.quote.get("issuer", req.issuer) == req.issuer
+                        and req.quote.get("claim", req.claim) == req.claim,
+                        "claim",
+                    )
                     q = quotes_for([req.quote], req.symbol, day(req.cutoff))
                     require(q["date"] == req.cutoff, "stale")
                 except (ValueError, TypeError, KeyError):

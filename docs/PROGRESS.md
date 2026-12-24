@@ -201,3 +201,7 @@ Run `python -I -m pytest -q docs/reviews/1676988/acceptance_cases.py` explicitly
 ## M9-04 input preflight
 
 2026-12-23 · Implementation · preflight. [Panel evidence and resumption](BENCHMARK.md) on installed 4390ce1. Matched 20 public filing references. Missing local contextual source exports and matching permitted session closes. Zero of ten pairs, zero of twenty dated values. Two claim and eighteen unavailable results re-read. Both private controls and ten independent synthetic pairs passed. No code changes. Keep #3 open. M10 waits for the benchmark.  Reviewer 686c2bc added prerequisites during preflight. Repeat after M9-05 and M9-06. Next · M9-05.
+
+## M9-05 attempt 1
+
+2026-12-23 · Implementation · done. Integrated 686c2bc. On the M9-02 wheel test_cross_issuer_direct and test_relabel_same_filing reproduced unrelated history and a withheld rename. Eleven continuity tests now cover both boundaries, conflicting evidence, permissions, basis and old replay. Planner 12 and archived 7 + 4 passed. Full gate passed 286 source and 286 installed, no failures or skips.  Next · M9-06.

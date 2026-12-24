@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 from decimal import Context, Decimal, localcontext
 
 from . import assessment as api
-from .annual_feed import choose, normalize, release, sec_directory
+from .annual_feed import choose, evidence, normalize, release, sec_directory
 from .case import require
 from .decisions import day
 from .history import digest, encode, revision
@@ -110,7 +110,8 @@ def prepare(symbol, cutoff, feed, root, trace):
         price_allowed=feed.get("price_allowed"),
     )
     try:
-        doc = choose(documents, cutoff)
+        failed = any(d.get("error") for d in documents)
+        doc = choose([dict(d, error=False) for d in documents] if failed else documents, cutoff)
         require(day(doc["end"]) <= day(doc["filed"]), "context")
         require(
             isinstance(doc["accession"], str)
@@ -128,7 +129,22 @@ def prepare(symbol, cutoff, feed, root, trace):
             observed=instant(doc["observed"]),
             snapshot=uid,
             audit={"source": doc},
+            security_id=doc.get("security_id"),
+            share_basis=doc.get("share_basis", "raw"),
+            evidence_id=evidence(doc),
         )
+        require(
+            isinstance(base["share_basis"], str)
+            and base["share_basis"]
+            and (
+                base["security_id"] is None
+                or (isinstance(base["security_id"], str) and base["security_id"])
+            ),
+            "claim",
+        )
+        if failed:
+            base["audit"] = {"source_failure": documents}
+            raise ValueError("provider")
         lag = (day(cutoff) - day(doc["end"])).days
         require(lag >= 0, "context")
         require(lag < 365, "stale")
@@ -140,9 +156,11 @@ def prepare(symbol, cutoff, feed, root, trace):
                 + ".json"
             )
         )
-        version = digest({k: v for k, v in doc.items() if k != "observed"})
+        version = base["evidence_id"]
         if binding.exists():
-            require(binding.read_text(encoding="ascii") == version, "conflict")
+            old = binding.read_text(encoding="ascii")
+            legacy = digest({k: v for k, v in doc.items() if k != "observed"})
+            require(old in (version, legacy), "conflict")
         key = digest([uid, revision()])
         path = root / "normalized" / (key + ".json")
         if path.exists():
@@ -157,6 +175,7 @@ def prepare(symbol, cutoff, feed, root, trace):
             binding.parent.mkdir(exist_ok=True, parents=True)
             with binding.open("x", encoding="ascii") as out:
                 out.write(version)
+        base["split"] = snapshot["split"]
         e = dict(snapshot["economics"], rate=0.10, tax=0.25, days=lag)
         try:
             adj, ids = decisions(feed.get("decisions", []), doc, e, cutoff)
@@ -204,12 +223,25 @@ def refresh(tickers, cutoff, feed, root):
         req = prepare(symbol, cutoff, feed, root, trace)
         pointer = (
             root
-            / "latest"
-            / (digest([symbol, req.synthetic, req.metrics_allowed, req.price_allowed]) + ".json")
+            / "latest_by_claim"
+            / (
+                digest(
+                    [
+                        req.issuer,
+                        req.claim,
+                        req.security_id,
+                        req.share_basis,
+                        req.synthetic,
+                        req.metrics_allowed,
+                        req.price_allowed,
+                    ]
+                )
+                + ".json"
+            )
         )
         last = parse(pointer.read_text(encoding="utf8")) if pointer.exists() else None
         prior = api.read(root, last["id"]) if last else None
-        if prior and (prior["cutoff"] > cutoff or (req.issuer and last["issuer"] != req.issuer)):
+        if prior and not api.continuity(req, prior, root):
             prior = None
         key = digest([revision(), req.snapshot, req.cutoff, req.reason, req.quote, req.decisions])
         if prior and key == last["key"]:

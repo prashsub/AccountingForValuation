@@ -164,3 +164,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M9-03** · The `watch` dispatch in `cli.main` and the default `watch_demo.example` both use `batch.refresh` then `watch_report.publish` for local annual HTML and JSON. `assessment` identifies changes and projects optional signed judgment history. Prior views still read. See [usage and limits](WATCH.md).
 
 **M9-04** · [Benchmark](BENCHMARK.md) used the installed watch command unmodified on two common session dates. SEC index verification alone cannot fill contextual fields or grant price rights.
+
+**M9-05** · [ADR 006](ADR-006.md) and [identity contract](WATCH.md#historical-identity) cover the new claim index and shared pinned continuity check. Legacy records stay in place.
