@@ -80,3 +80,24 @@ After the pinned release candidate, M9-07 added nine [input recovery](WATCH.md#r
 The [independent review](PROGRESS.md#independent-review-1676988) cleared M1-05, M2-04, M4-04 and M5-03 for the documented local scope. M3-03 keeps EdgarTools optional. The [accounting follow-up](CASE.md#lease-allocation-and-replay) verified the historic full deduction as a sensitivity. Exact interest allocation remains unresolved. See the [release checklist](RELEASE-CANDIDATE.md) and [live backlog](../BACKLOG.md). Deployment and publication remain owner decisions.
 
 The examples are deliberately bounded. The existing SEC scanner has no new broad classification authority. The adapters require complete supplied evidence and explicit mappings. The new calculation paths are independently testable, with no automatic end-to-end conversion from a live filing to a reviewed classification. The two-date attribution and periodic comparison use different timing assumptions. The staged harness establishes local equivalence only. Older strict snapshots require their matching implementation. No stored data migration is required.
+
+## Transfer review after 88d59d4
+
+See the [frozen development run](BENCHMARK.md#frozen-development-run) and [operating prerequisites](BENCHMARK.md#operating-eligibility-after-the-freeze). On nine domestic operating issuers there were zero execution failures across 18 dates, four assisted dates (22.2%) and no unassisted forecasts. One dedicated common formula pair and one basic-section label pair passed unassisted. The participating pair stops at assisted history. One assisted pair reached a decision and five other pairs stopped at statement checks. Manual intervention counts and active time are unknown. Evidence for broader classes remains untested.
+
+### Next unseen sample protocol
+
+This is a proposed future validation protocol. It grants no collection permission. After the existing gates, pre-register a dated universe from an authorized historical listing snapshot, including inactive names. Exclude all issuers previously examined, affiliates and development controls. Freeze the available universe and evidence rights before parsing. Within each stratum sort by SHA-256 of the literal `AFV-transfer-1/` followed by the stable issuer identifier. Take the first five distinct issuers per group in the order below, assigning overlapping issuers to the first applicable group.
+
+1. Delisted during the historical observation window, retaining missing closes or truncated histories.
+2. Regulated banks and insurers.
+3. Foreign reporters including IFRS and depositary receipts.
+4. Multiple classes, convertible or participating claims.
+5. Loss-making issuers at the earlier cutoff.
+6. Other domestic operating issuers stratified by presentation, including noncalendar reporting and treasury shares.
+
+Use the same two dates. Assign classes from information available at selection and isolate later delisting status from financial inputs. Publish counts of empty slots and restricted inputs. No substitutions for missing evidence, poor coverage, unsupported currency or economic ineligibility. Preserve the first uncured result before any assisted pass. Report coverage by stratum, stage and complete pair over the fixed 60 slots, failures per attempted date, interventions per attempt, reviewed dates, active total and median minutes, and all wrong acceptances. Check each accepted field against its original vintage and all accepted forecasts independently. Require zero unsupported acceptances, zero silent changes on replay and zero cross-issuer failures. For any class claimed transferable, require at least four of five unaided pairs reaching the claimed stage and independent verification of each. Report every exception. Require a new untouched sample after tuning. These are prospective research thresholds, separate from existing issue criteria.
+
+### Extension boundaries
+
+Supply another provider through the local `portable-1` contract and `statement_comparison.provider` with field definition, native sign, context, vintage, permissions and source IDs. Exercise the same controls and original evidence path. Do not add issuer routes or modify a forecast. A new method should consume reconciled observations and explicit judgments, return a price-independent result with its own eligibility and provenance, and add its comparison and rendering at the application boundary. No provider change is required. Today `earnings.research` still coordinates extraction, model choice and assessment. The selector and original filing checks share concepts. An independent vendor export and a plug-in method registry have not been demonstrated.

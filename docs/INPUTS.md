@@ -88,3 +88,13 @@ python -I -m valuation.earnings INPUTS DEVELOPMENT_MANIFEST INVENTORY REVIEWS --
 Repeat with `--replay REPORT_ID` and the same output folder. This command compares authorized local inputs only. The issuer list supplies identities, including the reserved identity. Before opening individual filings the command matches the development manifest, staged metadata and selected export to the development population. Prepare segregated inputs beforehand. No analyst memo can substitute for a source binding. A changed binding requires a separate comparison.
 
 Omit both `--market` and the priced `--baseline` for an unpriced run. Omit `--demo-margin` to leave the policy unset. Use `development.stages` and `development.fields` for the combined result. The original counters and `measurement.totals` retain their original meanings. See [observed counts](BENCHMARK.md#development-transfer-results).
+
+## Onboard one development company
+
+For the Caterpillar run, use only the two entries for CAT from the development manifest with their original references. Name this smaller JSON array by its `history.digest` in the same evidence directory and retain only the matching two filing rows in a new staged `feed.json` with the original permissions. Use the inventory and reviews from the original capture. The [annual accessions](BENCHMARK.md#portable-earnings-trial) identify the two required vintages. These input files are private. No network or new mapping is needed. With the wheel and optional readers installed, replace the uppercase paths and run one command.
+
+```text
+python -I -m valuation.earnings CAT_FOLDER CAT_MANIFEST INVENTORY REVIEWS --rates 0.08 0.10 0.12 --portable --out NEW_PRIVATE_FOLDER
+```
+
+Read `rows[].additional_common` and the corresponding card. Both dates reproduce filed basic earnings. Both withhold a purchase decision. Repeating with the corresponding DHI subset returns a specific gap identifying the primary note that must establish the basic numerator and denominator. Both cases replay with `--replay REPORT_ID`. Do not add a default allocation or alter the rules for a new symbol.

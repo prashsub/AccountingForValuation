@@ -701,3 +701,26 @@ Each field below has 18 required checks. Read the first number as the observed r
 | `minority`, `repurchased_shares` | 0 | 8 | 10 |
 | `direct` | 0 | 6 | 12 |
 | `issued_shares`, `issues`, `lease`, `split` | 0 | 4 | 14 |
+
+## Frozen development run
+
+Reproduced [the development matrix](#development-transfer-results) after both adapter changes. The private JSON and HTML were byte-identical across two isolated builds and matched on replay. Independent rational arithmetic reconstructed both annual pairs from profit less signed outside income, verified parent attribution, checked the basic and diluted weights and reproduced all four EPS amounts at filing precision. The two [standalone cases](INPUTS.md#onboard-one-development-company) reproduced results and refusals. All 12 outside-panel Costco forward comparisons passed. No new operating pair.
+
+Freeze [88d59d4](https://github.com/prashsub/AccountingForValuation/commit/88d59d49c062009a3929e99bcb0d8cb548631d90) before any holdout use. Git tree `32e695af7825837ee99c76c4292d2d4d9fa8d482` captures `valuation` and `2f7e1f9f6fe0824ffca88804673640e4a71ea08b` captures `examples`, including the panel. Reproduce with `git rev-parse 88d59d4:valuation 88d59d4:examples`. The installed `valuation.history.revision()` is `6d5c6ca5893670f2633ced511e9c0eb1ce41c7378859bbb642fa0d81dd37cb72`.
+
+- `annual-inventory-1` and `edgartools-generic-6.7.0` supply observations. Use the [per-field decisions](#field-reuse) and the same `historical-basic-1` presentation tests. Preserve the four original assisted rows and all missing inputs.
+- `common-screen-2` uses `reviewed-common-2` and `entry-1`. Retain the [dated elections](#conditional-december-pair), 8/10/12% hurdle tests, five explicit years, five-year fade, expiry and flat alternatives. Preserve the demonstration-only downside policy. The [economic challenge](#conditional-competition-grid) stays separate. No policy was promoted.
+- Private digest-named freeze receipt covers the wheel, interpreter, package versions and content hashes, original population, staged and standardized data, rule bindings, each dated policy, judgment, event and forecast input hash, reports and replay IDs. The Windows Python 3.12.16 environment fingerprint across 44 distributions including tools is `155a7fa5850f935f4a8e7de4e35dd7eb022d98f5a32f5071ae714f37dbf19dd0`. It identifies this installation only. Hash installed files by relative distribution path with SHA-256, excluding bytecode, out-of-tree scripts, RECORD, direct_url.json and INSTALLER. Use `history.digest` over each path-to-hash map and then over lowercase distribution name to [version, map digest], first installed occurrence in import order. Key versions were EdgarTools 6.7.0, lxml 6.2.1, DuckDB 2.0.1, tzdata 2026.6 and pytest 9.2.0. Compare hashes before future use. Preserve prior wheels and evidence if anything changes.
+
+### Operating eligibility after the freeze
+
+Relative to [M9B-04 attempt 2](PROGRESS.md#m9b-04-attempt-2), new evidence changes specific outputs as follows.
+
+| Dependency | New support | Minimum remaining evidence or reviewed treatment |
+|---|---|---|
+| Ownership and changes | [Common attribution](#source-bound-common-attribution), two dated MSFT claim reviews, interim counts, stock plan and financing review support conditional common forecasts. Four further basic results improve income coverage. | Establish all competing claims and their asset, income and tax allocation for the operating bridge. Annual EPS cannot settle ending ownership. TXN requires an explicit participating-claim policy. Preserve conflicting share counts. |
+| Distributions | [Distribution review](#operating-review) reconciles the signed revisions and quantifies following cash differences. The December forecast models holder entitlement. | Verify opening and closing payable, entitlements, revision, forfeiture, settlement and remaining obligation by class, with the corresponding price basis. Neither aggregate cash nor a small difference settles the obligation. |
+| Leases | [Recognized versus cash evidence](#obligations-and-lease-review) permits location bounds. Expense and cash differ in multiple filings. | Obtain a disjoint bridge from recognized interest to operating and nonoperating locations, capitalization and liability scope. No standardized field establishes that split. |
+| Operations and financing | [Operating review](#operating-review) identifies a supplier restriction within reported investments and ties aggregate income. The new issue is counted once in the dated equity bridge. | Verify recourse, release conditions, required liquidity, matched investment returns and taxes before removing earnings or adding surplus. Reconcile operating capital, net financing and distributions, then independently match operating and equity methods. |
+
+Keep M9B-04 blocked with its original prerequisites. There is no date with both a verified distribution roll and supported lease split. Do not repeat unchanged inputs. Resume only on evidence or independently reviewed treatment resolving the relevant dependencies. M9B-06 still requires that proof. Keep the first PG result before any tuning, even a refusal, and require a fresh unseen test after rule changes. Neither ten-company acceptance nor priced benchmark has passed.

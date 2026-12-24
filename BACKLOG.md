@@ -90,7 +90,7 @@ Use `todo`, `active`, `blocked` or `done`. Use a dash for no dependencies or no 
 | M13-02 | M13-01 | auto | done | [Run normalized statements](ACCEPTANCE.md#m13-02-run-normalized-statements) through an interchangeable adapter. Verify actual reuse and field lineage against the filing path. | [proof](docs/PROGRESS.md#m13-02-attempt-1) |
 | M13-03 | M13-01 | auto | done | [Remove presentation assumptions](ACCEPTANCE.md#m13-03-portable-valuation) from economic eligibility. Prove different real presentations and preserve valid refusals. | [proof](docs/PROGRESS.md#m13-03-attempt-1) |
 | M13-04 | M13-01 | auto | done | [Measure transfer](ACCEPTANCE.md#m13-04-development-panel) on nine development issuers. Report gaps even if an adapter or forecast is blocked. | [proof](docs/PROGRESS.md#m13-04-attempt-1) |
-| M13-05 | M13-02, M13-03, M13-04 | auto | todo | [Freeze rules for the ten-company proof](ACCEPTANCE.md#m13-05-freeze-and-transfer). Recheck M9B-04 resumption conditions and preserve PG for M9B-06. | - |
+| M13-05 | M13-02, M13-03, M13-04 | auto | done | [Freeze rules for the ten-company proof](ACCEPTANCE.md#m13-05-freeze-and-transfer). Recheck M9B-04 resumption conditions and preserve PG for M9B-06. | [proof](docs/PROGRESS.md#m13-05-attempt-1) |
 | M7-03 | M7-02, M5-03, M8-04 | auto | done | Assemble a local release candidate checklist with exact SHA, evidence, privacy audit, compatibility results, limitations and reversibility. Exclude unverified cloud claims. | [proof](docs/PROGRESS.md#m7-03-attempt-1) |
 | M7-04 | M7-03 | owner | todo | Decide release scope, repository visibility, merge and distribution terms explicitly. Preserve the existing license unless separately authorized and rights are established. | - |
 <!-- plan:end -->

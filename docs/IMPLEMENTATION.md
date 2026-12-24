@@ -252,3 +252,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M13-03** · [Historical metrics](INPUTS.md#additional-annual-common-presentations) · --portable reads issuer-independent note roles via annual_notes, then common_metrics verifies parent attribution and basic earnings. Legacy control replay is callable separately. Annual metrics confer no new screen eligibility.
 
 **M13-04** · [Panel command](INPUTS.md#measure-the-development-panel) · `valuation/development.py` checks the segregated roster and original bindings, compares verified fields and reports the highest result and next evidence by date. `valuation/earnings.py` distinguishes additional EPS results from historical counts.
+
+**M13-05** · [Frozen rules](BENCHMARK.md#frozen-development-run) · The installed workflow at 88d59d4 remains unchanged. See [one-company onboarding](INPUTS.md#onboard-one-development-company) and [future transfer protocol](ROADMAP-HANDOFF.md#next-unseen-sample-protocol).
