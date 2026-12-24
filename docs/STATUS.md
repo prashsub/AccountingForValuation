@@ -2,9 +2,11 @@
 
 This branch contains the 0.1.1.dev1 Python implementation. See the [local release candidate](RELEASE-CANDIDATE.md) for the exact build, checks and release limits. **Implemented** means a callable path exists. **Partial** identifies a narrower contract than the long-term objective. **Tested** refers to automated synthetic cases. **Experimental** marks an observed result with separately supplied inputs or a limited trial. **Planned** and **blocked** are outside the current runtime.
 
-See the [roadmap handoff](ROADMAP-HANDOFF.md) for the current 410 application and 18 planner checks plus 46 separate review cases. The original ledger below describes the M0 baseline. The [implementation notes](IMPLEMENTATION.md#incremental-roadmap-interfaces) and [progress entries](PROGRESS.md) track subsequent changes, including local staging and the installed demo.
+R1 and R2 add [local ticker research](TICKER.md). One assisted issuer produced two indicative ranges and two compatible historical comparisons. Zero new verified allocations or purchase decisions. The [review handoff](ROADMAP-HANDOFF.md) records 422 application and 25 planner passes, with 50 independent passes and three inherited failures. The original ledger below describes the M0 baseline. The [implementation notes](IMPLEMENTATION.md#incremental-roadmap-interfaces) and [progress entries](PROGRESS.md) track subsequent changes, including local staging and the installed demo.
 
 ## Real filing status
+
+The following entries describe the earlier evidence trials. M15 withdrew current eligibility. Treat prior verification statements below as historical observations only.
 
 The [development comparison](BENCHMARK.md#development-transfer-results) checks 18 of 20 dates. Eight have annual common earnings, including four derived without an issuer memo. Two frozen assisted forecasts reproduce. Both current screens are withheld after the [filing history recheck](BENCHMARK.md#filing-history-recheck). PG remains reserved.
 

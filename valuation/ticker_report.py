@@ -148,6 +148,41 @@ def business(r):
     return s + "</section>"
 
 
+def challenge(r):
+    result = ""
+    if "expectations" in r:
+        result = "<section><h2>What the close requires</h2>"
+        cases = r["expectations"]
+        result += table(
+            ["Case", "Residual growth", "Repriced close"],
+            [
+                [key, f"{c['growth']:.2%}", money(c["repriced"])]
+                if "growth" in c
+                else [key, c["reason"], "Unavailable"]
+                for key, c in cases.items()
+            ],
+        )
+        c = cases["base"]
+        if "growth" in c:
+            result += f"<p>{h(c['assumption'])} This is a price implication, separate from the forecast.</p>"
+            if "challenge" in c:
+                result += f"<p>Required year-six earnings per share {money(c['required_year_six'])} vs modeled {money(c['modeled_year_six'])}. {h(c['challenge'])}</p>"
+            if "investment_equivalent" in c:
+                result += f"<p>Year-five funding equivalent {money(c['investment_equivalent'])} per share vs {money(c['funded_investment'])} modeled. At unchanged incremental return, the eventual retention requirement approaches {c['limiting_retention']:.1%}.</p>"
+        result += "</section>"
+    if "attribution" in r:
+        a = r["attribution"]
+        result += f"<section><h2>Base change since {h(a['from_date'])}</h2><p>{h(a['method'])}</p>"
+        result += table(
+            ["Component", "USD / share"], [[k, f"{a['effects'][k]:+.2f}"] for k in a["order"]]
+        )
+        result += f"<p>Base change {a['base_change']:+.2f} · unexplained {abs(a['unexplained']):.4f} absolute.</p>"
+        if "price_change" in a:
+            result += f"<p>Price change {a['price_change']:+.2f} · change in value less price {a['value_less_price_change']:+.2f}.</p>"
+        result += "</section>"
+    return result
+
+
 def body(r):
     if "paths" not in r:
         return "<section><h2>Range withheld</h2><p>See evidence gaps below.</p></section>"
@@ -162,6 +197,7 @@ def body(r):
     if bridge:
         s += f"<p>{h(bridge['basis'])}</p>"
     s += "</section>"
+    s += challenge(r)
     if "history" in r:
         s += business(r)
     profile = r["profile"]

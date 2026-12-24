@@ -66,3 +66,28 @@ def test_business_parity_on_filed_annual_inputs():
         cases.append(path["value"])
     expiry, finite, persistent, incremental = cases
     assert expiry < finite < incremental < persistent
+
+
+def test_expectations_reprice_without_revising_the_explicit_path():
+    from copy import deepcopy
+
+    from valuation.evaluate import scenario
+    from valuation.expectations import growth
+
+    # FY25 screen arithmetic. Exercise the inverse on its own undiscounted fiscal value.
+    path = scenario(343479, 101832, 7434, 0.1, 0.4, 0.18)
+    snapshot = deepcopy(path)
+    result = growth(path, 7434, path["value"], 1, 0)
+    assert abs(result["growth"]) < 1e-12
+    assert abs(result["repriced"] - path["value"]) < 0.01 and path == snapshot
+
+
+def test_growth_scope_excludes_nonpositive_close():
+    import pytest
+
+    from valuation.evaluate import scenario
+    from valuation.expectations import growth
+
+    path = scenario(343479, 101832, 7434, 0.1, 0.4, 0.18)
+    with pytest.raises(ValueError):
+        growth(path, 7434, -path["value"], 1, 0)

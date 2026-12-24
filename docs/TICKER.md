@@ -102,3 +102,29 @@ The optional `business-1` version uses `basis` operating. Use the same profile, 
 The old 2025 experiment fell to 12.12 in year ten. The new fiscal base goes from 20.60 in year five to 22.36 in year six and 19.19 in year ten. Higher year-six income reflects additions already funded. Excess returns on them then decline. In the second vintage the corresponding amounts are 27.32, 29.90 and 24.33. Long-term legacy profitability dominates the difference. Forecasting breakthroughs or perpetual expansion is unnecessary for this effect.
 
 For each of the three operating cases, recompute all four policies at all three rates and both fade durations where relevant. Count expiry and persistence only once per rate. The second calculation discounts shareholder distributions from income, credits, proceeds, settlement and investment in Decimal. It independently interpolates future cash to the policy endpoint and capitalizes that payout. The shared residual kernel instead charges opening book and discounts residuals. Reject a discrepancy of one cent per share or more. Parity checks arithmetic under the assumed economics. It cannot validate the forecast itself.
+
+## End-to-end comparison and independent review
+
+Restore `market` only after freezing the business assumptions. For the two-date bridge, add `"compare_with": {"2026-12-18": "2025-12-19"}` at the root of the private configuration. Run the same two installed commands. This explicitly reopens the earlier evidence when generating the later attribution. A missing comparison does not invalidate a supported forward range. Local price permission and evidence must still hold to show any price-based change.
+
+**Market challenge.** Invert the date bridge to get a fiscal-equivalent target. Keep opening book and the five annual earnings and net payouts fixed. Solve for the perpetual growth of year-five residual earnings with the existing `model.implied` function. The hypothetical year-six residual is year five's residual times one plus the solved growth rate. Independently project this replacement tail, restore the dated bridge and require repricing within one cent. Keep this result outside the forecast. If marginal return exceeds the hurdle, constant profitability requires investment equal to the increase in residual earnings divided by that spread. Check against the funded fifth year. Positive growth cannot continue forever with fixed capital, full payout and unchanged profitability. Under sustained incremental returns the required long-run retention approaches growth divided by incremental return. Neither near-term funding nor a numerical solution establishes durable demand, stable margins or attainable returns. Private price and inferred rates remain in the local reports.
+
+**What changed since the control.** Conditional business values in USD per share, rounded for display. Use `expectations.legacy_bridge` for the full-precision comparison. This helper requires a reproduced historical control and an independently completed new assessment.
+
+| Component | 2025 | 2026 |
+|---|---:|---:|
+| Frozen base | 106.49 | 133.52 |
+| Fiscal book and ending share basis instead of interim and stub | −5.52 | −7.52 |
+| Five explicit discounted residuals | −4.66 | −4.40 |
+| Remove separate post-horizon financing runoff | 0.00 | +0.09 |
+| Reset finite advantage on fully deployed capital | −1.21 | +1.06 |
+| Preserve existing premium while fading incremental returns | +43.01 | +51.31 |
+| Carry less intervening distribution | +5.43 | +6.97 |
+| Dated indicative base | 143.55 | 181.02 |
+| Absolute unexplained at full precision | <0.01 | <0.01 |
+
+The original schedule extrapolated interim and trailing earnings, award settlement and a separate financing schedule. The alternative normalizes the operating margin, tax and net financing cost, funds growth from retained earnings and changes the terminal premise. Both the earnings basis and the capital charges change in the explicit years. The original expiry value already included the later debt runoff. Removing it separately matters for reconciliation.
+
+**Across the two new dates**, the indicative base rose by USD 37.47 per share. Sequential replacements contributed +26.23 for filed scale and financing, +0.15 for shares, −0.38 for settlement, +6.55 for margin and tax, +2.45 for capital intensity and +0.93 for retention. Hurdle and policy were unchanged. The two date bridges added a net 1.53. Interactions accrue to the later step. Rounding can prevent displayed components from summing exactly. The close enters only after valuation. Local JSON contains the full decomposition and the separate price effect.
+
+**Review priorities.** Challenge the continuing profitability of existing capital, sensitivity to costlier infrastructure and utilization, volatile investment results, award replacement, gross debt rollover and the static-thesis carry versus an updated interim forecast. The old offering, settlement and event work remains a separate control. The absence of an established economic dispute permits only this conditional research proxy. No new claim verification or entry eligibility follows. Do not infer coverage across issuers from this one profile.

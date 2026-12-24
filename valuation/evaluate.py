@@ -7,7 +7,7 @@ import re
 from dataclasses import asdict
 from pathlib import Path
 
-from . import history, ticker_report
+from . import expectations, history, ticker_report
 from . import screen_context as context
 from .annual_screen import annual, read
 from .bundles import check
@@ -211,6 +211,7 @@ def assess(cfg, symbol, cutoff, db=None, level="screening"):
         else:
             try:
                 report["comparison"] = context.market(cfg, report)
+                report["expectations"] = expectations.matched(report)
             except ERRORS:
                 report["warnings"].append(
                     "No compatible permitted close. Check permissions, session, issuer, currency and split history."
@@ -222,6 +223,20 @@ def assess(cfg, symbol, cutoff, db=None, level="screening"):
             reason = "Participating securities require separate claim allocation."
         report["warnings"].append(reason)
     return report
+
+
+def compare_dates(cfg, report, db):
+    prior = cfg.get("compare_with", {}).get(report["cutoff"])
+    if not prior or "history" not in report or "bridge" not in report:
+        return
+    try:
+        check(day(prior) < day(report["cutoff"]), "chronology")
+        before = assess(cfg, report["symbol"], prior, db)
+        report["attribution"] = expectations.attribute(before, report)
+    except ERRORS:
+        report["warnings"].append(
+            "Earlier attribution unavailable. Verify both original profiles, evidence and comparable shares."
+        )
 
 
 def publish(out, report):
@@ -269,6 +284,7 @@ def main():
         cfg = read(args.config)
         with history.connect(Path(cfg["output"])) as db:
             report = assess(cfg, args.symbol, args.as_of.isoformat(), db, args.level)
+            compare_dates(cfg, report, db)
         path = publish(Path(cfg["output"]), report)
     except ERRORS:
         parser.error("Check private configuration and output directory")

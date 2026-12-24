@@ -282,3 +282,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **R2-01** · [Original evidence](TICKER.md#two-original-information-sets) uses as-known filing metadata, exact role and period selection, a current primary tie and a separately replayed legacy control. Older original acceptances unavailable.
 
 **R2-02** · [Business model](TICKER.md#business-experiment-before-price) derives incremental returns from historical margins, capital needs and share settlement. Forecast years fund next sales. Four continuation policies and separate Decimal shareholder cash checks remain provisional.
+
+**R2-03** · The optional `compare_with` map revalidates an earlier date before ordered attribution. Inverse growth replaces only the continuation for the repricing diagnostic. Historical control comparisons remain separate. See [review handoff](ROADMAP-HANDOFF.md#r1-and-r2-review).
