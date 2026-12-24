@@ -300,3 +300,36 @@ def test_exclusion_provenance_and_private_precision():
         case.assess(case.select_inputs(raw, sub, cfg, first))
     with pytest.raises(ValueError):
         case.select_inputs(*sample()[:2], dict(sample()[2], exclusion=5))
+
+
+@pytest.mark.parametrize(
+    "opening,released,retired", [(9, -1, -2), (12, -1, 1), (8, 1, -1), (0, 11, 1)]
+)
+def test_gross_share_evidence_even_if_net_roll_ties(opening, released, retired):
+    raw, sub, cfg = sample()
+    assert opening + released - retired == 10
+    cfg["statement"].update(opening_shares=opening, released=released, retired=retired)
+    with pytest.raises(ValueError, match="share"):
+        case.assess(case.select_inputs(raw, sub, cfg))
+
+
+def test_weighted_inversion_despite_rounded_eps():
+    raw, sub, cfg = sample()
+    gaap = raw["facts"]["us-gaap"]
+    gaap["WeightedAverageNumberOfSharesOutstandingBasic"]["units"]["shares"][0]["val"] = 12500000
+    gaap["EarningsPerShareBasic"]["units"]["USD/shares"][0]["val"] = 1.6
+    cfg["statement"].update(basic=12.5, basic_eps=1.6)
+    with pytest.raises(ValueError, match="weighted"):
+        case.assess(case.select_inputs(raw, sub, cfg))
+
+
+def test_ending_shares_can_exceed_weighted_counts():
+    raw, sub, cfg = sample()
+    cfg["statement"].update(shares=12, released=3, retired=0)
+    raw["facts"]["us-gaap"]["CommonStockSharesOutstanding"]["units"]["shares"][0]["val"] = 12000000
+    result = case.assess(case.select_inputs(raw, sub, cfg))
+    for key in ("residual", "fcff"):
+        method = result["methods"][key]
+        assert method["ending_per_share"] == pytest.approx(method["common"] / 12)
+        assert method["diluted_per_share"] == pytest.approx(method["common"] / 10)
+    assert result["value"] == pytest.approx((225 * 1.1 ** (37 / 365) - 20) / 12)

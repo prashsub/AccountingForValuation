@@ -87,7 +87,7 @@ def bridge(first, second, calculate):
             "evidence",
             ("operating_assets", "operating_liabilities", "capital", "cash", "debt", "profit"),
         ),
-        ("shares", ("shares", "diluted")),
+        ("shares", ("shares", "basic", "diluted")),
         ("time", ("days",)),
         ("forecast", ("rate", "tax")),
         ("judgment", ("adjustment",)),

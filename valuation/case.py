@@ -12,7 +12,7 @@ from .decisions import day
 from .history import digest, encode, revision
 from .model import numbers
 from .observations import exact_amounts, instant
-from .reconciliation import CapitalStructure, reconcile
+from .reconciliation import WeightedCapitalStructure, reconcile
 from .research import M, check_statement
 from .review import parse
 from .screen import quotes_for
@@ -170,9 +170,9 @@ def verify(frozen):
     require(
         a.get("preferred") == 0
         and a["income"] == a["net"]
-        and a["diluted"] >= a["shares"] > 0
-        and a["basic"] > 0,
-        "unsupported claim",
+        and a["shares"] > 0
+        and 0 < a["basic"] <= a["diluted"],
+        "unsupported claim or inconsistent weighted shares",
     )
     for count, eps in [("basic", "basic_eps"), ("diluted", "eps")]:
         require(abs(a["income"] / a[count] - a[eps]) <= 0.005, "EPS disagreement")
@@ -186,6 +186,10 @@ def verify(frozen):
         require(
             dec(s["movements"]["oci"]) * M == dec(a["comprehensive"]) - dec(a["net"]),
             "OCI mismatch",
+        )
+        require(
+            dec(s["opening_shares"]) > 0 and min(dec(s["released"]), dec(s["retired"])) >= 0,
+            "require positive opening shares and nonnegative gross releases and retirements",
         )
         require(
             (dec(s["opening_shares"]) + dec(s["released"]) - dec(s["retired"])) * M
@@ -240,6 +244,7 @@ def economics(frozen):
         debt=debt,
         cash=cash,
         shares=a["shares"] / M,
+        basic=a["basic"] / M,
         diluted=a["diluted"] / M,
         profit=profit,
         rate=cfg["rate"],
@@ -255,8 +260,18 @@ def calculate(e, issuer, end, rate):
     path = Operations(
         issuer, end, "USD", e["capital"], (flow, flow), rate, 0, flow.nopat / e["capital"]
     )
-    claims = CapitalStructure(
-        issuer, end, "USD", "common", e["debt"], e["cash"], 0, 0, e["shares"], e["diluted"]
+    claims = WeightedCapitalStructure(
+        issuer,
+        end,
+        "USD",
+        "common",
+        e["debt"],
+        e["cash"],
+        0,
+        0,
+        e["shares"],
+        e["diluted"],
+        e["basic"],
     )
     methods = reconcile(path, claims)
     factor = (1 + rate) ** (e["days"] / 365)

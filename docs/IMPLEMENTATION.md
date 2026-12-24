@@ -152,3 +152,5 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 **M8-01** · `python -m valuation.case first` selects one reviewed annual filing from local inputs, calls the existing statement checks and both enterprise methods and freezes the comparison for strict replay. [Boundaries and source assumptions](CASE.md).
 
 **M8-02** · `valuation.case next` consumes a frozen annual ID, a consecutive quarter and a separate quote and decision. `case_change` applies retrospective adjustments and renders the comparison using stored values. Replay requires matching code. [Commands and limits](CASE.md).
+
+**M8-03** · M8 checks positive opening and ending shares and nonnegative gross changes. `WeightedCapitalStructure` compares diluted against basic weighted shares, independently of ending shares. The generic point-in-time bridge still checks diluted against ending. Both averages move in the share step.
