@@ -47,3 +47,24 @@ def trailing_common(latest, quarter):
         prior_ytd=prior,
         end=m["end"],
     )
+
+
+def seasonal(annual, current, prior, original):
+    """Known opening quarter plus last year's remaining period. Flows only."""
+    from .model import numbers
+
+    numbers(annual, current, prior, original)
+    rest = annual - prior
+    if min(rest, current, prior) <= 0:
+        raise ValueError("positive comparable periods required")
+    return dict(
+        annual=annual,
+        current=current,
+        prior=prior,
+        q_growth=current / prior - 1,
+        old_fiscal=original,
+        old_remaining=original - current,
+        old_required_growth=(original - current) / rest - 1,
+        remaining=rest,
+        fiscal=current + rest,
+    )

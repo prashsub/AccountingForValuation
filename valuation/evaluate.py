@@ -270,6 +270,9 @@ def main():
         prog="valuation evaluate", description="Offline indicative common equity screen"
     )
     parser.add_argument("symbol", type=str.upper)
+    parser.add_argument(
+        "--growth", action="store_true", help="Opt in to the separate interim earnings-power study"
+    )
     parser.add_argument("--as-of", type=day, required=True)
     parser.add_argument(
         "--level", choices=["screening", "fundamental", "deep"], default="screening"
@@ -282,6 +285,10 @@ def main():
         parser.error("Supply a ticker and --config or AFV_PROFILE")
     try:
         cfg = read(args.config)
+        if args.growth:
+            from .earnings_power import run
+
+            return run(cfg, args.symbol, args.as_of.isoformat(), args.level)
         with history.connect(Path(cfg["output"])) as db:
             report = assess(cfg, args.symbol, args.as_of.isoformat(), db, args.level)
             compare_dates(cfg, report, db)

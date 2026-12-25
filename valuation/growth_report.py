@@ -1,0 +1,136 @@
+"""Private, local, one-period accounting research."""
+
+import json
+
+from .history import connect, digest, encode
+from .report import h, table
+from .ticker_report import STYLE, details
+
+
+def million(v):
+    return f"{v / 1e6:,.1f}"
+
+
+def accounts(r):
+    if "forecast" not in r:
+        return "<p>Forward estimate withheld. See the available evidence below.</p>"
+    f = r["forecast"]
+    info = r["interim"]
+    flow = info["trailing"]
+    q = info["quarter"]
+    meta = r["history"]["interim"]
+    a = r["earnings"]
+    s = f"<section><h2>What was known</h2><p>USD millions · fiscal close {a['end']} available {a['available']} · Q1 {q['end']} available {meta['available']}</p>"
+    s += table(
+        [
+            "Measure",
+            "Annual",
+            "Prior Q1",
+            "Known Q1",
+            "Prior nine months",
+            "R2 required change",
+            "Updated FY",
+        ],
+        [
+            [
+                k,
+                *[million(v[x]) for x in ("annual", "prior", "current", "remaining")],
+                f"{v['old_required_growth']:+.2%}",
+                million(v["fiscal"]),
+            ]
+            for k, v in r["seasonal"].items()
+        ],
+    )
+    s += "<p>Replace the prior Q1 once. The remaining nine months repeat the prior comparable period. This seasonal full-year diagnostic overlaps the trailing period in amounts only.</p>"
+    s += table(
+        ["USD millions", "Annual", "Less prior Q1", "Plus current Q1", "Trailing"],
+        [
+            [
+                k.replace("_", " "),
+                *[
+                    million(z[k])
+                    for z in (info["annual_flows"], info["prior"]["flows"], q["flows"], flow)
+                ],
+            ]
+            for k in (
+                "income",
+                "cash_capex",
+                "depreciation",
+                "cash_flow",
+                "dividends",
+                "buybacks",
+                "issues",
+                "direct",
+                "oci",
+            )
+        ],
+    )
+    s += f"<p>Trailing book grew from {million(info['roll']['opening'])} to {million(f['opening'])} after {million(info['roll']['net_distributions'])} net equity distributions. Closing shares {million(f['shares'])} million. {h(info['shares']['scope'])}</p></section>"
+    s += f"<section><h2>One forward year · {f['start']} to {f['end']}</h2><p>{h(f['method'])}</p>"
+    s += table(
+        ["Income bridge", "USD millions"],
+        [
+            [k, million(v)]
+            for k, v in (
+                ("Reported trailing", flow["income"]),
+                ("Nonoperating reset", f["carry_change"]),
+                ("Tax change", f["tax_change"]),
+                ("Normalized", f["normalized"]),
+                ("Net replacement", f["replacement"]),
+                ("Owner earnings", f["earnings"]),
+                ("Net payout", f["payout"]),
+                ("Retained", f["retained"]),
+                ("Closing book", f["closing"]),
+            )
+        ],
+    )
+    s += "<p>Separate sensitivities, each after replacement. The issuer adjustment is after tax and never stacked on the operating normalization.</p>"
+    s += table(
+        ["Alternative", "USD millions"], [[k, million(v)] for k, v in f["alternatives"].items()]
+    )
+    return s + "</section>"
+
+
+def render(r):
+    title = h(r["symbol"]) + " · " + h(r["cutoff"])
+    s = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{title} | Earnings power</title><style>{STYLE}</style><main>
+    <header><small>COMMON EQUITY / PRIVATE RESEARCH</small><h1>{title}</h1>
+    {h(r["status"])} · One-year earnings power · No investment verdict</header>"""
+    s += (
+        '<section class="warn"><h2>Limits</h2>'
+        + "".join(f"<p>{h(x)}</p>" for x in r["warnings"])
+        + "</section>"
+    )
+    s += accounts(r)
+    return (
+        s
+        + details(
+            "Reconciliation, periods and filing references",
+            "<pre>" + h(json.dumps(r, indent=2, ensure_ascii=False)) + "</pre>",
+        )
+        + "</main></html>"
+    )
+
+
+def publish(out, r):
+    r = json.loads(encode(r))
+    page = render(r)
+    stem = r["symbol"] + "-" + r["cutoff"]
+    with connect(out) as db:
+        uid = digest(r)
+        db.begin()
+        db.execute("INSERT OR IGNORE INTO runs VALUES (?,?)", [uid, encode(r)])
+        if r["status"] == "indicative":
+            db.execute("INSERT OR REPLACE INTO latest VALUES (?,?)", ["growth:" + stem, uid])
+        db.commit()
+    for suffix, body in [(".json", json.dumps(r, indent=2, allow_nan=False)), (".html", page)]:
+        path = out / (stem + suffix)
+        temp = path.with_suffix(suffix + ".tmp")
+        temp.write_text(body, encoding="utf8")
+        temp.replace(path)
+    print(stem, r["status"], out / (stem + ".html"))
+    if "forecast" in r:
+        print("One-year owner earnings, USD millions", million(r["forecast"]["earnings"]))
+    else:
+        print(*r["warnings"])

@@ -215,9 +215,26 @@ def inventory(raw, tree, item, filename):
 class Quarter:
     """Use the original layout and verify each selected tagged cell independently."""
 
-    def __init__(self, source, issuer):
+    def __init__(self, source, issuer, *, staged=None):
         self.raw, self.tree, self.item, name = source
-        self.data = inventory(*source)
+        if staged is None:
+            self.data = inventory(*source)
+        else:
+            check(
+                staged["reader"] == "edgartools-6.7.0" and staged["receipt"] == self.item,
+                "quarter receipt",
+            )
+            self.data = staged["inventory"]
+            check(
+                all(
+                    r["accession"] == self.item["accession"]
+                    and r["sha256"] == self.item["receipt"]["sha256"]
+                    for r in self.data["rows"]
+                ),
+                "quarter binding",
+            )
+            for ctx in self.data["contexts"].values():
+                ctx["axes"] = [tuple(x) for x in ctx["axes"]]
         self.issuer = issuer
         self.index = defaultdict(list)
         for row in self.data["rows"]:
