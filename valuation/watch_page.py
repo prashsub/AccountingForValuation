@@ -55,7 +55,7 @@ label,select,input{width:100%;min-width:0}#count{margin:0;padding:0}#grid thead{
 <div id="cards" class="cards"></div><section class="paper">
 <div class="tools">
 <label>Find company<input id="find" type="search" placeholder="Ticker or question"></label>
-<label>Evidence<select id="filter"><option value="">All companies</option><option>Priced</option><option>Anchor</option><option>Partial</option><option>Withheld</option><option>Error</option></select></label>
+<label>Evidence<select id="filter"><option value="">All companies</option><option>Priced</option><option>Conditional</option><option>Scenario</option><option>Anchor</option><option>Partial</option><option>Withheld</option><option>Error</option></select></label>
 <label>Sort by<select id="sort"><option value="study">Research focus</option><option value="symbol">Ticker</option><option value="income">Annual income</option><option value="delta">Income change</option><option value="book">Parent equity</option><option value="anchor">Anchor</option><option value="gap">Premium</option><option value="growth">Implied growth</option></select></label>
 <button id="reverse">Reverse order</button><span id="count" role="status"></span></div>
 <table id="grid"><thead><tr><th>Company</th><th id="profit">FY income</th><th>Parent book</th><th>Anchor</th><th>Close</th><th>Gap</th><th>RE growth</th><th>Next question</th></tr></thead><tbody id="rows"></tbody></table></section>
@@ -71,7 +71,7 @@ function fmt(v,k='',sign=false){
  if(big&&Math.abs(v)>0&&Math.abs(v)<1e7)return (v<0?'−':sign?'+':'')+'$'+num(Math.abs(v)/1e6)+'M'
  return (v<0?'−':sign?'+':'')+(pct?'':'$')+num(Math.abs(v)*(pct?100:big?1e-9:1))+(pct?(sign?' pp':'%'):big?'B':'')
 }
-function status(r){return r.status==='error'?'Error':r.market?'Priced':r.anchors?'Anchor':r.status==='reconciled'?'Partial':'Withheld'}
+function status(r){return r.status==='error'?'Error':r.market?'Priced':r.alternatives?.some(x=>x.comparison)?'Conditional':r.manual_scenario?'Scenario':r.anchors?'Anchor':r.status==='reconciled'?'Partial':'Withheld'}
 const info=(label,text,detail)=>'<article><small>'+esc(label)+'</small><strong>'+esc(text)+'</strong><p>'+esc(detail)+'</p></article>'
 const primary=data.support?'trailing':'income'
 if(data.support){
@@ -84,6 +84,10 @@ $('intro').textContent=data.dates.join('   →   ')+'    ·    Later values and 
 $('cards').innerHTML=info('Latest coverage',latest.anchors+' of '+latest.attempts+' anchors',latest.priced+' with matched closes · '+latest.refusals+' without a supported valuation · '+latest.errors+' errors')+
  (priced?info(priced.symbol+' · Growth priced in',fmt(priced.values[1].growth,'growth'),priced.question):'')+
  (unpriced?info(unpriced.symbol+' · Level anchor',fmt(unpriced.values[1].anchor),unpriced.question):'')
+if(latest.tiers){
+ const grades=latest.tiers
+ $('intro').textContent+=' · '+grades.A+' corroborated · '+grades.B+' single source · '+grades.C+' manual · '+grades.D+' withheld'
+}
 $('meta').textContent=JSON.stringify({dates:data.counts,attempts:data.total,distinct:data.issuers,signedOutsideReview:data.support,definitions:data.rows.flatMap(x=>x.dates).find(r=>r.view)?.view.definitions},null,2)
 let direction=1
 function draw(){
@@ -96,7 +100,7 @@ function draw(){
  $('rows').innerHTML=list.map(x=>{
  const r=x.dates[1],state=status(r),v=x.values[1]
  function cell(k,label){const diff=x.change.amounts[k];return '<td data-label="'+label+'"><b>'+fmt(v[k],k)+'</b><span class="sub">'+(diff==null?'':fmt(diff,k,true))+'</span>'+(k===primary||k==='book'?'<span class="sub">'+esc(Object.values(r.view?.measures||{}).find(z=>z.metric===k)?.period||'')+'</span>':'')+'</td>'}
- return '<tr data-symbol="'+esc(x.symbol)+'"><td><button class="ticker" data-index="'+data.rows.indexOf(x)+'">'+esc(x.symbol)+' <span class="arrow">↗</span></button><span class="sub"><span class="chip '+state+'">'+state+'</span></span></td>'+
+ return '<tr data-symbol="'+esc(x.symbol)+'"><td><button class="ticker" data-index="'+data.rows.indexOf(x)+'">'+esc(x.symbol)+' <span class="arrow">↗</span></button><span class="sub"><span class="chip '+state+'">'+state+(r.pricing?' · '+esc(r.pricing.tier):'')+'</span></span></td>'+
  cell(primary,data.support?'TTM profit':'FY income')+cell('book','Parent book')+cell('anchor','Anchor')+cell('price','Close')+cell('gap','Gap')+cell('growth','RE growth')+
  '<td><b>'+esc(x.category)+'</b><span class="sub">'+esc(x.question)+'</span></td></tr>'}).join('')
 }
@@ -128,8 +132,24 @@ function challenge(r){
 }
 function findings(r){
  let out=''
+ if(r.pricing){
+  const descriptions={A:'Independently corroborated',B:'One reviewed source · indicative only',C:'Manual scenario only',D:'Market comparison withheld'}
+  out+='<p><b>Tier '+esc(r.pricing.tier)+'</b> · '+esc(descriptions[r.pricing.tier])+'</p>'
+ }
+ if(r.manual_scenario){
+  const t=r.manual_scenario
+  out+='<p>Scenario input '+fmt(Number(t.quote.close))+' · excluded from market coverage.</p>'
+  for(const x of t.cases)out+=table(['Hurdle','Scenario gap','Implied RE growth'],x.rows.map(z=>[fmt(z.rate,'growth'),fmt(z.gap,'gap',true),z.reason||fmt(z.growth,'growth')]))
+  out+=more('Scenario source and repricing',dump(t))
+ }
+ if(r.award_reserve){
+  const a=r.award_reserve
+  out+='<h3>Can cash cover replacement?</h3><p>Price basis from the '+esc(a.cost_period)+' purchase program. Reserve estimates use historical cost and can change with delivery and settlement.</p>'
+  out+=table(['Productive investment','Scaled reserve','After payout and reserve'],[[a.capex,a.scaled_reserve,a.headroom].map(v=>fmt(v,'income'))])
+  out+=more('Award reserve inputs and decision',dump(a))
+ }
  if(r.price_gap)out+='<p><b>Price withheld</b> · '+esc(r.price_gap)+'</p>'
- if(r.raw_quote&&!r.market)out+='<p>Raw close '+fmt(r.raw_quote.close)+' · No full match. Check entitlement and valuation assumptions.</p>'+more('Close evidence',dump(r.raw_quote))
+ if(r.raw_quote&&!r.market)out+='<p>Raw close '+fmt(Number(r.raw_quote.close))+' · No full match. Check entitlement and valuation assumptions.</p>'+more('Close evidence',dump(r.raw_quote))
  for(const alt of r.alternatives||[]){
   out+='<h3>Conditional · interest lower by '+fmt(alt.reduction,'income')+'</h3><p>'+esc(alt.assumption)+'</p>'
   out+=table(['Hurdle','Anchor','Gap','Share of price','Implied RE growth'],alt.rows.map((a,i)=>{
@@ -137,7 +157,10 @@ function findings(r){
    return [fmt(a.rate,'growth'),fmt(a.dated),fmt(z?.gap,'gap',true),fmt(z?.gap_fraction,'growth'),z?.reason||fmt(z?.growth,'growth')]
   }))
   if(!alt.comparison)out+='<p>Comparison withheld · '+esc(r.price_gap||r.warnings.at(-1))+'</p>'
-  else out+=more('Conditional repricing and funding',dump(alt.comparison))
+  else {
+   out+=challenge({market:{rows:alt.comparison},anchors:alt.rows})
+   out+=more('Conditional repricing and funding',dump(alt.comparison))
+  }
  }
  if(r.participating){
   const t=r.participating.trailing

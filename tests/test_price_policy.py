@@ -62,3 +62,21 @@ def test_csv_missing_rows_are_attempts_and_no_silent_overwrite():
     ):
         with pytest.raises(ValueError):
             csv_export(raw)
+
+
+def test_tier_summary_excludes_manual_and_conditional_from_full_matches():
+    from valuation.research_watch import summary
+
+    rows = [
+        dict(
+            issuer=s, cutoff="2026-12-18", status="indicative", anchors={}, pricing=dict(tier=grade)
+        )
+        for s, grade in zip(("MSFT", "UNP", "COST", "CMG"), "ABCD", strict=True)
+    ]
+    rows[0].update(market=dict(rows=[{}, {}]), raw_quote={})
+    rows[1].update(alternatives=[dict(comparison=[{}, {}])], raw_quote={})
+    counts = summary(rows)
+    assert counts["tiers"] == dict(A=1, B=1, C=1, D=1)
+    assert counts["priced"] == counts["conditional"] == 1
+    assert counts["growth"] == counts["conditional_growth"] == 0
+    assert counts["comparison_refusals"] == 2

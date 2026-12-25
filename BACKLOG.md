@@ -37,7 +37,7 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R8-06 | R8-03 | auto | done | [Refresh incrementally](ACCEPTANCE.md#r8-06-incremental-refresh) on real new evidence without per-date company edits. | [proof](docs/PROGRESS.md#r8-06-verified) |
 | R8-07 | R8-01 | auto | done | [Deliver the coverage comparison](ACCEPTANCE.md#r8-07-watchlist-results) for the fixed ten, measure effort and verify the watchlist. | [proof](docs/PROGRESS.md#r8-07-verified) |
 | R9-01 | R8-07 | auto | done | [Import and validate historical closes](ACCEPTANCE.md#r9-01-historical-prices) across the fixed watchlist with independent evidence and revocable permissions. | [proof](docs/PROGRESS.md#r9-01-verified) |
-| R9-02 | R9-01 | auto | blocked | [Compare COST and UNP](ACCEPTANCE.md#r9-02-costco-and-union-pacific) at both dates, separating conditional cases and unresolved claims from matched valuations. | [proof](docs/PROGRESS.md#r9-02-blocked) |
+| R9-02 | R9-01 | auto | blocked | [Compare COST and UNP](ACCEPTANCE.md#r9-02-costco-and-union-pacific) at both dates, separating conditional cases and unresolved claims from matched valuations. | [current gap](docs/PROGRESS.md#r9-02-tiered-retry) |
 | R9-03 | R8-07 | auto | done | [Reconcile TXN participating claims](ACCEPTANCE.md#r9-03-participating-securities) and test the common book and income allocation at both dates. | [proof](docs/PROGRESS.md#r9-03-verified) |
 | R9-04 | R8-07 | auto | done | [Reconcile CMG and WM share movements](ACCEPTANCE.md#r9-04-share-movements) and test retirement, awards and treasury treatment against UNP. | [proof](docs/PROGRESS.md#r9-04-verified) |
 | R9-05 | R8-07 | auto | done | [Separate operations, financing and outside claims](ACCEPTANCE.md#r9-05-operating-and-financing-activities) for CVX, CAT, JNJ and DHI. | [proof](docs/PROGRESS.md#r9-05-verified) |
@@ -143,7 +143,7 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R9-10 | R9-09 | auto | done | [Advance from filing to eligible close](ACCEPTANCE.md#r9-10-rolling-sessions). | [proof](docs/PROGRESS.md#r9-10-verified) |
 | R9-11 | R9-09 | auto | done | [Retry the blocked comparison](ACCEPTANCE.md#r9-11-comparison-retry). | [proof](docs/PROGRESS.md#r9-11-verified) |
 | R9-12 | R9-07 | auto | done | [Test two further accounting bridges](ACCEPTANCE.md#r9-12-additional-anchors). | [proof](docs/PROGRESS.md#r9-12-verified) |
-| R9-13 | R9-07 | auto | todo | [Verify results and private readiness](ACCEPTANCE.md#r9-13-review-and-readiness). | - |
+| R9-13 | R9-07 | auto | done | [Verify results and private readiness](ACCEPTANCE.md#r9-13-review-and-readiness). | [proof](docs/PROGRESS.md#r9-13-verified) |
 <!-- plan:end -->
 
 The original M0 repair rows reflect the [verified repairs](docs/PROGRESS.md#m0-repair-review) following the [independent review](docs/reviews/e38018f/AFV-Independent-Review.md). Reconcile any newer Windows work before editing. A live deployment is independent of local release readiness. A public fixture cannot substitute for a claimed real-filing trial.

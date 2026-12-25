@@ -30,12 +30,25 @@ def summary(entries, distinct=False):
     }
     if any("raw_quote" in r or "price_gap" in r or "alternatives" in r for r in entries):
         groups.update(raw=set(), conditional=set())
+    grades = {}
+    if any("pricing" in r for r in entries):
+        groups.update(raw=set(), conditional=set(), conditional_growth=set())
     for r in entries:
         key = r["issuer"], r["cutoff"]
         check(key not in seen, "duplicate issuer date")
         seen.add(key)
         ident = r["issuer"] if distinct else key
         groups["attempts"].add(ident)
+        if "conditional_growth" in groups:
+            grade = r.get("pricing", {}).get("tier", "D")
+            check(grade in ("A", "B", "C", "D"), "unknown evidence tier")
+            grades[ident] = min(grade, grades.get(ident, "D"))
+            cases = r.get("alternatives", [])
+            if cases and all(
+                len(x.get("comparison", [])) == 3 and x["comparison"][1].get("growth") is not None
+                for x in cases
+            ):
+                groups["conditional_growth"].add(ident)
         if "raw_quote" in r:
             groups["raw"].add(ident)
         if any(x.get("comparison") for x in r.get("alternatives", [])):
@@ -56,12 +69,22 @@ def summary(entries, distinct=False):
                 groups["growth"].add(ident)
     if "conditional" in groups:
         groups["conditional"] -= groups["priced"]
-    return {k: len(v) for k, v in groups.items()}
+    if grades:
+        groups["conditional_growth"] &= groups["conditional"]
+        groups["comparison_refusals"] = (
+            groups["attempts"] - groups["priced"] - groups["conditional"] - groups["errors"]
+        )
+    result = {k: len(v) for k, v in groups.items()}
+    if grades:
+        result["tiers"] = {grade: list(grades.values()).count(grade) for grade in "ABCD"}
+    return result
 
 
 def evaluate(cfg, issuer, at, rev):
     src = cfg["issuers"][issuer]
     r = blank(src["symbol"], issuer, at)
+    if cfg.get("bulk_close", {}).get("policy"):
+        r["pricing"] = dict(policy=cfg["bulk_close"]["policy"], tier="D")
     if src.get("intake_error"):
         r.update(status="error", error="Inventory")
         r["warnings"].append(

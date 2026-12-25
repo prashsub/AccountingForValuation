@@ -147,3 +147,29 @@ Apply the existing one-year operating, median carry and pooled tax assumptions. 
 Use issued less treasury shares. Test four quarterly payments at the latest declared rate against common earnings and cash after productive investment and a scaled gross replacement reserve, with no reliance on exercise proceeds for the cash test. Keep the existing level residual calculation. For an ex payment made after the balance date by the decision date, deduct the paid amount carried to the session once and restore that amount for inversion. Do not subtract it from opening book. Payout affects funding and closing book. It cancels from the balance-date level anchor.
 
 One opt-in mechanism passed the two presentations with different credits and counts. Swapping presentations was rejected. Reopening the previous files removed both estimates. These are assisted standalone sensitivities pending review, with no promotion to a general default.
+
+## Tiered results
+
+The following installed rerun supersedes the original coverage counts for the [opt-in policy](ADR-012.md). Keep the earlier runs intact. No change to the original fixed company set, historical cutoffs, R6 estimates or purchase ineligibility.
+
+| Measure | Dec 19 2025 at b6edc47 | Dec 19 2025 extended | Dec 18 2026 at b6edc47 | Dec 18 2026 extended |
+|---|---:|---:|---:|---:|
+| Reconciled | 10 | 10 | 10 | 10 |
+| Indicative anchors | 3 | 4 | 4 | 6 |
+| Corroborated close | 1 | 1 | 1 | 1 |
+| Single source B | n/a | 0 | n/a | 0 |
+| Manual scenario C | n/a | 0 | n/a | 0 |
+| Comparison withheld | 9 | 9 | 9 | 9 |
+| Matched comparisons | 1 | 1 | 1 | 1 |
+| Full implied growth | 1 | 1 | 1 | 1 |
+| Conditional only | 0 | 0 | 0 | 0 |
+| Valuation withheld | 7 | 6 | 6 | 4 |
+| Processing error | 0 | 0 | 0 | 0 |
+
+The changes from the [earlier matrix](#two-date-results) are the two WM decisions and the later TXN decision. All three passed [the reserve checks](#annual-award-reserve). The remaining eight issuer rows and the earlier TXN row retain the prior strongest assessment. These are four additional private interventions on two established profiles. No new onboarding counted. Analyst time unknown. Keep any configurable priority list outside Git and separate from watchlist execution.
+
+The earlier assessment still needs one more anchor and both need four more matched growth comparisons to reach five. A missing comparison can reflect source rights, absent observations, ineligible ownership, unreviewed entitlement or insufficient earnings evidence. Recheck the cause shown on the affected date. No additional real A or B session was admitted. The C path and the single-source path were exercised separately with existing observations. These controls add no coverage.
+
+In JSON inspect `counts` per cutoff. `tiers` classifies the comparison evidence. A conditional-only comparison counts once separately, even with multiple bounds. `conditional_growth` requires a valid central-hurdle inversion at every bound. Distinct-issuer tiers across dates report the strongest tier observed. Refusals of financial estimates and refusals of price comparisons overlap. Errors are separate. The HTML uses the same payload. Open the ticker and inspect each date, its decision evidence, the gap, role checks and filing dimensions. Restore earlier settings to replay the previous treatment.
+
+The first installed twenty-slot run took 42.11 seconds. The repeat reused 20 snapshots in 8.20 seconds. An independent staged filing trial began with four anchors in 18.63 seconds. Three further events took 3.28, 3.25 and 3.24 seconds, with nine peers reused each. The separate delivery-only trial retained all ten snapshots on unchanged replay and pointer withdrawal. See [independent session progression](#independent-session-progression) for limits.

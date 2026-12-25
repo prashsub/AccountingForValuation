@@ -23,6 +23,8 @@ async function test(browser, width, file) {
             const text = await panel.innerText()
             for (const r of row.dates) {
                 assert(text.includes(r.cutoff))
+                if (r.pricing) assert(text.includes("Tier "+r.pricing.tier))
+                if (r.award_reserve) assert(text.includes("Can cash cover replacement?"))
                 if (r.price_gap) assert(text.includes(r.price_gap))
                 if (r.participating) assert(text.includes(r.participating.basis))
                 if (r.activity) assert(text.includes(r.activity.sensitivity.basis))

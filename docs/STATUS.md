@@ -6,7 +6,9 @@ R1 and R2 add [local ticker research](TICKER.md). One assisted issuer produced t
 
 **R2.5 through R6 · experimental.** Both [dated operating studies](GROWTH.md) ran from an installed wheel. The September update, three price-independent anchors per date, conditional growth, duration, funding and history are opt-in. Comparable three- and five-year tests passed. Neither date has ten-year support. See the [handoff](ROADMAP-HANDOFF.md#r25-through-r6-review) for verification and unresolved evidence.
 
-**R9 · partial.** [Investor review](INVESTOR-REVIEW.md#two-date-results) adds a rights-checked bulk import, opt-in filing treatments, independent issuer clocks and historical tests inside the watchlist. Seven of 20 slots have indicative anchors. Two have compatible prices. No new comparison beyond the existing control. R9-02 remains blocked. See the [evidence record](PROGRESS.md#r9-07-verified) for tests, shortfalls and replay.
+**R9 extension · experimental.** [Price tiers and coverage](INVESTOR-REVIEW.md#tiered-results) add private CSV import, quote-driven rolling decisions, assisted award reserves and explicit scenario counts. Ten of twenty slots now have indicative anchors. The new price comparison remains blocked. See [R9-13 verification](PROGRESS.md#r9-13-verified).
+
+**Original R9 · partial.** [Investor review](INVESTOR-REVIEW.md#two-date-results) adds a rights-checked bulk import, opt-in filing treatments, independent issuer clocks and historical tests inside the watchlist. Seven of 20 slots have indicative anchors. Two have compatible prices. No new comparison beyond the existing control. R9-02 remains blocked. See the [evidence record](PROGRESS.md#r9-07-verified) for tests, shortfalls and replay.
 
 **R8 · experimental refresh.** The [staged workflow](REFRESH.md) extends the same ten development companies to 20 dated parent balances and 20 trailing income observations. There are six indicative anchors and two corroborated comparisons. Setup is assisted. The results fall short of five anchors and five comparisons per cutoff. The refresh command is local and requires authorized inputs.
 
