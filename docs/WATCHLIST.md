@@ -1,0 +1,14 @@
+# Local watchlist research
+
+## First transfer at 1feb654
+
+After a clean fast-forward, before any application changes, used the installed R6 wheel outside the checkout with a fresh output directory and the original private business profile. Both `valuation evaluate COST --as-of 2025-12-19 --growth` and `valuation evaluate COST --as-of 2026-12-18 --growth` exited 2 with “Check active profile and filing permissions.” Times were 1.92 and 1.17 seconds. No COST profile matched. The histories, forward estimate, anchor and price comparison were withheld. Both logs and the original JSON and HTML are retained privately. The existing annual path expects a fixed year end, interim inventory, confirmed security, annual mapping, calibrated cases and dated persistence decision. The legacy lease controls reproduce on both dates but cannot supply a new valuation.
+
+| Decision | 52-week annual end / available | 12-week Q1 end / available | Prior Q1 end | Days to decision |
+|---|---|---|---|---|
+| 2025-12-19 | 2025-08-31 / 2025-10-09 | 2025-11-23 / 2025-12-18 | 2024-11-24 | 26 |
+| 2026-12-18 | 2026-08-30 / 2026-10-08 | 2026-11-22 / 2026-12-17 | 2025-11-23 | 26 |
+
+Existing issuer-only facts and submissions identify annual accessions 0000909832-25-000101 and 0000909832-26-000093, and Q1 accessions 0000909832-25-000169 and 0000909832-26-000185. The earlier Q1 cash dividend agrees with declarations. The later declaration exceeds cash paid by the disclosed current payable. Book already reflects the declaration. Do not roll that exceptional balance into recurring payout or subtract it twice. The later entitlement timing needs separate evidence before any price comparison. Neither date has a permitted matching quote in the development manifest. The legacy observation is a different session.
+
+Smallest transfer requires binding the source pair to a dated profile, follow contiguous fiscal weeks and distinguish the equity and cash roles. Preserve the R6 one-year economics, withhold any comparison without the correct session and keep special treatments reversible.
