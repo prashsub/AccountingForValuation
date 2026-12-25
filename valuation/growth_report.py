@@ -133,6 +133,49 @@ def anchors(r):
     return s + "</section>"
 
 
+def market(r):
+    m = r["market"]
+    q = m["quote"]
+    s = f"""<section><h2>What growth is in the price?</h2>
+    <p>Raw common close · ${h(str(q["close"]))} on {h(q["session"])} · USD per share. Gap = price less dated anchor. Positive means a premium. Divide by price for its share of the close.</p>"""
+    rows = []
+    for a, x in zip(r["anchors"]["rows"], m["rows"], strict=True):
+        u = a["per_share"]
+        rows.append(
+            [
+                f"{x['rate']:.0%}",
+                f"{u['book']:.2f}",
+                f"{u['capitalized']:.2f}",
+                f"{a['timing']:+.2f}",
+                f"{a['dated']:.2f}",
+                f"{x['gap']:+.2f}",
+                f"{x['gap_fraction']:+.2%}",
+                f"{x['opening_price']:.2f}",
+                f"{x['growth']:.3%}" if "growth" in x else h(x["reason"]),
+                f"{x['repriced']:.4f}" if "growth" in x else "—",
+            ]
+        )
+    return (
+        s
+        + table(
+            [
+                "Hurdle",
+                "Book",
+                "RE / r",
+                "Carry",
+                "Anchor",
+                "Gap",
+                "% price",
+                "At book date",
+                "Implied g",
+                "Repriced",
+            ],
+            rows,
+        )
+        + """<p>Undo the carry. Divide first residual by the price above opening book and subtract from the hurdle. Annual dollar residuals grow from year two forever at this conditional rate below the hurdle. Small changes in the spread can move value sharply. Sales, EPS and the R2 inverse after five years answer different questions. Reprice via payout and terminal book with carry restored.</p></section>"""
+    )
+
+
 def render(r):
     title = h(r["symbol"]) + " · " + h(r["cutoff"])
     s = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -140,6 +183,8 @@ def render(r):
     <header><small>COMMON EQUITY / PRIVATE RESEARCH</small><h1>{title}</h1>
     {h(r["status"])} · One-year earnings power · No investment verdict</header>"""
     if "anchors" in r:
+        if "market" in r:
+            s += market(r)
         s += anchors(r)
     s += (
         '<section class="warn"><h2>Limits</h2>'

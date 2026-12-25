@@ -368,5 +368,8 @@ def run(cfg, symbol, cutoff, level):
     out = Path(cfg["output"]) / "growth"
     if r["status"] == "indicative":
         r["freeze"] = store(out, "forward", r)
+        from .required_growth import match
+
+        match(cfg, r)
     publish(out, r)
     return 0 if r["status"] == "indicative" else 2

@@ -153,12 +153,12 @@ def bridge(cfg, report):
     )
 
 
-def comparison(report, quote):
+def dated_price(report, quote, decision):
     check(
         quote
         and quote["currency"] == "USD"
         and quote["basis"] == "raw"
-        and quote["session"] == report["cutoff"] == report["bridge"]["date"]
+        and quote["session"] == report["cutoff"] == decision
         and quote["security_id"] == report["profile"]["security"]
         and quote["last_split"] == report["statement"]["identity"]["split"],
         "price",
@@ -166,6 +166,11 @@ def comparison(report, quote):
     q = float(quote["close"])
     numbers(q)
     check(q > 0, "price")
+    return q
+
+
+def comparison(report, quote):
+    q = dated_price(report, quote, report["bridge"]["date"])
     rows = report["bridge"]["rows"]
     return dict(
         quote=quote,
@@ -174,9 +179,13 @@ def comparison(report, quote):
     )
 
 
-def market(cfg, report):
+def observation(cfg, report):
     feed = read(cfg["annual"])
     path = Path(cfg["market"])
     entry = dict(symbol=report["symbol"], cik=report["profile"]["issuer"], cutoff=report["cutoff"])
     quote = resolved_close(entry, permitted_market(feed, path), path)
-    return comparison(report, quote)
+    return quote
+
+
+def market(cfg, report):
+    return comparison(report, observation(cfg, report))

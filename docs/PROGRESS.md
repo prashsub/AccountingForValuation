@@ -525,3 +525,7 @@ Fast-forwarded through 1c6ee54. Baseline 422 source and installed, 25 planner an
 ## R3-01 verified
 
 After bccf431 two installed, price-free one-year estimates produced six dated anchors checked against E/r. Swapping the real historical closes or removing price left all anchors identical. Absent persistence withheld the anchor only. Desktop and mobile parity passed. See `test_capital_charge_resets_with_the_hurdle`. See [method and commands](GROWTH.md). Source and fresh isolated wheel each passed 426 application tests, including 16 boundary cases. Planner 25 passed. Ten independent archives on both installations gave 62 passes including 12 reviewer checks and the same three [open failures](TICKER.md#inherited-controls).
+
+## R4-01 verified
+
+From 2070600 both installed dates preserved the R3 freeze. All six conditional inverses passed payout and independent decimal reconstructions within one cent. Missing or revoked permissions, wrong instrument, split or session suppressed comparison. Desktop and mobile parity passed. `test_inverse_of_accounting_anchors` and `test_growth_refusals` cover declines, convergence and instability. See [method and commands](GROWTH.md). Source and fresh isolated wheel each passed 428 application tests, including 16 boundary cases. Planner 25 passed. Ten independent archives on both installations gave 62 passes including 12 reviewer checks and the same three [open failures](TICKER.md#inherited-controls).

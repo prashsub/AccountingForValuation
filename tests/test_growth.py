@@ -55,3 +55,46 @@ def test_capital_charge_resets_with_the_hurdle():
     for invalid in (0, -0.1, float("nan")):
         with pytest.raises(ValueError):
             level(363076, 104912, 25270, 7434, invalid, 80)
+
+
+def reported_anchor(rate=0.10):
+    from valuation.anchor import level
+
+    return level(363076, 104912, 25270, 7434, rate, 80)
+
+
+def test_inverse_of_accounting_anchors():
+    from valuation.required_growth import solve
+
+    a = reported_anchor()
+    for hurdle in (0.08, 0.10, 0.12):
+        price = reported_anchor(hurdle)["dated"]
+        row = solve(a, price)
+        assert row["gap_fraction"] == pytest.approx(1 - a["dated"] / price)
+        assert abs(row["repriced"] - price) < 0.01
+        if hurdle == a["rate"]:
+            assert row["growth"] == pytest.approx(0)
+        else:
+            assert row["growth"] * (a["rate"] - hurdle) > 0
+
+
+def test_growth_refusals():
+    from valuation.required_growth import solve
+
+    a = reported_anchor()
+    s = a["per_share"]
+    at_book = s["book"] * a["factor"]
+    for invalid in (0, -at_book, float("inf")):
+        with pytest.raises(ValueError):
+            solve(a, invalid)
+    for price in (
+        at_book - 1,
+        at_book,
+        at_book + 0.001,
+        at_book + 1,
+        at_book + s["residual"] * a["factor"] / 1e-6,
+    ):
+        assert "reason" in solve(a, price)
+    for charge in (s["earnings"], 2 * s["earnings"]):
+        b = reported_anchor(charge / s["book"])
+        assert "reason" in solve(b, a["dated"])
