@@ -20,7 +20,7 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R2-04 | R2-03 | auto | done | [R2.5](ACCEPTANCE.md#r2-04-interim-evidence) · Reconcile interim evidence and normalized earnings at both Microsoft cutoffs. | [proof](docs/PROGRESS.md#r2-04-verified) |
 | R3-01 | R2-04 | auto | done | [Calculate the accounting anchor](ACCEPTANCE.md#r3-01-accounting-anchor) independently of price and reconcile it per share. | [proof](docs/PROGRESS.md#r3-01-verified) |
 | R4-01 | R3-01 | auto | done | [Infer conditional growth](ACCEPTANCE.md#r4-01-implied-growth) and reprice eligible quotes across required returns. | [proof](docs/PROGRESS.md#r4-01-verified) |
-| R5-01 | R4-01 | auto | todo | [Test funding and duration](ACCEPTANCE.md#r5-01-funding-and-duration) under explicit return and continuation assumptions. | - |
+| R5-01 | R4-01 | auto | done | [Test funding and duration](ACCEPTANCE.md#r5-01-funding-and-duration) under explicit return and continuation assumptions. | [proof](docs/PROGRESS.md#r5-01-verified) |
 | R6-01 | R5-01 | auto | todo | [Assess sustainability](ACCEPTANCE.md#r6-01-sustainability) and explain the two dated reports with sourced evidence and limitations. | - |
 | M0-01 | - | auto | done | Persist ordered selection independently of deduplicated filing content. Test 3000 → 6000 → 3000 after reopen, unchanged retry, timestamp ties and migration from an old database. | [proof](docs/PROGRESS.md#m0-repair-review) |
 | M0-02 | - | auto | done | Prevent older configured cutoffs advancing ordinary scan or refresh. Exercise mixed issuers, ticker and claim aliases, equal dates, explicit historical runs and current exports after rejection. | [proof](docs/PROGRESS.md#m0-repair-review) |

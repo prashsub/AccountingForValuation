@@ -176,6 +176,81 @@ def market(r):
     )
 
 
+def requirements(r):
+    s = """<section><h2>Can retained earnings fund it?</h2>
+    <p>Conditional USD millions. The model reinvests at year-end. Each dollar earns the assumed incremental return from year two. The excess over the hurdle must produce the next residual increase. These are required economics, separate from the one-year estimate. Constant returns, no new direct adjustments.</p>
+    <p>Net payout is earnings left after investment. A negative amount requires new equity even with no dividend. The payout shortfall assumes the forecast dividend is preserved. External funds challenge the fixed-share basis. The limiting retention ratio assumes continued expansion. Book capacity does not establish cash availability.</p>"""
+    for x in r["market"]["rows"]:
+        h3 = f"{x['rate']:.0%} hurdle"
+        rows = []
+        for v in x.get("funding", []):
+            name = f"{v['incremental']:.0%}"
+            if "reason" in v:
+                rows.append([name, h(v["reason"]), *(["—"] * 7)])
+                continue
+            rows.append(
+                [
+                    name,
+                    million(v["investment"]),
+                    f"{v['retention']:.1%}",
+                    f"{v['limit']:.1%}",
+                    *[
+                        million(v[k])
+                        for k in (
+                            "distribution",
+                            "payout_shortfall",
+                            "external",
+                            "closing",
+                            "next_earnings",
+                        )
+                    ],
+                ]
+            )
+        if rows:
+            s += f"<h3>{h3}</h3>"
+            v = x["funding"][-1]
+            if v.get("required_return") is not None:
+                s += f"""<p>Next residual increase {million(v["change"])} · available after payout {million(v["available"])} · return required on that retention {v["required_return"]:.2%}.</p>"""
+            s += table(
+                [
+                    "Assumed return",
+                    "Reinvest",
+                    "First retention",
+                    "Limit",
+                    "Net payout",
+                    "Payout shortfall",
+                    "New equity minimum",
+                    "Closing book",
+                    "Required earnings Y2",
+                ],
+                rows,
+            )
+    s += """<h2>How long must residuals grow?</h2><p>Each step raises annual residual earnings once, starting in year two. After n steps, year n + 1 residuals persist forever. USD per share at decision. Compare the last insufficient value with the first sufficient one. This measures growth duration under a level tail, independent of company lifespan or funding feasibility.</p>
+    <p>Below the hurdle the perpetual ceiling cannot be reached in finite time. Higher finite rates are allowed. Search stops at 100 steps. An unresolved search does not establish impossibility.</p>"""
+    rows = []
+    for x in r["market"]["rows"]:
+        for d in x.get("duration", []):
+            rows.append(
+                [
+                    f"{x['rate']:.0%}",
+                    f"{d['growth']:.0%}",
+                    d["status"],
+                    str(d.get("years", "—")),
+                    *[
+                        f"{d[k]:.3f}" if k in d else "—"
+                        for k in ("before", "after", "ceiling", "last")
+                    ],
+                ]
+            )
+    return (
+        s
+        + table(
+            ["Hurdle", "Growth", "Result", "Steps", "Before", "After", "Ceiling", "At limit"], rows
+        )
+        + "</section>"
+    )
+
+
 def render(r):
     title = h(r["symbol"]) + " · " + h(r["cutoff"])
     s = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -186,6 +261,8 @@ def render(r):
         if "market" in r:
             s += market(r)
         s += anchors(r)
+        if "market" in r:
+            s += requirements(r)
     s += (
         '<section class="warn"><h2>Limits</h2>'
         + "".join(f"<p>{h(x)}</p>" for x in r["warnings"])

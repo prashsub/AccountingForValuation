@@ -529,3 +529,7 @@ After bccf431 two installed, price-free one-year estimates produced six dated an
 ## R4-01 verified
 
 From 2070600 both installed dates preserved the R3 freeze. All six conditional inverses passed payout and independent decimal reconstructions within one cent. Missing or revoked permissions, wrong instrument, split or session suppressed comparison. Desktop and mobile parity passed. `test_inverse_of_accounting_anchors` and `test_growth_refusals` cover declines, convergence and instability. See [method and commands](GROWTH.md). Source and fresh isolated wheel each passed 428 application tests, including 16 boundary cases. Planner 25 passed. Ten independent archives on both installations gave 62 passes including 12 reviewer checks and the same three [open failures](TICKER.md#inherited-controls).
+
+## R5-01 verified
+
+From 7227c78 both installed runs retained all six inverses. Decimal checks across 42 cases found 33 adjacent crossings, eight unreachable and one search bound (longer diagnostic confirmed a later crossing). Eighteen positive spreads passed the funding recurrence and limiting retention check. Desktop and mobile parity passed. See `test_equity_funding_uses_the_first_increment` and `test_finite_growth_is_not_a_perpetuity`. See [method and commands](GROWTH.md). Source and fresh isolated wheel each passed 430 application tests, including 16 boundary cases. Planner 25 passed. Ten independent archives on both installations gave 62 passes including 12 reviewer checks and the same three [open failures](TICKER.md#inherited-controls).

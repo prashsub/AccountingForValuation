@@ -98,3 +98,39 @@ def test_growth_refusals():
     for charge in (s["earnings"], 2 * s["earnings"]):
         b = reported_anchor(charge / s["book"])
         assert "reason" in solve(b, a["dated"])
+
+
+def test_equity_funding_uses_the_first_increment():
+    from valuation.funding import funding
+
+    a = reported_anchor()
+    g = a["rate"]
+    with pytest.raises(ValueError):
+        funding(a, g, g)
+    assert "reason" in funding(a, g / 2, g)
+    assert "reason" in funding(a, -g / 2, 2 * g)
+    x = funding(a, g / 2, 2 * g)
+    t = a["total"]
+    assert x["retention"] != x["limit"]
+    assert x["closing"] == pytest.approx(t["book"] + t["earnings"] - x["distribution"])
+    assert x["next_earnings"] - g * x["closing"] == pytest.approx((1 + g / 2) * t["residual"])
+    assert funding(a, g / 2, g * 1.25)["external"] > 0
+
+
+def test_finite_growth_is_not_a_perpetuity():
+    from valuation.funding import duration
+
+    a = reported_anchor()
+    q = reported_anchor(0.08)["dated"]
+    assert duration(a, q, 0)["status"] == "impossible"
+    assert duration(a, q, 0.10, 1)["status"] == "search limit"
+    assert duration(a, a["dated"], 0.1)["years"] == 0
+    for g in (0.10, 0.15):
+        x = duration(a, q, g)
+        assert x["before"] < q <= x["after"]
+        assert x["status"] == "crossing"
+    s = a["per_share"]
+    ceiling = (s["book"] + s["residual"] / (a["rate"] - 0.05)) * a["factor"]
+    assert duration(a, ceiling, 0.05)["status"] == "impossible"
+    with pytest.raises(ValueError):
+        duration(a, q, -0.1)

@@ -34,6 +34,7 @@ def solve(a, price):
 
 def match(cfg, report):
     from .evaluate import ERRORS
+    from .funding import challenge
 
     check(report["freeze"], "freeze first")
     try:
@@ -45,3 +46,12 @@ def match(cfg, report):
         report["warnings"].append(
             "Price comparison unavailable. Check local permission, close evidence, raw common shares, splits and cutoff."
         )
+        return
+    try:
+        for row, x in zip(a["rows"], report["market"]["rows"], strict=True):
+            challenge(row, x, price)
+    except ERRORS:
+        report["warnings"].append(
+            "Funding or duration unresolved. Check return spreads and numerical stability."
+        )
+        return
