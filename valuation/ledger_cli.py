@@ -19,8 +19,13 @@ def acquire(cfg, folder, online):
     queue = entries(Path(cfg["tickers"]).read_text(encoding="utf8"))
     dates = cfg["dates"]
     require(dates and dates == sorted(set(dates)) and dates[-1] <= vintage, "cutoffs")
-    rows = [row for at in dates for row in resolve(queue, cfg["listings"], at)]
+    automatic = "directory" in cfg
+    rows = [row for at in dates for row in resolve(queue, [] if automatic else cfg["listings"], at)]
     request = Budget(root, cfg["limit"]) if online else None
+    if request and automatic:
+        reserve = cfg.get("reserve", 0)
+        require(type(reserve) is int and 0 <= reserve < request.limit, "invalid reserve")
+        request.reserve = reserve
     intake = Intake(db, request)
 
     def accept_facts(body, cik):
@@ -28,6 +33,24 @@ def acquire(cfg, folder, online):
         require(int(value["cik"]) == int(cik) and value["facts"]["us-gaap"], "wrong issuer facts")
 
     for row in rows:
+        if automatic:
+            from .filing_selection import discover
+            from .financial_store import issue
+
+            row.pop("gap", None)
+            try:
+                discover(intake, row, dict(cfg, depth="cover") if cfg.get("breadth_first") else cfg)
+            except (ValueError, KeyError, OSError, TypeError, IndexError, SyntaxError) as exc:
+                cause = str(exc)
+                reason = (
+                    cause
+                    if cause in ("alias", "missing_original", "transfer", "rights")
+                    else "integrity"
+                )
+                if cause.startswith("access"):
+                    reason = "transfer"
+                row.update(status="withheld", gap=issue(reason, row["cutoff"], []))
+            continue
         if "identity" not in row:
             continue
         symbol, at = row["input"], row["cutoff"]
@@ -61,6 +84,15 @@ def acquire(cfg, folder, online):
             if msg.startswith("access"):
                 reason = "transfer"
             row.update(status="withheld", gap=issue(reason, at, []))
+    if automatic and cfg.get("breadth_first") and cfg.get("depth", "statements") == "statements":
+        # Preserve presentation order but share evidence across both dates for each listing.
+        for row in sorted(rows, key=lambda r: queue.index((r["batch"], r["input"]))):
+            if "manifest" in row:
+                row["manifest"] = intake.collect(
+                    row["lead"],
+                    list(row["selection"]["required"]),
+                    components=cfg.get("components", False),
+                )
     result = dict(schema="intake-1", rows=rows, inputs=digest(cfg))
     data = encode(result).encode()
     publish(root / "plans" / (digest(result) + ".json"), data)

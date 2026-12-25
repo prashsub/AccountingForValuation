@@ -55,6 +55,8 @@ class Budget:
         self.live = transport is fetch
         self.limit = limit
         self.calls = 0
+        self.attempted = set()
+        self.reserve = 0
         self.stopped = False
         if self.log.exists():
             rows = [json.loads(line) for line in self.log.read_text().splitlines()]
@@ -81,8 +83,13 @@ class Budget:
 
     def __call__(self, url):
         allowed(url)
+        check(url not in self.attempted, "transfer")
+        self.attempted.add(url)
         for attempt in range(3):
-            check(not self.stopped and self.calls < self.limit, "access stopped or cap reached")
+            check(
+                not self.stopped and self.calls < self.limit - self.reserve,
+                "access stopped or cap reached",
+            )
             self.calls += 1
             self.record(url, "request")
             self.sleep(1)

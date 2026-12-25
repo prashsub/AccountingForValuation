@@ -69,6 +69,26 @@ def history(cik, parts, since, at):
     return ordered
 
 
+def required_pages(files, since, at):
+    """Account for each older submissions file overlapping the requested filing window."""
+    check(day(since) <= day(at), "history window")
+    selected = []
+    seen = set()
+    for item in files:
+        name = item["name"]
+        check(
+            name not in seen
+            and day(item["filingFrom"]) <= day(item["filingTo"])
+            and type(item["filingCount"]) is int
+            and item["filingCount"] > 0,
+            "invalid archive inventory",
+        )
+        seen.add(name)
+        if item["filingFrom"] <= at and item["filingTo"] >= since:
+            selected.append(item)
+    return selected
+
+
 class Intake:
     def __init__(self, archive, transport=None):
         self.db = archive
@@ -139,8 +159,11 @@ class Intake:
 
     def discover(self, item, symbol, at, since, vintage):
         identity = scope(item, symbol, at)
-        check(day(since) <= day(at) and vintage.strip(), "request")
-        cik = identity["issuer"]
+        return dict(self.catalog(identity["issuer"], at, since, vintage), identity=identity)
+
+    def catalog(self, cik, at, since, vintage):
+        """Discover an issuer's filings without asserting any listing or ownership claim."""
+        check(day(since) <= day(at) <= day(vintage) and re.fullmatch("[0-9]{10}", cik), "request")
         pages = []
 
         def page(name, primary):
@@ -169,14 +192,12 @@ class Intake:
 
         sub = page(f"CIK{cik}.json", True)["filings"]
         parts = [sub["recent"]]
-        for old in sub.get("files", []):
-            if old["filingFrom"] <= at and old["filingTo"] >= since:
-                part = page(old["name"], False)
-                check(len(part["form"]) == old["filingCount"], "incomplete archive")
-                parts.append(part)
+        for old in required_pages(sub.get("files", []), since, at):
+            part = page(old["name"], False)
+            check(len(part["form"]) == old["filingCount"], "incomplete archive")
+            parts.append(part)
         return dict(
             schema="discovery-1",
-            identity=identity,
             since=since,
             pages=pages,
             vintage=vintage,
@@ -189,19 +210,37 @@ class Intake:
         at = scope_id["cutoff"]
         cik = scope_id["issuer"]
         parts = []
+        expected = [dict(name=f"CIK{cik}.json")]
         for i, key in enumerate(discovery["pages"]):
             page = self.db.get(key, discovery["vintage"])["data"]
             check(
-                page["identity"]["issuer"] == cik and page["identity"]["role"] == "discovery",
+                i < len(expected)
+                and page["url"] == DATA + "submissions/" + expected[i]["name"]
+                and page["origin"] == ORIGIN
+                and page["identity"]
+                == dict(issuer=cik, role="discovery", available=discovery["vintage"]),
                 "wrong page",
             )
             raw = json.loads(self.db.raw(key, discovery["vintage"]))
+            if i:
+                check(len(raw["form"]) == expected[i]["filingCount"], "incomplete archive")
+            else:
+                check(int(raw["cik"]) == int(cik), "wrong discovery issuer")
+                expected.extend(
+                    required_pages(raw["filings"].get("files", []), discovery["since"], at)
+                )
             parts.append(raw["filings"]["recent"] if not i else raw)
+        check(len(expected) == len(parts), "missing discovery page")
         check(
             parts and history(cik, parts, discovery["since"], at) == discovery["reports"],
             "modified discovery",
         )
         check(scope(scope_id["listing"], scope_id["symbol"], at) == scope_id, "changed identity")
+        return self._members(discovery, requested, extras, components)
+
+    def _members(self, discovery, requested, extras=None, components=False):
+        scope_id = discovery["identity"]
+        at, cik = scope_id["cutoff"], scope_id["issuer"]
         plan = documents(discovery["reports"], extras or {}, requested)
         for row in plan:
             r = row["report"]
