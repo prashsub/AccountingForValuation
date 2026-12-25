@@ -70,7 +70,7 @@ def acquire(cfg, folder, online):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["intake", "accounts", "read"])
+    parser.add_argument("action", choices=["intake", "accounts", "read", "freeze"])
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--store", type=Path, required=True)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -82,7 +82,20 @@ def main(argv=None):
         if args.action != "intake":
             require(args.offline, "offline only")
             db = Archive(args.store, cfg["rights"])
-            if args.action == "accounts":
+            if args.action == "freeze":
+                import re
+
+                from .ledger_penman import batch
+
+                require(re.fullmatch("[0-9a-f]{64}", cfg["accounts"]), "account index")
+                accounts = json.loads(
+                    (args.store / "accounts" / (cfg["accounts"] + ".json")).read_bytes()
+                )
+                require(digest(accounts) == cfg["accounts"], "account index mismatch")
+                result = batch(db, accounts, cfg)
+                publish(args.store / "frozen" / (digest(result) + ".json"), encode(result).encode())
+                publish(args.store / "frozen.json", encode(result).encode())
+            elif args.action == "accounts":
                 import re
 
                 from .ledger_repository import materialize
