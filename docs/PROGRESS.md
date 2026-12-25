@@ -745,3 +745,7 @@ R10-10 recheck after R10-06, R10-07 and R10-09 passed 516 tests each on source a
 ## R11 planning boundary
 
 [Issue #6](https://github.com/prashsub/AccountingForValuation/issues/6) records the next architecture handoff under [ADR 013](ADR-013.md). Planning only. R11-01 is paused to preserve the R10D stop. Resume it as `todo` when beginning a separate R11 assignment. Keep unresolved coverage work visible. This entry records no implementation, financial approval or permission to acquire data.
+
+## R11-01 evidence
+
+Fast-forwarded the R10D checkpoint to 2da13d1. Reproduced 516 tests from source and a clean wheel, 25 planner and 16 boundary checks, offline demo and staged replay. Both archive runs returned 62 passes, the three inherited failures and one warning. Froze the private sample, prior hashes, review dates and scope before implementation. The first trial missed a dated alias window. Restored the verified second record from the pinned intake and retained both attempts. Installed first-pass and repeat runs used no network, reused all available accounting snapshots on repeat and retained prior economics. The [path audit](FINANCIAL-REPLAY.md) identifies the valuation embedded in the current cache. `test_denominator_includes_skipped_and_separate_claims` checks denominator preservation. Private records separate file activity, assistance, coverage and skipped stages. No change to R10 blocks.
