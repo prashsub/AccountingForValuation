@@ -8,9 +8,23 @@ AccountingForValuation aims to make that research free to run locally, open to i
 
 This is a direction for the project. See [current capabilities](docs/STATUS.md) for what works today, the [roadmap](ROADMAP.md) for priorities and the [backlog](BACKLOG.md) for authorized implementation work under the [project rules](AGENTS.md).
 
-## A weekly watchlist that remembers what we learned
+## Long-term investment reviews
 
-An investor should be able to enter a ticker, inspect an initial assessment and revisit a short watchlist after a filing or price change. Show what changed, why it matters and which businesses deserve a closer look. A research result can be useful even when a price comparison has to wait.
+The unit of work is a dated review of a business. Start with one ticker. Ask how much common shareholders can earn sustainably, what management earns on retained capital and how much future improvement the price assumes. Explain the risks to that view and the evidence that would change it.
+
+- **Annual review.** Reassess earning power, accounting quality, competitive position and capital allocation through a business cycle. Use ten to twenty years where comparable evidence exists. Show the actual span, breaks in comparability and gaps.
+- **Interim review.** Revisit the thesis after quarterly filings, amendments or material events. Identify which assumptions changed. Compare subsequent results with what the earlier price required, keeping the original evidence, expectations and uncertainties intact.
+- **Price check.** On request, compare the frozen estimate with an eligible dated close on a compatible basis. A weekly check is optional. A price move alone changes the growth required to justify the price. It leaves the accounts and the forward estimate unchanged.
+
+Refresh in local batches when the investor chooses. Exclude streaming quotes, polling, trading alerts, order execution and brokerage connections. An investor can still study the business without a price.
+
+**Priority test for new work.** Does it improve the evidence, the valuation, the interpretation of price or the ability to reproduce the review? Give [reusable financials](docs/ADR-013.md) priority over adding more tickers, models or infrastructure. Judge progress by how often a new investor can get a defensible answer and understand its limits.
+
+<a id="a-weekly-watchlist-that-remembers-what-we-learned"></a>
+
+## What the watchlist should remember
+
+Keep a dated research history. Show what changed, why it matters and which businesses deserve a closer look.
 
 Keep each company's reporting details in a [versioned configuration file](ARCHITECTURE.md#company-profiles-and-refresh). Save the evidence behind a special treatment, when it applies and what would invalidate it. A later filing should reuse sound judgments and flag only the ones that need attention. All companies share the same valuation logic.
 

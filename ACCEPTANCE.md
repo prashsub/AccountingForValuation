@@ -326,6 +326,50 @@ Account for every requested security, including unresolved identities. Deliver a
 
 Test privacy with a disposable marker outside the repository. Check staged changes, history of proposed commits, generated packages, examples, public logs and rendered network activity before each push. Keep only sanitized reproducible technical evidence in [progress](docs/PROGRESS.md). If a leak is detected, halt publication and resolve it before proceeding. An incomplete report cannot close unproved rows. Recheck after repairs. Stop after R10D.
 
+## R11 Reusable financials
+
+Use [ADR 013](docs/ADR-013.md) and [issue #6](https://github.com/prashsub/AccountingForValuation/issues/6). These are future acceptance criteria. Preserve the R10D stop, all unresolved evidence requirements, financial controls and data restrictions. Use permitted existing cases and temporary copies. Keep private inputs, watchlist membership, order, results and identifiers out of public artifacts.
+
+### R11-01 Audit current paths
+
+Trace one supported and one withheld result through ingestion, storage, extraction, mapping, reconciliation, valuation, pricing and rendering. Record the actual modules, persisted boundaries, duplicate transformations and cache dependencies across ticker, watchlist and history paths. Establish baseline economics, gaps, reads and writes. Identify the smallest reversible changes and existing components to reuse.
+
+### R11-02 Version the contracts
+
+Define each record's grain, key, owner, version, lineage and eligibility. Test issuer versus security identity, dated aliases, filing revisions, multiple contexts, availability versus capture, currency, scale and many-to-many lineage without double counting. Demonstrate a prior-version read, rejection of incompatible input and rollback on copies. Keep reported, normalized, assumed and market quantities distinguishable.
+
+### R11-03 Persist ingestion
+
+Stage a permitted annual filing, interim filing and correction. Verify identical retries, conflicting identities, partial-write recovery, integrity checks, amendment links and as-of replay without look-ahead. Prove a revoked grant cannot leak through a cache or derived output. Preserve the last valid authorized version after a failed write. No polling or implicit downloads.
+
+### R11-04 Separate transformations
+
+Re-extract from retained evidence offline. Trace one value through source context, standardized concept, reconciliation, claim allocation and a reversible adjustment. Distinguish unavailable amounts from zero. Test a profile exception, a rejected near miss and reversal. Retain the original observation and explain every difference. A missing claim withholds only dependent measures.
+
+### R11-05 Financial repository
+
+With the network and valuation modules disabled, persist and reopen a supported and a partial financial snapshot in a fresh process. An independent, non-valuing reader must recover reported and normalized values, eligibility, gaps and lineage without reading a valuation artifact. Verify as-of selection, permission enforcement and deterministic identities. No second valuation model is required.
+
+### R11-06 Isolate Penman
+
+Reconnect Penman through the versioned financial contract. Deny access to providers, parsers, market inputs and file storage inside the forward calculation. Reproduce prior estimates and refusals with explicit assumptions. Independently reconstruct book value, capital charge, residual earnings and the level residual earnings anchor. Remove or vary the close and verify identical forward values. Withhold any unreviewed economic change.
+
+### R11-07 Prove incremental refresh
+
+Exercise every row of the [refresh matrix](docs/ADR-013.md#what-changes-on-refresh). Record stage executions, reads and reused identities. Verify unrelated issuers and earlier cutoffs, safe restart, restoration after reversal and clean-run equivalence. A quote-only refresh must leave financials and the forward estimate unchanged. A later filing must avoid reacquiring unchanged inputs.
+
+### R11-08 Demonstrate the investor review
+
+From a clean local installation, enter a ticker and cutoff, resolve identity and process permitted staged filings without credentials, a broker or cloud services. Repeat in a batch. Record first-time assistance separately from refresh. Replay the first review offline after a later filing. Explain what the business delivered, what the earlier price required and which assumptions changed.
+
+Show sustainable earnings, a conditional Penman value or range under explicit assumptions and a separately identified no-growth benchmark. Use the latest eligible raw close by the review cutoff under the [quote policy](docs/ADR-012.md). Show session, freshness, basis, tier, signed gap, share of price and implied residual earnings growth. Reprice valid inversions independently within one cent. Test reinvestment, incremental returns and duration against comparable history, including contrary evidence and gaps. Explain alternative assumptions and transaction effects. Never treat the implied rate as a unique forecast or issue a purchase verdict.
+
+Demonstrate a missing or incompatible close, unresolved accounting and an unsupported security. Preserve supported work, reasons and the next evidence needed. Produce matching local HTML and JSON. Run [public checks](#public-commands), [installed controls](#installed-wheel-and-financial-controls), planner, boundary and archive regressions. Prepare a sanitized review packet with reproducible commands, changes, coverage denominators and remaining exceptions.
+
+### R11-09 Independent architecture review
+
+An independent reviewer records the exact SHA, evidence, findings and disposition. Reproduce the engine-disabled read, forward economics, quote isolation, vintage replay, permissions, recovery and rollback. Compare source and installed behavior with the baseline. Report inherited failures separately and require correction and re-review of material regressions. Implementation evidence alone cannot close this row. This review confers no financial, release or data permissions.
+
 ## Installed-wheel and financial controls
 
 1. Build a fresh wheel into an empty temporary folder with `python -m pip wheel . --no-deps --wheel-dir <temporary-folder>`. Inspect its file list for private data. Install the exact wheel and the declared test dependencies in a clean temporary environment. Use a populated local wheelhouse when offline.

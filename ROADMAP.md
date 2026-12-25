@@ -6,7 +6,9 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 
 **What growth does each price require, and can the business sustain it?** Start with reported facts, show the assumptions behind the no-growth anchor, then compare it with a compatible close. When the evidence runs out, show the exact missing input or judgment and how to correct it.
 
-**Current scope is R10A through R10D.** Follow the [live queue](BACKLOG.md) and [acceptance criteria](ACCEPTANCE.md#r10-private-watchlists). Prioritize the existing local queue before any broader validation panel. Keep the [research boundary](docs/ADR-011.md), R6 economics, R9 controls and all owner, independent review and release gates. Stop after R10D.
+**The R10 assignment ends at R10D.** Follow the [live queue](BACKLOG.md) and [acceptance criteria](ACCEPTANCE.md#r10-private-watchlists). Prioritize the existing local queue before any broader validation panel. Keep the [research boundary](docs/ADR-011.md), R6 economics, R9 controls and all owner, independent review and release gates. Stop after R10D.
+
+**Next priority is the [reusable accounting pipeline](#r11-reusable-financials).** Finish the core before widening coverage. A long-term review starts with a filing and ends with a testable view of the business. Prefer evidence quality, coverage and repeatability over quote frequency. Keep [the review cadence](VISION.md#long-term-investment-reviews) independent of market movements.
 
 | Stage | Investor outcome | Evidence of progress |
 |---|---|---|
@@ -101,10 +103,24 @@ The [final R9 comparison](docs/INVESTOR-REVIEW.md#settlement-comparison) reached
 
 **R10B and R10C** cover the rest of the configured queue, including cases that need specialized analysis. **R10D** brings every row together for a weekly review on demand. Keep the private report complete even when a business cannot be valued. Share only reproducible methods and privacy-safe evidence.
 
-### Later work outside this sprint
+### R11 Reusable financials
 
-- **Fifty-company validation** follows a separate decision after R10D. Assess whether the private pilot identified recurring limitations in accounting, permitted price access or onboarding before expanding.
-- **Later research.** Consider more valuation methods, semantic and ontology tooling and optional forecasting only when demonstrated investor needs justify them. Benchmark any forecasting change against simple point-in-time baselines.
+Plan the next handoff around [issue #6](https://github.com/prashsub/AccountingForValuation/issues/6) and [ADR 013](docs/ADR-013.md). Keep unresolved R10 evidence gaps visible. They can inform the design without making coverage a prerequisite for improving ingestion. Preserve the R10D stopping point.
+
+| Stage | Outcome | Decisive evidence |
+|---|---|---|
+| R11-01–02 | Agree on what each step reads, writes and owns. | Trace an existing valuation and a refusal to source. Define compatible versioned records and a rollback path. |
+| R11-03–05 | Ingest once and preserve usable accounts through corrections. | Read both complete and partial financials offline with the valuation engine disabled. |
+| R11-06–07 | Run Penman against those records. | Restore the engine and reproduce the economics. Prove which work reruns on a new filing, judgment, rate, quote or report change. |
+| R11-08–09 | Demonstrate a complete investor review and obtain independent review. | Reproduce a dated ticker assessment from a clean install, explain the next review and preserve the original. |
+
+Use the [acceptance tests](ACCEPTANCE.md#r11-reusable-financials) and [live queue](BACKLOG.md). This plan authorizes no acquisitions, financial policy changes or expansion of the running job.
+
+### After architectural review
+
+- **Candidate R12 validation.** First test the full workflow with unfamiliar operating companies and an independent user. Predefine the sample, permissible sources and cutoff. Measure first-pass and assisted results separately. Consider a fifty-company panel only after reviewing the gaps. Proposed planning targets are defensible valuations for at least 80% of in-scope company-dates and eligible closes for at least 95% of those valuations. Report valid growth inversions separately, with all failures, specialist cases and exclusions visible. These targets confer no financial eligibility.
+- **Research history.** Extend comparable history where evidence permits. Compare the original investment thesis with subsequent earnings, capital needs and returns. Preserve the original vintage.
+- **Deferred work.** Keep additional engines, complex forecasts, hosted clients, physical star schemas, Databricks metric views and ontology services out of the core milestone. Preserve their input contracts. Any forecast improvement must beat a simple point-in-time baseline on a defined task.
 
 ### How we measure progress
 
