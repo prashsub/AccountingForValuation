@@ -148,6 +148,48 @@ Provide a documented single local command after setup, using the existing watchl
 
 Verify source-to-display parity, desktop and phone layouts, offline replay, unchanged reuse, isolation of one failed issuer, and price-only refresh without modifying the accounting snapshot. Show a real priced comparison, a partial or withheld case and a traceable change. Document onboarding steps and measured coverage, including unresolved limitations. Leave any unproved required result blocked. R7 completes only when all seven rows have evidence. Stop before R8.
 
+## R8 Coverage and refresh
+
+Follow the [current roadmap](ROADMAP.md#r8-improve-coverage-and-automate-refresh) and [assisted onboarding design](ARCHITECTURE.md#learning-from-assisted-onboarding). Use only COST, MSFT, TXN, CVX, CAT, UNP, CMG, JNJ, DHI and WM. Keep 2025-12-19 and 2026-12-18 fixed for the coverage comparison. Test new information separately. Manual first-time setup is expected. Capture the original failure, decision, evidence, rationale, scope, exclusions, review status, effect and invalidation conditions in versioned company configuration and linked records. Never store an answer as an input.
+
+**Evidence and scope.** Reuse permitted local inputs first. For remaining gaps support bounded, zero-cost, on-demand imports within current authorization and source terms. Respect filing availability, access limits and permitted use of derived measures. Past approvals for specific captures do not authorize unrelated contact reuse. Keep credentials, contacts, receipts, private data, quotes, inferred rates and generated reports outside Git. Maintain offline replay. No new financial defaults, additional issuers, cloud requirement, model search, scheduling, deployment or investment decisions. Keep #3 and #5 open, the original panel and M13 freeze intact, PG sealed and M16 paused. Preserve M11-08 and all decision rights.
+
+**Verification.** Run the [public commands](#public-commands), focused regressions, [fresh isolated wheel](#installed-wheel-and-financial-controls), boundaries and independent archives. Preserve R2, R6 and R7 replays, historical profile support and prior evidence versions. Record exact results and commands in [progress](docs/PROGRESS.md). Identify the [three inherited failures](docs/reviews/a3d1fcf/README.md) separately. Withhold any result relying on a compromised check. No new regressions. For a block, record the missing input, affected outputs and resume command. Continue independent rows using the strongest supported evidence. R8-07 can measure a shortfall without closing another row.
+
+### R8-01 Baseline and report
+
+Verify [5b5dc2f](https://github.com/prashsub/AccountingForValuation/commit/5b5dc2f0ee6a28d3bd7300ffbbe2c54bde901f9b) and the [R7 baseline](docs/WATCHLIST.md#read-the-coverage). Reference counts are 445 application tests per installation, 25 planner tests and 62 independent passes with three inherited failures. Reproduce the JavaScript exception when a forecast exists without anchors. Exercise the real detail interaction, render the supported earnings and reason for withholding, and verify the other rows remain usable. Test full, partial, withheld and failed reports at phone and desktop widths. Preserve HTML and JSON agreement.
+
+### R8-02 Compatible prices
+
+Replace the mapping-name restriction with common eligibility checks. Anchor evidence must be frozen before reading any price. Validate permission, security and claim, currency, raw session close, split history, timing and distribution entitlement independently for each date. Test both Costco dates and the original Microsoft controls. Check the special dividend declaration, record, ex and payment dates against evidence. Reconcile the payable and avoid subtracting it twice. Distinguish the recurring payout decision from any separately supported impact on earnings. Identify an unresolved event or missing quote precisely.
+
+Demonstrate that an eligible fiscal-week assessment reaches the matcher, reprice every supported inverse within one cent and test mismatches, revocation and restoration. No quote can change the accounting snapshot. If a real match remains unavailable, record that gap and verify the rejection path. Report matcher support and actual priced coverage separately.
+
+### R8-03 Filing discovery
+
+Resolve stable identities and fiscal calendars from durable profiles. Find the latest eligible annual and interim reports, amendments and like-period comparatives as of the requested date. Derive new scopes and bind the source, accession, availability, decision and method versions automatically. Keep explicit historical scopes replayable. Exercise a real later filing without a pre-entered later scope, an unchanged filing at a new decision date and a changed or conflicting presentation. Prevent future data leakage, stale overrides and ambiguous amendments. Show which prior decisions were reused or invalidated and why.
+
+### R8-04 Evidence coverage
+
+Start with TXN, CVX, CAT, UNP, CMG, JNJ, DHI and WM at both cutoffs. Inventory each missing input before retrieving anything. Use existing adapters and recover authorized missing evidence. Reconcile fiscal spans, cumulative versus standalone flows, annual and interim earnings, book, class and minority allocations, share changes, distributions and material investment or financing effects as applicable. A later submission record alone cannot update the financials. Identify an eligible annual basis when no newer interim is due. Preserve the actual period and availability on every result. Demonstrate new real reconciliation beyond the R7 annual records. Provide a per-slot gap list that distinguishes unavailable evidence, access, accounting judgment and unsupported code.
+
+### R8-05 Shared valuation
+
+Replace the annual path's unconditional stop with evidence-based eligibility. Feed supported normalized observations to the shared Penman calculation without borrowing another issuer's calendar, payout or claim assumptions. Keep partial evidence inspectable. Require at least one real independently reconciled anchor from the eight formerly partial issuers. Test the price-free identity, timing, share basis and applicable matched price path. Preserve the prior issuer results or attribute each change to evidence or a reviewed correction.
+
+Demonstrate a real manual decision becoming a reusable pattern. Save a local explanation, extract a shared rule with explicit matching conditions, test it on a different company without copying its conclusion, and reject a near miss. Show automatic application and reversal on eligible evidence, plus conflict handling. Keep candidates advisory until validated under existing review rights. No ticker branches. Preserve [fact grains and lineage](ARCHITECTURE.md#facts-dimensions-and-relationships). Trace a new anchor through its specific formula inputs, normalized facts, applied decisions and filing contexts. Keep supporting checks distinguishable from calculation inputs.
+
+### R8-06 Incremental refresh
+
+Deliver one documented local command after setup. Demonstrate a real filing becoming newly available using time-ordered evidence, with the later scope absent at the start. Do not hand-edit a new cutoff or accession into any company file. Reuse applicable rules and surface only decisions needing attention. Separately test an amendment, an unchanged rerun, a price-only change, permission loss and recovery, and one issuer failure. Check affected dependencies, unchanged peers, earlier vintage replay and safe interruption. Distinguish online acquisition, offline staged progression and cache hits. Never claim live retrieval from a staged test.
+
+### R8-07 Watchlist results
+
+Rerun the same 20 slots. Compare with R7 per cutoff (10 reconciled, 9 parent balances, 2 indicative anchors, 1 matched quote and 1 implied growth result). Aim to retain 10/10 reconciled companies and reach at least 5/10 anchors and 5/10 priced comparisons at each date. Report actual counts per date and distinct issuer, changes since baseline, reasons for refusals, processing errors and the next action on each gap. Targets guide prioritization. A missed target requires an explanation and must never weaken evidence standards.
+
+Measure first-time setup separately from routine refresh. Record analyst actions and active minutes where measured, proposed and accepted rules, automatic reuse on another issuer, overrides, conflicts and new filings processed without assistance. Include denominators. Distinguish replay from new work and unknown time from zero. Verify installed HTML and JSON parity, mobile and desktop use, drill-down, attribution and reproducible commands. Report which R8 tasks remain blocked. Do not claim full R8 completion until every row has proof. Stop before R9.
+
 ## M0 · Baseline and repair gate
 
 At e38018f the 96 application tests passed. Four additional regressions failed and a 1,000-case Decimal control passed. The [repair checkpoint](docs/PROGRESS.md#m0-repair-review) at 74e7324 has 112 passing tests, including all five independent cases and eleven boundary cases. Record results on the actual checkout. Count each behavior once.

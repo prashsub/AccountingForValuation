@@ -4,9 +4,9 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 
 ## Priorities
 
-**Can I review my watchlist and see what changed, what the market expects and which businesses deserve further study?** Microsoft demonstrated the accounting-first approach at two dates. R7 tests the same workflow on other businesses and makes their results comparable in one report. Keep the [research boundary](docs/ADR-011.md) and [existing controls](docs/STATUS.md).
+**Can I review my watchlist and see what changed, what the market expects and which businesses deserve further study?** R7 produced a [working two-date watchlist](docs/WATCHLIST.md#read-the-coverage). Of ten assisted companies, two reached an indicative anchor and one a matched price on each date. R8 improves that coverage and tests what happens when new information arrives.
 
-**Current scope is R7A through R7C. Skip R6.5.** Start with Costco. Keep the R6 economics as the reference. Change shared code for observed transfer problems or material errors, with regression evidence. Defer additional forecasting, funding matrices and issuer-specific research. Follow the [live queue](BACKLOG.md) and [R7 acceptance criteria](ACCEPTANCE.md#r7-watchlist-transfer). M16 remains paused. Preserve the M13 freeze, PG holdout, M11-08 and all review, owner and release gates.
+**Current scope is R8-01 through R8-07.** Keep the existing ten companies, the R6 economics and the [research boundary](docs/ADR-011.md). Follow the [live queue](BACKLOG.md) and [R8 evidence requirements](ACCEPTANCE.md#r8-coverage-and-refresh). Skip R6.5 and stop before R9. Preserve M13, PG, M16, M11-08 and every owner, review and release gate.
 
 | Stage | Investor outcome | Evidence of progress |
 |---|---|---|
@@ -21,13 +21,30 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 | [R7B · Five companies](ACCEPTANCE.md#r7-05-five-companies) | See which company knowledge transfers and what still needs review. | Evaluate COST, MSFT, TXN, CVX and CAT at two cutoffs each. Compare first attempts with refreshes. |
 | [R7C · Ten-company watchlist](ACCEPTANCE.md#r7-06-ten-companies) | Review changes and unresolved questions in one local report. | Add UNP, CMG, JNJ, DHI and WM. Account for all 20 attempts, distinguish usable anchors from matched quotes and partial results, and prove one-command replay. |
 
+### R8 Improve coverage and automate refresh
+
+Use the same COST, MSFT, TXN, CVX, CAT, UNP, CMG, JNJ, DHI and WM watchlist at 2025-12-19 and 2026-12-18. Measure additional refresh events separately. Preserve the original panel.
+
+| Task | Investor outcome | Demonstration |
+|---|---|---|
+| [R8-01](ACCEPTANCE.md#r8-01-baseline-and-report) | Inspect a company even when the anchor is withheld. | Fix the earnings-only drill-down and reproduce R7. |
+| [R8-02](ACCEPTANCE.md#r8-02-compatible-prices) | Compare supported anchors with compatible quotes across reporting patterns. | Test Costco's special dividend, the shared quote path and evidence-based refusals. |
+| [R8-03](ACCEPTANCE.md#r8-03-filing-discovery) | Discover the correct filings for a new date. | Resolve annual, interim and amended filings from stable company knowledge. Preserve dated decisions. |
+| [R8-04](ACCEPTANCE.md#r8-04-evidence-coverage) | See what prevents a valuation and recover missing evidence. | Reconcile permitted annual and interim inputs across the eight partial companies. Show precise residual gaps. |
+| [R8-05](ACCEPTANCE.md#r8-05-shared-valuation) | Obtain more defensible anchors from the same Penman calculation. | Move eligible annual observations into the shared workflow. Prove a reporting pattern transfers across issuers. |
+| [R8-06](ACCEPTANCE.md#r8-06-incremental-refresh) | Refresh the watchlist with one local command. | Process newly available evidence without manual date edits. Distinguish new filings, amendments, quote updates and unchanged replay. |
+| [R8-07](ACCEPTANCE.md#r8-07-watchlist-results) | See which results improved, why and how much manual work remains. | Compare the same 20 slots with R7, verify HTML and JSON and publish safe coverage and intervention counts. |
+
+**Coverage targets per cutoff.** Retain reconciled evidence for 10/10, aim for at least 5/10 indicative anchors and 5/10 compatible priced comparisons. Report implied growth separately. Record any shortfall and the evidence needed to resolve it. Never relax an evidence test to hit a target.
+
+**Assisted onboarding is expected.** Budget for manual review across roughly the first 100 companies as the importer matures. R8 stays at ten. Store the reason for each intervention, test recurring patterns on other companies and measure automatic reuse separately from first-time setup and cache hits. See [how rules become reusable](ARCHITECTURE.md#learning-from-assisted-onboarding).
+
 ### What carries forward
 
-Every onboarding saves [company knowledge](ARCHITECTURE.md#company-profiles-and-refresh) and preserves [facts, dimensions and relationships](ARCHITECTURE.md#facts-dimensions-and-relationships) for a future semantic model and ontology. Use the existing evidence and calculations. R7 is a separate development exercise using Costco plus the nine available M13 development issuers. Preserve the original [ten-industry test](ACCEPTANCE.md#validation-panel) unchanged.
+Every onboarding saves [company knowledge](ARCHITECTURE.md#company-profiles-and-refresh) and preserves [facts, dimensions and relationships](ARCHITECTURE.md#facts-dimensions-and-relationships) for a future semantic model and ontology. Use the existing evidence and calculations. R7 and R8 use a separate development cohort comprising Costco plus the nine available M13 development issuers. Preserve the original [ten-industry test](ACCEPTANCE.md#validation-panel) unchanged.
 
 ### Later work outside this sprint
 
-- **R8 · Automated refresh.** Detect newly available permitted filings and quotes, process affected inputs and explain changes. Keep the local workflow free and scheduling opt-in.
 - **R9 · Investor usability.** Simplify first-time ticker setup, watchlist management, drill-down and correction of missing inputs.
 - **R10 · Fifty-company validation.** Measure useful coverage, errors, manual effort and cost on a broader dated sample before expanding further.
 - **Later research.** Consider more valuation methods, semantic and ontology tooling and optional forecasting only when demonstrated investor needs justify them. Benchmark any forecasting change against simple point-in-time baselines.

@@ -14,6 +14,8 @@ An investor should be able to enter a ticker, inspect an initial assessment and 
 
 Keep each company's reporting details in a [versioned configuration file](ARCHITECTURE.md#company-profiles-and-refresh). Save the evidence behind a special treatment, when it applies and what would invalidate it. A later filing should reuse sound judgments and flag only the ones that need attention. All companies share the same valuation logic.
 
+Expect hands-on onboarding for roughly the first hundred companies. This is a planning assumption, never a quota or a reason to defer automation. Record why each unfamiliar presentation needed attention. When the same pattern appears elsewhere, test what can be reused, retain the exceptions and measure the work saved on the next filing. The goal is for a familiar case to pass automatically and an unfamiliar case to arrive with the evidence needed for review.
+
 Preserve [facts, dimensions and relationships](ARCHITECTURE.md#facts-dimensions-and-relationships) as we onboard each company. An analyst should be able to trace a watchlist number to the correct issuer, security, period, filing and judgment. These identities and definitions will support a future semantic model and ontology.
 
 ## How to read a price
