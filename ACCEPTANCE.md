@@ -252,6 +252,30 @@ At e38018f the 96 application tests passed. Four additional regressions failed a
 
 No M0 failures may reappear after closure. Keep the archive intact and the executable checks in one location. If a later approved refactor retires an internal API, document test equivalence and preserve the original baseline in Git.
 
+### R9-08 Pricing policy
+
+Keep the legacy two-origin reader and replay unchanged. Opt in to A for independent corroboration, B for one reviewed reputable source, C for a sourced manual scenario only and D for missing, conflicting, unauthorized or incompatible data. Only A and B support indicative market comparisons. Require compatible claim, session and entitlement. Never promote a scenario to a market result.
+
+### R9-09 Permitted raw prices
+
+Import private CSV and JSON with provenance, raw currency, instrument, split, dividend timing, storage, derived use and acquisition rights. Test revocation, restoration and refusal. Investigate SEC fails-to-deliver timing and provenance. Verify real evidence without assuming grants or scheduling collection.
+
+### R9-10 Rolling sessions
+
+On the same settings, a Saturday release must be able to advance to a verified Monday close independently of new filings. Separate observation, availability, session and decision. Test holidays, after-close, amendments, peer isolation, quote-only revisions, withdrawal, recovery and deterministic replay. Keep earlier decisions immutable.
+
+### R9-11 Comparison retry
+
+Retry R9-02 on both dates with the new policy. Also check CMG and preserve both MSFT controls. Keep interest bounds, standalone limits, ex rights, detached distributions and retirement treatment. Reprice each inverse independently within one cent. R9-02 still requires a new real matched or conditional comparison and a rejection. An eligible A or B receipt may support that comparison under the new policy. Record any missing evidence.
+
+### R9-12 Additional anchors
+
+Seek two additional anchors starting with TXN and WM. Require sourced, dated and reversible assisted interventions, cross-company tests and near misses. Reconcile equity, rights, compensation, distributions and timing before valuation. Preserve dimensional lineage and retain unsupported cases with reasons.
+
+### R9-13 Review and readiness
+
+Run the installed one-command watchlist and verify mobile, desktop, JSON, correction, reversal, attribution, gaps, growth, investment, duration and contrary evidence. Repeat R9-07 gates against b6edc47. Aim for five anchors, five usable comparisons and five valid growth results per cutoff. Separate tiers, conditional-only cases, refusals and errors. Prepare a configurable private priority list outside Git ahead of broader onboarding. Verify identities, instrument terms and blockers separately from coverage. No onboarding execution or expansion in this phase.
+
 ## Installed-wheel and financial controls
 
 1. Build a fresh wheel into an empty temporary folder with `python -m pip wheel . --no-deps --wheel-dir <temporary-folder>`. Inspect its file list for private data. Install the exact wheel and the declared test dependencies in a clean temporary environment. Use a populated local wheelhouse when offline.

@@ -4,7 +4,7 @@ Run `python tools/check_plan.py` from the root. This table is authoritative. Row
 
 Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependencies or no evidence. Separate dependency IDs with commas. For blocked, paused or done rows link a specific [progress entry](docs/PROGRESS.md) or a commit with the required evidence. Keep each row on one line, without embedded vertical bars. Preserve IDs and existing decision rights.
 
-**Current handoff** · Implement [R9-01 through R9-07](ACCEPTANCE.md#r9-usable-valuations-and-refresh) on the existing ten companies. Reproduce [R8](docs/REFRESH.md#measured-coverage) first. Use table order and one writer. A blocked price import must leave independent valuation, refresh and reporting work available. Record the exact gap, affected results and resumption steps. Recheck blocked rows when evidence changes and rerun R9-07 after repairs. Preserve all earlier controls, M13, PG and M11-08. Keep #3 and #5 open. Stop before R10.
+**Current handoff** · Resume R9-02 under the [R9 extension](ACCEPTANCE.md#r9-08-pricing-policy). Follow table order and continue independent rows through blockers. Keep the original ten and cutoffs, preserve review gates and keep #3 and #5 open. Stop before R10.
 
 **Paused** means deliberately out of scope, including when dependencies later pass. Resume M16 only by explicit project-owner direction. Restore M16-01 through M16-03 to `todo` and M16-04 to its [previous block](docs/PROGRESS.md#review-a3d1fcf) on resumption unless separately resolved. Pausing grants no new data permission. [Three known archive failures](docs/reviews/a3d1fcf/README.md) remain visible. Neither historical Microsoft screen is newly eligible.
 
@@ -138,6 +138,12 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | M16-04 | M16-01, M16-02 | auto | paused | [Reassess the two Microsoft dates](ACCEPTANCE.md#m16-04-microsoft-reassessment) only with materially changed, permitted evidence. | [pause](docs/PROGRESS.md#product-reset) |
 | M7-03 | M7-02, M5-03, M8-04 | auto | done | Assemble a local release candidate checklist with exact SHA, evidence, privacy audit, compatibility results, limitations and reversibility. Exclude unverified cloud claims. | [proof](docs/PROGRESS.md#m7-03-attempt-1) |
 | M7-04 | M7-03 | owner | todo | Decide release scope, repository visibility, merge and distribution terms explicitly. Preserve the existing license unless separately authorized and rights are established. | - |
+| R9-08 | R9-07 | auto | done | [Version the price evidence policy](ACCEPTANCE.md#r9-08-pricing-policy). | [proof](docs/PROGRESS.md#r9-08-verified) |
+| R9-09 | R9-08 | auto | todo | [Support permitted historical and ongoing prices](ACCEPTANCE.md#r9-09-permitted-raw-prices). | - |
+| R9-10 | R9-09 | auto | todo | [Advance from filing to eligible close](ACCEPTANCE.md#r9-10-rolling-sessions). | - |
+| R9-11 | R9-09 | auto | todo | [Retry the blocked comparison](ACCEPTANCE.md#r9-11-comparison-retry). | - |
+| R9-12 | R9-07 | auto | todo | [Test two further accounting bridges](ACCEPTANCE.md#r9-12-additional-anchors). | - |
+| R9-13 | R9-07 | auto | todo | [Verify results and private readiness](ACCEPTANCE.md#r9-13-review-and-readiness). | - |
 <!-- plan:end -->
 
 The original M0 repair rows reflect the [verified repairs](docs/PROGRESS.md#m0-repair-review) following the [independent review](docs/reviews/e38018f/AFV-Independent-Review.md). Reconcile any newer Windows work before editing. A live deployment is independent of local release readiness. A public fixture cannot substitute for a claimed real-filing trial.

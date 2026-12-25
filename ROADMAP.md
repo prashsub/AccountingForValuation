@@ -6,7 +6,7 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 
 **What growth does each price require, and can the business sustain it?** Start with reported facts, show the assumptions behind the no-growth anchor, then compare it with a compatible close. When the evidence runs out, show the exact missing input or judgment and how to correct it.
 
-**Current scope is R9-01 through R9-07.** Follow the [live queue](BACKLOG.md), [R9 acceptance criteria](ACCEPTANCE.md#r9-usable-valuations-and-refresh) and [research boundary](docs/ADR-011.md). Preserve R6 economics and prior replays. Keep M13 frozen, PG sealed, M16 paused and M11-08 and all owner, independent review and release gates intact. Stop before R10.
+**Current scope is R9-02 and R9-08 through R9-13.** Follow the [live queue](BACKLOG.md), [R9 acceptance criteria](ACCEPTANCE.md#r9-usable-valuations-and-refresh) and [research boundary](docs/ADR-011.md). Preserve R6 economics and prior replays. Keep M13 frozen, PG sealed, M16 paused and M11-08 and all owner, independent review and release gates intact. Stop before R10.
 
 | Stage | Investor outcome | Evidence of progress |
 |---|---|---|
@@ -70,6 +70,15 @@ Count each company once per measure per cutoff. Show conditional-only comparison
 Every onboarding saves [company knowledge](ARCHITECTURE.md#company-profiles-and-refresh) and preserves [facts, dimensions and relationships](ARCHITECTURE.md#facts-dimensions-and-relationships) for a future semantic model and ontology. Use the existing evidence and calculations. R7 through R9 use a separate development cohort comprising Costco plus the nine available M13 development issuers. Preserve the original [ten-industry test](ACCEPTANCE.md#validation-panel) unchanged.
 
 ### Later work outside this sprint
+
+**R9 continuation** · Preserve the fixed watchlist, R6 economics and legacy pricing. Freeze accounting before market evidence. Prepare a configurable private priority list outside Git. It precedes broader onboarding. Preserve the original refusals for comparison.
+
+- [R9-08](ACCEPTANCE.md#r9-08-pricing-policy) · Version the price evidence policy.
+- [R9-09](ACCEPTANCE.md#r9-09-permitted-raw-prices) · Support permitted historical and ongoing prices.
+- [R9-10](ACCEPTANCE.md#r9-10-rolling-sessions) · Advance from filing to eligible close.
+- [R9-11](ACCEPTANCE.md#r9-11-comparison-retry) · Retry the blocked comparison.
+- [R9-12](ACCEPTANCE.md#r9-12-additional-anchors) · Test two further accounting bridges.
+- [R9-13](ACCEPTANCE.md#r9-13-review-and-readiness) · Verify results and private readiness.
 
 - **R10 · Fifty-company validation.** Measure useful coverage, errors, manual effort and cost on a broader dated sample before expanding further.
 - **Later research.** Consider more valuation methods, semantic and ontology tooling and optional forecasting only when demonstrated investor needs justify them. Benchmark any forecasting change against simple point-in-time baselines.

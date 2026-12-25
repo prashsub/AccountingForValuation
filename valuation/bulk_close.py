@@ -38,7 +38,28 @@ def independent(receipts):
         check("" not in ids and len(ids) == len(receipts), "duplicate source or underlying origin")
 
 
-def resolve(item, grants):
+POLICY = "tiers-1"
+
+
+def tier(receipts, grants):
+    """Only user-reviewed origins can supply a market observation."""
+    check(receipts, "missing source")
+    if len(receipts) > 1:
+        independent(receipts)
+    for p in receipts:
+        grant = grants.get(p["origin"], {})
+        mode = p.get("mode")
+        check(mode in ("manual", "export", "automatic"), "unknown acquisition method")
+        check(type(grant.get("automation")) is bool, "review automation permission")
+        check(mode != "automatic" or grant["automation"], "automation not permitted")
+        if mode == "manual":
+            check(len(receipts) == 1, "keep manual scenarios separate")
+            return "C"
+        check(grant.get("reputable") is True, "review source quality")
+    return "A" if len(receipts) > 1 else "B"
+
+
+def resolve(item, grants, *, policy=None):
     inst = item["instrument"]
     at = item["date"]
     security = item["security"]
@@ -66,7 +87,11 @@ def resolve(item, grants):
     )
     reviewed = instant(inst["reviewed"])
     receipts = item["receipts"]
-    independent(receipts)
+    check(policy in (None, POLICY), "unknown price policy")
+    if policy:
+        grade = tier(receipts, grants)
+    else:
+        independent(receipts)
     closes = set()
     for p in receipts:
         origin = p["origin"]
@@ -92,7 +117,7 @@ def resolve(item, grants):
         )
         closes.add(Decimal(p["close"]))
     check(len(closes) == 1, "conflicting raw closes")
-    return dict(
+    result = dict(
         session=at,
         security_id=security,
         currency="USD",
@@ -103,6 +128,9 @@ def resolve(item, grants):
         entitlement=inst["entitlement"],
         origins=sorted(p["origin"] for p in receipts),
     )
+    if policy:
+        result.update(policy=policy, tier=grade)
+    return result
 
 
 def import_export(export, root):
@@ -160,8 +188,15 @@ def lookup(cfg, r):
         item["symbol"] == r["symbol"] and item["security"] == inst and item["date"] == at,
         "different security or date",
     )
-    check(item["receipts"], "no permitted raw close pair")
-    return dict(resolve(item, options["grants"]), source=uid)
+    policy = options.get("policy")
+    check(item["receipts"], "no permitted raw close" if policy else "no permitted raw close pair")
+    if policy:
+        k = r["knowledge"]
+        doc = k.get("filing", {})
+        periods = r.get("recovery", {}).get("periods", {})
+        known = [p["source"]["available"] for p in periods.values()] or [doc["available"]]
+        eligible_session(at, item["date"], max(known))
+    return dict(resolve(item, options["grants"], policy=policy), source=uid)
 
 
 def main():

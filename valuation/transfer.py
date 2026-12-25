@@ -140,6 +140,10 @@ def price(cfg, r):
     from .history import digest
 
     bulk = "bulk_close" in cfg
+    policy = cfg.get("bulk_close", {}).get("policy")
+    if policy is not None:
+        # Set the policy result after checking the accounting digest.
+        from .bulk_close import POLICY
     if "anchors" not in r and not bulk:
         return
     try:
@@ -161,13 +165,18 @@ def price(cfg, r):
             from .bulk_close import lookup
 
             try:
-                r["raw_quote"] = lookup(cfg, r)
+                q = lookup(cfg, r)
+                if policy is None or q["tier"] != "C":
+                    r["raw_quote"] = q
             except ERRORS as exc:
                 r["price_gap"] = (
                     str(exc)
                     if type(exc) is ValueError
                     else "Check the export and its permission records."
                 )
+        if policy is not None:
+            r["pricing"] = dict(policy=policy, tier="D")
+            check(policy == POLICY, "unsupported policy")
         if "anchors" not in r:
             return
         check(basis, "unverified entitlement")
@@ -187,6 +196,30 @@ def price(cfg, r):
             )
             return
         if bulk:
+            if policy and "price_gap" not in r and q["tier"] == "C":
+                from .required_growth import solve
+                from .screen_context import dated_price
+
+                check(
+                    q["entitlement"] == basis.get("evidence", {}).get("treatment", "unchanged"),
+                    "scenario rights",
+                )
+                value = dated_price(r, q, r["anchors"]["decision"], split=basis["split"])
+                cases = alternatives or [dict(rows=r["anchors"]["rows"])]
+                r["manual_scenario"] = dict(
+                    quote=q,
+                    cases=[
+                        dict(
+                            reduction=x.get("reduction"), rows=[solve(a, value) for a in x["rows"]]
+                        )
+                        for x in cases
+                    ],
+                )
+                r["pricing"]["tier"] = "C"
+                r["warnings"].append(
+                    "Sourced manual scenario only. Excluded from market comparisons."
+                )
+                return
             if "raw_quote" not in r:
                 r["warnings"].append(r["price_gap"])
                 return
@@ -199,8 +232,14 @@ def price(cfg, r):
             from .required_growth import conditional
 
             conditional(r, basis["split"])
-            return
-        match(cfg, r, split=basis["split"], verified_quote=r.get("raw_quote"))
+        else:
+            match(cfg, r, split=basis["split"], verified_quote=r.get("raw_quote"))
+        if policy and (alternatives or "market" in r):
+            r["pricing"]["tier"] = q["tier"]
+            if q["tier"] == "B":
+                r["warnings"].append(
+                    "One reviewed source only. Indicative comparison without independent corroboration."
+                )
     except ERRORS:
         r["warnings"].append(
             "No compatible price comparison. Verify snapshot, security, session, splits and entitlement history."
