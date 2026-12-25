@@ -2,7 +2,9 @@
 
 from datetime import timedelta
 from html import escape
+from pathlib import Path
 
+from .assessment import load
 from .bundles import check
 from .decisions import day
 from .evaluate import ERRORS
@@ -65,6 +67,53 @@ def clock(r):
     )
 
 
+def refresh_session(cfg, issuer, at, rev):
+    """Only explicitly staged session metadata can move an individual clock."""
+    from .bulk_close import POLICY
+
+    src = cfg["issuers"][issuer]
+    if not src.get("session_inbox") or src.get("intake_error"):
+        return evaluate(cfg, issuer, at, rev)
+    # A missing, revoked or damaged pointer must not fall back to the original close.
+    bulk = cfg.get("bulk_close", {})
+    off = dict(cfg, bulk_close=dict(bulk, index=None))
+    result, hit = evaluate(off, issuer, at, rev)
+    if src.get("price_allowed") is not True or "knowledge" not in result:
+        return result, hit
+    try:
+        check(bulk.get("policy") == POLICY, "tiered inbox required")
+        end = day(cfg["rolling"]["through"])
+        check(day(at) <= end, "review replay ceiling")
+        marker = Path(src["session_inbox"]) / "current"
+        key = marker.read_text(encoding="utf8").strip()
+        index = load(Path(bulk["root"]), "imports", key)
+        security = result["knowledge"]["company"]["security"]
+        dates = [
+            d
+            for d in index[security]
+            if day(at) <= day(d) <= end and last_session(day(d)) == day(d)
+        ]
+        check(dates, "no eligible session in delivery")
+        candidate = max(dates)
+        staged = dict(cfg, bulk_close=dict(bulk, index=key))
+        # Reselect documents and freeze on the candidate date before opening its receipt.
+        current, reused = evaluate(staged, issuer, candidate, rev)
+        if candidate == at:
+            return current, hit
+        q = current.get("raw_quote", {})
+        check(
+            q.get("tier") in ("A", "B") and q.get("session") == candidate,
+            "verify delivered session",
+        )
+        check(clock(current)["session"] == candidate, "stale evidence")
+        return current, reused
+    except ERRORS:
+        result["price_gap"] = (
+            "Pending a verified session delivery. Check the replay ceiling, grant and filing selection."
+        )
+        return result, hit
+
+
 def collect_live(cfg, previous):
     start = cfg["rolling"]["start"]
     day(start)
@@ -83,10 +132,12 @@ def collect_live(cfg, previous):
         if missing:
             src = dict(src, intake_error=True)
         at = max(start, src.get("event_at", start))
+        if src.get("session_inbox"):
+            at = max(at, old.get("clock", {}).get("decision", start))
         if src.get("intake_error"):
             at = old.get("clock", {}).get("decision", start)
         inputs = dict(cfg, issuers={**cfg["issuers"], issuer: src})
-        r, hit = evaluate(inputs, issuer, at, rev)
+        r, hit = refresh_session(inputs, issuer, at, rev)
         try:
             timeline = clock(r)
             if src.get("intake_error"):
@@ -96,10 +147,6 @@ def collect_live(cfg, previous):
             elif "recovery" in r:
                 uid = r["recovery"].get("quarter_inventory")
                 if uid:
-                    from pathlib import Path
-
-                    from .assessment import load
-
                     receipt = load(Path(cfg["capture"]), "quarters", uid)["receipt"]["receipt"]
                     timeline["primary_acquired"] = receipt["observed"]
         except ERRORS:

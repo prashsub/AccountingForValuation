@@ -58,3 +58,52 @@ def test_session_failure_stays_with_issuer(monkeypatch):
     assert rows["MSFT"]["error"] == "Timeline"
     assert "raw_quote" not in rows["MSFT"]
     assert "knowledge" in rows["TXN"] and report["total"]["errors"] == 1
+
+
+def test_weekend_progression_on_receipt_only(monkeypatch, tmp_path):
+    """Exercise scheduling at the verified-reader boundary. No invented prices."""
+    from valuation import rolling
+    from valuation.assessment import store
+
+    issuer = "0000097476"
+    ticker = "TXN"
+    first = "2026-10-24"
+    monday = "2026-10-26"
+    security = issuer + ":Nasdaq:common"
+    doc = dict(acc="0000097476-26-000169", end="2026-09-30", available=first)
+    marker = tmp_path / "current"
+    src = dict(symbol=ticker, metrics_allowed=True, price_allowed=True, session_inbox=str(tmp_path))
+    cfg = dict(
+        rolling=dict(start=first, through=monday),
+        issuers={issuer: src},
+        bulk_close=dict(root=str(tmp_path), policy="tiers-1"),
+    )
+
+    def review(cfg, issuer, at, rev):
+        v = rolling.blank(ticker, issuer, at)
+        v.update(knowledge=dict(filing=doc, company=dict(security=security)))
+        if at == monday and cfg["bulk_close"].get("index") == valid:
+            v["raw_quote"] = dict(session=at, tier="B")
+        return v, False
+
+    monkeypatch.setattr(rolling, "evaluate", review)
+    valid = store(tmp_path, "imports", {security: {monday: "receipt"}})
+    before, _ = rolling.collect_live(cfg, None)
+
+    def timeline(r):
+        return r["rows"][0]["clock"]
+
+    assert timeline(before)["decision"] == first
+    for other in ["2026-10-23", "2026-10-25", "2026-10-27"]:
+        marker.write_text(store(tmp_path, "imports", {security: {other: "receipt"}}))
+        pending, _ = rolling.collect_live(cfg, before)
+        assert timeline(pending)["decision"] == first
+    marker.write_text(valid)
+    ready, _ = rolling.collect_live(cfg, before)
+    assert timeline(ready)["session"] == timeline(ready)["decision"] == monday
+    assert rolling.collect_live(cfg, ready)[0] == ready
+    marker.unlink()
+    lost, _ = rolling.collect_live(cfg, ready)
+    assert timeline(lost)["decision"] == monday and timeline(lost)["session"] is None
+    marker.write_text(valid)
+    assert rolling.collect_live(cfg, lost)[0] == ready
