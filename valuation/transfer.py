@@ -51,7 +51,18 @@ def forward(cfg, issuer, cutoff):
             else:
                 from .treasury_bridge import estimate
 
-                decision = d["actions"]["applied"].get("treasury-proxy")
+                treatments = d["actions"]["applied"]
+                if "participating-units" in treatments:
+                    from .filed_bridge import awards
+
+                    try:
+                        r["participating"] = awards(cfg, r, treatments["participating-units"])
+                        r["warnings"].append(r["participating"]["limitation"])
+                    except ERRORS:
+                        r["warnings"].append(
+                            "Reopen award terms, share counts, cash and common allocations."
+                        )
+                decision = treatments.get("treasury-proxy")
                 if decision:
                     try:
                         estimate(r, decision)

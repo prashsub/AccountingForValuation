@@ -51,7 +51,8 @@ def applicable(cfg, p, at, selection):
         )
         name = item["treatment"]
         check(
-            name in ("setup", "exclude-signed", "treasury-proxy", "claim-review"),
+            name
+            in ("setup", "exclude-signed", "treasury-proxy", "claim-review", "participating-units"),
             "unsupported intervention",
         )
         for k in ("reason", "pattern", "exclusions", "effect"):
@@ -64,9 +65,11 @@ def applicable(cfg, p, at, selection):
             "decision source",
         )
         params = item["parameters"]
-        fields(
-            params, "period declared ex record payment amount" if name == "treasury-proxy" else ""
-        )
+        schemas = {
+            "treasury-proxy": "period declared ex record payment amount",
+            "participating-units": "class liquidation award dividend",
+        }
+        fields(params, schemas.get(name, ""))
         if at < item["since"]:
             continue
         if item["through"] < at or item["review"] != "assisted" or item["origin"] != "analyst":
@@ -83,6 +86,11 @@ def applicable(cfg, p, at, selection):
                 selection["interim"] and selection["interim"]["url"] in proof,
                 "new filing requires review",
             )
+        if name in {"participating-units"}:
+            selected = [x["url"] for x in (selection["annual"], selection["interim"]) if x]
+            if not all(url in proof for url in selected) or len(set(proof) - set(selected)) < 2:
+                rejected.append(dict(id=key, reason="revalidate primary and instrument terms"))
+                continue
         old = decisions.get(name)
         check(item["supersedes"] == (old and old["id"]), "conflicting local intervention")
         decisions[name] = dict(item, id=key)
