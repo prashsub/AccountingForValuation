@@ -141,7 +141,7 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R9-08 | R9-07 | auto | done | [Version the price evidence policy](ACCEPTANCE.md#r9-08-pricing-policy). | [proof](docs/PROGRESS.md#r9-08-verified) |
 | R9-09 | R9-08 | auto | done | [Support permitted historical and ongoing prices](ACCEPTANCE.md#r9-09-permitted-raw-prices). | [proof](docs/PROGRESS.md#r9-09-verified) |
 | R9-10 | R9-09 | auto | done | [Advance from filing to eligible close](ACCEPTANCE.md#r9-10-rolling-sessions). | [proof](docs/PROGRESS.md#r9-10-verified) |
-| R9-11 | R9-09 | auto | todo | [Retry the blocked comparison](ACCEPTANCE.md#r9-11-comparison-retry). | - |
+| R9-11 | R9-09 | auto | done | [Retry the blocked comparison](ACCEPTANCE.md#r9-11-comparison-retry). | [proof](docs/PROGRESS.md#r9-11-verified) |
 | R9-12 | R9-07 | auto | todo | [Test two further accounting bridges](ACCEPTANCE.md#r9-12-additional-anchors). | - |
 | R9-13 | R9-07 | auto | todo | [Verify results and private readiness](ACCEPTANCE.md#r9-13-review-and-readiness). | - |
 <!-- plan:end -->

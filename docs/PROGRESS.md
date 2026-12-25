@@ -633,3 +633,7 @@ After e56e73c both [offline import commands](INVESTOR-REVIEW.md#versioned-price-
 ## R9-10 verified
 
 After fb06772 the [per-issuer session inbox](INVESTOR-REVIEW.md#independent-session-progression) advanced a real matched row, restored both exports and left nine peers unchanged. `test_weekend_progression_on_receipt_only` exercises the Monday transition with a reader double. No new real Monday price claimed. `python -m pytest -q tests/test_price_policy.py tests/test_market_bulk.py tests/test_rolling.py tests/test_refresh.py tests/test_watch_transfer.py tests/test_growth.py` passed 46 including holiday, amendment and recovery checks.
+
+## R9-11 verified
+
+After 357ed18 reran the 20 original attempts under `tiers-1` with `valuation refresh --offline --growth --config private-profile.json`. MSFT retained A at both cutoffs. COST and UNP initially lacked permitted receipts on both dates. CMG price permission withheld. Decimal checks reproduced all COST and UNP anchors, both lower interest endpoints and the later CMG retirement estimate at all rates. Existing pricing rows unchanged. `test_unconfirmed_range_cannot_authorize_a_comparison` and all 46 focused controls passed. R9-02 remains a separate positive demonstration. Reopen on a compatible reviewed A or B observation under [ADR 012](ADR-012.md), then repeat the coverage check.
