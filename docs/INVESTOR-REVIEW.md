@@ -46,3 +46,17 @@ An assisted `activity-bridge` pins the selected annual and interim links and one
 | services-annual | DHI annual consolidated pretax includes the financial services segment. Its removal leaves other activities including eliminations. Reconcile both parent and outside movements including the ownership transaction. Reconcile the share debit separately from payment. Test the effect of financial services. Confirm post-year-end dividend timing, repurchases and tax attribution before carrying a level estimate to the session. |
 
 The paired parent confirmation requires independent reported balance and flow components. It was applied across the equity-method, finance-products and services presentations. It refused the incomplete expense presentation. It corroborates the existing signed identity and adds an independent balance check. Do not count the income subtraction twice.
+
+## Rolling trial
+
+Use a new output directory and a separate private settings copy. Supply `"rolling": {"start":"2025-12-19"}` and per-issuer `inbox` directories under the [refresh protocol](REFRESH.md). Keep only initial inventories and approved scopes in the starting set. Use the same installed `valuation refresh --offline --growth --config rolling.json` throughout. Copy each original verified quarter inventory to its issuer inbox under its content ID. Retain previous files. Losing or changing one blocks that company. Restore the original or open a separate reviewed study. Read the immutable run and page identified by `watch/current`. The latest exports are convenience copies.
+
+The installed ten-company trial began with three anchors and one match in 23.76 seconds. No network or new acquisition. Three manual inventory copies and three filing evaluations followed. No edits to settings, dates, mappings or approval records. Acquisition timestamps identify when historical evidence was captured for replay. They do not establish contemporaneous possession.
+
+| Stage | Fiscal end | Decision on availability | First possible session | Reused | Seconds |
+|---|---|---|---|---|---|
+| TXN | 2026-06-30 | Jul 25 | Jul 27 | 9 | 4.45 |
+| TXN | 2026-09-30 | Oct 24 | Oct 26 | 9 | 5.53 |
+| CMG | 2026-09-30 | Oct 30 | Oct 30 | 9 | 5.34 |
+
+The first two decisions fell on Saturdays. The last followed an after-close acceptance. No matching session supplied. Each stage changed exactly one row. Recheck participation on each new TXN period and retirement on CMG. Both final profiles excluded one expired or unapproved intervention each. No new approvals. Unchanged replay reused ten snapshots in 4.49 seconds. Withdrawing quote permission changed only the matched row and preserved accounting. Withdrawing financial permission changed one other row. Removing the last staged filing caused one error with nine hits. Restoration reproduced both files byte for byte. Public tests also interrupt publication, check amendments and reject mismatched sessions.

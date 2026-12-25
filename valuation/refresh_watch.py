@@ -43,12 +43,19 @@ def staged(cfg):
                     "duplicate filing",
                 )
                 seen[acc] = key
-            check(seen, "empty inbox")
+            if "rolling" in c:
+                src["staged_receipts"] = seen
+                if any(reports[acc]["form"] == "10-Q/A" for acc in seen):
+                    src["intake_error"] = True
+                if seen:
+                    src["event_at"] = max(reports[acc]["available"] for acc in seen)
+            else:
+                check(seen, "empty inbox")
             src.setdefault("quarters", {}).update(seen)
             events.extend(reports[acc]["available"] for acc in seen)
         except (OSError, KeyError, ValueError, TypeError, AttributeError):
             src["intake_error"] = True
-    if events:
+    if events and "rolling" not in c:
         (prior,) = c["compare_with"].values()
         check(day(max(events)) > day(prior), "stage must follow baseline")
         c["compare_with"] = {max(events): prior}
@@ -93,7 +100,16 @@ def refresh(cfg):
     root = Path(cfg["output"]) / "watch"
     pointer = root / "current"
     previous = load(root, "runs", pointer.read_text(encoding="utf8")) if pointer.exists() else None
-    report, hits = collect(staged(cfg))
+    if "rolling" in cfg:
+        from .rolling import collect_live
+        from .rolling import render as render_rolling
+
+        check(previous is None or previous.get("schema") == "rolling-1", "use a separate trial")
+        report, hits = collect_live(staged(cfg), previous)
+        render = render_rolling
+    else:
+        check(previous is None or previous.get("schema") != "rolling-1", "use a separate trial")
+        report, hits = collect(staged(cfg))
     now = latest(report)
     before = latest(previous) if previous else {}
     uid = commit(root, report, render(report))

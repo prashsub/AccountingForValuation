@@ -613,3 +613,7 @@ After 701e891 [share movement controls](INVESTOR-REVIEW.md#retirement-and-treasu
 ## R9-05 verified
 
 After 9504e2e [activity treatments](INVESTOR-REVIEW.md#activity-bridges) tied eight reported earnings spans. Mixed tax precision reconciled, six CAT cash rows explained, DHI parent and outside residuals zero in both annuals. Six JNJ spans refused incomplete outside allocations. All eight predecessor snapshots restored. Show the single-line sensitivity separately, no new eligible investments or per-share estimates. `python -m pytest -q tests/test_filed_bridge.py tests/test_growth.py tests/test_refresh.py tests/test_market_bulk.py tests/test_watch_transfer.py` passed 42 including `test_reject_inferred_parent_scope`.
+
+## R9-06 verified
+
+After 9e5bd13 the [rolling trial](INVESTOR-REVIEW.md#rolling-trial) processed three real staged inventories on two independent clocks. Nine unchanged peers at every step. Recovery reproduced both exports. `python -m pytest -q tests/test_rolling.py tests/test_refresh.py tests/test_market_bulk.py` passed 14 including the incompatible session checks. Source and isolated wheel passed 465 each before the final clock regression. See R9-07 for the cumulative rerun.
