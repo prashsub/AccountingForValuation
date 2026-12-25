@@ -8,6 +8,24 @@ AccountingForValuation aims to make that research free to run locally, open to i
 
 This is a direction for the project. See [current capabilities](docs/STATUS.md) for what works today, the [roadmap](ROADMAP.md) for priorities and the [backlog](BACKLOG.md) for authorized implementation work under the [project rules](AGENTS.md).
 
+## V1 definition of done
+
+**Ship the local application on March 19, 2027. Feature freeze is February 19, 2027.** The test is a weekend investment review. An investor installs the released package, enters a supported ticker and review date or a private list, and revisits the assessment after a filing without editing code or needing a developer.
+
+| Investor question | What the installed application must explain |
+|---|---|
+| What is a common share worth under my assumptions? | Trace a conditional Penman value and the level residual earnings anchor to reported accounts, adjustments, earnings assumptions and required return. |
+| What am I paying? | Show a compatible dated raw close, its quality and freshness, and the signed premium or discount in dollars and as a share of price. |
+| What growth does that price require? | Solve for residual earnings growth under explicit assumptions. Show sensitivity and verify that the result reproduces the price. |
+| Can the business sustain it? | Compare required reinvestment, incremental returns and duration with comparable history. Show contrary evidence and what remains uncertain. |
+| What changed since my previous review? | Preserve the old assessment and distinguish observed performance from revisions to estimates, accounting judgments, assumptions and price. |
+
+V1 supports ordinary operating companies first. Use permitted, on-demand sources and retain reusable statements for offline replay. First-time accounting judgments are allowed. Explain and save them privately. Reuse them while valid. When evidence is insufficient, preserve the supported work, withhold the affected conclusion and identify the next evidence needed. No mandatory paid provider, cloud account, brokerage access or trading feed.
+
+**Finish line.** An independent reviewer verifies the candidate. After explicit owner approval, deliver a versioned package, installation guide, supported cases, limitations and release notes. Confirm a fresh installation from the approved distribution channel. The [shipping plan](ROADMAP.md#v1-shipping-plan) and [release evidence](ACCEPTANCE.md#v1-release-evidence) define the milestones.
+
+Before adding work, name the investor question it improves and the acceptance test it enables. Defer enhancements that can wait until V1.x or V2. After the freeze, only release-blocking fixes enter V1. Protect financial correctness, reproducibility and privacy even if the supported scope or delivery date must change.
+
 ## Long-term investment reviews
 
 The unit of work is a dated review of a business. Start with one ticker. Ask how much common shareholders can earn sustainably, what management earns on retained capital and how much future improvement the price assumes. Explain the risks to that view and the evidence that would change it.
