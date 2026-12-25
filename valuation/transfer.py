@@ -87,6 +87,10 @@ def assess(cfg, issuer, cutoff):
     try:
         r = forward(cfg, issuer, cutoff)
         price(cfg, r)
+        from .metric_view import project
+
+        src = cfg["issuers"][issuer]
+        r["view"] = project(r, metrics=src["metrics_allowed"], prices=src.get("price_allowed"))
         return r
     except ERRORS:
         r = blank(cfg["issuers"][issuer]["symbol"], issuer, cutoff)
@@ -144,6 +148,22 @@ def detail(r):
         s += anchors(r)
     if "market" in r:
         s += market(r)
+    if "view" in r:
+        v = r["view"]
+        s += table(
+            ["Metric", "Period", "Unit", "Value", "Filing contexts"],
+            [
+                [
+                    m["metric"],
+                    m["period"],
+                    m["unit"],
+                    m["value"] if m["value"] is not None else "—",
+                    len(v["links"][key]),
+                ]
+                for key, m in v["measures"].items()
+                if m["scenario"] is None
+            ],
+        )
     return s
 
 

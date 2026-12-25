@@ -64,3 +64,28 @@ def test_weekly_equity_charge_excludes_payable_once():
     assert reconcile(35803, v) == -11937
     with pytest.raises(ValueError):
         reconcile(35803, dict(v, declared=653))
+
+
+def test_metric_comparison_rejects_duplicate_grain_and_unit():
+    from valuation.metric_view import comparison
+
+    x = dict(
+        issuer="0000909832",
+        security="0000909832:Nasdaq:common",
+        cutoff="2026-12-18",
+        metric="book",
+        unit="USD",
+        value=23866000000,
+        scenario=None,
+    )
+    assert comparison([x], "book") == [x]
+    for rows in ([x, x], [dict(x, unit="shares")]):
+        with pytest.raises(ValueError):
+            comparison(rows, "book")
+
+
+def test_effective_alias():
+    x = template()
+    x["aliases"][0]["through"] = "2025-12-19"
+    with pytest.raises(ValueError):
+        decision(x, "2026-12-18")

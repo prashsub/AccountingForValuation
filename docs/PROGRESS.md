@@ -549,3 +549,7 @@ After 132102c four issuer-date decisions reproduced from original, issuer-only e
 ## R7-03 verified
 
 From f5332f9 two installed [weekly anchors](WATCHLIST.md#weekly-transfer) passed independent decimal recomputation at three hurdles and unchanged unpriced replay. No compatible quotes. Disabling the rule preserved reconciliation and withheld the later estimate. Both original Microsoft freezes, anchors and inverse results reproduced. All four 375/1344 browser checks passed. See `test_weekly_equity_charge_excludes_payable_once`. Source and fresh wheel 437 passed each. Planner 25 and boundaries 16 passed. Both independent runs retained 62 passes and [three inherited failures](TICKER.md#inherited-controls).
+
+## R7-04 verified
+
+After 799523d the [local projections](WATCHLIST.md#local-dimensional-view) traced the distribution adjustment to three original roles and compared four distinct parent balances across two companies. Each trailing numerator tied to exactly three contexts. Permission withdrawal, combined units and duplicate guard tested. See `test_metric_comparison_rejects_duplicate_grain_and_unit` and `test_effective_alias`. R7A source and fresh isolated wheel each passed 439. Four installed runs at both widths, two legacy lease replays, 108 R2 checks and both Microsoft freezes passed. Planner 25 and boundaries 16 passed. Both independent runs retained 62 passes and [three inherited failures](TICKER.md#inherited-controls).

@@ -30,3 +30,32 @@ With both dated scopes and the existing private inputs configured, run `valuatio
 For each original fiscal and interim period reconcile comprehensive income plus the equity compensation credit less withholding, retirement debits and declarations to book movement. Reconcile trailing flows by removing the prior like quarter and adding current Q1. Infer net deliveries from the change in ending shares plus retired shares. Estimate annual replacement at the equity retirement cost per share. The tied direct movement already nets withholding. Use it once, separately from the cash repurchase timing difference. Gross award terms, retirement cost as a proxy for future issuance and sustained capacity need review.
 
 The shared `one_year` estimate holds trailing operations, median annual nonoperating income and pooled tax over three fiscal years. Scale net settlement by trailing sales relative to the annual base. Use the common `anchor.freeze` and payout check. The conditional ex-declaration claim carries 26 days from fiscal Q1 end with no further change assumed. The payable treatment changes distribution and retained book. It cannot change level E/r when E is held fixed. For the later date verify the actual post-quarter special entitlement, financing and income consequences before drawing a price conclusion. No weekly price join is admitted without this evidence and supported split history.
+
+## Local dimensional view
+
+`valuation.metric_view` projects the current authorized result. `metrics-1` provides definitions, units and a relationship map inside the view. Treat the source and all private exports as restricted. Rebuild after a permissions change. A saved export cannot revoke itself.
+
+| Grain | Key and scope | Comparison rule |
+|---|---|---|
+| Source fact | Issuer, source vintage, accession, concept, instant or interval, axes or aggregate scope, native unit, scale and locator | Facts use the original accession available by cutoff. Company Facts reports base units at the consolidated scope, without an inline context ID. Preserve the separate inline locators where available. |
+| Interpretation | Snapshot, decision version, issuer, security, cutoff, metric version and period | Keep declaration, payment and payable observations separate from the signed recurring adjustment. One decision references the applicable claim and filing scope. |
+| Quote | Digest including security, source vintage, split basis, session, currency and raw close | Only the exact dated common close is admissible. Revocation removes quote edges and derived values. |
+| Assessment | Interpretation key plus method, hurdle scenario and applicable quote | Compare one metric and scenario per issuer, security and decision. Withheld measures have no numeric value. Missing evidence can withhold the entire view. |
+
+Issuer to security is one-to-many with dated aliases. A filing has one issuer. Many measures can reference the same snapshot. The sorted measure-to-observation bridge retains unique edges. Calculated outputs link to supporting evidence sets, including reconciliation inputs, rather than additive component weights. Never sum the expanded join. Compare like units and the same fiscal basis. Do not add ratios, balances across time, amounts in different currencies or per-share measures across issuers. TTM and fiscal income are distinct. Method changes require separate review. There is no graph service.
+
+From the private output directory with the installed package, query the two installed pairs as follows.
+
+```python
+from pathlib import Path
+from valuation.annual_screen import read
+from valuation.metric_view import comparison, trace
+
+views = [read(p)["view"] for p in Path("company").glob("*.json") if "view" in read(p)]
+books = comparison([m for v in views for m in v["measures"].values()], "book")
+for v in views:
+    for key, m in v["measures"].items():
+        if m["metric"] == "distribution" and m["value"]:
+            evidence = trace(v, key)
+            print(evidence["judgment"]["rule"]["name"], len(evidence["observations"]))
+```
