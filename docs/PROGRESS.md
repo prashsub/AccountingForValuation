@@ -573,3 +573,7 @@ After 4db677c the unchanged 5b5dc2f wheel reproduced [R7 totals](WATCHLIST.md#re
 ## R8-02 verified
 
 After 562980b [claim check, evidence and replay](REFRESH.md#market-compatibility). On original snapshots the first weekly date reached the matcher and lacked a corroborated session. Later cash settlement and interest sensitivity verified, median carry comparison withheld. Both original business comparisons exact at all three hurdles, payout repricing within one cent. Altered security, currency, split, basis, session and snapshot refused. Revocation prevented market access and restoration recovered both. `python -m pytest -q tests/test_watch_transfer.py` 15 passed including `test_watch_price_rejects_changed_freeze` and `test_claim_rejects_split_or_quote_basis`. Two priced slots, no added quotes.
+
+## R8-03 verified
+
+From 2c26297 [discovery](REFRESH.md#filing-discovery) reproduced latest filings on all 20 slots and repeat identifiers. Eight profiles with empty scopes. TXN 2026-10-23 through 25 selected June, September, September with two distinct September decisions. Real WM annual and CVX interim amendments blocked at availability. Prior profiles retained. `python -m pytest -q tests/test_refresh.py tests/test_watch_transfer.py` 17 passes including `test_latest_as_of_weekly_comparative` and `test_amendment_becomes_blocking_only_on_availability`.

@@ -1,4 +1,4 @@
-"""Closed company-1 schema. Runtime locations and permissions are separate."""
+"""Closed historical and durable company schemas. Runtime locations and permissions are separate."""
 
 import re
 from copy import deepcopy
@@ -25,11 +25,25 @@ def accession(value):
 
 
 def validate(p):
+    durable = p.get("schema") == "company-2"
     fields(
-        p, "schema version issuer security aliases calendar mapping review triggers scopes rules"
+        p,
+        "schema version issuer security aliases calendar mapping review triggers scopes rules"
+        + (" rationale interventions" if durable else ""),
     )
+    if durable:
+        prose(p["rationale"])
+        refs = p["interventions"]
+        check(
+            type(refs) is list
+            and len(set(refs)) == len(refs)
+            and all(re.fullmatch("[0-9a-f]{64}", x) for x in refs),
+            "intervention references",
+        )
     check(
-        p["schema"] == "company-1" and type(p["version"]) is int and p["version"] > 0,
+        p["schema"] in ("company-1", "company-2")
+        and type(p["version"]) is int
+        and p["version"] > 0,
         "profile version",
     )
     check(
@@ -45,7 +59,7 @@ def validate(p):
     check(p["review"] in ("assisted", "pending") and p["triggers"] == TRIGGERS, "review")
     check(
         all(type(p[k]) is list for k in ("scopes", "aliases", "rules"))
-        and p["scopes"]
+        and (durable or p["scopes"])
         and p["aliases"],
         "company lists",
     )
@@ -118,6 +132,11 @@ def bind(cfg, issuer, cutoff):
     path = Path(cfg["company_files"]) / (issuer + ".json")
     p = read(path)
     check(p["issuer"] == issuer, "file isolation")
+    if p["schema"] == "company-2":
+        from .discovery import discover
+
+        validate(p)
+        return discover(cfg, p, cutoff)
     return decision(p, cutoff)
 
 
