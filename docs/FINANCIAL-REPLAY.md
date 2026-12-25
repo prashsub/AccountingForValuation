@@ -130,3 +130,17 @@ Keep the financial and estimate IDs fixed. Use `python -I -m valuation.ledger_cl
 - Leaving the export policy unset requires corroboration. Opt into `tiers-1` explicitly for a permitted single origin. Origin review must establish actual independence. A second wrapper around the same original cannot supply a second observation. The application checks the supplied set, not other sources unknown to it. An export cannot establish live retrieval.
 
 Both routes validate the claim against the frozen estimate, resolve the raw close, reprice with the same inverse and run funding and duration checks. They produce `comparison-1` with receipt parents. Revoking a required grant prevents reuse. An unsuccessful comparison cannot silently switch to a weaker source. Re-select the original settings and restore valid rights to reproduce the original evidence chain.
+
+## One ticker or private queue
+
+Run the installed command in a private folder. Configure the directory and dates under [automatic filing selection](#automatic-filing-selection) and keep the authoritative receipts and access decisions in the named private store. Use one symbol per line even for a single symbol. The same entry point processes a batch.
+
+```powershell
+python -I -m valuation.ledger_cli study --offline --config settings.json --store trial
+```
+
+This command is always offline. Run an authorized intake separately if originals are missing. Each invocation reopens the filing plan, builds or retrieves financials, applies only explicit `assumptions` keyed by financial ID and joins only selected `quotes` keyed by estimate ID. Find the returned report ID under `trial/reviews/<id>/review.html` and `review.json`. The corresponding plans, accounts, frozen batches and study records retain their digests. Follow unresolved `gaps` before adding evidence. Withholding a valuation leaves available financial detail accessible.
+
+Use `profiles` keyed by the ten-digit issuer ID. Supply `decisions` as a list of reviewed records. A reusable `retained-income-1` confirmation binds `security` to the exact claim and `evidence` to a list containing the original annual mapping ID. Set `review` to `assisted` and `active` true only after checking the primary. Specify `since`, `through`, `reason`, `exclusions`, `invalidate` and `rollback`. Compute `id` with `valuation.history.digest` on the other fields. The new annual must independently show the same parent income in the retained column. Preferred, participating or conflicting claims reopen the check. The same pattern can be selected on another issuer only with that issuer's own evidence and decision. Removing the check restores the prior path. No amounts are filled by confirmation.
+
+`submissions.first` and `submissions.reused` count distinct supplied decision IDs relative to this private store. `recorded_ids` shows those attached to records and `unrecorded_ids` identifies supplied IDs without a resulting record. Presence alone cannot establish acceptance. Check recorded issues, rejected and applied IDs. Report analyst time, source selections, revisions, and assistance outside the tool separately. The private activity file can be preserved with the evidence. Loss of that file resets effort measurement, without changing financial records.

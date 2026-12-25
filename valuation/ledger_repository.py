@@ -21,6 +21,9 @@ def snapshot(db, row, rules=(), versions=None):
     links = sorted(set(refs.values()) | set(p["observations"].values()))
     if not links:
         return None, dict(status="withheld", issues=p["gaps"], identity=identity)
+    from .ledger_profiles import checks
+
+    rules, confirmations, confirmed, review_gaps = checks(db, p, rules)
     review_ids = []
     for rule in rules:
         require(
@@ -40,7 +43,9 @@ def snapshot(db, row, rules=(), versions=None):
     def build(_):
         scoped = [db.get(k, at)["data"] for k in review_ids]
         accounts = reconcile_periods(maps, identity, at, scoped)
-        gaps = p["gaps"] + accounts["issues"]
+        gaps = p["gaps"] + accounts["issues"] + review_gaps
+        if confirmed:
+            accounts["confirmations"] = confirmed
         shares = {}
         if not gaps:
             try:
@@ -70,7 +75,7 @@ def snapshot(db, row, rules=(), versions=None):
             shares=shares,
             status="partial" if gaps else "reconciled",
             issues=gaps,
-            decisions=scoped,
+            decisions=scoped + [db.get(k, at)["data"] for k in confirmations],
             mapping_ids=refs,
             observations=p["observations"],
             units="USD, shares, USD/share in base units",
@@ -80,9 +85,9 @@ def snapshot(db, row, rules=(), versions=None):
     return db.derive(
         "financial",
         at,
-        links + review_ids,
+        links + review_ids + confirmations,
         versions["reconciliation"],
-        [identity, refs, p["gaps"], row["manifest"]["discovery"]],
+        [identity, refs, p["gaps"] + review_gaps, row["manifest"]["discovery"]],
         build,
     )
 
