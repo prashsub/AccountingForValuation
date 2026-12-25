@@ -685,3 +685,19 @@ Added [receipt review](LOCAL-LIST.md#check-a-closing-observation) to the existin
 Implemented separate security and issuer coverage in `test_separate_claim_and_issuer_coverage`. Ran the configured pilot in order at both cutoffs. Source and isolated wheel produced identical results. Compatible reviewed accounting and permitted prices replayed. Additional reconciliation and comparison targets remain unproved. Resume with authorized bulk filing captures, acceptance timestamps, amendments, contextual equity and share rolls, then separately reviewed session evidence. A directory or filing URL alone cannot establish those facts. No previous acquisition contact reused. The alternative public bulk mirror terminated HTTPS connections before catalog retrieval.
 
 R10A checkpoint passed 490 tests each from source and isolated wheel, 25 planner and 16 boundary checks. Both archive runs matched the inherited failures above. Offline pilot reports matched byte for byte.
+
+## R10-04 evidence
+
+Ran `test_operating_gap_keeps_filing_lead` and attempted operating reviews in private order. The report retains separate annual, normalized and forward amounts, dilution, comparative capital evidence and unresolved review questions. Missing dated annual and interim statement bodies, amendments, tax, compensation and capital movement notes prevent additional operating bridges. Resume from those local documents. No temporary adjustment assumed.
+
+## R10-05 evidence
+
+Added `test_review_has_replay_scope` and a dated decision trace for existing intervention files. Replayed the [previously verified rules](INVESTOR-REVIEW.md) separately from new coverage. Reconstructed the signed outside-income inputs from pre-treatment observations. Two derivations and six confirmations across issuers matched. Eight incomplete pairs refused. Disabling restored the reported basis and reinstating matched exactly. Three established patterns remain below the five-pattern target. No new promotion. Setup time unknown.
+
+## R10-06 evidence
+
+Ran `test_specialized_claim_never_calls_operating_model` and attempted the specialized routes with local research leads. Withheld industrial extrapolation. Require dated parent capital, preferred and noncontrolling rights, regulatory deductions, payout constraints and consolidated investment schedules as applicable. No holding or subsidiary is summed into a portfolio value.
+
+## R10-07 evidence
+
+The installed study accounted for every requested spelling once per date in original order. `test_incompatible_listing` withheld unsupported instruments, ratios, standards, currencies and classes. Date-specific agreements, ordinary counts, FX and corporate-action and ownership schedules are still needed. Exposure links are review prompts only. Independently checked eligible anchors and payout inversions to one cent, funding and duration bounds. R10B/C checkpoint passed 500 each from stable source and clean wheel, 25 planner and 16 boundaries. A concurrent edit had changed the source revision during an earlier history test. Isolated rerun and both full suites passed without weakening it. Archives unchanged at 62 passes, three inherited failures and one warning per runtime.

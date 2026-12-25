@@ -76,12 +76,69 @@ def test_private_receipt_review(tmp_path):
     with pytest.raises(ValueError):
         audit(tmp_path, index, {"policy": "ignore"})
 
+
 def test_separate_claim_and_issuer_coverage():
     from valuation.local_study import score
 
-    rows = resolve(entries("Demo\nOther\nMissing"),
-                   [listing(), listing(aliases=["OTHER"],claim="second")],DATE)
+    rows = resolve(
+        entries("Demo\nOther\nMissing"),
+        [listing(), listing(aliases=["OTHER"], claim="second")],
+        DATE,
+    )
     result = score(rows)
     assert result["requested"] == 3 and result["issuers"] == 1
     assert result["identified"] == 2 and result["tiers"]["D"] == 3
     assert result["growth"] == result["full"] == result["anchors"] == 0
+
+
+def test_operating_gap_keeps_filing_lead():
+    from valuation.onboarding import investigate
+
+    row = dict(
+        status="unresolved",
+        review=dict(
+            classification={"route": "operating review"}, sources=["cover"], blocker="check period"
+        ),
+    )
+    context = investigate(row)
+    assert context["sources"] == ["cover"]
+    assert "period" in context["next"]
+    assert "reported" not in context
+
+
+def test_review_has_replay_scope():
+    from valuation.onboarding import trace
+
+    assert trace({}) is None
+    with pytest.raises(ValueError):
+        trace({"knowledge": {"company": {"review": "pending"}}})
+
+
+@pytest.mark.parametrize("route", ["bank", "holding / look-through"])
+def test_specialized_claim_never_calls_operating_model(route):
+    from valuation.local_study import assess
+    from valuation.onboarding import investigate
+
+    row = resolve(entries("DEMO"), [listing()], DATE)[0]
+    row["review"] = dict(classification=dict(route=route))
+    assert not assess(row, {"issuers": {"example": {}}}, "revision")
+    assert row["status"] == "withheld" and "assessment" not in row
+    assert investigate(row)["tests"]
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        {"trading_currency": "EUR"},
+        {"reporting_currency": "EUR"},
+        {"instrument": "receipt"},
+        {"claim": "preferred"},
+        {"ordinary_per_receipt": "1/2"},
+        {"standard": "IFRS"},
+    ],
+)
+def test_incompatible_listing(extra):
+    from valuation.onboarding import listing_gap
+
+    assert listing_gap(listing(venue="NYSE", claim="common") | extra)
+    assert not listing_gap(listing(venue="NYSE", claim="common"))

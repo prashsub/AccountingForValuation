@@ -6,6 +6,7 @@ from .annual_screen import read
 from .bundles import check
 from .company import bind
 from .history import revision
+from .onboarding import SPECIAL, exposures, investigate, listing_gap, trace
 from .research_watch import evaluate
 
 
@@ -42,7 +43,20 @@ def score(rows):
 
 
 def assess(row, cfg, rev):
+    route = row.get("review", {}).get("classification", {}).get("route")
+    classification = row.get("review", {}).get("classification", {})
+    basis = dict(row.get("identity", {}))
+    if "ordinary_per_receipt" in classification:
+        basis["ordinary_per_receipt"] = classification["ordinary_per_receipt"]
+    if basis:
+        row["listing_gap"] = listing_gap(basis)
+    if route in SPECIAL:
+        row.update(status="withheld", gap=" ".join(SPECIAL[route]), overlap_check=True)
+        return False
     if "identity" not in row:
+        return False
+    if row.get("listing_gap"):
+        row.update(status="withheld", gap=row["listing_gap"])
         return False
     item = row["identity"]
     issuer = item["issuer"]
@@ -65,7 +79,8 @@ def assess(row, cfg, rev):
         "incompatible profile",
     )
     result, hit = evaluate(cfg, issuer, at, rev)
-    row.update(status=result["status"], assessment=result)
+    audit = trace(result)
+    row.update(status=result["status"], assessment=result, decisions=audit)
     if "market" in result:
         row.pop("gap")
     else:
@@ -97,6 +112,9 @@ def study(rows, config, dates):
             row.setdefault("gap", "Verify identity, source and profile dates.")
         except (KeyError, TypeError, OSError, AttributeError, IndexError):
             row.update(status="error", gap="Repair the private research file and rerun.")
+    exposures(rows)
+    for row in rows:
+        row["onboarding"] = investigate(row)
     return dict(
         schema="local-study-1",
         revision=rev,

@@ -31,3 +31,9 @@ Review the private checks by security and date. A and B are candidate market evi
 In setup, use `profiles` to map issuer IDs to absolute local paths of existing [growth research settings](INVESTOR-REVIEW.md). Keep separate research stores and permissions for separate studies. A compatible reviewed company file, symbol, common claim, venue, calendar and dated scope must all match. Put any background review in a separate private `intake` file with a `rows` array keyed by `input`. A lead on a filing is never itself a filing. Do not treat administrative notes added later as period facts.
 
 Read `study.json` for security-level results. Each date counts requests separately from distinct identified issuers. Only a complete hurdle grid with a permitted A/B observation counts as a full comparison. Growth needs an actual central inversion. Keep the denominator intact for unresolved, conditional and missing cases.
+
+## Review company evidence
+
+Use the existing versioned company files and signed intervention records. A trace carries the selected filing scope, vintage, decision IDs, evidence, reasons, exclusions, expiry and effects. Revert by selecting the predecessor in a separate output directory. Compare the snapshot and any rejected actions before reuse.
+
+A review row can include `sources`, `blocker`, `exposures` (shared review identifiers), and `classification` with `route`, `basis` and known `ordinary_per_receipt`. Supported triage routes include `operating review`, `bank` and `holding / look-through`. Only the established common operating model can progress. Enter any known `reporting_currency`, `trading_currency` and `standard` on the dated listing. An incompatible instrument, conversion basis or currency withholds the workflow. A prior receipt ratio is a lead for research. It cannot certify dated rights or a price. No aggregation across exposures.
