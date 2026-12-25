@@ -89,3 +89,16 @@ def test_effective_alias():
     x["aliases"][0]["through"] = "2025-12-19"
     with pytest.raises(ValueError):
         decision(x, "2026-12-18")
+
+
+def test_parent_reconciliation_requires_the_outside_component():
+    from valuation.transfer_annual import parent
+
+    # 2024 comparative presentations, USD millions.
+    assert parent(35509, 18606, 16903, None, None) == 16903
+    assert parent(256938, 103781, 152318, 153157, 839) == 152318
+    assert parent(87764, 68270, None, 19494, 3) == 19491
+    with pytest.raises(ValueError):
+        parent(87764, 68270, None, 19494, None)
+    with pytest.raises(ValueError):
+        parent(256938, 103781, 153157, 153157, 839)

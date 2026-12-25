@@ -238,12 +238,26 @@ def project(r, *, metrics, prices):
         return next(iter(values), None)
 
     annual = d["scope"]["annual"]
-    fy = next(
-        (x["end"] for x in facts.values() if x["accession"] == annual and x["role"] == "income"),
-        None,
-    )
-    add("income", single("income", annual, fy), ["income"], period=fy)
-    add("book", single("book", d["scope"]["interim"] or annual, end), ["book"], period=end)
+    if "annual" in r:
+        result = r["annual"]
+        add(
+            "book",
+            result["book"],
+            ["book", "total_equity", "minority", "assets", "liabilities"],
+            period=end,
+        )
+        add("income", result["income"], ["net"], period=end)
+    else:
+        fy = next(
+            (
+                x["end"]
+                for x in facts.values()
+                if x["accession"] == annual and x["role"] == "income"
+            ),
+            None,
+        )
+        add("income", single("income", annual, fy), ["income"], period=fy)
+        add("book", single("book", d["scope"]["interim"] or annual, end), ["book"], period=end)
     add(
         "trailing",
         r.get("trailing", r.get("interim", {}).get("trailing", {})).get("income"),

@@ -553,3 +553,7 @@ From f5332f9 two installed [weekly anchors](WATCHLIST.md#weekly-transfer) passed
 ## R7-04 verified
 
 After 799523d the [local projections](WATCHLIST.md#local-dimensional-view) traced the distribution adjustment to three original roles and compared four distinct parent balances across two companies. Each trailing numerator tied to exactly three contexts. Permission withdrawal, combined units and duplicate guard tested. See `test_metric_comparison_rejects_duplicate_grain_and_unit` and `test_effective_alias`. R7A source and fresh isolated wheel each passed 439. Four installed runs at both widths, two legacy lease replays, 108 R2 checks and both Microsoft freezes passed. Planner 25 and boundaries 16 passed. Both independent runs retained 62 passes and [three inherited failures](TICKER.md#inherited-controls).
+
+## R7-05 verified
+
+From 5213f62 ten installed slots, ten tied parent balances, four indicative anchors, two comparisons, six valuation refusals and no errors. See [onboarding evidence](WATCHLIST.md#annual-transfer-and-recovery) and `test_parent_reconciliation_requires_the_outside_component`. Paired CLI seconds and unchanged in-process repeat seconds respectively for COST 4.11/0.43, MSFT 15.44/16.86, TXN 2.27/0.87, CVX 3.34/1.90 and CAT 4.71/1.91. No repeat edits. Exact JSON equality and both widths passed. R7B 440 source and 440 fresh installed. Original controls retained. Planner 25 and boundaries 16 passed. Both independent runs retained 62 passes and [three inherited failures](TICKER.md#inherited-controls).

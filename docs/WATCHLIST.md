@@ -59,3 +59,17 @@ for v in views:
             evidence = trace(v, key)
             print(evidence["judgment"]["rule"]["name"], len(evidence["observations"]))
 ```
+
+## Annual transfer and recovery
+
+For a company with only annual primary evidence use `annual-ledger-1`, the original `annual` feed, `manifest`, `inventory` and `reviews` paths for the development set only. The issuer entry supplies ticker and permission flags. Use the annual accession and actual end in the profile with `interim` null. Require the calendar convention to match the filed duration. Never relabel the annual balance as a newer quarter. The submissions receipt exposes later interim periods without providing their financial inputs. Annual-only reports list the missing work and remain outside the anchor count.
+
+The installed command is `valuation evaluate TXN --as-of 2025-12-19 --growth` with the configured private profile. Repeat with the second cutoff and another active alias. The command returns 2 on a partial report and 0 for an anchor. The annual path reopens the verified primary and complete inventory via `earnings.restore` in statement mode. Compare direct parent equity to assets less liabilities and any disclosed outside share. A separate consolidated total and disclosed minority amount can identify parent equity by subtraction. Reject competing amounts or an unsupported inference from a blank component. Preserve conditional EPS evidence and any participation allocation separately.
+
+| Added business | First unchanged pair | Reused inputs and manual work | Remaining evidence |
+|---|---|---|---|
+| Texas Instruments | 0.67 / 0.84 s | One assisted file and two fiscal scopes. Existing claim review, no new numeric overrides. | Participating rights, comparable interim statements and share economics. |
+| Chevron | 0.89 / 0.94 s | Same annual path. Confirm direct parent and minority reconciliation. | Verify common numerator, shares, interim distributions and treatment of noncontrolling interests. |
+| Caterpillar | 0.71 / 0.68 s | Same annual path. Reconcile parent from consolidated less disclosed minority. | Resolve share count conflicts, financing scope and interim distributions. |
+
+All six initial R7A wheel calls returned 2 with “Check private configuration and output directory” before an issuer was registered. No assumed zero or invented market comparison. One shared annual adapter change covers these presentations. Machine times include process startup and vary with concurrent checks. No reliable analyst wall-time measurement exists. Revisit the company file after changed evidence. Use a new output directory for a new study.

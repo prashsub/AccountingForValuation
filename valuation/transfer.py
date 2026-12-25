@@ -35,6 +35,12 @@ def forward(cfg, issuer, cutoff):
     check(src["metrics_allowed"] is True, "permission")
     d = company.bind(cfg, issuer, cutoff)
     check(d["alias"]["symbol"] == symbol and d["review"] == "assisted", "check effective profile")
+    if d["mapping"] == "annual-ledger-1":
+        from .transfer_annual import build
+
+        build(cfg, d, r)
+        r["snapshot"] = store(Path(cfg["output"]), "snapshots", r)
+        return r
     gaap, docs, hashes = company.filing_pair(cfg, d)
     k = company.record_decision(cfg, d, gaap, docs, hashes)
     if d["mapping"] == "business-1":
