@@ -245,6 +245,21 @@ def recover(cfg, d, r):
         and (r["annual"]["book"] is None or a.get("parent") == r["annual"]["book"]),
         "annual tie",
     )
+    result = assemble(
+        periods, quarter_inventory=uid, receipt=cfg["issuers"][d["issuer"]]["facts_receipt"]
+    )
+    t = result["trailing"]
+    r["recovery"] = result
+    r["trailing"] = t
+    for p in periods.values():
+        r["observations"].extend(p["facts"].values())
+
+
+def assemble(periods, **references):
+    """Calculate the same fiscal bridge from either verified input path."""
+    a = periods["annual"]["values"]
+    y = periods["annual"]["source"]
+    q = periods.get("current", {}).get("source")
     v = {k: p["values"] for k, p in periods.items()}
     t = {}
     for k in set(FLOWS) - {"basic", "diluted", "eps", "diluted_eps"}:
@@ -255,8 +270,7 @@ def recover(cfg, d, r):
         periods=periods,
         trailing=t,
         balance_date=(q or y)["end"],
-        quarter_inventory=uid,
-        receipt=cfg["issuers"][d["issuer"]]["facts_receipt"],
+        **references,
         missing=sorted(
             {
                 "income",
@@ -279,10 +293,7 @@ def recover(cfg, d, r):
     if "parent" in last:
         result["parent"] = last["parent"]
     result.update(movements=movements(result), gaps=diagnose(result))
-    r["recovery"] = result
-    r["trailing"] = t
-    for p in periods.values():
-        r["observations"].extend(p["facts"].values())
+    return result
 
 
 def diagnose(a):

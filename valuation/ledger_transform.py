@@ -1,0 +1,222 @@
+"""Reconcile selected first-party statements without calling a valuation engine."""
+
+from datetime import date, timedelta
+
+from .financial_store import issue, require
+from .history import digest
+from .ledger_facts import extract, mapping
+from .refresh_facts import assemble, reconcile
+
+
+def choose(docs):
+    """Match interim periods to actual fiscal boundaries. Never annualize a quarter."""
+    annual = sorted((d for d in docs if d["form"] == "10-K"), key=lambda d: d["end"])
+    if not annual:
+        return {}
+    years = {v["end"] for v in annual}
+    require(len(annual) == len(years), "duplicate fiscal end")
+
+    def after(d):
+        return (date.fromisoformat(d["end"]) + timedelta(days=1)).isoformat()
+
+    slots = {}
+    for slot, prev, current in zip(("annual", "previous", "oldest"), annual[-2::-1], annual[::-1]):
+        slots[slot] = (current, after(prev))
+    q = max(
+        (d for d in docs if d["form"] == "10-Q" and d["end"] > annual[-1]["end"]),
+        key=lambda d: d["end"],
+        default=None,
+    )
+    if q and len(annual) >= 2:
+        slots["current"] = (q, after(annual[-1]))
+        days = (date.fromisoformat(q["end"]) - date.fromisoformat(annual[-1]["end"])).days
+        # Only exact calendar anniversaries or the matching week count.
+        prior = [
+            d
+            for d in docs
+            if d["form"] == "10-Q"
+            and annual[-2]["end"] < d["end"] < annual[-1]["end"]
+            and (
+                d["end"][5:] == q["end"][5:]
+                or days % 7 == 0
+                and (date.fromisoformat(d["end"]) - date.fromisoformat(annual[-2]["end"])).days
+                == days
+            )
+        ]
+        if len(prior) == 1:
+            slots["prior"] = (prior[0], after(annual[-2]))
+    return slots
+
+
+def prepare(db, row, versions):
+    from .ledger_intake import Intake
+
+    lead = row["lead"]
+    manifest = row["manifest"]
+    identity = lead["identity"]
+    at = identity["cutoff"]
+    require(manifest["discovery"] == digest(lead) and manifest["identity"] == identity, "lead")
+    check = Intake(db).collect(lead, [])
+    docs = [r["report"] for r in check["documents"]]
+    slots = choose(docs)
+    accepted = {r["report"]["acc"]: r for r in check["documents"] if r["state"] == "verified"}
+    outputs = {}
+    observations = {}
+    gaps = []
+    for slot, (doc, start) in slots.items():
+        acc = doc["acc"]
+        if acc not in accepted:
+            item = next(r for r in check["documents"] if r["report"]["acc"] == acc)
+            gaps.append(item["gap"])
+            continue
+        files = accepted[acc]["sources"]
+        key = files[doc["primary"]]
+        when = doc["available"]
+
+        def parse(inputs, key=key, when=when):
+            source = inputs[0]["data"]
+            return extract(db.raw(key, when), source)
+
+        try:
+            uid, _ = db.derive(
+                "observation", when, [key, files["index"]], versions["reader"], {}, parse
+            )
+        except (ArithmeticError, ValueError, SyntaxError, KeyError, TypeError, AttributeError):
+            gaps.append(issue("extraction", slot, [key]))
+            continue
+        observations[slot] = uid
+        for label in [slot, "comparative"] if slot == "current" and "prior" in slots else [slot]:
+            target, begin = slots["prior" if label == "comparative" else label]
+            try:
+                outputs[label] = db.derive(
+                    "mapping",
+                    when,
+                    [uid],
+                    versions["mapping"],
+                    [target, begin],
+                    lambda rows, d=target, b=begin: mapping(rows[0]["data"]["value"], d, b),
+                )
+            except (ArithmeticError, ValueError, KeyError, TypeError):
+                gaps.append(issue("context", label, [uid]))
+    for report in docs:
+        if report["form"] in ("10-K/A", "10-Q/A"):
+            gaps.append(
+                issue("judgment", "amendment " + report["acc"], report["original_candidates"])
+            )
+    if not slots:
+        gaps.append(issue("missing_original", "annual history", []))
+    return dict(identity=identity, at=at, gaps=gaps, observations=observations, maps=outputs)
+
+
+def review(rule, identity, at):
+    from .financial_store import day
+
+    return bool(
+        rule
+        and rule.get("review") == "assisted"
+        and rule.get("active") is True
+        and rule["security"] == identity["security"]
+        and day(rule["since"]) <= at <= day(rule["through"])
+        and all(rule.get(k) for k in ("reason", "evidence", "exclusions", "invalidate", "rollback"))
+        and rule["id"] == digest({k: v for k, v in rule.items() if k != "id"})
+    )
+
+
+def apply_comparative(periods, current, rule, identity, at):
+    """A later filed comparator may only supply a missing, separately evidenced fact."""
+    from .refresh_facts import FLOWS
+
+    field = rule["field"]
+    prior = periods["prior"]
+    same = current["source"] == prior["source"] and current["start"] == prior["start"]
+    require(
+        review(rule, identity, at)
+        and rule["treatment"] == "filed-comparative"
+        and same
+        and field in FLOWS
+        and field not in prior["values"]
+        and field not in prior["reported"]
+        and field not in prior["conflicts"]
+        and field in current["reported"]
+        and not current["conflicts"]
+        and rule["evidence"] == [r["key"] for r in current["alternatives"][field]]
+        and all(
+            prior["reported"][k] == current["reported"][k]
+            for k in prior["reported"].keys() & current["reported"].keys()
+        ),
+        "inapplicable comparative",
+    )
+    prior["values"][field] = current["reported"][field]
+    prior["adjustment"] = dict(
+        role=field,
+        decision=rule["id"],
+        source=periods["current"]["source"]["acc"],
+        evidence=rule["evidence"],
+        after=current["reported"][field],
+    )
+
+
+def reconcile_periods(maps, identity, at, rules):
+    periods = {}
+    gaps = []
+    for slot, (key, m) in maps.items():
+        if slot == "comparative":
+            continue
+        p = periods[slot] = dict(
+            source=m["source"],
+            start=m["start"],
+            span=m["span"],
+            mapping=key,
+            reported=m["reported"],
+            conflicts=m["conflicts"],
+            values={},
+        )
+        if m["conflicts"]:
+            gaps.append(issue("context", slot, [key]))
+        try:
+            p["values"] = reconcile(m["reported"])
+        except (ValueError, KeyError, ArithmeticError):
+            gaps.append(issue("judgment", slot, [key]))
+    required = {"oldest", "previous", "annual", "prior", "current"}
+    result = dict(periods=periods, issues=gaps, applied=[], rejected=[])
+    if not required <= periods.keys():
+        gaps.append(issue("missing_original", sorted(required - periods.keys()), []))
+        return result
+    if "comparative" in maps:
+        comp = maps["comparative"][1]
+        for rule in rules:
+            try:
+                apply_comparative(periods, comp, rule, identity, at)
+                result["applied"].append(rule["id"])
+            except (ValueError, KeyError, TypeError):
+                result["rejected"].append(rule.get("id"))
+                if rule.get("active"):
+                    gaps.append(
+                        issue("judgment", "changed applicability", [maps["comparative"][0]])
+                    )
+    if gaps:
+        return result
+    result.update(assemble(periods))
+    if result["missing"] or result["conflicts"]:
+        gaps.append(issue("context", "trailing flows", [k for k, m in maps.values()]))
+    for label in ("annual", "current", "prior"):
+        p = periods[label]
+        if result["movements"][label].get("unallocated") != 0:
+            gaps.append(issue("judgment", label + " equity movement", [p["mapping"]]))
+    return result
+
+
+def share_checks(db, prepared, accounts):
+    from .filed_bridge import Filed
+    from .share_review import precision
+
+    result = {}
+    issuer = prepared["identity"]["issuer"]
+    for slot in ("annual", "prior", "current"):
+        from_slot = "current" if slot == "prior" else slot
+        ref = prepared["observations"][from_slot]
+        record = db.get(ref, prepared["at"])["data"]["value"]
+        receipt = dict(sha256=record["rows"][0]["sha256"], inventory=ref)
+        f = Filed(dict(issuer=issuer, recovery=accounts), slot, {slot: (record, receipt)})
+        result[slot] = dict(counts=precision(f), facts=f.trace, receipt=receipt)
+    return result
