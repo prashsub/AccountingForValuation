@@ -33,7 +33,7 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R8-02 | R8-01 | auto | done | [Generalize price matching](ACCEPTANCE.md#r8-02-compatible-prices) and test Costco entitlement and compatible closes. | [proof](docs/PROGRESS.md#r8-02-verified) |
 | R8-03 | R8-01 | auto | done | [Discover eligible filings](ACCEPTANCE.md#r8-03-filing-discovery) and persist decisions separately from new dated scopes. | [proof](docs/PROGRESS.md#r8-03-verified) |
 | R8-04 | R8-01 | auto | done | [Recover and reconcile inputs](ACCEPTANCE.md#r8-04-evidence-coverage) for eight partial issuers with an actionable gap list. | [proof](docs/PROGRESS.md#r8-04-verified) |
-| R8-05 | R8-01 | auto | todo | [Extend shared valuation](ACCEPTANCE.md#r8-05-shared-valuation) beyond the original two anchors and validate cross-issuer rule reuse. | - |
+| R8-05 | R8-01 | auto | done | [Extend shared valuation](ACCEPTANCE.md#r8-05-shared-valuation) beyond the original two anchors and validate cross-issuer rule reuse. | [proof](docs/PROGRESS.md#r8-05-verified) |
 | R8-06 | R8-03 | auto | todo | [Refresh incrementally](ACCEPTANCE.md#r8-06-incremental-refresh) on real new evidence without per-date company edits. | - |
 | R8-07 | R8-01 | auto | todo | [Deliver the coverage comparison](ACCEPTANCE.md#r8-07-watchlist-results) for the fixed ten, measure effort and verify the watchlist. | - |
 | M0-01 | - | auto | done | Persist ordered selection independently of deduplicated filing content. Test 3000 → 6000 → 3000 after reopen, unchanged retry, timestamp ties and migration from an old database. | [proof](docs/PROGRESS.md#m0-repair-review) |

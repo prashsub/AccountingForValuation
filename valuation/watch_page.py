@@ -123,8 +123,10 @@ function evidence(r){
   html+=table(['Period','End','Available','Parent income','Parent book','Cash dividend'],Object.values(f.periods).map(q=>[q.span,q.source.end,q.source.available,...['income','parent','paid'].map(k=>fmt(q.values[k],'income'))]))
   html+=more('Share and equity movements, distributions and open items',dump({bridge:f.movements,missing:f.missing,conflicts:f.conflicts,gaps:f.gaps}))
   html+=more('Filed roles by fiscal period',dump(f.periods))
+  html+=more('Applied decisions and rejected matches',dump({actions:d.actions,rules:Object.fromEntries(Object.entries(f.periods).map(([k,p])=>[k,p.outside_check]))}))
   html+=more('Trailing flows and source vintage',dump({flows:f.trailing,facts:f.receipt,inventory:f.quarter_inventory}))
  }
+ if(r.entitlement)html+=more('Detached payment and decision',dump({payment:r.entitlement,decision:d.actions,perShare:r.anchors.rows.map(u=>[u.rate,u.detached])}))
  if(r.claim_review){
   const t=r.claim_review
   if(t.sensitivity)html+='<h3>Interest sensitivity · conditional</h3>'+table(['Lower interest','Net carry','Owner earnings','10% anchor'],t.sensitivity.map(s=>[fmt(s.reduction,'income'),fmt(s.carry,'income'),fmt(s.earnings,'owner'),fmt(s.dated[1])]))
@@ -153,7 +155,8 @@ function evidence(r){
   const facts=links.map(key=>v.facts[key])
   return more(title,'<p>'+esc(v.definitions[m.metric][1])+' · '+esc(m.state)+'</p><p>Profile '+esc(m.decision.slice(0,12))+' · snapshot '+esc(m.snapshot.slice(0,12))+'</p>'+
    (m.quote?dump(v.quotes[m.quote]):'')+(facts.length?table(['Observation','End','Amount','Unit','Filing'],facts.map(f=>[f.concept.split('}').pop(),f.end,f.value,f.unit,f.accession])):'')+
-    more('Context, units and source references',dump(facts)))
+    more('Context, units and source references',dump(facts))+
+    (v.checks?.[id]?more('Supporting checks outside the calculation',dump(v.checks[id].map(key=>v.facts[key]))):''))
  }).join('')
  return html+more('Profile and lineage',dump(k))
 }

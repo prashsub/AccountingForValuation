@@ -21,7 +21,7 @@ def eligible(r, proof):
         and d["security"].split(":")[1] in ("NYSE", "Nasdaq")
         and d["alias"]["symbol"] == r["symbol"]
         and at == d["scope"]["cutoff"] == a["decision"]
-        and a["at"] == d["scope"]["end"]
+        and a["at"] == r.get("recovery", {}).get("balance_date", d["scope"]["end"])
         and a["days"] == (day(at) - day(a["at"])).days
         and a["shares"] == r["forecast"]["shares"] > 0,
         "common claim mismatch",
@@ -39,7 +39,7 @@ def eligible(r, proof):
         proof["schema"] == "claim-basis-1"
         and proof["security"] == p["security"]
         and proof["cutoff"] == at
-        and proof["accession"] == r["knowledge"]["filing"]["acc"]
+        and proof["accession"] == p["quarter"]
         and proof["review"] == "assisted"
         and ("statement" not in r or proof["last_split"] == r["statement"]["identity"]["split"])
         and proof["basis"] == "raw"
@@ -51,6 +51,14 @@ def eligible(r, proof):
         "review period, split and entitlement",
     )
     result = dict(split=proof["last_split"], evidence=proof)
+    if "entitlement" in r:
+        check(
+            proof["treatment"] == "detached"
+            and proof["event"] == r["entitlement"]
+            and all(row["detached"] > 0 for row in a["rows"]),
+            "detached amount",
+        )
+        return result
     if not distribution.get("applied"):
         check(
             proof["treatment"] == "unchanged"

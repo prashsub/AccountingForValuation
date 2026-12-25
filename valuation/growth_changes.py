@@ -41,6 +41,8 @@ def decompose(before, after, reported):
             b["earnings"] * u["factor"] / rate * (1 / b["shares"] - 1 / a["shares"])
         )
         parts["Days"] = b["earnings"] * (v["factor"] - u["factor"]) / rate / b["shares"]
+        if "detached" in u or "detached" in v:
+            parts["Detached dividend"] = u.get("detached", 0) - v.get("detached", 0)
         delta = v["dated"] - u["dated"]
         remainder = delta - sum(parts.values())
         check(abs(remainder) < 0.01, "anchor attribution")

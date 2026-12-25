@@ -87,6 +87,10 @@ def discover(cfg, p, at):
         "conflicting accession",
     )
     selection = select(family.values(), at, p["calendar"])
+    from .interventions import applicable
+
+    actions = applicable(cfg, p, at, selection)
+    p = dict(p, interventions=[x["id"] for x in actions["applied"].values()])
     y, q = selection["annual"], selection["interim"]
     # The annual ledger binds its source at the fiscal balance date. Newer
     # observations bind separately. Never move an annual number to an interim.
@@ -117,6 +121,7 @@ def discover(cfg, p, at):
     check(d["alias"]["symbol"] == src["symbol"], "alias changed")
     binding = dict(
         schema="filing-selection-1",
+        actions=actions,
         selection=selection,
         method=d["mapping"],
         calendar=d["calendar"],
@@ -130,4 +135,6 @@ def discover(cfg, p, at):
         expired=[r["accession"] for r in p["rules"] if r["since"] <= at and r != d["rule"]],
     )
     uid = store(Path(cfg["output"]), "selections", binding)
-    return dict(d, selection=selection, selection_id=uid, id=digest([d["id"], uid]))
+    return dict(
+        d, actions=actions, selection=selection, selection_id=uid, id=digest([d["id"], uid])
+    )

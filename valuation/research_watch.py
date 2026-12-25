@@ -138,8 +138,13 @@ def focus(a, b):
                 "Distribution",
                 "Check special dividend entitlement and financing before comparing the ex-declaration anchor with a price.",
             )
+        if b.get("entitlement"):
+            return (
+                "Price evidence",
+                "Recheck standalone ownership, distributions and transaction financing before pricing.",
+            )
         return "Price evidence", "Verify the close and split basis to measure the premium."
-    if b.get("annual", {}).get("book") is None:
+    if y.get("book") is None:
         return (
             "Ownership",
             "Separate parent equity from consolidated claims before charging common capital.",

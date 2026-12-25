@@ -49,7 +49,7 @@ def explicit(a, g, n):
     # Years 1 to n inclusive, then capitalize year n+1 at the end of year n.
     flows = [s["residual"] * (1 + g) ** j / (1 + r) ** (j + 1) for j in range(n)]
     tail = s["residual"] * (1 + g) ** n / r / (1 + r) ** n
-    return (s["book"] + fsum([*flows, tail])) * a["factor"]
+    return (s["book"] + fsum([*flows, tail])) * a["factor"] - a.get("detached", 0)
 
 
 def duration(a, price, g, limit=100):
@@ -61,7 +61,7 @@ def duration(a, price, g, limit=100):
     if price <= a["dated"]:
         return dict(x, status="anchor sufficient", years=0, after=a["dated"])
     if g < r:
-        x["ceiling"] = (s["book"] + s["residual"] / (r - g)) * f
+        x["ceiling"] = (s["book"] + s["residual"] / (r - g)) * f - a.get("detached", 0)
         if not g or price >= x["ceiling"]:
             return dict(x, status="impossible")
     # One more step adds a level incremental stream beginning the year after investment.

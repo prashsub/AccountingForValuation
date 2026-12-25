@@ -49,3 +49,32 @@ def test_trailing_parent_net_after_minority():
     with pytest.raises(ValueError):
         reconcile(dict(actual, income=9427))
     assert "parent" not in reconcile(dict(assets=199210, liabilities=117666, total=81544))
+
+
+def test_signed_pattern_requires_both_roles_and_reverses():
+    from valuation.interventions import signed_parent
+
+    v = dict(profit=9427, outside=-2)
+    assert signed_parent(v)["after"] == 9429
+    assert signed_parent(v, disabled=True)["after"] is None
+    assert signed_parent(dict(profit=9427))["state"] == "rejected"
+    assert signed_parent(dict(profit=2329, outside=1, income=2328))["state"] == "confirmed"
+    with pytest.raises(ValueError):
+        signed_parent(dict(v, income=9427))
+
+
+def test_detached_cash_timing():
+    from valuation.treasury_bridge import entitlement
+
+    event = dict(
+        declared="2025-11-18",
+        record="2025-12-05",
+        ex="2025-12-05",
+        payment="2025-12-30",
+        amount=1.38,
+    )
+    assert entitlement(event, "2025-09-30", "2025-12-19", 0.1) * 1.1 ** (11 / 365) == pytest.approx(
+        1.38
+    )
+    with pytest.raises(ValueError):
+        entitlement(event, "2025-09-30", "2025-12-04", 0.1)

@@ -49,7 +49,21 @@ def forward(cfg, issuer, cutoff):
                     "Annual evidence only. Check missing receipts, interim context, conflicts, comparatives and identity."
                 )
             else:
-                r["warnings"].extend(gap["action"] for gap in r["recovery"]["gaps"])
+                from .treasury_bridge import estimate
+
+                decision = d["actions"]["applied"].get("treasury-proxy")
+                if decision:
+                    try:
+                        estimate(r, decision)
+                    except ERRORS:
+                        r["warnings"].append(
+                            "Recheck treasury and class reconciliation, fiscal inputs and the distribution record."
+                        )
+                if "anchors" not in r:
+                    r["warnings"].extend(gap["action"] for gap in r["recovery"]["gaps"])
+                    r["warnings"].append(
+                        "No qualified estimate. Review the dated standalone basis, net issuance and subsequent distributions."
+                    )
         r["snapshot"] = store(Path(cfg["output"]), "snapshots", r)
         return r
     gaap, docs, hashes = company.filing_pair(cfg, d)

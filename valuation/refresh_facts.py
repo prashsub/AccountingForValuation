@@ -51,7 +51,7 @@ FLOWS = {
 COUNTS = {"shares", "issued", "treasury_shares", "count", "basic", "diluted"}
 
 
-def reconcile(values):
+def reconcile(values, *, disabled=False):
     v = dict(values)
     if "total" in v or "book" in v:
         _, b = balances(
@@ -59,10 +59,11 @@ def reconcile(values):
         )
         if b is not None:
             v["parent"] = b
-    if "profit" in v and "outside" in v:
-        net = v["profit"] - v["outside"]
-        check(v.get("income", net) == net, "minority income conflict")
-        v["income"] = net
+    from .interventions import signed_parent
+
+    result = signed_parent(v, disabled=disabled)
+    if result["after"] is not None:
+        v["income"] = result["after"]
     if "allocated" in v and "income" in v:
         v["participation"] = v["income"] - v["allocated"]
     if "issued" in v and "treasury_shares" in v:
@@ -146,7 +147,7 @@ def period(g, doc, start, slot, *, primary=None, comparative=None):
         duration(start, end) in (("annual",) if doc["form"] == "10-K" else ("quarter", "ytd")),
         "unsupported fiscal span",
     )
-    v, obs, conflicts = {}, {}, []
+    obs, conflicts = {}, []
     for role, tags in (BALANCES | FLOWS).items():
         unit = "shares" if role in COUNTS else "USD/shares" if role.endswith("eps") else "USD"
         since = None if role in BALANCES else start
@@ -193,12 +194,13 @@ def period(g, doc, start, slot, *, primary=None, comparative=None):
             conflicts.append(role)
         if found and role not in conflicts:
             obs[role] = found[0]
-            v[role] = found[0][1]["value"]
+    if {"profit", "outside"} <= obs.keys() and obs["profit"][0]["acc"] != obs["outside"][0]["acc"]:
+        conflicts.append("outside")
+        del obs["outside"]
     return dict(
         source=doc,
         start=start,
         span=duration(start, end),
-        values=reconcile(v),
         facts=obs,
         conflicts=sorted(set(conflicts)),
     )
@@ -223,19 +225,26 @@ def recover(cfg, d, r):
             ("oldest", "previous", "annual"), years[:-1], years[1:], strict=True
         )
     }
+    from .interventions import signed_parent
+
+    if q:
+        cells = primary_cells(staged, d["issuer"])
+        periods["current"] = period(g, q, after(y), "current", primary=cells)
+        periods["prior"] = period(g, like, after(years[-2]), "prior", primary=cells, comparative=q)
+    off = "exclude-signed" in d["actions"]["applied"]
+    for p in periods.values():
+        reported = {role: x[1]["value"] for role, x in p["facts"].items()}
+        p["outside_check"] = signed_parent(reported, disabled=off)
+        p["values"] = reconcile(reported, disabled=off)
     a = periods["annual"]["values"]
     check(
         y["end"] == r["annual"]["end"]
-        and a.get("income") == r["annual"]["income"]
+        and (off and "income" not in a or a.get("income") == r["annual"]["income"])
         and a["assets"] == r["annual"]["assets"]
         and a["liabilities"] == r["annual"]["liabilities"]
         and (r["annual"]["book"] is None or a.get("parent") == r["annual"]["book"]),
         "annual tie",
     )
-    if q:
-        cells = primary_cells(staged, d["issuer"])
-        periods["current"] = period(g, q, after(y), "current", primary=cells)
-        periods["prior"] = period(g, like, after(years[-2]), "prior", primary=cells, comparative=q)
     v = {k: p["values"] for k, p in periods.items()}
     t = {}
     for k in set(FLOWS) - {"basic", "diluted", "eps", "diluted_eps"}:

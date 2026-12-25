@@ -51,6 +51,7 @@ def trace(view, key):
         measure=row,
         observations=[view["facts"][k] for k in view["links"][key]],
         judgment=view["decision"],
+        checks=[view["facts"][k] for k in view.get("checks", {}).get(key, [])],
         quote=view["quotes"].get(row["quote"]),
     )
 
@@ -152,6 +153,7 @@ def project(r, *, metrics, prices):
     )
     facts = {}
     links = {}
+    checks = {}
     measures = {}
     quotes = {}
     vintage = r["knowledge"]["source"]
@@ -175,6 +177,8 @@ def project(r, *, metrics, prices):
             currency="USD" if "USD" in item["unit"] else None,
         )
         data.update(item)
+        if "slot" in item:
+            data["vintage"] = r["recovery"]["receipt"]["sha256"]
         key = digest({k: v for k, v in data.items() if k not in ("value", "role")})
         check(key not in facts or facts[key] == data, "conflicting observation")
         facts[key] = data
@@ -229,6 +233,12 @@ def project(r, *, metrics, prices):
                 name != "trailing" or x["form"] == "10-Q" or x["accession"] == d["scope"]["annual"]
             )
         )
+        if "entitlement" in r and name in ("owner", "anchor", "gap", "growth"):
+            from .treasury_bridge import uses
+
+            selected = [k for k in links[key] if uses(name, facts[k])]
+            checks[key] = sorted(set(links[key]) - set(selected))
+            links[key] = selected
         check(value is None or name == "price" or links[key], "missing trace")
 
     end = d["scope"]["end"]
@@ -296,6 +306,7 @@ def project(r, *, metrics, prices):
         definitions={k: list(v) for k, v in DEFINITIONS.items()},
         annual_contexts=r.get("statement", {}).get("refs", {}),
         relationships=RELATIONS,
+        **({"checks": checks} if checks else {}),
         decision=d,
         measures=measures,
         facts=facts,

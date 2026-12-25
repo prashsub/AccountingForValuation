@@ -11,20 +11,21 @@ def solve(a, price):
     numbers(price)
     check(price > 0, "positive price required")
     s, r, f = a["per_share"], a["rate"], a["factor"]
-    opening = price / f
+    detached = a.get("detached", 0)
+    opening = (price + detached) / f
     gap = price - a["dated"]
     row = dict(rate=r, opening_price=opening, gap=gap, gap_fraction=gap / price, dated=a["dated"])
     check(abs(s["book"] + s["capitalized"] + a["timing"] + gap - price) < 0.01, "price bridge")
     try:
         check(s["residual"] > 0, "Nonpositive first residual. A growth premium is unsupported.")
         check(opening > s["book"], "Price at or below book cannot capitalize positive residuals.")
-        check(price - s["book"] * f > 0.005, "Half-cent quote uncertainty reaches book.")
+        check(price + detached - s["book"] * f > 0.005, "Half-cent quote uncertainty reaches book.")
         flows = [(s["earnings"], s["book"] + s["earnings"] - s["closing"])]
         base = project(s["book"], flows, r)
         g = implied(base, opening, lower=nextafter(-1, 0), upper=nextafter(r, 0))
         check(-1 < g < r, "No convergent growth above -100% and below the hurdle.")
         # Independent payout route, including terminal book, after restoring the carry.
-        value = project(s["book"], flows, r, g).dividend_value * f
+        value = project(s["book"], flows, r, g).dividend_value * f - detached
         check(abs(value - price) < 0.01, "Dated payout reprice misses by at least one cent.")
         row.update(growth=g, spread=r - g, repriced=value, error=value - price)
     except (ArithmeticError, ValueError) as exc:
