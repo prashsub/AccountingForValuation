@@ -62,6 +62,16 @@ def forward(cfg, issuer, cutoff):
                         r["warnings"].append(
                             "Reopen award terms, share counts, cash and common allocations."
                         )
+                if "activity-bridge" in treatments:
+                    from .activity import analyze as activity
+
+                    try:
+                        r["activity"] = activity(cfg, r, treatments["activity-bridge"])
+                        r["warnings"].append(r["activity"]["limitation"])
+                    except ERRORS:
+                        r["warnings"].append(
+                            "Reopen activity, tax and claim dimensions against the filing."
+                        )
                 if "share-bridge" in treatments:
                     from .share_review import analyze, benchmark
 

@@ -609,3 +609,7 @@ After b472603 [participating units](INVESTOR-REVIEW.md#participating-units) reco
 ## R9-04 verified
 
 After 701e891 [share movement controls](INVESTOR-REVIEW.md#retirement-and-treasury-checks) tied all six WM parent rolls and bounded count remainders at disclosed precision. Six UNP confirmations and both CMG current-column rejections. Rolled back all six profile decisions and recovered the previous snapshots. CMG mixed-year replacement withheld. Later optional no-dividend estimate passed three independent Decimal equity calculations with 22 source inputs at the middle hurdle. Default funding refusal preserved. WM annual replacement pricing and purchase timing unresolved. `python -m pytest -q tests/test_filed_bridge.py tests/test_growth.py tests/test_watch_transfer.py tests/test_refresh.py tests/test_market_bulk.py` passed 41 including `test_treasury_precision_and_near_miss`.
+
+## R9-05 verified
+
+After 9504e2e [activity treatments](INVESTOR-REVIEW.md#activity-bridges) tied eight reported earnings spans. Mixed tax precision reconciled, six CAT cash rows explained, DHI parent and outside residuals zero in both annuals. Six JNJ spans refused incomplete outside allocations. All eight predecessor snapshots restored. Show the single-line sensitivity separately, no new eligible investments or per-share estimates. `python -m pytest -q tests/test_filed_bridge.py tests/test_growth.py tests/test_refresh.py tests/test_market_bulk.py tests/test_watch_transfer.py` passed 42 including `test_reject_inferred_parent_scope`.

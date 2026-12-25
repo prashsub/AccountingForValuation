@@ -40,7 +40,7 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R9-02 | R9-01 | auto | blocked | [Compare COST and UNP](ACCEPTANCE.md#r9-02-costco-and-union-pacific) at both dates, separating conditional cases and unresolved claims from matched valuations. | [proof](docs/PROGRESS.md#r9-02-blocked) |
 | R9-03 | R8-07 | auto | done | [Reconcile TXN participating claims](ACCEPTANCE.md#r9-03-participating-securities) and test the common book and income allocation at both dates. | [proof](docs/PROGRESS.md#r9-03-verified) |
 | R9-04 | R8-07 | auto | done | [Reconcile CMG and WM share movements](ACCEPTANCE.md#r9-04-share-movements) and test retirement, awards and treasury treatment against UNP. | [proof](docs/PROGRESS.md#r9-04-verified) |
-| R9-05 | R8-07 | auto | todo | [Separate operations, financing and outside claims](ACCEPTANCE.md#r9-05-operating-and-financing-activities) for CVX, CAT, JNJ and DHI. | - |
+| R9-05 | R8-07 | auto | done | [Separate operations, financing and outside claims](ACCEPTANCE.md#r9-05-operating-and-financing-activities) for CVX, CAT, JNJ and DHI. | [proof](docs/PROGRESS.md#r9-05-verified) |
 | R9-06 | R8-07 | auto | todo | [Refresh the ten-company watchlist](ACCEPTANCE.md#r9-06-watchlist-refresh) with real staggered events, isolated failures and deterministic recovery. | - |
 | R9-07 | R8-07 | auto | todo | [Verify the investor workflow](ACCEPTANCE.md#r9-07-investor-review) including correction, independent calculations and the 20-slot coverage comparison. | - |
 | M0-01 | - | auto | done | Persist ordered selection independently of deduplicated filing content. Test 3000 → 6000 → 3000 after reopen, unchanged retry, timestamp ties and migration from an old database. | [proof](docs/PROGRESS.md#m0-repair-review) |

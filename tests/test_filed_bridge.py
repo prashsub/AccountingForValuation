@@ -31,3 +31,12 @@ def test_treasury_precision_and_near_miss():
     assert agrees(630282461 - 232564661, 397700000, "-5")
     assert not agrees(630282461, 397700000, "-5")
     assert not agrees(630282461 - 232564661, 397700000, "INF")
+
+
+def test_reject_inferred_parent_scope():
+    from valuation.activity import confirm_parent
+
+    with pytest.raises(ValueError):
+        confirm_parent({"income": None})
+    with pytest.raises(ValueError):
+        confirm_parent({"profit": None, "income": None})
