@@ -112,6 +112,14 @@ def study(rows, config, dates):
             records[key] = r
     hits = 0
     previous = {}
+    screens = {}
+    if "screen" in config:
+        from .statement_leads import attach
+
+        try:
+            screen = read(config["screen"])
+        except (ValueError, TypeError, OSError):
+            screen = {}
     catalog = {}
     if "catalog" in config:
         from .filing_leads import lookup
@@ -126,6 +134,11 @@ def study(rows, config, dates):
         previous[key] = row
         if key in records:
             row["review"] = records[key]
+        if "screen" in config:
+            try:
+                attach(screen, screens, row)
+            except (ValueError, TypeError, KeyError, OSError, AttributeError, ArithmeticError):
+                row["screen_gap"] = "Check the secondary observations and immutable index."
         if "catalog" in config:
             try:
                 lookup(options, catalog, row)

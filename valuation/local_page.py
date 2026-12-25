@@ -5,7 +5,7 @@ import json
 from .growth_report import anchors, market, requirements
 from .history import encode
 from .local_study import metrics
-from .report import h
+from .report import h, table
 
 STYLE = """
 *{box-sizing:border-box}body{margin:0;background:#f2f5f3;color:#163f37;font:16px/1.5 system-ui}
@@ -104,6 +104,37 @@ def filing_notes(row):
     )
 
 
+def screen_notes(row):
+    if "screen_gap" in row:
+        return "<p>" + h(row["screen_gap"]) + "</p>"
+    data = row.get("screen")
+    if not data:
+        return ""
+    s = "<h3>Issuer screen · separate from valuation</h3>"
+    s += f"<p>{h(data['attribution'])} Available from {h(data['available'])}.</p>"
+    if data.get("conflict"):
+        return (
+            s + "<p>Conflicting observations across listings. Review the original statements.</p>"
+        )
+    if len(data["lines"]) > 1:
+        s += "<p>Repeated issuer facts across listings. Verify each claim separately.</p>"
+    s += "<p>Assets less liabilities and equity · " + h(data["balance"])
+    if "difference" in data:
+        s += f" · USD {h(data['difference'])}"
+    s += ". Check minority interests, temporary equity and scope before using common book.</p>"
+    if data.get("nonpositive"):
+        s += "<p>Nonpositive annual income. Review loss persistence and taxes before forecasting.</p>"
+    s += "<p>Period ends alone cannot establish identical durations. Annual cash differences exclude other investment needs. No trailing sum, common allocation or share conversion inferred.</p>"
+    for key, value in data["diagnostics"].items():
+        fmt = f"{float(value):.2%}" if key.endswith("/ sales") else "USD " + h(value)
+        s += f"<p>{h(key)} · {fmt}</p>"
+    rows = [
+        [k, v["period"], v["end"], v["unit"], v["value"]] for k, v in data["observations"].items()
+    ]
+    s += table(["Field", "Span", "End", "Unit", "Reported by screen"], rows)
+    return s
+
+
 def card(i, row):
     name = h(row["input"])
     date = row["cutoff"]
@@ -135,6 +166,7 @@ def card(i, row):
             + "</p>"
         )
     s += economics(row)
+    s += screen_notes(row)
     s += filing_notes(row)
     for msg in result.get("warnings", []):
         s += "<p>" + h(msg) + "</p>"

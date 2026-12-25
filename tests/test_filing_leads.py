@@ -47,3 +47,33 @@ def test_missing_catalog_keeps_study_available(tmp_path):
     result, _ = study(rows, {"catalog": str(tmp_path / "missing")}, [at])
     assert result["rows"][0]["catalog_gap"]
     assert result["coverage"][at]["anchors"] == 0
+
+
+def test_secondary_screen_cannot_be_used_early():
+    from valuation.statement_leads import investigate
+
+    item = dict(issuer_id="example", observations={})
+    assert investigate(item, "2026-12-18", "2025-12-19") is None
+    evidence = investigate(item, "2026-12-18", "2026-12-18")
+    assert evidence["balance"] == "incomplete" and not evidence["diagnostics"]
+    assert "anchors" not in evidence and "assessment" not in evidence
+
+
+def test_no_secondary_admission_by_date_or_alias(tmp_path):
+    from valuation.statement_leads import attach, fields, import_screen
+
+    with pytest.raises(ValueError, match="future"):
+        fields({"Assets": "NaN", "Assets As Of": "2026-12-18"}, "2025-12-19")
+    with pytest.raises(ValueError, match="review"):
+        import_screen(None, {}, {"private_screening": False}, tmp_path)
+    row = {"cutoff": "2025-12-19", "review": {"issuer_id": "example"}}
+    cache = {
+        "issuers": {"example": {"issuer_id": "example", "observations": {}}},
+        "grant": {"private_screening": True, "available": "2026-12-18"},
+    }
+    attach({}, cache, row)
+    assert "screen" not in row
+    cache["grant"]["private_screening"] = False
+    row["cutoff"] = "2026-12-18"
+    attach({}, cache, row)
+    assert "screen" not in row

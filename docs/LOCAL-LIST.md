@@ -64,3 +64,17 @@ python -m valuation.filing_leads archive intake.json filing-store --since 2022-0
 ```
 
 The importer verifies both pinned file hashes and writes a local pointer. Set `catalog` in the private setup to the path of `filing-store/catalog.json`, then rerun the weekly command. Rebuild the index when intake coverage changes. Its dated filing leads include amendments for review, never statement amounts, rights or approval to use a claim. The filing day and UTC acceptance day must both have ended for supported timestamps. [Inferred or unresolved clocks](https://iangow.github.io/sec_submissions/data/) remain unconfirmed, even for records labeled `live_file_inferred`. The snapshot day is incomplete and excluded. Directory information is diagnostic only at or after the snapshot date. Never use the latest listed report as assurance that no newer filing exists.
+
+## Screen issuer amounts before requesting full statements
+
+An optional offline import checks candidate amounts from a local whole-market CSV. The trial used the [December 16, 2026 US stock universe](https://github.com/JANalytics/us-stock-universe/tree/ccb11f193e495b8d103eb83259109034c856f3b0) by JANalytics. It is a free browsing aid compiled from SEC frames. No data or third-party code is bundled. Review terms yourself before use. This project grants no redistribution rights. Retrieving an entire release exposes a file request to its host. The offline importer never contacts it or sends symbols.
+
+Use the unmodified `us_listed_companies.csv` column layout. The importer reads only the CIK, selected unscaled USD and share columns, and corresponding `As Of` and `Period End` dates. Create a local review JSON with `source` (public HTTPS reference), `attribution`, `sha256` (verified file digest), `available` (first permissible research date, YYYY-MM-DD) and `private_screening` (true only after rights review). Preserve the prior input. For example, a file published on December 16 is usable no earlier than December 17 under the end-of-day rule. Never backdate its use to an underlying fiscal period.
+
+```sh
+python -m valuation.statement_leads us_listed_companies.csv intake.json review.json screen-store
+```
+
+Add `screen` pointing to `screen-store/screen.json` in the private setup. Run the local command again. To withdraw the screen, remove that key and refresh. Historical artifacts remain private and subject to original rights.
+
+Only reviewed issuer IDs are joined. Repeated listings must agree on the extracted observations. This never maps a receipt to an ordinary share. Exact assets less liabilities less equity is a **balance check only**. Equity can include outside interests and operating cash can refer to continuing operations. Net income may include other claims. Unequal dates, missing amounts and differences remain visible. Same-end annual diagnostics do not establish matching start dates. The export lacks sufficient accession, dimension, amendment and ownership evidence to establish trailing common profit or a clean-surplus bridge. Neither an exact check nor an attractive ratio increases the reconciliation, anchor, price or growth count.
