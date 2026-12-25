@@ -1,0 +1,227 @@
+"""Read-only private research review. The page embeds the exact JSON payload."""
+
+from html import escape
+
+from .financial_store import publish, require
+from .history import digest, encode
+from .ledger_view import view
+
+
+def history(accounts):
+    rows = []
+    for k in ("oldest", "previous", "annual", "trailing"):
+        interim = k == "trailing"
+        p = accounts["periods"]["current" if interim else k]
+        v = accounts["trailing"] if interim else p["values"]
+        if (
+            not all(
+                field in v
+                for field in (
+                    "sales",
+                    "operating",
+                    "cash_capex",
+                    "cash_flow",
+                    "paid",
+                    "purchases",
+                    "income",
+                )
+            )
+            or v["sales"] <= 0
+        ):
+            continue
+        rows.append(
+            dict(
+                period=k,
+                end=p["source"]["end"],
+                income=v["income"],
+                book=p["values"].get("book"),
+                margin=v["operating"] / v["sales"],
+                intensity=v["cash_capex"] / v["sales"],
+                surplus=v["cash_flow"] - v["cash_capex"] - v["paid"] - v["purchases"],
+            )
+        )
+    return rows
+
+
+def review(db, batches, quotes):
+    rows = []
+    seen = set()
+    for batch in batches:
+        require(batch["schema"] == "frozen-1", "review frozen rows only")
+        for item in batch["rows"]:
+            identity = (item["input"], item["cutoff"])
+            require(identity not in seen, "duplicate review")
+            seen.add(identity)
+            row = view(db, item, quotes.get(item.get("estimate")))
+            if "model" in row:
+                row["history"] = history(row["statements"]["accounts"])
+            rows.append(row)
+    return dict(schema="ledger-review-1", rows=rows)
+
+
+def render(row):
+    buf = [
+        f"<article><h2>{escape(row['symbol'])} · {escape(row['cutoff'])}</h2><b>{escape(row['status'])}</b>"
+    ]
+
+    def note(text):
+        buf.append("<p>" + escape(str(text)) + "</p>")
+
+    def table(labels, lines):
+        buf.append(
+            "<div><table><thead><tr>"
+            + "".join("<th>" + escape(k) + "</th>" for k in labels)
+            + "</tr></thead><tbody>"
+        )
+        for line in lines:
+            buf.append("<tr>" + "".join("<td>" + escape(str(v)) + "</td>" for v in line) + "</tr>")
+        buf.append("</tbody></table></div>")
+
+    for gap in row["issues"]:
+        note(gap["reason"] + " · " + str(gap.get("scope", "")) + " · " + gap["next"])
+    if "statements" in row:
+        note("Financial snapshot " + row["financial"])
+    if "model" in row:
+        m = row["model"]
+        f = m["forecast"]
+        a = m["anchors"]
+        buf.append("<h3>What could the business earn?</h3>")
+        note(
+            f"One year to {f['end']} · Conditional common earnings ${f['earnings'] / 1e9:,.3f}bn or ${f['earnings'] / f['shares']:.2f} per share. Retained after distributions ${f['retained'] / 1e9:,.3f}bn."
+        )
+        note(f["method"])
+        note(m["assumptions"]["decision"]["reason"])
+        note(a["basis"])
+        note(
+            "Conditional value assumes a level residual stream. The reported-income alternative changes the earnings starting point only. Neither scenario assigns value to future residual growth."
+        )
+        table(
+            [
+                "Hurdle",
+                "Book/share",
+                "Charge",
+                "Residual",
+                "Dated no-growth anchor",
+                "Repeat reported",
+            ],
+            [
+                (
+                    f"{x['rate']:.0%}",
+                    *[f"${x['per_share'][k]:.2f}" for k in ("book", "charge", "residual")],
+                    f"${x['dated']:.2f}",
+                    f"${a['sensitivity']['Repeat reported'][i]:.2f}",
+                )
+                for i, x in enumerate(a["rows"])
+            ],
+        )
+        if "market" in row:
+            c = row["market"]
+            q = c["quote"]
+            buf.append("<h3>What growth does the close require?</h3>")
+            note(
+                f"{q['session']} · Same-session raw USD close ${q['close']} · Tier {q['tier']} · {q['entitlement']} · {c['review']['scope']['mode']} · Observed {q['observed']}"
+            )
+            note(c["caveat"])
+            note(
+                "The inverse holds first residual earnings fixed. It measures perpetual growth in residual dollars, not EPS or sales growth. A finite growth phase followed by level residuals is a different path."
+            )
+            for x in c["rows"]:
+                note(
+                    f"{x['rate']:.0%} hurdle · Price less anchor ${x['gap']:+.2f} ({x['gap_fraction']:+.2%} of price)"
+                )
+                if "growth" not in x:
+                    note(x["reason"])
+                    continue
+                note(f"Required residual growth {x['growth']:.3%} · Repriced ${x['repriced']:.4f}")
+                funded = [v for v in x["funding"] if "investment" in v]
+                if funded and funded[0]["required_return"] is not None:
+                    note(
+                        f"Preserving the assumed payout requires {funded[0]['required_return']:.2%} on retained equity in the first step."
+                    )
+                if funded:
+                    table(
+                        ["Incremental return", "Invest $bn", "Retention", "Payout gap $bn"],
+                        [
+                            (
+                                f"{v['incremental']:.0%}",
+                                f"{v['investment'] / 1e9:.3f}",
+                                f"{v['retention']:.1%}",
+                                f"{v['payout_shortfall'] / 1e9:.3f}",
+                            )
+                            for v in funded
+                        ],
+                    )
+                else:
+                    note(x["funding"][0]["reason"])
+                table(
+                    ["Growth", "Steps to level stream", "Result"],
+                    [
+                        (f"{d['growth']:.0%}", d.get("years", "—"), d["status"])
+                        for d in x.get("duration", [])
+                    ],
+                )
+        buf.append("<h3>Can the business sustain it?</h3>")
+        table(
+            ["Period end", "Operating margin", "Cash capex / sales", "After payouts $bn"],
+            [
+                (
+                    v["end"] + (" trailing" if v["period"] == "trailing" else ""),
+                    f"{v['margin']:.2%}",
+                    f"{v['intensity']:.2%}",
+                    f"{v['surplus'] / 1e9:+.3f}",
+                )
+                for v in row["history"]
+            ],
+        )
+        note(
+            "After payouts means operating cash less cash capex, dividends paid and repurchases. Trailing and annual periods overlap. Compare margins with investment intensity and funding. Buybacks can change. Earnings retention alone cannot establish cash coverage or durable returns on new equity."
+        )
+        for warning in m["warnings"]:
+            note(warning)
+        note("Frozen estimate " + row["estimate"])
+    if "statements" in row:
+        buf.append("<details><summary>Filing and decision trail</summary>")
+        s = row["statements"]
+        for k, v in s["accounts"]["periods"].items():
+            note(k + " · " + v["source"]["acc"] + " · " + v["source"]["end"] + " · " + v["mapping"])
+        for d in s["decisions"]:
+            note(d["reason"] + " · " + d["id"])
+        buf.append("</details>")
+    return "".join(buf) + "</article>"
+
+
+def html(report):
+    body = "".join(map(render, report["rows"]))
+    data = encode(report).replace("<", "\\u003c")
+    return (
+        """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Financial evidence review</title><style>
+body{background:#eff4f3;color:#16343c;font:1rem/1.55 system-ui;margin:auto;max-width:58rem;padding:1rem;overflow-wrap:anywhere}
+article{background:white;border-top:4px solid #22786f;padding:clamp(1rem,4vw,2rem);margin:2rem 0}
+h1,h2,h3{line-height:1.2}h3{color:#09645e;margin-top:2rem}div{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:.6rem;border-bottom:1px solid #cddedb;text-align:right;white-space:nowrap}th{background:#e6f1ed}summary{cursor:pointer}
+</style><main><h1>Financial evidence review</h1>Private research · Indicative assumptions · No investment verdict
+"""
+        + body
+        + '</main><script type="application/json" id="data">'
+        + data
+        + "</script></html>"
+    )
+
+
+def write(db, options):
+    import json
+    import re
+
+    batches = []
+    for key in options["frozen"]:
+        require(re.fullmatch("[0-9a-f]{64}", key), "frozen ID")
+        data = json.loads((db.root / "frozen" / (key + ".json")).read_bytes())
+        require(digest(data) == key, "changed frozen batch")
+        batches.append(data)
+    report = review(db, batches, options.get("quotes", {}))
+    folder = db.root / "reviews" / digest(report)
+    page = html(report)
+    publish(folder / "review.json", encode(report).encode())
+    publish(folder / "review.html", page.encode())
+    return digest(report)

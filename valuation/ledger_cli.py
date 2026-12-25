@@ -70,7 +70,9 @@ def acquire(cfg, folder, online):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["intake", "accounts", "read", "freeze", "price"])
+    parser.add_argument(
+        "action", choices=["intake", "accounts", "read", "freeze", "price", "report"]
+    )
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--store", type=Path, required=True)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -92,7 +94,11 @@ def main(argv=None):
         if args.action != "intake":
             require(args.offline, "offline only")
             db = Archive(args.store, cfg["rights"])
-            if args.action == "freeze":
+            if args.action == "report":
+                from .ledger_report import write
+
+                print(write(db, cfg))
+            elif args.action == "freeze":
                 import re
 
                 from .ledger_penman import batch

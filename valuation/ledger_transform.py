@@ -86,7 +86,15 @@ def prepare(db, row, versions):
                 {},
                 parse,
             )
-        except (ArithmeticError, ValueError, SyntaxError, KeyError, TypeError, AttributeError):
+        except (
+            ArithmeticError,
+            ImportError,
+            ValueError,
+            SyntaxError,
+            KeyError,
+            TypeError,
+            AttributeError,
+        ):
             gaps.append(issue("extraction", slot, [key]))
             continue
         observations[slot] = uid

@@ -79,7 +79,12 @@ def materialize(db, plan, options):
         rows.append(result)
         if "manifest" not in row:
             result.update(
-                status="withheld", issues=[row.get("gap") or issue("alias", "listing", [])]
+                status="withheld",
+                issues=[
+                    row["gap"]
+                    if isinstance(row.get("gap"), dict)
+                    else issue("alias", "listing", [])
+                ],
             )
             continue
         try:
