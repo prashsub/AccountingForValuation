@@ -52,3 +52,15 @@ valuation local --offline --tickers tickers.txt --config setup.json --as-of 2025
 5. To correct a fact, verify the replacement filing or restore an intact export. Preserve the previous files and store the reviewed revision separately. Recheck dependent judgments. Rerun and compare the snapshot, source references and affected values with the saved run. Revert by restoring the original reviewed inputs. A damaged source must never inherit a prior comparison.
 
 The command has no scheduler or remote client. It reads manually staged evidence, reuses checked accounting snapshots and evaluates current grants. Keep one writer per study. After an interruption use `current` to identify the committed `runs/<id>.json` and `pages/<id>.html` pair, then rerun to recover the convenience copies. Treat all versions as private. Do not circulate the HTML. It includes the full data even when filtered.
+
+## Find missing filings without disclosing a ticker
+
+Optional discovery uses [Ian D. Gow, SEC Submissions Data, 2026-09-30](https://github.com/iangow/sec_submissions_data/releases/tag/2026-09-30), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The curated metadata is filtered, grouped and annotated locally. The original SEC materials retain their own rights. No dataset ships in the package. Obtaining the public files from GitHub discloses the requested release assets and network address to the host, with no ticker query. Stay offline by using existing verified copies or omitting the catalog.
+
+Stage the dated release's `filings.parquet` and `tickers.parquet` with its [manifest](https://github.com/iangow/sec_submissions_data/blob/main/releases/2026-09-30/manifest.json) in one private directory. In the private intake, supply `issuer_id` as a reviewed ten-digit CIK for each applicable row. Optional `aliases.directory` and `venue` support a snapshot conflict check. A simple ticker list without a reviewed identifier still works without catalog discovery.
+
+```sh
+python -m valuation.filing_leads archive intake.json filing-store --since 2022-01-01
+```
+
+The importer verifies both pinned file hashes and writes a local pointer. Set `catalog` in the private setup to the path of `filing-store/catalog.json`, then rerun the weekly command. Rebuild the index when intake coverage changes. Its dated filing leads include amendments for review, never statement amounts, rights or approval to use a claim. The filing day and UTC acceptance day must both have ended for supported timestamps. [Inferred or unresolved clocks](https://iangow.github.io/sec_submissions/data/) remain unconfirmed, even for records labeled `live_file_inferred`. The snapshot day is incomplete and excluded. Directory information is diagnostic only at or after the snapshot date. Never use the latest listed report as assurance that no newer filing exists.

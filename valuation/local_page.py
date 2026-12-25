@@ -81,6 +81,29 @@ def economics(row):
     return s
 
 
+def filing_notes(row):
+    if "catalog_gap" in row:
+        return "<p>" + h(row["catalog_gap"]) + "</p>"
+    data = row.get("catalog")
+    if not data:
+        return ""
+    s = "<h3>Filing leads · discovery only</h3>"
+    if data.get("venue_conflict"):
+        s += "<p>Venue conflict at the directory snapshot. Verify the dated exchange and corporate actions before reuse.</p>"
+    if data["incomplete"]:
+        s += "<p>Outside the archive window. More recent filings and amendments may be missing.</p>"
+    s += f"<p>From {h(data['since'])} through the day before the earlier of the decision and {h(data['snapshot'])}. {data['amendments']} amendments to check. {data['unconfirmed']} unconfirmed clocks.</p>"
+    for name, doc in sorted(data["reports"].items()):
+        clock = doc["available"] or "unconfirmed"
+        s += f"<p><b>{h(name)} · {h(doc['end'])}</b> · filed {h(doc['filed'])} · availability {h(clock)} · {h(doc['acc'])}</p>"
+    return (
+        s
+        + "<p>"
+        + h(data["credit"])
+        + " See the trace for source and timestamp provenance. No statement amounts or claim verification from this index.</p>"
+    )
+
+
 def card(i, row):
     name = h(row["input"])
     date = row["cutoff"]
@@ -112,6 +135,7 @@ def card(i, row):
             + "</p>"
         )
     s += economics(row)
+    s += filing_notes(row)
     for msg in result.get("warnings", []):
         s += "<p>" + h(msg) + "</p>"
     if row.get("overlap_check") or row.get("related"):

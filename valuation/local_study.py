@@ -112,12 +112,27 @@ def study(rows, config, dates):
             records[key] = r
     hits = 0
     previous = {}
+    catalog = {}
+    if "catalog" in config:
+        from .filing_leads import lookup
+
+        try:
+            options = read(config["catalog"])
+        except (ValueError, TypeError, OSError):
+            options = {}
     for row in rows:
         key = row["input"].upper()
         old = previous.get(key)
         previous[key] = row
         if key in records:
             row["review"] = records[key]
+        if "catalog" in config:
+            try:
+                lookup(options, catalog, row)
+            except (ValueError, TypeError, KeyError, OSError, AttributeError):
+                row["catalog_gap"] = (
+                    "Check the private filing index pointer, digest and issuer key."
+                )
         try:
             issuer = row.get("identity", {}).get("issuer")
             path = config.get("profiles", {}).get(issuer)
