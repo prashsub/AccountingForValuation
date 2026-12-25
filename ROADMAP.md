@@ -105,16 +105,18 @@ The [final R9 comparison](docs/INVESTOR-REVIEW.md#settlement-comparison) reached
 
 ### R11 Reusable financials
 
-**Can a new ticker reach durable accounts with minimal intervention, even if valuation stops?** Follow [issue #6](https://github.com/prashsub/AccountingForValuation/issues/6), [ADR 013](docs/ADR-013.md) and the [R11 acceptance criteria](ACCEPTANCE.md#r11-reusable-financials). Reuse existing components. Keep assisted onboarding explicit and store the reasons behind each exception in versioned private profiles.
+**Can one ticker reach a defensible estimate and a testable growth requirement from live public sources?** Follow [issue #6](https://github.com/prashsub/AccountingForValuation/issues/6), [ADR 013](docs/ADR-013.md) and the [R11 acceptance criteria](ACCEPTANCE.md#r11-reusable-financials). Retain reusable accounts even when a comparison fails. Record assistance and the reasons for exceptions in private profiles.
 
 | Stage | Outcome | Decisive evidence |
 |---|---|---|
 | R11-01–02 | Locate losses from ticker through implied growth and define durable records. | Freeze a real operating-company sample before seeing results. Baseline each stage and distinguish unavailable inputs, software failures and accounting questions. |
 | R11-03–05 | Discover annual, interim and amended filings by cutoff, acquire permitted originals and fill historical gaps. | Rebuild financials offline from retained evidence. A separate reader opens complete and partial cases with Penman disabled. Discovery alone earns no ingestion credit. |
 | R11-06–07 | Isolate Penman and refresh only affected stages. | Reproduce prior economics, ingest a later filing without repeating valid judgments, and change a close without recalculating accounts. |
-| R11-08–09 | Demonstrate transfer beyond the control and obtain independent review. | Compare stage counts and manual effort before and after on the same sample. Independently replay an additional issuer, a refusal and a subsequent filing. |
+| R11-08–09 | Prove a complete review on an ordinary issuer beyond the control. | From an empty private store, use the installed CLI to retrieve original SEC filings and a permitted historical raw close live for the same case. Independently verify the receipts, economics and offline replay. |
 
-Keep the [backlog](BACKLOG.md) authoritative. R11 is a separate assignment after R10D. The plan grants no acquisition rights. Verify the acquisition path with permitted local originals and recorded responses when offline. Disclose exactly which online behavior remains unverified.
+**Completion requires [live evidence](ACCEPTANCE.md#r11-08-demonstrate-the-investor-review).** Reconcile the downloaded statements, freeze the price-independent Penman estimate and compare it with the eligible Tier A or B close. Solve for implied residual earnings growth and reproduce the close within one cent. Compare coverage and manual effort across the original sample. Acquisition is a bounded, zero-cost step under the R11 assignment. No ongoing market feed is required.
+
+If either live download, the matched result or its independent verification is missing, keep R11 and issue #6 open. Offline tests can advance development. They cannot satisfy the live requirement. Follow the [backlog](BACKLOG.md) and stop before R12.
 
 ### After architectural review
 
