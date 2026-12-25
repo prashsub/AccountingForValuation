@@ -1,4 +1,3 @@
-
 # Evidence and refresh
 
 ## Market compatibility
@@ -74,3 +73,29 @@ On a separate copy of the configuration keep one authorized issuer, the referenc
 The Texas Instruments demonstration advanced from June to September 2026. Discovery chose July 25 and October 24 under the conservative eligibility convention. These are information dates, not price sessions. The original annual accession must match. If assessed on a new date its numeric ledger is rebuilt from the checked primary and inventory without transferring the former dated review. A new annual requires a staged annual normalization. A changed submission requires a matching updated source receipt. Unknown and ambiguous amendments require review. This path processes prepared evidence. It neither polls providers nor schedules acquisition.
 
 The console distinguishes selected accessions added since the preceding report, retained identities and reused accounting snapshots. A restored source can also appear as added after an outage. Treat only the time-ordered first processing of a real new filing as new work. Refresh quote rights separately. An unchanged accounting snapshot may never grant market access. Removal of a required inventory invalidates just its dependency and preserves eligible annual evidence.
+
+## Measured coverage
+
+The same ten assisted companies ran at both cutoffs. Count a company once in the last column if it qualified at either date. Reconciliation here covers the supported statements and flows. A parent balance can include claims requiring further allocation before a common equity charge.
+
+| Measure | R7 each date | 2025-12-19 | 2026-12-18 | R8 distinct |
+|---|---:|---:|---:|---:|
+| Reconciled fundamentals | 10 | 10 | 10 | 10 |
+| Parent balance | 9 | 10 | 10 | 10 |
+| Indicative level anchor | 2 | 3 | 3 | 3 |
+| Matched close with implied growth | 1 | 1 | 1 | 1 |
+| Valuation withheld | 8 | 7 | 7 | 7 |
+| Processing error | 0 | 0 | 0 | 0 |
+
+All 20 slots have trailing parent profit. Seven new nine-month bridges per date and one eligible annual case complement the two existing studies. The later Johnson & Johnson statements supply the missing balance at each decision. Comparing trailing profit reverses the direction of annual change for CAT, CVX, WM, CMG and JNJ. Check the interim drivers before extrapolating. Open each row to see periods, rejected mappings, current actions and supporting evidence.
+
+Union Pacific adds a standalone anchor. Two more anchors per date would be necessary to reach five. The [eight-company inventory](#recovering-later-periods) lists the required claim, payout and operating work. Seven companies remain partial at both dates. Reopen a slot once the missing role or judgment has been reconciled to the original filing. Microsoft remains the only matched comparison. Four additional comparisons per date would require eligible forecasts and permitted independent raw-session evidence. Reassess Costco carry and validate the standalone claim before relying on additional matches. Never fill a missing comparison with an adjusted quote. No purchase decisions.
+
+### Effort and automation
+
+- Setup reused 10/10 assisted R7 cases. All ten received a versioned profile. Eight use derived scopes and two preserve historical scopes. Zero unattended onboardings. Active analyst minutes were not measured.
+- The private profiles link 18 intervention records across ten issuers. Ten document setup, four review claim presentations, two cover standalone and detached-payment decisions and two reject gross projection proposals. Four separate dated basis reviews cover the two additional anchor cases.
+- One proposed signed allocation rule passed independent presentation and rejection checks. Among 16 recovered slots it derived two CAT parent flows, automatically confirmed six on three other issuers and rejected eight without a matching pair. Participating claims remain separate. The standalone projection stays local. No active exclusion overrides. A private exclusion, conflict refusal and reversal reproduced the original.
+- Bounded online capture used 23 requests for eight facts exports, 14 comparison primaries and one prior quarter for the staged trial. Offline progression processed one of one newly introduced filings without changing the company file. One prior filing was retained. The next trial reused both. The fixed watchlist rerun reused 20/20 snapshots and processed no new filings. These counts measure different operations and must not be added as new coverage.
+
+Keep private outputs and evidence local. After adding a verified inventory or replacing a reviewed profile, run the [same command](#one-local-command) and compare the affected dates with the preceding immutable run. Preserve withheld states until their dependencies pass.

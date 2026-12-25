@@ -90,6 +90,23 @@ def values(r):
     }
 
 
+def support(entries):
+    """Decision coverage, distinct from processing activity or valuation success."""
+    counts = dict(
+        parent_balances=0, trailing=0, reviewed_slots=0, derived=0, confirmed=0, rejected=0
+    )
+    issuers = set()
+    for r in entries:
+        for key, metric in [("parent_balances", "book"), ("trailing", "trailing")]:
+            counts[key] += int(values(r).get(metric) is not None)
+        if "recovery" in r:
+            issuers.add(r["issuer"])
+            periods = r["recovery"]["periods"]
+            counts["reviewed_slots"] += 1
+            counts[(periods.get("current") or periods["annual"])["outside_check"]["state"]] += 1
+    return dict(counts, distinct_issuers=len(issuers))
+
+
 def shift(a, b):
     old, new = values(a), values(b)
     out = dict(
@@ -138,6 +155,11 @@ def focus(a, b):
             "Growth test",
             f"Can returns on the enlarged book support {y['growth']:.2%} residual growth? Compare the required return with spending and operating cash.",
         )
+    if b.get("claim_review", {}).get("sensitivity"):
+        return (
+            "Distribution",
+            "The special dividend settled. Test lower interest income before relying on historical carry.",
+        )
     if y.get("anchor") is not None:
         if b["knowledge"].get("distribution", {}).get("applied"):
             return (
@@ -155,8 +177,34 @@ def focus(a, b):
             "Ownership",
             "Separate parent equity from consolidated claims before charging common capital.",
         )
-    if b["annual"].get("common", {}).get("allocation"):
+    if b.get("annual", {}).get("common", {}).get("allocation"):
         return "Ownership", "Resolve participating rights before projecting the common numerator."
+    if b.get("recovery") and x.get("trailing") is not None and y.get("trailing") is not None:
+        change = y["trailing"] - x["trailing"]
+        fy = (
+            y["income"] - x["income"]
+            if x.get("income") is not None and y.get("income") is not None
+            else None
+        )
+        if fy is not None and fy * change < 0:
+            return (
+                "Turning point",
+                "Annual and trailing profit moved in opposite directions. Check what changed in the latest interim.",
+            )
+        if change < 0 and x.get("book") is not None and y["book"] > x["book"]:
+            return (
+                "Productivity",
+                "Trailing profit fell as book grew. Review margins, investment and nonrecurring items.",
+            )
+        if change < 0:
+            return (
+                "Earnings",
+                "Trailing profit fell. Separate operating effects, financing and changes in shares.",
+            )
+        return (
+            "Earnings",
+            "Check whether trailing growth is recurring and allocable to common shareholders.",
+        )
     if all(z.get(k) is not None for z in (x, y) for k in ("income", "book")):
         movement = y["income"] - x["income"]
         investment = y["book"] - x["book"]
@@ -219,6 +267,11 @@ def collect(cfg):
         scenario=0.10,
         purchase_eligible=False,
     )
+    if any("recovery" in r for r in entries):
+        report["support"] = dict(
+            total=support(entries),
+            dates={d: support([r for r in entries if r["cutoff"] == d]) for d in dates},
+        )
     return report, hits
 
 

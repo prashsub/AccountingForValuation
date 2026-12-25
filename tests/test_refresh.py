@@ -103,3 +103,16 @@ def test_refresh_current_survives_interruption(tmp_path, monkeypatch):
     assert (tmp_path / "pages" / (key + ".html")).read_text() == "previous page"
     monkeypatch.setattr(refresh_watch, "atomic", publish)
     assert refresh_watch.commit(tmp_path, new, "pending page") == digest(new)
+
+
+def test_audit_counts_outside_applications_separately_from_valuations():
+    from valuation.research_watch import support
+
+    x = dict(
+        issuer="0000018230",
+        cutoff="2026-12-18",
+        recovery=dict(periods=dict(current=dict(outside_check=dict(state="derived")))),
+    )
+    counts = support([x, dict(x, cutoff="2025-12-19")])
+    assert counts["derived"] == 2 and counts["parent_balances"] == 0
+    assert counts["reviewed_slots"] == 2 and counts["distinct_issuers"] == 1

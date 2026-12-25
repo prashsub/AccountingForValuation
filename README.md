@@ -12,7 +12,7 @@ For a private annual filing study, see [single-ticker setup and report](docs/TIC
 
 ## Two-date watchlist
 
-After [private setup](docs/WATCHLIST.md), run `valuation watch --offline --growth --config "private-profile.json"`. Compare annual parent results, open the source trace and inspect the growth needed to explain a verified close. Ten development issuers were assessed at two cutoffs. Four issuer-date pairs have indicative anchors, two of those have priced comparisons and sixteen stop at financial evidence. No investment decisions.
+After [private setup](docs/REFRESH.md#one-local-command), run `valuation refresh --offline --growth --config "private-profile.json"`. Compare ten companies across two information cutoffs. Open any ticker to inspect the fiscal periods, earnings, parent equity, decisions, source records and valuation gaps. All ten have reconciled financial evidence per date. Three have conditional anchors, one of those has a compatible price and seven stop at financial evidence. No purchase decision follows. See [earlier watchlist setup](docs/WATCHLIST.md) for historical profiles.
 
 ## Real filing research
 

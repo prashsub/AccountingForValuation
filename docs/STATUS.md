@@ -6,6 +6,8 @@ R1 and R2 add [local ticker research](TICKER.md). One assisted issuer produced t
 
 **R2.5 through R6 · experimental.** Both [dated operating studies](GROWTH.md) ran from an installed wheel. The September update, three price-independent anchors per date, conditional growth, duration, funding and history are opt-in. Comparable three- and five-year tests passed. Neither date has ten-year support. See the [handoff](ROADMAP-HANDOFF.md#r25-through-r6-review) for verification and unresolved evidence.
 
+**R8 · experimental refresh.** The [staged workflow](REFRESH.md) extends the same ten development companies to 20 dated parent balances and 20 trailing income observations. There are six indicative anchors and two corroborated comparisons. Setup is assisted. The results fall short of five anchors and five comparisons per cutoff. The refresh command is local and requires authorized inputs.
+
 **R7 · assisted development watchlist.** The [coverage table and operating instructions](WATCHLIST.md) distinguish the two indicative issuers, one with matched prices, from the annual evidence rows. Company files and the local view are opt-in. Preserve R6, M13 and the original validation design. No strict admission or independent validation follows from this transfer.
 
 ## Real filing status

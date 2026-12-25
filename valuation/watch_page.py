@@ -58,8 +58,8 @@ label,select,input{width:100%;min-width:0}#count{margin:0;padding:0}#grid thead{
 <label>Evidence<select id="filter"><option value="">All companies</option><option>Priced</option><option>Anchor</option><option>Partial</option><option>Withheld</option><option>Error</option></select></label>
 <label>Sort by<select id="sort"><option value="study">Research focus</option><option value="symbol">Ticker</option><option value="income">Annual income</option><option value="delta">Income change</option><option value="book">Parent equity</option><option value="anchor">Anchor</option><option value="gap">Premium</option><option value="growth">Implied growth</option></select></label>
 <button id="reverse">Reverse order</button><span id="count" role="status"></span></div>
-<table id="grid"><thead><tr><th>Company</th><th>FY income</th><th>Parent book</th><th>Anchor</th><th>Close</th><th>Gap</th><th>RE growth</th><th>Next question</th></tr></thead><tbody id="rows"></tbody></table></section>
-<footer>Open a ticker for both dates, source facts and judgments. FY income is annual parent profit before class allocation. Book is the latest supported parent balance. Changes are later less earlier. Fiscal periods differ. Anchor and close use USD per common share. RE means residual earnings. An em dash means unavailable. Indicative research only.</footer>
+<table id="grid"><thead><tr><th>Company</th><th id="profit">FY income</th><th>Parent book</th><th>Anchor</th><th>Close</th><th>Gap</th><th>RE growth</th><th>Next question</th></tr></thead><tbody id="rows"></tbody></table></section>
+<footer>Open a ticker for both dates, source facts and judgments. TTM means trailing twelve months or the comparable fiscal weeks. FY and TTM profit are parent amounts before class allocation. Book is the latest supported parent balance. Changes are later less earlier. Fiscal periods differ. Anchor and close use USD per common share. RE means residual earnings. An em dash means unavailable. Indicative research only.</footer>
 <details><summary>Coverage and definitions</summary><pre id="meta"></pre></details></main>
 <dialog id="panel" aria-labelledby="title"><header><h2 id="title"></h2><button id="close">Close ×</button></header><div id="body"></div></dialog>
 <script type="application/json" id="data">__RESEARCH__</script><script>
@@ -73,25 +73,31 @@ function fmt(v,k='',sign=false){
 }
 function status(r){return r.status==='error'?'Error':r.market?'Priced':r.anchors?'Anchor':r.status==='reconciled'?'Partial':'Withheld'}
 const info=(label,text,detail)=>'<article><small>'+esc(label)+'</small><strong>'+esc(text)+'</strong><p>'+esc(detail)+'</p></article>'
+const primary=data.support?'trailing':'income'
+if(data.support){
+ $('profit').textContent='TTM profit'
+ $('sort').querySelector('[value="income"]').textContent='Trailing income'
+ $('sort').querySelector('[value="delta"]').textContent='Trailing change'
+}
 const latest=data.counts[data.dates[1]], priced=data.rows.find(x=>x.values[1].growth!=null),unpriced=data.rows.find(x=>status(x.dates[1])==='Anchor')
 $('intro').textContent=data.dates.join('   →   ')+'    ·    Later values and changes    ·    10% equity hurdle'
 $('cards').innerHTML=info('Latest coverage',latest.anchors+' of '+latest.attempts+' anchors',latest.priced+' with matched closes · '+latest.refusals+' without a supported valuation · '+latest.errors+' errors')+
  (priced?info(priced.symbol+' · Growth priced in',fmt(priced.values[1].growth,'growth'),priced.question):'')+
  (unpriced?info(unpriced.symbol+' · Level anchor',fmt(unpriced.values[1].anchor),unpriced.question):'')
-$('meta').textContent=JSON.stringify({dates:data.counts,attempts:data.total,distinct:data.issuers,definitions:data.rows.flatMap(x=>x.dates).find(r=>r.view)?.view.definitions},null,2)
+$('meta').textContent=JSON.stringify({dates:data.counts,attempts:data.total,distinct:data.issuers,signedOutsideReview:data.support,definitions:data.rows.flatMap(x=>x.dates).find(r=>r.view)?.view.definitions},null,2)
 let direction=1
 function draw(){
  const sort=$('sort').value,filter=$('filter').value,q=$('find').value.toLowerCase().trim()
  const list=data.rows.filter(x=>(!filter||filter===status(x.dates[1]))&&[x.symbol,x.question,x.category].join(' ').toLowerCase().includes(q))
- const get=x=>sort==='study'?['Growth test','Distribution','Productivity','Capital return','Earnings','Ownership','Price evidence','Repair'].indexOf(x.category):sort==='symbol'?x.symbol:sort==='delta'?x.change.amounts.income:x.values[1][sort]
+ const get=x=>sort==='study'?['Growth test','Distribution','Price evidence','Turning point','Productivity','Capital return','Earnings','Ownership','Repair'].indexOf(x.category):sort==='symbol'?x.symbol:sort==='delta'?x.change.amounts[primary]:x.values[1][sort==='income'?primary:sort]
  list.sort((a,b)=>{let u=get(a),v=get(b);if(u==null||v==null)return Number(u==null)-Number(v==null)
  return direction*(typeof u==='string'?u.localeCompare(v):sort==='study'?u-v:v-u)||a.symbol.localeCompare(b.symbol)})
  $('count').textContent=list.length+' of '+data.rows.length+' companies'
  $('rows').innerHTML=list.map(x=>{
  const r=x.dates[1],state=status(r),v=x.values[1]
- function cell(k,label){const diff=x.change.amounts[k];return '<td data-label="'+label+'"><b>'+fmt(v[k],k)+'</b><span class="sub">'+(diff==null?'':fmt(diff,k,true))+'</span>'+(k==='income'||k==='book'?'<span class="sub">'+esc(Object.values(r.view?.measures||{}).find(z=>z.metric===k)?.period||'')+'</span>':'')+'</td>'}
+ function cell(k,label){const diff=x.change.amounts[k];return '<td data-label="'+label+'"><b>'+fmt(v[k],k)+'</b><span class="sub">'+(diff==null?'':fmt(diff,k,true))+'</span>'+(k===primary||k==='book'?'<span class="sub">'+esc(Object.values(r.view?.measures||{}).find(z=>z.metric===k)?.period||'')+'</span>':'')+'</td>'}
  return '<tr data-symbol="'+esc(x.symbol)+'"><td><button class="ticker" data-index="'+data.rows.indexOf(x)+'">'+esc(x.symbol)+' <span class="arrow">↗</span></button><span class="sub"><span class="chip '+state+'">'+state+'</span></span></td>'+
- cell('income','FY income')+cell('book','Parent book')+cell('anchor','Anchor')+cell('price','Close')+cell('gap','Gap')+cell('growth','RE growth')+
+ cell(primary,data.support?'TTM profit':'FY income')+cell('book','Parent book')+cell('anchor','Anchor')+cell('price','Close')+cell('gap','Gap')+cell('growth','RE growth')+
  '<td><b>'+esc(x.category)+'</b><span class="sub">'+esc(x.question)+'</span></td></tr>'}).join('')
 }
 $('find').oninput=draw;$('filter').onchange=draw;$('sort').onchange=()=>{direction=1;draw()}
@@ -124,6 +130,7 @@ function evidence(r){
   html+=more('Share and equity movements, distributions and open items',dump({bridge:f.movements,missing:f.missing,conflicts:f.conflicts,gaps:f.gaps}))
   html+=more('Filed roles by fiscal period',dump(f.periods))
   html+=more('Applied decisions and rejected matches',dump({actions:d.actions,rules:Object.fromEntries(Object.entries(f.periods).map(([k,p])=>[k,p.outside_check]))}))
+  if(f.trailing.allocated!=null)html+='<p>Trailing common allocation · '+fmt(f.trailing.allocated,'income')+' after participating rights. Check the common book separately.</p>'
   html+=more('Trailing flows and source vintage',dump({flows:f.trailing,facts:f.receipt,inventory:f.quarter_inventory}))
  }
  if(r.entitlement)html+=more('Detached payment and decision',dump({payment:r.entitlement,decision:d.actions,perShare:r.anchors.rows.map(u=>[u.rate,u.detached])}))
@@ -172,7 +179,7 @@ function inspect(x){
   html+='<h3>What moved the anchor?</h3><p>'+esc(changes.assumptions)+'</p>'
   html+=table(['USD per share','Contribution'],Object.entries({...z.parts,'Anchor change':z.anchor,'Unexplained':z.remainder,'Price change':z.price,'Gap change':z.gap,'Gap remainder':z.gap_remainder}).map(([k,v])=>[k,v==null?'—':num(v,4)]))
   html+=more('Dated assumption inputs',dump(changes.bridge.inputs))
- }else html+='<p>Valuation attribution unavailable. Annual changes are reported differences. Operating, policy and timing effects remain unallocated.</p>'
+ }else html+='<p>Valuation attribution unavailable. Financial changes are reported differences. Operating, policy and timing effects remain unallocated.</p>'
  $('body').innerHTML=html+x.dates.slice().reverse().map(evidence).join('')
  $('panel').showModal();$('panel').scrollTop=0
 }
