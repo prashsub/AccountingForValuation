@@ -156,3 +156,14 @@ def test_render_profile_prose_is_data():
     page = render(payload)
     assert payload["reason"] not in page
     assert json.loads(page.split('id="data">')[1].split("</script>")[0]) == payload
+
+def test_earnings_only_keeps_evidence_without_pricing():
+    from valuation.research_watch import focus, summary
+    from valuation.transfer import blank
+
+    row = blank("MSFT", "0000789019", "2025-12-19")
+    row.update(status="earnings only")
+    counts = summary([row])
+    assert counts["fundamentals"] == counts["refusals"] == 1
+    assert counts["anchors"] == counts["priced"] == counts["errors"] == 0
+    assert "persistence" in focus(row, row)[1]

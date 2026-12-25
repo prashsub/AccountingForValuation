@@ -118,7 +118,11 @@ function evidence(r){
   html+=more('Remaining annual checks',dump({missing:a.missing,issues:a.issues,latest:k.latest,originalCommonAllocation:a.common}))
  }
  if(r.forecast){
-  html+='<p>'+esc(r.forecast.method)+'</p><p>'+esc(r.anchors.basis)+'</p>'
+  html+='<p>'+esc(r.forecast.method)+'</p><p>Forward owner earnings · '+fmt(r.forecast.earnings,'owner')+'</p>'
+  if(!r.anchors)html+='<p class="note">Anchor withheld. Check the dated persistence and payout evidence before comparing a price.</p>'
+ }
+ if(r.anchors){
+  html+='<p>'+esc(r.anchors.basis)+'</p>'
   html+=table(['Hurdle','First RE / share','Anchor','Implied g','Repriced'],r.anchors.rows.map((a,i)=>{
    let z=r.market?.rows[i]
    return [num(a.rate*100,0)+'%',fmt(a.per_share.residual),fmt(a.dated),z?.reason||fmt(z?.growth,'growth'),fmt(z?.repriced)]}))

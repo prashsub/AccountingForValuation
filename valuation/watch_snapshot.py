@@ -56,7 +56,7 @@ def dependencies(cfg, issuer, at, rev):
     if d["mapping"] == "business-1":
         p = select(cfg["profiles"], sym, at)
         check(all(src[k] == cfg[k] for k in ("facts", "submissions")), "issuer exports")
-        key.extend([p, cfg["persistence"][at]])
+        key.extend([p, cfg.get("persistence", {}).get(at)])
         path = Path(cfg["terms"])
         (terms,) = [
             x
@@ -89,7 +89,7 @@ def snapshot(cfg, issuer, at, rev):
         check(r["issuer"] == issuer and r["cutoff"] == at and "market" not in r, "stale snapshot")
         return dict(r, snapshot=pointer["snapshot"]), True
     r = forward(cfg, issuer, at)
-    if r["status"] in ("indicative", "reconciled"):
+    if r["status"] in ("indicative", "earnings only", "reconciled"):
         check(uid == dependencies(cfg, issuer, at, rev), "source changed during run")
         ref.parent.mkdir(parents=True, exist_ok=True)
         from .history import encode

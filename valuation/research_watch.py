@@ -38,7 +38,7 @@ def summary(entries, distinct=False):
             groups["errors"].add(ident)
         elif "anchors" not in r:
             groups["refusals"].add(ident)
-        if r["status"] in ("reconciled", "indicative"):
+        if r["status"] in ("reconciled", "earnings only", "indicative"):
             groups["fundamentals"].add(ident)
         if "knowledge" in r:
             groups["assisted"].add(ident)
@@ -124,6 +124,8 @@ def focus(a, b):
         return "Repair", "Processing incomplete. Inspect the failed date and restore its inputs."
     if "withheld" in (a["status"], b["status"]):
         return "Repair", "Review the missing decision scope before comparing periods."
+    if b["status"] == "earnings only":
+        return "Earnings", "Check persistence and first payout before capitalizing the forecast."
     x, y = values(a), values(b)
     if y.get("growth") is not None:
         return (
