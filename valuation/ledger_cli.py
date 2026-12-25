@@ -1,0 +1,94 @@
+"""One reviewed ticker or batch. Offline unless acquisition is explicitly requested."""
+
+import argparse
+import json
+from pathlib import Path
+
+from .financial_store import Archive, day, publish, require
+from .history import digest, encode
+
+
+def acquire(cfg, folder, online):
+    from .ledger_intake import DATA, ORIGIN, Intake
+    from .ledger_transport import Budget
+    from .local_list import entries, resolve
+
+    root = Path(folder)
+    db = Archive(root, cfg["rights"])
+    vintage = day(cfg["vintage"])
+    queue = entries(Path(cfg["tickers"]).read_text(encoding="utf8"))
+    dates = cfg["dates"]
+    require(dates and dates == sorted(set(dates)) and dates[-1] <= vintage, "cutoffs")
+    rows = [row for at in dates for row in resolve(queue, cfg["listings"], at)]
+    request = Budget(root, cfg["limit"]) if online else None
+    intake = Intake(db, request)
+
+    def accept_facts(body, cik):
+        value = json.loads(body)
+        require(int(value["cik"]) == int(cik) and value["facts"]["us-gaap"], "wrong issuer facts")
+
+    for row in rows:
+        if "identity" not in row:
+            continue
+        symbol, at = row["input"], row["cutoff"]
+        try:
+            lead = intake.discover(row["identity"], symbol, at, cfg["since"], vintage)
+            issuer = lead["identity"]["issuer"]
+            plan = cfg["requests"].get(issuer, {}).get(at, {})
+            row["lead"] = lead
+            row["manifest"] = intake.collect(
+                lead,
+                plan.get("accessions", []),
+                plan.get("exhibits"),
+                plan.get("components", False),
+            )
+            row["status"] = "inventoried"
+            if plan.get("facts") is True:
+                key, _ = intake.source(
+                    DATA + f"api/xbrl/companyfacts/CIK{issuer}.json",
+                    dict(available=vintage, issuer=issuer, role="facts"),
+                    vintage,
+                    lambda b, i=issuer: accept_facts(b, i),
+                    revision=vintage,
+                    origin=ORIGIN,
+                )
+                row["facts"] = key
+        except (ValueError, OSError, KeyError, TypeError, IndexError) as exc:
+            from .financial_store import issue
+
+            msg = str(exc)
+            reason = msg if msg in ("missing_original", "transfer", "rights") else "integrity"
+            if msg.startswith("access"):
+                reason = "transfer"
+            row.update(status="withheld", gap=issue(reason, at, []))
+    result = dict(schema="intake-1", rows=rows, inputs=digest(cfg))
+    data = encode(result).encode()
+    publish(root / "plans" / (digest(result) + ".json"), data)
+    publish(root / "plan.json", data)
+    return result
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=["intake"])
+    parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument("--store", type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--offline", action="store_true")
+    mode.add_argument("--acquire", action="store_true")
+    args = parser.parse_args(argv)
+    try:
+        cfg = json.loads(args.config.read_bytes())
+        result = acquire(cfg, args.store, args.acquire)
+        if any(
+            r.get("status") != "inventoried"
+            or any(x["requested"] and x["state"] != "verified" for x in r["manifest"]["documents"])
+            for r in result["rows"]
+        ):
+            return 2
+    except (OSError, KeyError, IndexError, ValueError, TypeError, AttributeError):
+        parser.error("Check permitted inputs, identity, receipts and private acquisition log.")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -753,3 +753,7 @@ Fast-forwarded the R10D checkpoint to 2da13d1. Reproduced 516 tests from source 
 ## R11-02 evidence
 
 Added the [opt-in financial contract](FINANCIAL-REPLAY.md#private-contract-and-rollback). `test_stage_keys_and_rollback`, `test_permission_overrides_vintage_and_content` and the scope and gap tests passed. Verified complete numeric inventory identity including dimensional and nil contexts against an original filing. Rolled the reader version forward and back without altering the prior inventory. Inspected 131 wheel entries. Old stores are unchanged.
+
+## R11-03 evidence
+
+The [explicit intake](FINANCIAL-REPLAY.md#explicit-filing-intake) ran from an installed wheel and empty private store. Retrieved real SEC annual, interim, event and amendment documents with their filing indexes. Compared the original and amended event and preserved both. Verified a recorded response split across pages separately from live requests. Replayed missing, corrupt, interrupted and revoked evidence, prior cutoff and restoration. Completed transfers had unique request keys. `test_budget_backoff_and_restart` and the intake, scope and store checks passed (12). Inspected the rebuilt wheel and replayed the private receipts. A subsequent request for additional originals was stopped before transmission when the process contact became unavailable. No new quote proof in this checkpoint.
