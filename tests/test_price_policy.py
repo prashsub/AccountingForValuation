@@ -6,8 +6,8 @@ from valuation.bulk_close import independent, tier
 
 
 def test_versioned_tiers_fail_closed():
-    receipt = {"origin": "filing", "mode": "export"}
     grant = {"reputable": True, "automation": False}
+    receipt = dict(origin="filing", source="895421", mode="export", rights=grant)
     assert tier([receipt], {"filing": grant}) == "B"
     assert tier([dict(receipt, mode="manual")], {"filing": grant}) == "C"
     for mode in ("automatic", "", None):
@@ -36,6 +36,8 @@ def test_manual_copy_cannot_corroborate():
         mode="export",
     )
     grants = dict.fromkeys(["filing", "second"], dict(reputable=True, automation=False))
+    for item in (a, b):
+        item["rights"] = grants[item["origin"]]
     assert tier([a, b], grants) == "A"
     for extra in (
         dict(b, mode="manual"),
@@ -44,6 +46,31 @@ def test_manual_copy_cannot_corroborate():
     ):
         with pytest.raises(ValueError):
             tier([a, extra], grants)
+
+
+def test_single_observation_still_requires_source_and_origin():
+    grant = dict(reputable=True, automation=False)
+    for mode in ("export", "manual"):
+        receipt = dict(mode=mode, origin="filing", source="895421", rights=grant)
+        for key in ("source", "origin"):
+            for value in (None, "", "  ", "#fragment", {}, 895421):
+                row = dict(receipt, **{key: value})
+                with pytest.raises(ValueError):
+                    tier([row], {"filing": grant})
+            with pytest.raises(ValueError):
+                tier([{k: v for k, v in receipt.items() if k != key}], {"filing": grant})
+
+
+def test_tier_flags_are_explicit_in_both_records():
+    grant = dict(reputable=True, automation=False)
+    for key in grant:
+        for invalid in (int(grant[key]), None):
+            bad = dict(grant, **{key: invalid})
+            for current, pinned in ((grant, bad), (bad, grant)):
+                for mode in ("export", "manual"):
+                    receipt = dict(mode=mode, origin="filing", source="895421", rights=pinned)
+                    with pytest.raises(ValueError):
+                        tier([receipt], {"filing": current})
 
 
 def test_csv_missing_rows_are_attempts_and_no_silent_overwrite():

@@ -44,19 +44,31 @@ POLICY = "tiers-1"
 def tier(receipts, grants):
     """Only user-reviewed origins can supply a market observation."""
     check(receipts, "missing source")
-    if len(receipts) > 1:
-        independent(receipts)
     for p in receipts:
+        for field in ("source", "origin"):
+            value = p.get(field)
+            check(
+                isinstance(value, str) and value.split("#")[0].split("?")[0].strip(),
+                "missing source or origin ID",
+            )
         grant = grants.get(p["origin"], {})
+        for name in ("automation", "reputable"):
+            flag = grant.get(name)
+            check(
+                type(flag) is bool and p.get("rights", {}).get(name) is flag,
+                "review pinned and current price permissions",
+            )
         mode = p.get("mode")
         check(mode in ("manual", "export", "automatic"), "unknown acquisition method")
-        check(type(grant.get("automation")) is bool, "review automation permission")
         check(mode != "automatic" or grant["automation"], "automation not permitted")
         if mode == "manual":
             check(len(receipts) == 1, "keep manual scenarios separate")
             return "C"
         check(grant.get("reputable") is True, "review source quality")
-    return "A" if len(receipts) > 1 else "B"
+    if len(receipts) > 1:
+        independent(receipts)
+        return "A"
+    return "B"
 
 
 def resolve(item, grants, *, policy=None):
@@ -97,6 +109,8 @@ def resolve(item, grants, *, policy=None):
         origin = p["origin"]
         check(origin in grants, "origin permission revoked")
         rights(p["rights"])
+        if policy:
+            rights(grants[origin])
         check(p["rights"] == grants[origin], "rights changed")
         check(
             https(p["locator"])
