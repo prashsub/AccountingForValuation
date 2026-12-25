@@ -16,7 +16,32 @@ def reopen(db, key, cutoff):
 
 def trace(db, key, cutoff, slot, measure):
     data = reopen(db, key, cutoff)
+    if slot == "trailing":
+        require(measure in data["accounts"].get("trailing", {}), "unsupported trailing measure")
+        return [
+            dict(row, period=role, coefficient=sign)
+            for role, sign in (("annual", 1), ("current", 1), ("prior", -1))
+            for row in trace(db, key, cutoff, role, measure)
+        ]
     period = data["accounts"]["periods"][slot]
+    if (
+        measure in period["values"]
+        and measure not in period["reported"]
+        and period.get("adjustment", {}).get("role") != measure
+    ):
+        inputs = {
+            "parent": ("assets", "liabilities", "total", "book", "minority"),
+            "income": ("profit", "outside"),
+            "participation": ("income", "allocated"),
+            "issued_less_treasury": ("issued", "treasury_shares"),
+        }
+        return [
+            dict(row, component=name)
+            for name in inputs[measure]
+            if name in period["values"]
+            for row in trace(db, key, cutoff, slot, name)
+        ]
+
     if period.get("adjustment", {}).get("role") == measure:
         slot = "comparative"
     ref = data["mapping_ids"][slot]

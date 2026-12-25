@@ -70,7 +70,7 @@ def acquire(cfg, folder, online):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["intake", "accounts", "read", "freeze"])
+    parser.add_argument("action", choices=["intake", "accounts", "read", "freeze", "price"])
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--store", type=Path, required=True)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -79,6 +79,16 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         cfg = json.loads(args.config.read_bytes())
+        if args.action == "price":
+            from .ledger_market import capture, compare
+            from .ledger_transport import Budget
+
+            db = Archive(args.store, cfg["rights"])
+            request = Budget(args.store, cfg["limit"]) if args.acquire else None
+            source = capture(db, cfg["review"], request)
+            key, _ = compare(db, cfg["review"], source)
+            print(encode(dict(source=source, comparison=key)))
+            return 0
         if args.action != "intake":
             require(args.offline, "offline only")
             db = Archive(args.store, cfg["rights"])

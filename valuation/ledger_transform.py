@@ -79,7 +79,12 @@ def prepare(db, row, versions):
 
         try:
             uid, _ = db.derive(
-                "observation", when, [key, files["index"]], versions["reader"], {}, parse
+                "observation",
+                when,
+                [key, files["index"]],
+                versions.get("readers", {}).get(acc, versions["reader"]),
+                {},
+                parse,
             )
         except (ArithmeticError, ValueError, SyntaxError, KeyError, TypeError, AttributeError):
             gaps.append(issue("extraction", slot, [key]))
@@ -92,7 +97,7 @@ def prepare(db, row, versions):
                     "mapping",
                     when,
                     [uid],
-                    versions["mapping"],
+                    versions.get("mappings", {}).get(acc, versions["mapping"]),
                     [target, begin],
                     lambda rows, d=target, b=begin: mapping(rows[0]["data"]["value"], d, b),
                 )
