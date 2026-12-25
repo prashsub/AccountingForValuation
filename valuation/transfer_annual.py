@@ -39,6 +39,25 @@ def balances(assets, liabilities, reported, total, outside):
     return total, parent(assets, liabilities, reported, total, outside)
 
 
+def source_date(feed, d):
+    t = d["scope"]["cutoff"]
+    if "selection" not in d or d["mapping"] != "annual-ledger-1":
+        return t
+    # The inventory is reusable only for the identical filed annual. A different
+    # decision date gets no inherited dated interpretation or market rights.
+    options = [
+        v["valid_from"]
+        for v in feed["filings"]
+        if v["issuer"] == d["issuer"]
+        and v["accession"] == d["scope"]["annual"]
+        and v["symbol"] == d["alias"]["symbol"]
+    ]
+    if t in options:
+        return t
+    (stamp,) = options
+    return stamp
+
+
 def bind_annual(cfg, d):
     issuer = d["issuer"]
     at = d["scope"]["cutoff"]
@@ -49,7 +68,8 @@ def bind_annual(cfg, d):
         "restricted feed",
     )
     manifest = Path(cfg["manifest"])
-    entry = index(pinned(manifest))[sym, at]
+    stamp = source_date(feed, d)
+    entry = index(pinned(manifest))[sym, stamp]
     check(entry["cik"] == issuer, "manifest issuer")
     sub = json.loads(member(manifest.parent, entry["submissions"]))
     check(sym in sub["tickers"] and d["security"].split(":")[1] in sub["exchanges"], "listing")
@@ -66,7 +86,7 @@ def bind_annual(cfg, d):
     check(
         [x["form"] for x in sequence if x["end"] == annual["end"]] == ["10-K"], "review amendments"
     )
-    (doc,) = [x for x in feed["filings"] if x["symbol"] == sym and x["valid_from"] == at]
+    (doc,) = [x for x in feed["filings"] if x["symbol"] == sym and x["valid_from"] == stamp]
     check(
         doc["accession"] == annual["acc"]
         and doc["end"] == annual["end"]
@@ -88,6 +108,25 @@ def bind_annual(cfg, d):
         read(cfg["reviews"]),
         statements_only=True,
     )
+    if stamp != at:
+        from .annual_adapter import adapt
+        from .earnings import address
+
+        folder = Path(cfg["inventory"])
+        (uid,) = read(folder / address(entry))["inventories"]
+        row = entry["chain"][0]
+        doc, ledger = adapt(
+            dict(entry, cutoff=at),
+            doc["normalization"]["proof"],
+            read(folder / (uid + ".json")),
+            None,
+            primary=member(manifest.parent, row["files"][row["primary"]]),
+            with_ledger=True,
+        )
+        check(
+            doc["accession"] == d["scope"]["annual"] and annual["available"] <= at,
+            "reused annual scope",
+        )
     return ledger, doc, annual, sequence[-1]
 
 

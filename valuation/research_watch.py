@@ -54,6 +54,12 @@ def summary(entries, distinct=False):
 def evaluate(cfg, issuer, at, rev):
     src = cfg["issuers"][issuer]
     r = blank(src["symbol"], issuer, at)
+    if src.get("intake_error"):
+        r.update(status="error", error="Inventory")
+        r["warnings"].append(
+            "Restore the staged receipts and original filing index. Check for conflicting accessions."
+        )
+        return r, False
     if src.get("metrics_allowed") is not True:
         r["warnings"].append("Metric access withheld. Recheck local use permission.")
         return r, False

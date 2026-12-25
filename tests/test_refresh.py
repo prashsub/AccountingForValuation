@@ -78,3 +78,28 @@ def test_detached_cash_timing():
     )
     with pytest.raises(ValueError):
         entitlement(event, "2025-09-30", "2025-12-04", 0.1)
+
+
+def test_refresh_current_survives_interruption(tmp_path, monkeypatch):
+    from valuation import refresh_watch
+    from valuation.assessment import load
+    from valuation.history import digest
+
+    old = dict(rows=[], schema="research-watch-1")
+    new = dict(old, schema="interrupted")
+    refresh_watch.commit(tmp_path, old, "previous page")
+    publish = refresh_watch.atomic
+
+    def stop(path, data):
+        if path.name == "current":
+            raise OSError("interrupted")
+        publish(path, data)
+
+    monkeypatch.setattr(refresh_watch, "atomic", stop)
+    with pytest.raises(OSError):
+        refresh_watch.commit(tmp_path, new, "pending page")
+    key = (tmp_path / "current").read_text()
+    assert key == digest(old) and load(tmp_path, "runs", key) == old
+    assert (tmp_path / "pages" / (key + ".html")).read_text() == "previous page"
+    monkeypatch.setattr(refresh_watch, "atomic", publish)
+    assert refresh_watch.commit(tmp_path, new, "pending page") == digest(new)

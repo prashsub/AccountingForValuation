@@ -194,7 +194,7 @@ def main():
     args = parser.parse_args()
     if args.growth:
         if (
-            args.command != "watch"
+            args.command not in ("watch", "refresh")
             or not args.offline
             or not args.config
             or any(
@@ -210,11 +210,15 @@ def main():
                 )
             )
         ):
-            parser.error("use watch --offline --growth --config FILE")
+            parser.error("use watch or refresh --offline --growth --config FILE")
         from .annual_screen import read as read_profile
         from .research_watch import publish as publish_research
 
         try:
+            if args.command == "refresh":
+                from .refresh_watch import refresh as refresh_research
+
+                return refresh_research(read_profile(args.config))
             return publish_research(read_profile(args.config))
         except (ValueError, KeyError, TypeError, OSError, AttributeError):
             parser.error("Check issuer registry, dates and private output folder.")

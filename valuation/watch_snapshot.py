@@ -46,9 +46,12 @@ def dependencies(cfg, issuer, at, rev):
             feed["metrics_allowed"] is True and not feed["quotes"] and feed["synthetic"] is False,
             "restricted feed",
         )
-        (doc,) = [x for x in feed["filings"] if x["symbol"] == sym and x["valid_from"] == at]
+        from .transfer_annual import source_date
+
+        stamp = source_date(feed, d)
+        (doc,) = [x for x in feed["filings"] if x["symbol"] == sym and x["valid_from"] == stamp]
         path = Path(cfg["manifest"])
-        entry = index(pinned(path))[sym, at]
+        entry = index(pinned(path))[sym, stamp]
         (current,) = entry["chain"]
         member(path.parent, current["files"][current["primary"]])
         if d["mapping"] == "annual-ledger-1":
