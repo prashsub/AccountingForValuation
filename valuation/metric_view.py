@@ -9,7 +9,10 @@ DEFINITIONS = {
     "consolidated": ("USD", "Consolidated equity including outside claims at fiscal year end."),
     "book": ("USD", "Reported parent equity at period end. Common proxy only where supported."),
     "income": ("USD", "Net income of the parent for the fiscal year. Before class allocation."),
-    "trailing": ("USD", "Parent income for the trailing interval. Annual less prior Q1 plus Q1."),
+    "trailing": (
+        "USD",
+        "Parent income for the trailing interval. Annual less prior comparable flow plus current flow when available.",
+    ),
     "distribution": (
         "USD",
         "Signed adjustment to the current quarter recurring distribution only.",
@@ -188,7 +191,7 @@ def project(r, *, metrics, prices):
         quote = digest(q)
         quotes[quote] = q
 
-    def add(name, value, roles=None, scenario=None, period=None):
+    def add(name, value, roles=None, scenario=None, period=None, asof=None):
         matched = quote if name in ("price", "gap", "growth") else None
         body = dict(
             snapshot=r["snapshot"],
@@ -203,6 +206,7 @@ def project(r, *, metrics, prices):
             method=d["mapping"],
             decision=d["id"],
             period=period
+            or asof
             or (
                 d["scope"]["end"]
                 if name == "trailing"
@@ -248,11 +252,12 @@ def project(r, *, metrics, prices):
                 ["assets", "liabilities", "total_equity"],
                 period=end,
             )
+        rec = r.get("recovery", {})
         add(
             "book",
-            result["book"],
-            ["book", "total_equity", "minority", "assets", "liabilities"],
-            period=end,
+            rec.get("parent", result["book"]),
+            ["book", "total_equity", "total", "minority", "assets", "liabilities"],
+            period=rec["balance_date"] if "parent" in rec else end,
         )
         add("income", result["income"], ["net"], period=end)
     else:
@@ -269,7 +274,8 @@ def project(r, *, metrics, prices):
     add(
         "trailing",
         r.get("trailing", r.get("interim", {}).get("trailing", {})).get("income"),
-        ["income"],
+        ["income", "profit", "outside"] if "recovery" in r else ["income"],
+        **({"asof": r["recovery"]["balance_date"]} if "recovery" in r else {}),
     )
     if "distribution" in r["knowledge"]:
         add(

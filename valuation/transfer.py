@@ -39,6 +39,17 @@ def forward(cfg, issuer, cutoff):
         from .transfer_annual import build
 
         build(cfg, d, r)
+        if "selection" in d:
+            from .refresh_facts import recover
+
+            try:
+                recover(cfg, d, r)
+            except ERRORS:
+                r["warnings"].append(
+                    "Annual evidence only. Check missing receipts, interim context, conflicts, comparatives and identity."
+                )
+            else:
+                r["warnings"].extend(gap["action"] for gap in r["recovery"]["gaps"])
         r["snapshot"] = store(Path(cfg["output"]), "snapshots", r)
         return r
     gaap, docs, hashes = company.filing_pair(cfg, d)

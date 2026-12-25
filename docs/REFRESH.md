@@ -16,3 +16,33 @@ The guidance reduction is relative to the prior remaining fiscal months. For a c
 Keep historical company-1 files and outputs. In a new directory use company-2, increment the version and include a persistence rationale plus an interventions list of local decision keys. Only maintain reviewed historical scopes or dated exceptions. An empty scopes list enables ordinary discovery. Supply an original submissions path in the issuer entry with its receipt digest in the second hashes slot. Use the preferred issuer identity and an alias interval that covers the request. Run `valuation.company.bind(config, issuer, cutoff)`. Each selection retains the fiscal window and original submission metadata under `selections`. This is an information-date reconstruction, not a claim of contemporaneous collection.
 
 Select the latest original annual and eligible interim, aligned prior fiscal interim and up to three annual flow periods. Use the prior boundary only for the fiscal start. Require consecutive fiscal years and matching calendar ends or fiscal week counts. Block an amendment to an input period, duplicate accession, unexplained span, alias change or mismatch to a pinned historical scope. A new date reuses the mapping and fiscal convention but creates a distinct decision. The annual ledger retains its actual year end when a more recent quarter has only metadata. Check the selected filing contents before promoting a newer observation. The review window does not verify historical instrument rights or authorize a purchase.
+
+## Recovering later periods
+
+Use `Capture.get` with the approved SEC identifier in memory only and a bounded request ledger. Its allowlist now includes SEC Company Facts. Keep the receipt and original body. The private `capture` directory uses the existing object layout. For each company put the facts receipt in `facts_receipt` and its SHA-256 in the first hashes slot. Use existing submissions and the exact primary document URL for each selected interim. For a pinned local inventory, use the optional EdgarTools 6.7.0 reader on captured bytes.
+
+```python
+from valuation.annual_notes import primary_xml
+from valuation.assessment import store
+from valuation.quarter_roles import inventory
+
+item = dict(receipt=receipt, submissions=submissions_hash, accession=accession)
+facts = inventory(raw, primary_xml(raw), item, filename)
+quarters[accession] = store(root, "quarters", dict(
+    receipt=item, reader="edgartools-6.7.0", inventory=facts))
+```
+
+Attach the `quarters` index to the issuer. Reuse the annual primary, inventory and normalization. Load the staged inputs with the same offline watch command. Never infer access from possession. A fresh reader is optional at replay. Check the exact end, inclusive fiscal start, filing form, accepted version, context, dimensions and unit. Compare original and later comparative disclosures within the cutoff and flag differences. Use cumulative flows, never sum quarters with year-to-date. The reported balance at the new end is an instant. Keep unallocated movement visible. Original parent minus participating allocation and consolidated profit less outside income are different operations.
+
+| Business | Both decisions and remaining work |
+|---|---|
+| Texas Instruments | Both nine-month common numerators available. Resolve book sharing, gross award flows and treasury purchases. |
+| Chevron | Tie minority equity and income. Resolve tax contexts, operating and equity-method split, cash capex and declaration differences. |
+| Caterpillar | Signed outside interest matters. Verify conflicting treasury purchases and separate finance operations. |
+| Union Pacific | Treasury debit, direct credit and declarations tie on all six annual and interim bridges. Review standalone conditions, the merger, issuance and ordinary distribution entitlement. |
+| Chipotle | Map issued versus outstanding shares, split and retirement history, equity compensation and non-dividend distribution policy. |
+| Johnson & Johnson | Later primary supplies parent equity independently of consolidated annual reporting. Separate operating, nonoperating and comprehensive income. |
+| D.R. Horton | Latest annual already eligible. Preserve outside interests. Verify operating versus financial services and reconcile other direct changes. |
+| Waste Management | Reconcile precision of the outstanding count against issued less treasury, outside income, award flows and capex. |
+
+The report retains period-specific missing roles and rejected matches. The gap list identifies unsupported mappings separately from unavailable evidence. For a missing primary restore its verified bytes and receipt, stage its inventory, reopen the affected decision and check the original source hash. Do not infer a zero from an empty observation. A price requires independent rights and corroboration even with complete statements.

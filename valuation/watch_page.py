@@ -117,6 +117,14 @@ function evidence(r){
   if(a.common?.allocation)html+='<p>Participating allocation of $'+num(Number(a.common.allocation)/1e6,1)+'M reduces the common numerator to '+fmt(Number(a.common.common),'income')+'.</p>'
   html+=more('Remaining annual checks',dump({missing:a.missing,issues:a.issues,latest:k.latest,originalCommonAllocation:a.common}))
  }
+ if(r.recovery){
+  let f=r.recovery
+  html+='<h3>Latest financial evidence · '+esc(f.balance_date)+'</h3>'
+  html+=table(['Period','End','Available','Parent income','Parent book','Cash dividend'],Object.values(f.periods).map(q=>[q.span,q.source.end,q.source.available,...['income','parent','paid'].map(k=>fmt(q.values[k],'income'))]))
+  html+=more('Share and equity movements, distributions and open items',dump({bridge:f.movements,missing:f.missing,conflicts:f.conflicts,gaps:f.gaps}))
+  html+=more('Filed roles by fiscal period',dump(f.periods))
+  html+=more('Trailing flows and source vintage',dump({flows:f.trailing,facts:f.receipt,inventory:f.quarter_inventory}))
+ }
  if(r.claim_review){
   const t=r.claim_review
   if(t.sensitivity)html+='<h3>Interest sensitivity · conditional</h3>'+table(['Lower interest','Net carry','Owner earnings','10% anchor'],t.sensitivity.map(s=>[fmt(s.reduction,'income'),fmt(s.carry,'income'),fmt(s.earnings,'owner'),fmt(s.dated[1])]))

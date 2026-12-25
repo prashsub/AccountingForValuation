@@ -28,6 +28,14 @@ def dependencies(cfg, issuer, at, rev):
     sym = src["symbol"]
     check(sym == d["alias"]["symbol"] and d["review"] == "assisted", "check alias and review")
     key = [rev, d]
+    if d["mapping"] == "annual-ledger-1" and "selection" in d:
+        from .refresh_facts import inputs
+
+        try:
+            _, _, uid = inputs(cfg, d)
+            key.extend([src["facts_receipt"], uid])
+        except (KeyError, OSError, ValueError, TypeError):
+            key.append("unavailable")
     if d["mapping"] != "annual-ledger-1":
         ids = [file_id(src[k]) for k in ("facts", "submissions")]
         check(ids == src["hashes"], "revalidate exports")

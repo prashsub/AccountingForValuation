@@ -35,3 +35,17 @@ def test_amendment_becomes_blocking_only_on_availability():
     )
     with pytest.raises(ValueError, match="amendments"):
         select(rows + [amended], "2022-03-30", "calendar")
+
+
+def test_trailing_parent_net_after_minority():
+    from valuation.refresh_facts import reconcile
+
+    actual = dict(
+        assets=106843, liabilities=85361, total=21482, minority=-1, profit=9427, outside=-2
+    )
+    amounts = reconcile(actual)
+    assert amounts["parent"] == 21483 and amounts["income"] == 9429
+    assert "income" not in actual
+    with pytest.raises(ValueError):
+        reconcile(dict(actual, income=9427))
+    assert "parent" not in reconcile(dict(assets=199210, liabilities=117666, total=81544))

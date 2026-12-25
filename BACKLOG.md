@@ -32,7 +32,7 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R8-01 | R7-07 | auto | done | [Reproduce R7 and fix drill-down](ACCEPTANCE.md#r8-01-baseline-and-report) when earnings exist without an anchor. | [proof](docs/PROGRESS.md#r8-01-verified) |
 | R8-02 | R8-01 | auto | done | [Generalize price matching](ACCEPTANCE.md#r8-02-compatible-prices) and test Costco entitlement and compatible closes. | [proof](docs/PROGRESS.md#r8-02-verified) |
 | R8-03 | R8-01 | auto | done | [Discover eligible filings](ACCEPTANCE.md#r8-03-filing-discovery) and persist decisions separately from new dated scopes. | [proof](docs/PROGRESS.md#r8-03-verified) |
-| R8-04 | R8-01 | auto | todo | [Recover and reconcile inputs](ACCEPTANCE.md#r8-04-evidence-coverage) for eight partial issuers with an actionable gap list. | - |
+| R8-04 | R8-01 | auto | done | [Recover and reconcile inputs](ACCEPTANCE.md#r8-04-evidence-coverage) for eight partial issuers with an actionable gap list. | [proof](docs/PROGRESS.md#r8-04-verified) |
 | R8-05 | R8-01 | auto | todo | [Extend shared valuation](ACCEPTANCE.md#r8-05-shared-valuation) beyond the original two anchors and validate cross-issuer rule reuse. | - |
 | R8-06 | R8-03 | auto | todo | [Refresh incrementally](ACCEPTANCE.md#r8-06-incremental-refresh) on real new evidence without per-date company edits. | - |
 | R8-07 | R8-01 | auto | todo | [Deliver the coverage comparison](ACCEPTANCE.md#r8-07-watchlist-results) for the fixed ten, measure effort and verify the watchlist. | - |

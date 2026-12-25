@@ -577,3 +577,7 @@ After 562980b [claim check, evidence and replay](REFRESH.md#market-compatibility
 ## R8-03 verified
 
 From 2c26297 [discovery](REFRESH.md#filing-discovery) reproduced latest filings on all 20 slots and repeat identifiers. Eight profiles with empty scopes. TXN 2026-10-23 through 25 selected June, September, September with two distinct September decisions. Real WM annual and CVX interim amendments blocked at availability. Prior profiles retained. `python -m pytest -q tests/test_refresh.py tests/test_watch_transfer.py` 17 passes including `test_latest_as_of_weekly_comparative` and `test_amendment_becomes_blocking_only_on_availability`.
+
+## R8-04 verified
+
+From 707b8d0 inventoried 16 annual-only slots before 22 bounded live requests for eight issuer facts exports and 14 missing primaries. Staged twice with the optional reader. [Instructions and gaps](REFRESH.md#recovering-later-periods). Both dates each have seven nine-month bridges and one current annual case. All 16 trailing parent numerators and latest balances reconciled, including the two previously consolidated-only annual presentations with independent later evidence. Preserved original annual claims. No valuation inferred. All 16 reused identically. `python -m pytest -q tests/test_refresh.py tests/test_watch_transfer.py` passed 18 including `test_trailing_parent_net_after_minority`.

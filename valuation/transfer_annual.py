@@ -188,6 +188,12 @@ def build(cfg, d, r):
             r["warnings"].append(
                 "Participation reduces common earnings. Confirm award economics and common book allocation."
             )
+    if "selection" in d:
+        check(
+            (d["selection"]["interim"] or d["selection"]["annual"])["acc"] == last["acc"],
+            "changed filings",
+        )
+        return
     if last["end"] > annual["end"]:
         r["warnings"].append(
             f"Reconcile the later {last['form']} ending {last['end']} ({last['acc']}) and comparable interim cash, shares and payouts."

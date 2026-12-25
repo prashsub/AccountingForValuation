@@ -62,7 +62,7 @@ class Capture:
     def download(self, url):
         check(
             re.fullmatch(
-                r"https://(www\.sec\.gov/Archives/edgar/data/\d+/\d{18}/[\w.-]+|data\.sec\.gov/submissions/CIK\d{10}\.json)",
+                r"https://(www\.sec\.gov/Archives/edgar/data/\d+/\d{18}/[\w.-]+|data\.sec\.gov/(?:submissions|api/xbrl/companyfacts)/CIK\d{10}\.json)",
                 url,
             ),
             "unexpected source",
