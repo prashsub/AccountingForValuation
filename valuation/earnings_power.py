@@ -371,5 +371,22 @@ def run(cfg, symbol, cutoff, level):
         from .required_growth import match
 
         match(cfg, r)
+        from .evaluate import ERRORS
+        from .growth_changes import compare
+        from .sustainability import assess, interpret
+
+        try:
+            r["challenge"] = assess(cfg, r)
+            r["reading"] = interpret(r)
+            for w in r["challenge"]["rates"][0]["windows"]:
+                if "missing" in w:
+                    r["warnings"].append(
+                        f"{w['years']}-year comparison unavailable. Missing {w['missing']} comparable annual observations including the starting endpoint."
+                    )
+        except ERRORS:
+            r["warnings"].append(
+                "Historical comparison incomplete. Check prior equity, original flow and financing tags, acquisitions and periods."
+            )
+        compare(cfg, r, out)
     publish(out, r)
     return 0 if r["status"] == "indicative" else 2

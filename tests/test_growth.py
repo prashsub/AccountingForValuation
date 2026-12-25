@@ -134,3 +134,43 @@ def test_finite_growth_is_not_a_perpetuity():
     assert duration(a, ceiling, 0.05)["status"] == "impossible"
     with pytest.raises(ValueError):
         duration(a, q, -0.1)
+
+
+def test_residual_history_uses_lagged_equity():
+    from valuation.sustainability import transition
+
+    # FY 2023 and FY 2024 parent income and opening common proxies, USD millions.
+    first = (72361, 166542)
+    last = (88136, 206223)
+    result = transition([first, last], 0.10)
+    assert result["incremental"] == pytest.approx((88136 - 72361) / (206223 - 166542))
+    assert result["growth"] == pytest.approx((88136 - 0.1 * 206223) / (72361 - 0.1 * 166542) - 1)
+    assert transition([first, last], 0.50)["growth"] is None
+    assert transition([first, first], 0.1)["incremental"] is None
+
+
+def test_missing_window_is_not_shortened():
+    from valuation.sustainability import window
+
+    assert window([], 10, 0.1)["missing"] == 11
+    assert window([], 3, 0.1)["missing"] == 4
+
+
+def test_reported_annual_residual_window_counts_intervals():
+    from valuation.sustainability import transition
+
+    # FY20 comparative through FY25 original. Parent earnings and prior June equity.
+    points = [
+        (44281, 102330),
+        (61271, 118304),
+        (72738, 141988),
+        (72361, 166542),
+        (88136, 206223),
+        (101832, 268477),
+    ]
+    w = transition(points, 0.10)
+    assert w["growth"] == pytest.approx((74984.3 / 34048) ** 0.2 - 1)
+    assert w["incremental"] == pytest.approx(57551 / 166147)
+    assert transition(points[-4:], 0.10)["growth"] == pytest.approx(
+        (74984.3 / 58539.2) ** (1 / 3) - 1
+    )

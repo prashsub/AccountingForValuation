@@ -2,6 +2,7 @@
 
 import json
 
+from .growth_review import attribution, lead, record
 from .history import connect, digest, encode
 from .report import h, table
 from .ticker_report import STYLE, details
@@ -258,6 +259,9 @@ def render(r):
     <header><small>COMMON EQUITY / PRIVATE RESEARCH</small><h1>{title}</h1>
     {h(r["status"])} · One-year earnings power · No investment verdict</header>"""
     if "anchors" in r:
+        s += lead(r)
+        if "changes" in r:
+            s += attribution(r)
         if "market" in r:
             s += market(r)
         s += anchors(r)
@@ -268,6 +272,8 @@ def render(r):
         + "".join(f"<p>{h(x)}</p>" for x in r["warnings"])
         + "</section>"
     )
+    if "challenge" in r:
+        s += record(r)
     s += accounts(r)
     return (
         s
@@ -296,6 +302,11 @@ def publish(out, r):
         temp.write_text(body, encoding="utf8")
         temp.replace(path)
     print(stem, r["status"], out / (stem + ".html"))
+    for key in ("Price test", "Evidence test", "What would change the assessment"):
+        if key in r.get("reading", {}):
+            print(r["reading"][key])
+    for warning in r["warnings"]:
+        print(warning)
     if "anchors" in r:
         print(
             "Dated anchors (USD/share)",
@@ -303,5 +314,3 @@ def publish(out, r):
         )
     if "forecast" in r:
         print("One-year owner earnings, USD millions", million(r["forecast"]["earnings"]))
-    else:
-        print(*r["warnings"])

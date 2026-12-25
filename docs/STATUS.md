@@ -4,6 +4,8 @@ This branch contains the 0.1.1.dev1 Python implementation. See the [local releas
 
 R1 and R2 add [local ticker research](TICKER.md). One assisted issuer produced two indicative ranges and two compatible historical comparisons. Zero new verified allocations or purchase decisions. The [review handoff](ROADMAP-HANDOFF.md) records 422 application and 25 planner passes, with 50 independent passes and three inherited failures. The original ledger below describes the M0 baseline. The [implementation notes](IMPLEMENTATION.md#incremental-roadmap-interfaces) and [progress entries](PROGRESS.md) track subsequent changes, including local staging and the installed demo.
 
+**R2.5 through R6 · experimental.** Both [dated operating studies](GROWTH.md) ran from an installed wheel. The September update, three price-independent anchors per date, conditional growth, duration, funding and history are opt-in. Comparable three- and five-year tests passed. Neither date has ten-year support. See the [handoff](ROADMAP-HANDOFF.md#r25-through-r6-review) for verification and unresolved evidence.
+
 ## Real filing status
 
 The following entries describe the earlier evidence trials. M15 withdrew current eligibility. Treat prior verification statements below as historical observations only.

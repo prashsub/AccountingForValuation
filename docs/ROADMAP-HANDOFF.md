@@ -2,6 +2,12 @@
 
 **Review branch** · `prashsub/AccountingForValuation` → `codex/penman-v2`. Compare with framework `c535ae7db87e8b54ee427b9242468d0fef742971`. Use `git log -1 --format=%H -- tests/test_contributor.py` to locate the M7-02 implementation checkpoint in this history. The [earlier handoff](HANDOFF.md) records pre-roadmap architecture and historical study limitations. Use [current interfaces](IMPLEMENTATION.md#incremental-roadmap-interfaces), [financial controls](METHODOLOGY.md), [decision records](ADR-003.md) and the [progress log](PROGRESS.md) for changes.
 
+## R2.5 through R6 review
+
+Use `git log -1 --format=%H -- valuation/sustainability.py` to locate the R6 checkpoint. Compare to `1c6ee54`. The [five tasks](../BACKLOG.md) use only existing captures. See the [method, private configuration and replay](GROWTH.md). Review `valuation/earnings_power.py` and `interim.py` first, then `anchor.py`, `required_growth.py`, `funding.py`, `sustainability.py`, `growth_changes.py` and the two growth rendering modules. The no-option R2 workflow retains its own studies and model. Its cache key includes all Python sources and therefore changes on a new implementation revision.
+
+Review the cutoff-specific owner earnings proxy, unresolved earlier investment adjustment, dividend timing, level persistence, marginal return assumptions and the retrospective use of fixed normalization parameters. Growth in residual earnings is conditional. A favorable historical comparison cannot establish that future investment can earn the same returns. The same-company trial cannot establish transferability. Hold the strict gate and preserve the [three archive failures](TICKER.md#inherited-controls). M16 stays paused. No change to issues #3 or #5.
+
 ## R1 and R2 review
 
 Review the changes since `ec3dd0e` in [single-ticker research](TICKER.md) and [the final checkpoint](PROGRESS.md#r2-03-attempt-1). R1 introduced the command and stress controls. R2 reconstructed original annual histories, froze the forecast before market matching and tested two historical comparisons. Inspect `annual_screen.py` for the boundary between affirmative evidence and incomplete legal history, `business.py` for share replacement and legacy persistence, and `expectations.py` for inverse repricing and the two reconciliations. All are inside `valuation/`. This is one assisted operating issuer, two provisional ranges, two compatible closes and zero strict admissions.
