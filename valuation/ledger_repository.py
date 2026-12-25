@@ -1,0 +1,99 @@
+"""Persist original and normalized periods before the first forecast."""
+
+from .financial_store import issue, require
+from .history import digest
+from .ledger_transform import prepare, reconcile_periods, share_checks
+
+VERSIONS = dict(reader="primary-1", mapping="gaap-primary-1", reconciliation="period-1")
+
+
+def snapshot(db, row, rules=(), versions=None):
+    versions = versions or VERSIONS
+    p = prepare(db, row, versions)
+    at = p["at"]
+    identity = p["identity"]
+    maps = p["maps"]
+    refs = {role: v[0] for role, v in maps.items()}
+    links = sorted(set(refs.values()) | set(p["observations"].values()))
+    if not links:
+        return None, dict(status="withheld", issues=p["gaps"], identity=identity)
+    review_ids = []
+    for rule in rules:
+        require(
+            rule["id"] == digest({k: v for k, v in rule.items() if k != "id"}), "changed decision"
+        )
+        if rule["security"] != identity["security"]:
+            continue
+        evidence = p["observations"].get("current")
+        if evidence:
+            review_ids.append(db.put("decision", at, [evidence], rule, "decision-1"))
+
+    def build(_):
+        scoped = [db.get(k, at)["data"] for k in review_ids]
+        accounts = reconcile_periods(maps, identity, at, scoped)
+        gaps = p["gaps"] + accounts["issues"]
+        shares = {}
+        if not gaps:
+            try:
+                shares = share_checks(db, p, accounts)
+                require(
+                    all(v["counts"]["state"] == "confirmed" for v in shares.values()),
+                    "share conflict",
+                )
+            except (KeyError, ValueError, TypeError, ArithmeticError):
+                gaps.append(issue("judgment", "share columns", links))
+        for period in accounts["periods"].values():
+            period["eligibility"] = {
+                field: ("reported" if field in period["reported"] else "normalized")
+                for field in period["values"]
+            }
+        return dict(
+            schema="statements-1",
+            identity=identity,
+            accounts=accounts,
+            shares=shares,
+            status="partial" if gaps else "reconciled",
+            issues=gaps,
+            decisions=scoped,
+            mapping_ids=refs,
+            observations=p["observations"],
+            units="USD, shares, USD/share in base units",
+            conditional="Reconciled components alone do not establish distributable earnings or future returns.",
+        )
+
+    return db.derive(
+        "financial",
+        at,
+        links + review_ids,
+        versions["reconciliation"],
+        [identity, refs, p["gaps"], row["manifest"]["discovery"]],
+        build,
+    )
+
+
+def materialize(db, plan, options):
+    require(plan["schema"] == "intake-1", "unknown plan")
+    rows = []
+    for row in plan["rows"]:
+        result = dict(input=row["input"], cutoff=row["cutoff"])
+        rows.append(result)
+        if "manifest" not in row:
+            result.update(
+                status="withheld", issues=[row.get("gap") or issue("alias", "listing", [])]
+            )
+            continue
+        try:
+            identity = row["lead"]["identity"]
+            require(
+                identity["cutoff"] == result["cutoff"] and identity["symbol"] == result["input"],
+                "wrong request",
+            )
+            scope = options.get("profiles", {}).get(identity["issuer"], {})
+            key, value = snapshot(db, row, scope.get("decisions", []))
+            result.update(financial=key, status=value["status"], issues=value["issues"])
+        except (ValueError, IndexError, KeyError, TypeError, OSError) as exc:
+            result.update(
+                status="withheld",
+                issues=[issue("rights" if str(exc) == "rights" else "integrity", "statement", [])],
+            )
+    return dict(schema="accounts-1", rows=rows)

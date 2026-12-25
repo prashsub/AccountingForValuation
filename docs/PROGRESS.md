@@ -761,3 +761,7 @@ The [explicit intake](FINANCIAL-REPLAY.md#explicit-filing-intake) ran from an in
 ## R11-04 evidence
 
 `ledger_facts` retains raw inline observations, dimensions, unsupported transforms and competing facts. `ledger_transform` reuses the existing role sets, trailing assembly and dimensional share checks. The fresh non-control filings tied across all five periods to the earlier calculations. A missing treasury debit was resolved from the same period in a later eligible filing by a private scoped decision. Reversal, incompatible context, changed evidence, expiry and reapplication passed. Preserved distinct unavailable, extraction and equity reconciliation failures. `test_decision_does_not_travel_after_expiry` and 26 other focused checks passed. No general accounting policy change.
+
+## R11-05 evidence
+
+The installed offline accounts and read paths (test_no_financial_reader_fallback) retained both versions of the live case. A separate interpreter denied sockets and allowed only history, financial_store and financial_reader from the package. It recovered 27 prior-period reported measures, 28 normalized-view fields before assistance and 29 after, the original gap and the exact comparative observation, unit, context and receipt. Both identities matched source execution. An earlier date and withdrawn rights failed closed. No estimate or quote was needed. Reproduce with python -I -m valuation.ledger_cli accounts --offline --store STORE --config PLAN_OPTIONS then read with the financial ID, rights path and cutoff.

@@ -70,7 +70,7 @@ def acquire(cfg, folder, online):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["intake"])
+    parser.add_argument("action", choices=["intake", "accounts", "read"])
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--store", type=Path, required=True)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -79,6 +79,27 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         cfg = json.loads(args.config.read_bytes())
+        if args.action != "intake":
+            require(args.offline, "offline only")
+            db = Archive(args.store, cfg["rights"])
+            if args.action == "accounts":
+                import re
+
+                from .ledger_repository import materialize
+
+                require(re.fullmatch("[0-9a-f]{64}", cfg["plan"]), "plan id")
+                plan = json.loads((args.store / "plans" / (cfg["plan"] + ".json")).read_bytes())
+                require(digest(plan) == cfg["plan"], "plan mismatch")
+                result = materialize(db, plan, cfg)
+                publish(
+                    args.store / "accounts" / (digest(result) + ".json"), encode(result).encode()
+                )
+                publish(args.store / "accounts.json", encode(result).encode())
+            else:
+                from .financial_reader import reopen
+
+                print(encode(reopen(db, cfg["financial"], cfg["cutoff"])))
+            return 0
         result = acquire(cfg, args.store, args.acquire)
         if any(
             r.get("status") != "inventoried"
