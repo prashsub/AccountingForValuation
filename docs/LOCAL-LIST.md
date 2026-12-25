@@ -37,3 +37,18 @@ Read `study.json` for security-level results. Each date counts requests separate
 Use the existing versioned company files and signed intervention records. A trace carries the selected filing scope, vintage, decision IDs, evidence, reasons, exclusions, expiry and effects. Revert by selecting the predecessor in a separate output directory. Compare the snapshot and any rejected actions before reuse.
 
 A review row can include `sources`, `blocker`, `exposures` (shared review identifiers), and `classification` with `route`, `basis` and known `ordinary_per_receipt`. Supported triage routes include `operating review`, `bank` and `holding / look-through`. Only the established common operating model can progress. Enter any known `reporting_currency`, `trading_currency` and `standard` on the dated listing. An incompatible instrument, conversion basis or currency withholds the workflow. A prior receipt ratio is a lead for research. It cannot certify dated rights or a price. No aggregation across exposures.
+
+## Weekly review on demand
+
+1. Review new filings, filing acceptance times, amendments and corporate actions locally. Stage verified receipts in the existing [filing and session stores](INVESTOR-REVIEW.md). Update dated listing evidence and affected profiles only. A newer document may invalidate a judgment even when the ticker is unchanged.
+2. Prepare the permitted price export separately. Check current rights. Leave missing sessions missing. Choose explicit cutoff dates for a historical comparison or a new weekly decision. A new cutoff needs compatible evidence. There is no automatic rollover to an earlier price.
+3. From the private directory, run the same command after each update.
+
+```sh
+valuation local --offline --tickers tickers.txt --config setup.json --as-of 2025-12-19 --as-of 2026-12-18 --out study
+```
+
+4. Read `study/watchlist.html` and `study/watchlist.json`. These replace the early intake preview `study.json`. Filter by decision date and evidence status. Sort by growth, then open the row and compare the hurdle grid, funding and duration tests with the history. Expand the evidence trace for filing facts, judgments and reasons. A price premium can require capital the business has never generated.
+5. To correct a fact, verify the replacement filing or restore an intact export. Preserve the previous files and store the reviewed revision separately. Recheck dependent judgments. Rerun and compare the snapshot, source references and affected values with the saved run. Revert by restoring the original reviewed inputs. A damaged source must never inherit a prior comparison.
+
+The command has no scheduler or remote client. It reads manually staged evidence, reuses checked accounting snapshots and evaluates current grants. Keep one writer per study. After an interruption use `current` to identify the committed `runs/<id>.json` and `pages/<id>.html` pair, then rerun to recover the convenience copies. Treat all versions as private. Do not circulate the HTML. It includes the full data even when filtered.

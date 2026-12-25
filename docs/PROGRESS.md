@@ -701,3 +701,19 @@ Ran `test_specialized_claim_never_calls_operating_model` and attempted the speci
 ## R10-07 evidence
 
 The installed study accounted for every requested spelling once per date in original order. `test_incompatible_listing` withheld unsupported instruments, ratios, standards, currencies and classes. Date-specific agreements, ordinary counts, FX and corporate-action and ownership schedules are still needed. Exposure links are review prompts only. Independently checked eligible anchors and payout inversions to one cent, funding and duration bounds. R10B/C checkpoint passed 500 each from stable source and clean wheel, 25 planner and 16 boundaries. A concurrent edit had changed the source revision during an earlier history test. Isolated rerun and both full suites passed without weakening it. Archives unchanged at 62 passes, three inherited failures and one warning per runtime.
+
+## R10-08 evidence
+
+Reused staged filing selection, exact-session refresh, event clocks and checked local vintages. Replayed earlier then later filings with grants off. Delivering permitted session evidence left both accounting snapshots unchanged. Revocation restored the unpriced result and repair of an isolated profile failure reproduced the original bytes. Inputs were staged manually. No live collection. `test_offline_event_recovery`, rolling and refresh tests passed including weekend progression, amendment availability and interruption. Repeated mappings needed no re-entry.
+
+## R10-09 evidence
+
+The [weekly review](LOCAL-LIST.md#weekly-review-on-demand) produced private HTML and JSON. `test_dashboard_escapes_private_text` checks safe embedding. A fresh versus cached display-order discrepancy reproduced in `test_dashboard_stable_after_snapshot_load` and was fixed by canonical ordering. Both source and installed trials removed one actual net-income observation from a disposable copy. The digest check withheld affected results. Restoring the original bytes restored the report. No invented correction. Offline headless Chrome at 375 and 1344 verified filtering, sorting, dated changes, funding, keyboard disclosure, evidence, JSON parity and zero outbound requests.
+
+## R10-10 evidence
+
+Verified every private request exactly once at each cutoff, preserving batch order and counting identified issuers separately. Delivered a local scorecard with shortfalls, timing, rule evidence, blockers and replay commands. This closes verification only. R10-03, R10-04, R10-06 and R10-07 still lack necessary financial evidence. No broader validation authorized.
+
+The installed command matched source HTML and JSON and ran with socket operations denied. Unchanged refresh, grant and source withdrawal, correction and reversal passed. Decimal checks independently rebuilt the supported anchors, payout inversions within one cent, funding identities and duration bounds. Recomputed all 108 historical sensitivities with their separate payout checks. Original R6 economics and all separate R9 economic results matched. No further acquisition or automation.
+
+Python 3.12.16 and pytest 9.2.0 passed 503 application tests each in source and isolated wheel, 48 focused, 16 installed boundaries, 25 planner and 12 explicit 46f3437 checks. Ruff 0.17.8 and dependency checks passed. Both archive runs retained 62 passes, the same three failures on linked-page partition and spaced amendment items and one parametrization warning. Preserve refusals. Inspected 126 wheel entries and checked marker isolation, proposed changes and network-free behavior. No private inputs in the distribution. Stop after R10D.

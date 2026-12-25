@@ -7,7 +7,9 @@ from .bundles import check
 from .company import bind
 from .history import revision
 from .onboarding import SPECIAL, exposures, investigate, listing_gap, trace
-from .research_watch import evaluate
+from .refresh_watch import commit, staged
+from .research_watch import shift
+from .rolling import clock, refresh_session
 
 
 def metrics(row):
@@ -78,7 +80,16 @@ def assess(row, cfg, rev):
         and d["review"] == "assisted",
         "incompatible profile",
     )
-    result, hit = evaluate(cfg, issuer, at, rev)
+    # A refresh may replace a receipt for this session, never advance a fixed cutoff.
+    scoped = dict(
+        cfg, issuers={issuer: cfg["issuers"][issuer]}, rolling={"start": at, "through": at}
+    )
+    result, hit = refresh_session(staged(scoped), issuer, at, rev)
+    timing = clock(result)
+    if timing.get("selected") != timing.get("statement"):
+        row.update(status="stale", gap=timing["status"], timing=timing)
+        return False
+    row["timing"] = timing
     audit = trace(result)
     row.update(status=result["status"], assessment=result, decisions=audit)
     if "market" in result:
@@ -100,16 +111,24 @@ def study(rows, config, dates):
             check(key not in records, "duplicate intake")
             records[key] = r
     hits = 0
+    previous = {}
     for row in rows:
         key = row["input"].upper()
+        old = previous.get(key)
+        previous[key] = row
         if key in records:
             row["review"] = records[key]
         try:
             issuer = row.get("identity", {}).get("issuer")
             path = config.get("profiles", {}).get(issuer)
             hits += int(assess(row, read(path) if path else {}, rev))
+            result = row.get("assessment", {})
+            if old and "assessment" in old and result and old["identity"]["issuer"] == issuer:
+                row["change"] = shift(old["assessment"], result)
         except ValueError:
             row.setdefault("gap", "Verify identity, source and profile dates.")
+        except ArithmeticError:
+            row.update(status="error", gap="Check the calculation inputs.")
         except (KeyError, TypeError, OSError, AttributeError, IndexError):
             row.update(status="error", gap="Repair the private research file and rerun.")
     exposures(rows)
@@ -123,3 +142,13 @@ def study(rows, config, dates):
         coverage={d: score([r for r in rows if r["cutoff"] == d]) for d in dates},
         purchase_eligible=False,
     ), hits
+
+
+def save(root, report, page):
+    from .assessment import load
+
+    pointer = root / "current"
+    if pointer.exists():
+        previous = load(root, "runs", pointer.read_text(encoding="utf8"))
+        check(previous.get("schema") == report["schema"], "use separate output folders")
+    return commit(root, report, page)

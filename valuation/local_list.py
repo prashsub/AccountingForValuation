@@ -95,10 +95,12 @@ def main():
         rows = [row for at in dates for row in resolve(queue, config.get("listings", []), at)]
         args.out.mkdir(parents=True, exist_ok=True)
         atomic(args.out / "identities.json", encode(rows))
-        from .local_study import study
+        from .local_study import save, study
 
         report, _ = study(rows, config, dates)
-        atomic(args.out / "study.json", encode(report))
+        from .local_page import render
+
+        save(args.out, report, render(report))
     except (ValueError, KeyError, TypeError, OSError, AttributeError):
         parser.error(
             "Check dates, unique aliases, ticker spelling, local configuration and output directory."

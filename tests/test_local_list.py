@@ -142,3 +142,52 @@ def test_incompatible_listing(extra):
 
     assert listing_gap(listing(venue="NYSE", claim="common") | extra)
     assert not listing_gap(listing(venue="NYSE", claim="common"))
+
+
+def test_offline_event_recovery(tmp_path, monkeypatch):
+    from valuation import refresh_watch
+    from valuation.local_study import save, study
+
+    rows = resolve(entries("DEMO\nOTHER"), [listing()], DATE)
+    cfg = {"profiles": {"example": str(tmp_path / "absent")}}
+    prior, _ = study(rows, cfg, [DATE])
+    assert prior["coverage"][DATE]["errors"] == 1
+    original = save(tmp_path, prior, "previous")
+    real = refresh_watch.atomic
+
+    def interrupted(p, text):
+        if p.name == "current":
+            raise OSError
+        real(p, text)
+
+    monkeypatch.setattr(refresh_watch, "atomic", interrupted)
+    fresh, _ = study(resolve(entries("DEMO\nOTHER"), [listing()], DATE), {}, [DATE])
+    with pytest.raises(OSError):
+        save(tmp_path, fresh, "new")
+    assert (tmp_path / "current").read_text() == original
+    monkeypatch.setattr(refresh_watch, "atomic", real)
+    assert save(tmp_path, fresh, "new") == save(tmp_path, fresh, "new")
+    assert prior["rows"][1] == fresh["rows"][1]
+    assert save(tmp_path, prior, "previous") == original
+
+
+def test_dashboard_escapes_private_text():
+    from valuation.local_page import render
+    from valuation.local_study import study
+    from valuation.review import parse
+
+    report, _ = study(resolve(entries("Demo"), [], DATE), {}, [DATE])
+    report["rows"][0]["gap"] = "</script><img src=bad>"
+    page = render(report)
+    assert "<img" not in page and "connect-src 'none'" in page
+    assert parse(page.split('id="study">')[1].split("</script>")[0]) == report
+
+
+def test_dashboard_stable_after_snapshot_load():
+    from valuation.history import encode
+    from valuation.local_page import render
+    from valuation.local_study import study
+    from valuation.review import parse
+
+    report, _ = study(resolve(entries("DEMO"), [], DATE), {}, [DATE])
+    assert render(report) == render(parse(encode(report)))
