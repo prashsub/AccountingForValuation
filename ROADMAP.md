@@ -6,7 +6,7 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 
 **What growth does each price require, and can the business sustain it?** Start with reported facts, show the assumptions behind the no-growth anchor, then compare it with a compatible close. When the evidence runs out, show the exact missing input or judgment and how to correct it.
 
-**Next assignment · [R11 reusable financials](#r11-reusable-financials).** The [R10D checkpoint](https://github.com/prashsub/AccountingForValuation/commit/9bf24725aba45e4a7a344af5f8ead0d519c0f663) preserves four unresolved coverage tasks. Use those gaps to improve the path from a ticker to usable financial statements. Preserve the [research boundary](docs/ADR-011.md), R6 economics, R9 controls and all review and release gates.
+**Next assignment · [R12 operating-company coverage](#r12-operating-company-coverage).** The [independent R11 review](docs/reviews/d4aaf61/README.md) established a working live path. Test it across the existing private universe before expanding. Keep R10 evidence gaps visible and preserve the [research boundary](docs/ADR-011.md), R6 economics, R9 controls and all independent review and release gates.
 
 Follow the [long-term review charter](VISION.md#long-term-investment-reviews). Measure how often the same installed workflow produces traceable accounts, a defensible estimate and a testable explanation of the price. A faster replay alone cannot establish improved coverage.
 
@@ -116,16 +116,35 @@ The [final R9 comparison](docs/INVESTOR-REVIEW.md#settlement-comparison) reached
 
 **Completion requires [live evidence](ACCEPTANCE.md#r11-08-demonstrate-the-investor-review).** Reconcile the downloaded statements, freeze the price-independent Penman estimate and compare it with the eligible Tier A or B close. Solve for implied residual earnings growth and reproduce the close within one cent. Compare coverage and manual effort across the original sample. Acquisition is a bounded, zero-cost step under the R11 assignment. No ongoing market feed is required.
 
-If either live download, the matched result or its independent verification is missing, keep R11 and issue #6 open. Offline tests can advance development. They cannot satisfy the live requirement. Follow the [backlog](BACKLOG.md) and stop before R12.
+The [independent R11 review](docs/reviews/d4aaf61/README.md) accepted the repaired implementation. The fresh run produced one priced assessment with accounting assistance. The separate matched workflow retained three valid inversions across ten attempts. Keep these workloads separate when measuring transfer. R11 access permissions have expired.
 
-### After architectural review
+### R12 Operating-company coverage
 
-- **R12 · Operating-company coverage.** Improve outcomes for ordinary businesses in the existing private universe first. Test unfamiliar issuers and an independent user. A broader panel requires a separate decision. Retain the proposed planning targets of defensible valuations for at least 80% of in-scope company-dates and eligible closes for at least 95% of those valuations. Report valid inversions separately. No target changes financial eligibility.
+**Can an investor start with a ticker and date, understand the accounting and test the growth priced in?** See [issue #7](https://github.com/prashsub/AccountingForValuation/issues/7) and [acceptance](ACCEPTANCE.md#r12-operating-company-coverage). Use one local workflow for a ticker and a batch. Preserve the same financial records for other engines. Show gaps and reused judgments at the point where they matter.
+
+| Task | Focus | Evidence |
+|---|---|---|
+| [R12-01](ACCEPTANCE.md#r12-01-private-benchmark) | Private benchmark | Freeze the ordinary-company population and dated baseline. Measure coverage, effort and exclusions. |
+| [R12-02](ACCEPTANCE.md#r12-02-ticker-and-filing-discovery) | Ticker and filing discovery | Resolve dated listings and automatically select eligible filing packages. Verify acquisition and gap recovery. |
+| [R12-03](ACCEPTANCE.md#r12-03-standardized-statements) | Standardized statements | Extract complete and partial statements with source contexts, versions and reproducible mappings. |
+| [R12-04](ACCEPTANCE.md#r12-04-common-shareholder-reconciliation) | Common shareholder reconciliation | Reconcile earnings, equity movements, shares and distributions. Explain and reverse adjustments. |
+| [R12-05](ACCEPTANCE.md#r12-05-penman-inputs) | Penman inputs | Value an ordinary common claim without a forced treasury adjustment. Preserve the specialized path and refusals. |
+| [R12-06](ACCEPTANCE.md#r12-06-historical-close-providers) | Historical close providers | Support interchangeable permitted price sources. Test dated compatibility, conflicts and withdrawal. |
+| [R12-07](ACCEPTANCE.md#r12-07-reusable-onboarding) | Reusable onboarding | Prove cross-issuer transfer, near-miss rejection, rollback and later filing reuse. Measure manual work. |
+| [R12-08](ACCEPTANCE.md#r12-08-live-coverage-demonstration) | Live coverage demonstration | Run the frozen sample from an empty store. Prove a new live priced case, a second reconciliation and offline replay. |
+| [R12-09](ACCEPTANCE.md#r12-09-independent-review) | Independent review | Verify the exact SHA, live receipts, coverage, financial calculations and privacy. Record disposition. |
+
+**Engineering targets.** Across all in-scope security dates aim for 100% identity resolution, at least 95% filing discovery, 90% reconciliation and 80% defensible valuations. Aim for eligible historical closes on at least 95% of those valuations. Report successful inversions separately. Target full source traceability and zero repeat entry of unchanged, still-valid judgments. Separate assisted results, first-pass results and refreshes. Explain every shortfall without weakening an accounting or price check.
+
+**Completion.** Require a new live result with both downloads for the same case, transfer beyond it and independent verification. Controls or cached replay alone cannot close the milestone. Use bounded, authorized, free sources only. Keep the population and outcomes private. The [backlog](BACKLOG.md) controls the work. Stop before R13.
+
+### After operating company coverage
+
 - **R13 · Specialized claims.** Address regulated capital, holding-company ownership and international listings, including depositary rights and currency. Keep distinct denominators and retain existing R10 blockers until evidence resolves them.
 - **R14 · Investment history.** Test the original thesis against subsequent earning power, reinvestment and through-cycle returns. Preserve the original evidence vintage.
 - **V1 · Local release.** Demonstrate reliable installation, reproducible ticker reviews and useful explanations of unsupported cases under the existing release gates.
 
-These later milestones are provisional. Reassess them after R11. Defer additional engines, complex forecasting, major interface work, hosted services, physical star schemas, Databricks metric views and ontology infrastructure. Preserve portable inputs and lineage.
+These later milestones are provisional. Reassess them after R12. Defer additional engines, complex forecasting, major interface work, hosted services, physical star schemas, Databricks metric views and ontology infrastructure. Preserve portable inputs and lineage.
 
 ### How we measure progress
 

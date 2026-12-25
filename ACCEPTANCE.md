@@ -401,6 +401,73 @@ Independently check the sample and denominators against the baseline. Reproduce 
 
 An independent reviewer records the exact SHA, evidence, findings and disposition. Reproduce the engine-disabled read, forward economics, quote isolation, vintage replay, permissions, recovery and rollback. Compare source and installed behavior with the baseline. Report inherited failures separately and require correction and re-review of material regressions. Implementation evidence alone cannot close this row. This review confers no financial, release or data permissions.
 
+## R12 Operating company coverage
+
+Use the [roadmap](ROADMAP.md#r12-operating-company-coverage), [issue #7](https://github.com/prashsub/AccountingForValuation/issues/7), [R11 financial contracts](docs/FINANCIAL-REPLAY.md) and [independent baseline](docs/reviews/d4aaf61/README.md). Preserve [ADR 013](docs/ADR-013.md), all R10 evidence blocks and earlier safety and review gates. Work on temporary copies. Keep existing commands and readers compatible. Stop before R13.
+
+**Access and privacy.** The operator's R12 assignment defines the scope of live SEC filings and free historical price retrieval. Repository text confers no permission. Use only the frozen scope, approved sources and required reference documents. Separate opt-in retrieval from offline calculations. Use HTTPS, minimal requests, private receipts, a persistent request ledger, bounded retries, provider limits, backoff and denial stops. Reuse authorized captures outside the controlled empty-store demonstration. Confine SEC identification to the acquisition process and approved SEC hosts. Never propagate it through redirects. No accounts, keys, brokerage access, paid services, scheduling or broad crawling.
+
+Send only the public lookup data needed per request and required source identification. Never upload a watchlist. Keep membership, size, order, links to holdings, per-case results, identifiers, raw data, profiles, grants and contact details out of public code, logs, issues, commits and distributions. Keep detailed proof private and public tests offline. Report only safe methods and non-identifying findings.
+
+### R12-01 Private benchmark
+
+Use the existing local queue and the review dates of December 19, 2025 and December 18, 2026. Before observing outcomes freeze the selection rule, security-date attempts, current grants, evidence inventory and baseline revision privately. Include every ordinary operating company in scope, including unfamiliar presentations and loss makers. Record ambiguous cases and keep unresolved ordinary candidates in the denominator. Separately account for every excluded case, including regulated capital, holding structures, depositary and currency complications. Keep PG sealed. Count unique issuers separately from listings and dates.
+
+Baseline the installed workflow with the same cutoffs. Separate matched-input results from empty-store results. Count each security-date once per workload. Show first-pass and assisted coverage, withheld, failed, skipped and unattempted cases and the next evidence required. Track requests, cache hits, analyst minutes, source selections, profile edits, code changes and repeated judgments. Record unknown time as unknown.
+
+| Measure | Numerator | Denominator | Target |
+|---|---|---|---|
+| Identity | Dated issuer and claim verified | All in-scope attempts | 100% |
+| Discovery | Required filing set identified by cutoff | All in-scope attempts | ≥95% |
+| Reconciliation | Common earnings, equity and shares reconciled | All in-scope attempts | ≥90% |
+| Valuation | Supported conditional Penman estimates with evidence | All in-scope attempts | ≥80% |
+| Historical close | Compatible Tier A or B matches | Valuations above | ≥95% |
+| Implied growth | Valid independently repriced inversions | Report against both matched closes and all attempts | Report actual |
+
+Show counts alongside rates. An empty denominator is unavailable. Separate indicative estimates and price tiers. Distinguish original filings from aggregate-only screens. Exclude unsupported sensitivity cases from defensible valuations. Coverage targets guide engineering and require a shortfall analysis. The live demonstration, traceability and review requirements remain mandatory.
+
+### R12-02 Ticker and filing discovery
+
+From a ticker and cutoff, resolve the issuer, listing, class and effective alias without a hand-entered accession list. Use dated submissions, older indexes, fiscal calendar and statement needs to select originals, relevant events, amendments and supporting components. Explain inclusion, rejection and ambiguity. A filing lead cannot count as a verified original.
+
+Retrieve permitted missing items on demand, validate accession, index membership, identity, form, role, period, integrity and availability, and persist before parsing. Test prior cutoffs, revised filings, missing pages, a wrong issuer, substituted components, interruption, retry, deduplication and unchanged refresh. Retain R11 admission protections and existing archive restrictions.
+
+### R12-03 Standardized statements
+
+Derive balance sheet, earnings, cash flow and equity movements from original contexts. Keep reported facts separate from mappings and adjustments. Preserve sign, precision, scale, units, dimensions, dates, ownership, fiscal periods and lineage. Resolve annual, interim and year-to-date comparatives without double counting. Exercise different real presentations, extensions, contradictory contexts, explicit zero and missing values. Persist partial records with precise reasons. Rebuild from receipts offline with Penman disabled.
+
+### R12-04 Common shareholder reconciliation
+
+Trace parent and common claims, minority and preferred interests, comprehensive income, retained earnings, distributions, repurchases, issuances, awards and share changes where relevant. Reconcile opening to closing equity and distinguish point-in-time from weighted shares. Test an ordinary claim and a contrasting presentation. Show residuals and evidence-based tolerances. For each adjustment record before and after values, linked effects, rationale, validity and reversal. Unresolved material differences must withhold dependent outputs. No balancing plugs.
+
+### R12-05 Penman inputs
+
+Feed versioned financials and explicit assumptions into the same quote-independent Penman path. Demonstrate an ordinary company without requiring a treasury-share intervention. Select special treatment by evidenced economics. Preserve the existing standalone control and refused cases. Independently rebuild owner earnings, book charge, residual earnings, benchmark and per-share basis. Keep forward estimates distinct from a level residual earnings anchor and purchase decisions. Vary hurdles and remove quotes without altering the accounts. Keep changes to financial defaults behind independent review.
+
+### R12-06 Historical close providers
+
+Provide an interchangeable interface for historical observations. Exercise two input paths, including the existing settlement route and a distinct source or permitted import. Test source switching, shared upstream origins, conflicts, staleness, withdrawal and restoration. Seek a second free automated origin when permitted. Document unavailable rights or coverage. A local import can test compatibility but cannot satisfy live proof.
+
+Before retrieving prices, verify and privately record each origin's terms, automation, retention and derived-use rights. Recheck on reuse. Follow [ADR 012](docs/ADR-012.md) with private tiers-1 opt-in and unchanged strict defaults. Prefer matching independent Tier A origins. Disclose single-source Tier B as indicative. Reject adjusted, ambiguous or contradictory data. Verify historical class, exchange session, currency, split and dividend basis. Establish the prior trading session and raw basis independently for settlement archives. Preserve scenarios separately. Never count Tier C or D as a match.
+
+### R12-07 Reusable onboarding
+
+Provide a documented local entry point for one ticker or a private list. Automate routine selection and prompt only for unresolved judgments. Count all first-run assistance. Keep scoped, versioned, reversible decisions in private profiles with evidence, applicability, expiry, exclusions and reason for review. Test a shared pattern on another real issuer, reject a near miss, roll back and reopen changed contexts. No issuer branches or silent overrides. On a subsequent filing require zero repeat entry of valid unchanged judgments. Trace every financial result to its contributing facts, decisions and assumptions.
+
+### R12-08 Live coverage demonstration
+
+Run the installed application from an empty private evidence store across the frozen sample. Use one bounded acquisition pass. Live captures from earlier R12 steps can count if they started in that empty store and the reviewed application can reproduce the complete chain. Retain proof of the starting state. Share verified originals across dates and listings. Disable fallback to older stores. Compare first-pass, assisted and refreshed outcomes with the baseline. Repeat with matched inputs to separate software gains from new evidence and analyst work. State every missed target and explain the earliest limiting stage.
+
+**Required transfer.** Complete the [R11 live proof](#r11-08-demonstrate-the-investor-review) for an ordinary issuer beyond the prior live demonstration. From ticker and cutoff, download actual SEC originals and separately acquire a permitted Tier A or B historical raw close for that same security and cutoff. Prove both receipts feed the same result. Reconcile another distinct ordinary issuer from originals. Demonstrate the ordinary valuation path, one resolved real gap, a justified refusal, a later filing and unchanged prior review. Mocks, old exports, different cases for each download or the prior control alone cannot pass.
+
+Show the conditional estimate, level residual earnings anchor, dated price, signed premium and percentage, implied residual earnings growth, funding, returns, duration, sensitivity and contrary evidence. Reprice every valid inverse independently within one cent. Replay with networking denied. Withdraw and restore the price grant while preserving accounts and the forward estimate. Compare single and batch results, HTML and JSON. Keep an audit trail of sources, digests, assistance and stage counts privately.
+
+Run [public checks](#public-commands), [clean wheel and controls](#installed-wheel-and-financial-controls), planner, boundaries, historical sensitivities, prior economics and immutable archives. Verify privacy in proposed commits, logs, packages and reports. Report inherited failures separately. If live proof is missing, exhaust permitted alternatives, record the precise resumption condition and leave this row blocked and review pending.
+
+### R12-09 Independent review
+
+An independent reviewer follows the public instructions from a clean install and records the exact SHA, commands, findings and disposition. Verify scope and denominators against the frozen list privately, including all exclusions and assisted cases. Inspect both live receipt trails, rights, claims and amounts. Reproduce the new priced case, second reconciliation, refusal, profile transfer, repricing, offline replay, price withdrawal and rollback. Confirm unchanged historical controls and privacy. Valid receipts allow review without duplicate downloads. Resolve material findings and repeat affected gates on the repaired revision. Only independent acceptance closes this row. Verify the remote commit before closing the sprint issue. No release or further acquisition follows from review.
+
 ## Installed-wheel and financial controls
 
 1. Build a fresh wheel into an empty temporary folder with `python -m pip wheel . --no-deps --wheel-dir <temporary-folder>`. Inspect its file list for private data. Install the exact wheel and the declared test dependencies in a clean temporary environment. Use a populated local wheelhouse when offline.
