@@ -328,7 +328,7 @@ Test privacy with a disposable marker outside the repository. Check staged chang
 
 ## R11 Reusable financials
 
-Use [ADR 013](docs/ADR-013.md) and [issue #6](https://github.com/prashsub/AccountingForValuation/issues/6). Begin only under a separate R11 assignment. Preserve the R10 evidence blocks, financial controls and data restrictions. Use temporary copies. The plan grants no new source access or contact reuse. Keep private inputs, watchlist membership, order, results and identifiers out of public artifacts.
+Use [ADR 013](docs/ADR-013.md) and [issue #6](https://github.com/prashsub/AccountingForValuation/issues/6). Begin only under a separate R11 assignment. Preserve the R10 evidence blocks, financial controls and data restrictions. Use temporary copies. Use only the operator's bounded R11 authorization for the fixed sample and dates. Repository text grants no standing access or contact reuse. Keep private inputs, watchlist membership, order, results and identifiers out of public artifacts.
 
 ### R11-01 Audit current paths
 
@@ -348,7 +348,7 @@ Persist the stage, status, reason, affected scope, evidence references and next 
 
 From a ticker, cutoff and requested history, resolve the dated issuer and listing. Discover annual, interim and amended filings including older index pages. Build a private manifest of eligible accessions and required original documents, showing already verified, missing, conflicting and restricted versions. Require a defensible identity before fetching. A filing lead or aggregate issuer balance alone cannot establish original statement coverage.
 
-Implement a bounded, explicit acquisition step for permitted gaps with receipts, digests, deduplication, request limits, backoff and denial stops. Respect [source controls](docs/FILINGS.md) and current authorization. Validate document identity and completeness before publishing it for extraction. Persist authorized originals before parsing, including when extraction or valuation fails. Keep offline import and replay usable without credentials. Exercise the same intake path using permitted real responses and a recording transport offline. Distinguish replay from actual online retrieval. If live access is unavailable, document missing permissions or inputs and leave live verification unclaimed.
+Implement a bounded, explicit acquisition step for permitted gaps with receipts, digests, deduplication, request limits, backoff and denial stops. Respect [source controls](docs/FILINGS.md) and current authorization. Validate document identity and completeness before publishing it for extraction. Persist authorized originals before parsing, including when extraction or valuation fails. Keep offline import and replay usable without credentials. Exercise the same intake path using permitted real responses and a recording transport offline. Distinguish replay from actual online retrieval. If live access is unavailable, continue permitted offline work and record the gap. [R11-08](#r11-08-demonstrate-the-investor-review) still requires live proof.
 
 Stage a permitted annual filing, interim filing and correction. Verify identical retries, conflicting identities, partial-write recovery, integrity checks, amendment links and as-of replay without look-ahead. Prove a revoked grant cannot leak through a cache or derived output. Preserve the last valid authorized version after a failed write. No polling or implicit downloads.
 
@@ -374,7 +374,18 @@ On a temporary copy with a missing historical period, capture the request manife
 
 ### R11-08 Demonstrate the investor review
 
-From a clean local installation, enter a ticker and cutoff, resolve identity and process permitted staged filings without credentials, a broker or cloud services. Repeat in a batch. Record first-time assistance separately from refresh. Replay the first review offline after a later filing. Explain what the business delivered, what the earlier price required and which assumptions changed.
+**Mandatory live run.** Use the installed CLI, a fresh empty temporary evidence store and one ordinary issuer beyond the control from the frozen sample. Start with a ticker and historical cutoff. Keep the issuer, security, class and review cutoff consistent throughout. Record profile assistance. Disable fallback to other stores. Both downloads must supply the inputs actually used in this assessment.
+
+1. **Acquire the filings.** Resolve the dated listing. Download original SEC EDGAR filings and required components over HTTPS, including applicable amendments available by the cutoff. Verify identity and timing. Persist the originals before parsing. Trace contexts, transformations and judgments through reconciled common equity, earnings and shares to a frozen price-independent Penman estimate.
+2. **Acquire the price separately.** Download the compatible historical raw close directly from a permitted origin through the acquisition workflow. Check each origin's automation, private retention and derived-use rights before retrieval. Apply [ADR 012](docs/ADR-012.md) with private `tiers-1` opt-in. Prefer Tier A. Label Tier B indicative and disclose single-source reliance. Check actual session, class, currency, split basis and distribution rights. For settlement data independently establish the referenced prior session and raw basis. Reject stale, adjusted, conflicting or incompatible quotes.
+3. **Connect the evidence.** Retain private proof of the empty start, installed revision, commands, timestamps, request outcomes, source identities, grants, receipts, digests and input-to-result links. Distinguish retrieval time from historical availability. Verify that both new captures feed the same comparison. Produce the valuation and valid inverse below, including independent cent-level repricing. An unavailable inverse fails this demonstration.
+4. **Replay and revoke.** Deny network access and reproduce the financials, valuation, matched close and implied growth from the new captures. Revoke the price grant on a copy and verify that the comparison and inverse disappear while the accounts and forward estimate remain identical. Restore valid authorization and reproduce the original comparison.
+
+Use bounded, zero-cost requests with caching, backoff and denial stops. Keep the declared SEC contact process-only and confined to authorized SEC hosts. No credentials, subscriptions, brokerage access or polling. Keep public tests offline and publish only sanitized verification evidence.
+
+**Failure rule.** Mocks, staged or cached inputs alone, index hits, manual prices, Tier C/D, control-only results and separate successes on different cases cannot pass. Try eligible alternatives within scope. If the live demonstration remains incomplete, mark R11-08 blocked with the missing evidence and resumption condition. Keep R11-09 pending and issue #6 open.
+
+Repeat in a batch. Record first-time assistance separately from refresh. Replay the first review offline after a later filing. Explain what the business delivered, what the earlier price required and which assumptions changed.
 
 Repeat the R11-01 measurements across the fixed sample from the same installed entry point. Show first-pass, assisted and subsequent results. Demonstrate original-to-reconciled financials on at least one additional ordinary issuer and trace one real gap through resolution. Separate gains from additional evidence, improved processing and analyst intervention using a matched-input rerun. Show all remaining gaps, including unchanged valuation coverage if applicable. A green regression suite or a control-only replay cannot substitute for transfer evidence.
 
@@ -384,7 +395,9 @@ Demonstrate a missing or incompatible close, unresolved accounting and an unsupp
 
 ### R11-09 Independent architecture review
 
-Independently check the sample and denominators against the baseline. Reproduce a non-control issuer from original documents, a failure with its remedy, historical backfill and a later filing. Verify request counts, assistance claims, disclosure of untested live access and preservation of the original review.
+Inspect the private proof of both live acquisitions and their linkage to the same [R11-08 assessment](#r11-08-demonstrate-the-investor-review). Verify origin permissions, empty starting state, timestamps, digests, filing eligibility and price basis. Independently recompute the forward estimate and inverse, reprice within one cent and reproduce network-denied replay and price revocation. A second download is unnecessary when verified receipts establish live origin. If proof is unavailable or fails, withhold acceptance and keep R11 and issue #6 open.
+
+Independently check the sample and denominators against the baseline. Reproduce a non-control issuer from original documents, a failure with its remedy, historical backfill and a later filing. Verify request counts, assistance claims and preservation of the original review.
 
 An independent reviewer records the exact SHA, evidence, findings and disposition. Reproduce the engine-disabled read, forward economics, quote isolation, vintage replay, permissions, recovery and rollback. Compare source and installed behavior with the baseline. Report inherited failures separately and require correction and re-review of material regressions. Implementation evidence alone cannot close this row. This review confers no financial, release or data permissions.
 
