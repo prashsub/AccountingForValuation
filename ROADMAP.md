@@ -4,9 +4,9 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 
 ## Priorities
 
-**Can I review my watchlist and see what changed, what the market expects and which businesses deserve further study?** R7 produced a [working two-date watchlist](docs/WATCHLIST.md#read-the-coverage). Of ten assisted companies, two reached an indicative anchor and one a matched price on each date. R8 improves that coverage and tests what happens when new information arrives.
+**What growth does each price require, and can the business sustain it?** Start with reported facts, show the assumptions behind the no-growth anchor, then compare it with a compatible close. When the evidence runs out, show the exact missing input or judgment and how to correct it.
 
-**Current scope is R8-01 through R8-07.** Keep the existing ten companies, the R6 economics and the [research boundary](docs/ADR-011.md). Follow the [live queue](BACKLOG.md) and [R8 evidence requirements](ACCEPTANCE.md#r8-coverage-and-refresh). Skip R6.5 and stop before R9. Preserve M13, PG, M16, M11-08 and every owner, review and release gate.
+**Current scope is R9-01 through R9-07.** Follow the [live queue](BACKLOG.md), [R9 acceptance criteria](ACCEPTANCE.md#r9-usable-valuations-and-refresh) and [research boundary](docs/ADR-011.md). Preserve R6 economics and prior replays. Keep M13 frozen, PG sealed, M16 paused and M11-08 and all owner, independent review and release gates intact. Stop before R10.
 
 | Stage | Investor outcome | Evidence of progress |
 |---|---|---|
@@ -39,13 +39,38 @@ Use the same COST, MSFT, TXN, CVX, CAT, UNP, CMG, JNJ, DHI and WM watchlist at 2
 
 **Assisted onboarding is expected.** Budget for manual review across roughly the first 100 companies as the importer matures. R8 stays at ten. Store the reason for each intervention, test recurring patterns on other companies and measure automatic reuse separately from first-time setup and cache hits. See [how rules become reusable](ARCHITECTURE.md#learning-from-assisted-onboarding).
 
+### R9 Usable valuations and refresh
+
+The [R8 results](docs/REFRESH.md#measured-coverage) cover all ten companies at both cutoffs. MSFT, COST and UNP reached indicative anchors. Only MSFT reached a matched close and implied growth. R8 processed a later TXN filing in isolation. R9 must demonstrate new information moving through the full watchlist.
+
+Keep MSFT, COST, UNP, TXN, CMG, WM, CVX, CAT, JNJ and DHI fixed at 2025-12-19 and 2026-12-18 for comparison. Run rolling refresh trials separately.
+
+| Task | Investor outcome | Demonstration |
+|---|---|---|
+| [R9-01](ACCEPTANCE.md#r9-01-historical-prices) | Can I trust this close? | Import permitted raw closes through a shared interface. Validate rights, security, session, corporate actions and independent corroboration. |
+| [R9-02](ACCEPTANCE.md#r9-02-costco-and-union-pacific) | How much depends on a judgment? | Compare COST under alternative interest income assumptions and UNP on a standalone basis. Label conditional results and explain refusals. |
+| [R9-03](ACCEPTANCE.md#r9-03-participating-securities) | What belongs to common shareholders? | Reconcile TXN participating claims, equity and earnings together. |
+| [R9-04](ACCEPTANCE.md#r9-04-share-movements) | What did dilution and repurchases cost? | Reconcile CMG and WM share movements and compensation. Test transfer against UNP. |
+| [R9-05](ACCEPTANCE.md#r9-05-operating-and-financing-activities) | Which earnings can support the anchor? | Separate operating, financing and outside claims for CVX, CAT, JNJ and DHI. |
+| [R9-06](ACCEPTANCE.md#r9-06-watchlist-refresh) | What changed since my last review? | Refresh all ten with one local command. Process staggered filings and quote updates without editing company files or dates. |
+| [R9-07](ACCEPTANCE.md#r9-07-investor-review) | Is the implied growth plausible? | Show requirements against historical evidence, explain changes and demonstrate how to correct and replay a blocked case. |
+
+| Measure | R8 | R9 target | Stretch |
+|---|---:|---:|---:|
+| Reconciled companies per cutoff | 10 | 10 | 10 |
+| Indicative anchors per cutoff | 3 | 5 | 7 |
+| Matched valuations per cutoff | 1 | 5 | 7 |
+| Valid implied growth results per cutoff | 1 | 5 | 7 |
+| Validated cross-company accounting patterns in total | 1 | 3 | 5 |
+
+Count each company once per measure per cutoff. Show conditional-only comparisons separately. Five matches require four additions beyond Microsoft, including at least two new anchors. Coverage is a goal. Require proof for every result, explain shortfalls and preserve financial checks.
+
 ### What carries forward
 
-Every onboarding saves [company knowledge](ARCHITECTURE.md#company-profiles-and-refresh) and preserves [facts, dimensions and relationships](ARCHITECTURE.md#facts-dimensions-and-relationships) for a future semantic model and ontology. Use the existing evidence and calculations. R7 and R8 use a separate development cohort comprising Costco plus the nine available M13 development issuers. Preserve the original [ten-industry test](ACCEPTANCE.md#validation-panel) unchanged.
+Every onboarding saves [company knowledge](ARCHITECTURE.md#company-profiles-and-refresh) and preserves [facts, dimensions and relationships](ARCHITECTURE.md#facts-dimensions-and-relationships) for a future semantic model and ontology. Use the existing evidence and calculations. R7 through R9 use a separate development cohort comprising Costco plus the nine available M13 development issuers. Preserve the original [ten-industry test](ACCEPTANCE.md#validation-panel) unchanged.
 
 ### Later work outside this sprint
 
-- **R9 · Investor usability.** Simplify first-time ticker setup, watchlist management, drill-down and correction of missing inputs.
 - **R10 · Fifty-company validation.** Measure useful coverage, errors, manual effort and cost on a broader dated sample before expanding further.
 - **Later research.** Consider more valuation methods, semantic and ontology tooling and optional forecasting only when demonstrated investor needs justify them. Benchmark any forecasting change against simple point-in-time baselines.
 

@@ -190,6 +190,54 @@ Rerun the same 20 slots. Compare with R7 per cutoff (10 reconciled, 9 parent bal
 
 Measure first-time setup separately from routine refresh. Record analyst actions and active minutes where measured, proposed and accepted rules, automatic reuse on another issuer, overrides, conflicts and new filings processed without assistance. Include denominators. Distinguish replay from new work and unknown time from zero. Verify installed HTML and JSON parity, mobile and desktop use, drill-down, attribution and reproducible commands. Report which R8 tasks remain blocked. Do not claim full R8 completion until every row has proof. Stop before R9.
 
+## R9 Usable valuations and refresh
+
+Use the [R9 roadmap](ROADMAP.md#r9-usable-valuations-and-refresh) and [backlog](BACKLOG.md). Reproduce the [R8 baseline](docs/REFRESH.md#measured-coverage) at [57e8c59](https://github.com/prashsub/AccountingForValuation/commit/57e8c596d160d3a9f606ce2204fb041c5dabc73c) before changes. Preserve the fixed ten and both historical cutoffs. Keep rolling trials separate. Report the strongest supported result for each company and date. Count a verified refusal as a refusal. Missing evidence for a required demonstration leaves the task blocked. Record the reason, evidence needed and resume command, then continue independent work.
+
+**Scope and data.** Carry forward the [R8 evidence and verification safeguards](#r8-coverage-and-refresh). Reuse permitted local evidence first. Allow bounded, zero-cost, on-demand imports only within existing authorization and terms. Document source rights, limits, provenance and offline replay. No new provider agreement, contact reuse beyond authorization, spending, polling, scheduling, deployment, publication of private evidence or change of financial defaults. Keep #3 and #5 open. Preserve the original panel, sealed PG, M13 freeze, M16 pause, M11-08 and independent decision rights.
+
+**Assisted onboarding.** Expect manual review for roughly the first 100 companies. Apply the [existing learning process](ARCHITECTURE.md#learning-from-assisted-onboarding) to these ten. Save the observed exception, source facts, reason, parameters, applicability, exclusions, effect, reviewer status, effective period, invalidation and reversal in versioned company configuration or linked records. Distinguish local judgments from reusable rules. Count a pattern only after automatic application or corroboration on a different real issuer, a rejected near miss and reversible replay. Record false matches. Keep reported facts, normalized measures, assumptions, market observations and decisions distinct. Preserve [dimension keys and lineage](ARCHITECTURE.md#facts-dimensions-and-relationships) through every result. No ticker branches, pasted answers, new forecasting engine or ontology platform.
+
+**Financial checks for R9-02 through R9-05.** Implement and test the applicable accounting treatment against real filings at each cutoff. Reconcile book, common earnings, shares, distributions and direct equity changes on one claim basis. Show any remaining difference and its consequence. Route eligible cases through the same R6 calculation, R9 price checks and investor report. Preserve original versions. Make new judgments opt-in pending independent review. A gap list alone cannot demonstrate a working treatment.
+
+### R9-01 Historical prices
+
+Extend the existing market interface with a documented bulk import for permitted historical data independent of the SEC text parser. Keep that parser and existing independent corroboration requirements. Exercise a real permitted import and attempt all 20 slots. Record source identity, underlying origin, receipt, permission, security and class, currency, exchange, session, raw close, split basis and distribution rights. Two copies of the same source cannot corroborate each other. Reject stale, adjusted, conflicting, ambiguous or unauthorized evidence. Demonstrate withdrawal, revocation and restoration without changing any frozen accounting result. Reproduce MSFT as a positive control. Report actual coverage separately from adapter support.
+
+### R9-02 Costco and Union Pacific
+
+Independently rebuild both R8 anchors for each issuer. For COST reconcile the special dividend once and preserve the original reference. Distinguish the disclosed remaining-year interest change from a permanent change to normalized earnings. Test the later lower-interest endpoints. For UNP verify treasury quantities and credits, standalone exclusions and the detached dividend exactly once in valuation and inversion. Explain how transaction expectations could affect the price gap.
+
+Attempt both dates for each company with real permitted closes. Keep quote validity, claim eligibility and assumption uncertainty separate. Only allow conditional comparisons for bounded, reviewed alternatives on a compatible claim. Label each scenario, show its gap and supported growth or precise refusal. Withhold comparison for unresolved entitlement, missing corroboration or incompatible security. Demonstrate at least one new real matched or conditional comparison beyond MSFT and a rejection. A permitted quote without an eligible valuation does not qualify. Never treat conditional-only output as a full match.
+
+### R9-03 Participating securities
+
+For TXN reconcile the common numerator against filed participation allocations. Independently establish book rights from the instrument terms. Tie treasury purchases, gross awards, cash flows and the common equity roll. Test missing terms and an inapplicable class. Never infer book allocation from rounded EPS or an income share. Preserve evidence for any withheld component.
+
+### R9-04 Share movements
+
+For CMG and WM bridge issued, treasury, retired and outstanding shares using disclosed precision and split history. Separate award settlements, compensation, purchases and cash distributions. Check CMG retirement and payout policy and WM outside income, capex and investments. Quantify replacement assumptions once. Test which components transfer to UNP and where the treasury proxy fails. Retain conflicting observations for review.
+
+### R9-05 Operating and financing activities
+
+Check CVX outside claims, tax contexts, distributions and equity-method income, CAT treasury conflicts and finance operations, JNJ parent versus consolidated income and comprehensive income, and DHI financial services, minority interests and direct changes. Support a latest annual period when appropriate. Reconcile totals and signs before classifying. Show effects on recurring earnings and the anchor. Demonstrate reuse and rejection across distinct presentations. Do not infer a classification from a balanced total.
+
+### R9-06 Watchlist refresh
+
+Run one installed local command against all ten together. In a separate chronological trial introduce real later filings for at least two issuers at different times, including the staged TXN progression where available. Process them without editing dates, accessions or company mappings between runs. Record any manual acquisition, staging or review separately. Preserve the historical pair. New information for one issuer must not silently advance peers or overwrite their snapshots.
+
+Track period end, filing availability, acquisition timestamp, decision date and market session separately. Test after-close, weekend and holiday availability. A comparison requires a verified session by the decision cutoff whose close could reflect the evidence used. Never attach a later filing to an earlier close or borrow a future price. Show pending status until eligible. Preserve as-of history under corrections and amendments.
+
+Exercise quote-only changes and revocation, unchanged replay, an ambiguous or withdrawn filing, one failed issuer, interruption and recovery. Demonstrate targeted invalidation, stable unaffected rows and atomic publication. Verify byte-identical offline replay of unchanged HTML and JSON. Report new filings processed, manual steps, failures, decisions reopened, snapshots reused and timings separately. A cache hit cannot prove ingestion.
+
+### R9-07 Investor review
+
+Show the no-growth anchor, matched price, signed gap and fraction, implied residual earnings growth, hurdle sensitivity, funding, duration and historical evidence for and against sustainability wherever supported. Attribute changes and label uncertainty. Explain missing evidence at the affected measure. Follow a real correction through a versioned input, rerun, trace to source and reversal. Verify mobile and desktop interaction, HTML/JSON parity, drill-down and offline reproduction.
+
+Compare all 20 slots with R8. Per date retain 10 reconciliations and aim for 5 each of anchors, matched valuations and valid growth results (stretch 7 each). Aim for 3 validated patterns overall including the R8 rule (stretch 5). Count an issuer once per measure per date. Break out raw quotes, conditional-only results, refusals, errors, manual effort and automatic reuse separately. Report unknown effort as unknown. Record each shortfall and the next action. Rerun this comparison after repairs.
+
+Independently recalculate new anchors and scenario endpoints from source facts and reprice every supported inverse within one cent. Run [public commands](#public-commands), focused tests, [isolated wheel and controls](#installed-wheel-and-financial-controls), planner, boundaries and immutable independent archives. Preserve R2 through R8 controls and the 108 R2 sensitivities. Report the [three inherited failures](docs/reviews/a3d1fcf/README.md) separately, withhold affected results and investigate any new regression. Provide safe commands, results and reviewer handoff in [progress](docs/PROGRESS.md). The report may document a shortfall. Only close R9 when all seven rows have their own evidence. Stop before R10.
+
 ## M0 · Baseline and repair gate
 
 At e38018f the 96 application tests passed. Four additional regressions failed and a 1,000-case Decimal control passed. The [repair checkpoint](docs/PROGRESS.md#m0-repair-review) at 74e7324 has 112 passing tests, including all five independent cases and eleven boundary cases. Record results on the actual checkout. Count each behavior once.
