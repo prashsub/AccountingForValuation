@@ -29,7 +29,13 @@ def numeric(text, fmt, sign, scale):
     return str(Decimal((sign or "") + text).scaleb(int(scale)))
 
 
-def extract(raw, source):
+def supported(namespace, fmt, standard):
+    if standard and namespace == "http://www.xbrl.org/inlineXBRL/transformation/2022-02-16":
+        return fmt in ("num-dot-decimal", "fixed-zero")
+    return fmt in TRANSFORMS.get(namespace, ())
+
+
+def extract(raw, source, *, standard=False):
     import hashlib
 
     require(
@@ -74,7 +80,7 @@ def extract(raw, source):
             fmt = row["format"]
             if fmt:
                 prefix, fmt = fmt.split(":")
-                require(fmt in TRANSFORMS.get(n.nsmap.get(prefix), ()), "unsupported transform")
+                require(supported(n.nsmap.get(prefix), fmt, standard), "unsupported transform")
             row["value"] = numeric(row["raw"], fmt, row["sign"], row["scale"])
         except (KeyError, TypeError, ValueError, ArithmeticError):
             row["reason"] = "nil" if row["nil"] else "unsupported scope, unit or transform"
@@ -83,7 +89,8 @@ def extract(raw, source):
     return inv
 
 
-def mapping(inv, doc, start):
+def mapping(inv, doc, start, *, standard=False):
+    from . import statement_views as views
     from .annual_notes import SHARES, X, measure
     from .edgar import duration
     from .refresh_facts import BALANCES, COUNTS, FLOWS
@@ -91,7 +98,12 @@ def mapping(inv, doc, start):
     span = duration(start, doc["end"])
     require(span in (("annual",) if doc["form"] == "10-K" else ("quarter", "ytd")), "period")
     candidates = {}
-    for field, tags in (BALANCES | FLOWS).items():
+    balances, flows, counts = BALANCES, FLOWS, COUNTS
+    if standard:
+        balances = balances | views.BALANCE
+        flows = flows | views.CASH | views.MOVEMENTS
+        counts = counts | views.SHARE_FIELDS
+    for field, tags in (balances | flows).items():
         for tag in tags if isinstance(tags, tuple) else [tags]:
             candidates.setdefault(tag, []).append(field)
     values = {}
@@ -100,15 +112,17 @@ def mapping(inv, doc, start):
         ns, _, tag = r["concept"].partition("}")
         if not ns.startswith(("{http://fasb.org/us-gaap/", "{https://fasb.org/us-gaap/")):
             continue
+        if standard and not views.gaap(r["concept"]):
+            continue
         for field in candidates.get(tag, []):
             c = inv["contexts"].get(r["context"], {})
-            unit = [[X + "unit", SHARES]] if field in COUNTS else measure(tag)
+            unit = [[X + "unit", SHARES]] if field in counts else measure(tag)
             reason = r["reason"]
             if not reason and c.get("scope") != "undimensioned":
                 reason = "dimensions"
-            if not reason and inv["units"].get(r["unit"]) != unit:
+            if not reason and not views.same_units(inv["units"].get(r["unit"]), unit):
                 reason = "units"
-            since = None if field in BALANCES else start
+            since = None if field in balances else start
             if not reason and (c.get("start"), c.get("end") or c.get("instant")) != (
                 since,
                 doc["end"],
@@ -144,7 +158,7 @@ def mapping(inv, doc, start):
             facts[field] = rows[0]["value"]
         else:
             conflicts.append(field)
-    return dict(
+    result = dict(
         source=doc,
         start=start,
         span=span,
@@ -153,3 +167,9 @@ def mapping(inv, doc, start):
         conflicts=sorted(conflicts),
         rejected=rejected,
     )
+    if standard:
+        views.classify(inv, doc, start, result)
+        if span == "ytd":
+            begin = views.quarter_start(inv, doc["end"])
+            result["quarter"] = mapping(inv, doc, begin, standard=True) if begin else None
+    return result

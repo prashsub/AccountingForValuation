@@ -51,6 +51,7 @@ def choose(docs):
 def prepare(db, row, versions):
     from .ledger_intake import Intake
 
+    standard = versions["reader"] == "primary-2"
     lead = row["lead"]
     manifest = row["manifest"]
     identity = lead["identity"]
@@ -83,7 +84,7 @@ def prepare(db, row, versions):
 
         def parse(inputs, key=key, when=when):
             source = inputs[0]["data"]
-            return extract(db.raw(key, when), source)
+            return extract(db.raw(key, when), source, standard=standard)
 
         try:
             uid, _ = db.derive(
@@ -119,7 +120,9 @@ def prepare(db, row, versions):
                     [uid],
                     versions.get("mappings", {}).get(acc, versions["mapping"]),
                     [target, begin],
-                    lambda rows, d=target, b=begin: mapping(rows[0]["data"]["value"], d, b),
+                    lambda rows, d=target, b=begin: mapping(
+                        rows[0]["data"]["value"], d, b, standard=standard
+                    ),
                 )
             except (ArithmeticError, ValueError, KeyError, TypeError):
                 gaps.append(issue("context", label, [uid]))
@@ -196,6 +199,18 @@ def reconcile_periods(maps, identity, at, rules):
             conflicts=m["conflicts"],
             values={},
         )
+        if "groups" in m:
+            for field in (
+                "groups",
+                "missing_groups",
+                "unmapped_namespace",
+                "equity_columns",
+                "quarter",
+            ):
+                if field in m:
+                    p[field] = m[field]
+            for group in m["missing_groups"]:
+                gaps.append(issue("context", slot + " missing " + group, [key]))
         if m["conflicts"]:
             gaps.append(issue("context", slot, [key]))
         try:

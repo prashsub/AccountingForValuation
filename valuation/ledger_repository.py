@@ -8,7 +8,11 @@ VERSIONS = dict(reader="primary-1", mapping="gaap-primary-1", reconciliation="pe
 
 
 def snapshot(db, row, rules=(), versions=None):
-    versions = versions or VERSIONS
+    versions = versions or (
+        dict(reader="primary-2", mapping="gaap-primary-2", reconciliation="period-2")
+        if "selection" in row
+        else VERSIONS
+    )
     p = prepare(db, row, versions)
     at = p["at"]
     identity = p["identity"]
