@@ -62,6 +62,20 @@ def forward(cfg, issuer, cutoff):
                         r["warnings"].append(
                             "Reopen award terms, share counts, cash and common allocations."
                         )
+                if "share-bridge" in treatments:
+                    from .share_review import analyze, benchmark
+
+                    try:
+                        review = treatments["share-bridge"]
+                        r["share_review"] = analyze(cfg, r, review)
+                        if r["share_review"].get("limitation"):
+                            r["warnings"].append(r["share_review"]["limitation"])
+                        if r["share_review"]["method"] == "immediate-retirement":
+                            benchmark(r, review)
+                    except ERRORS:
+                        r["warnings"].append(
+                            "Reopen share precision, split transition, equity movements and recurring replacement economics."
+                        )
                 decision = treatments.get("treasury-proxy")
                 if decision:
                     try:

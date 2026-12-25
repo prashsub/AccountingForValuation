@@ -270,7 +270,7 @@ def forecast(r, p):
     )
 
 
-def one_year(v, s, x, tax, payout, year, adj=None):
+def one_year(v, s, x, tax, payout, year, adj=None, *, payout_policy=None):
     carry = x["carry"]
     income = (v["operating"] + carry) * (1 - tax)
     replacement = (
@@ -282,7 +282,12 @@ def one_year(v, s, x, tax, payout, year, adj=None):
         / x["sales"]
     )
     e = income + replacement
-    check(e > payout > 0 and s["book"] > 0, "funding")
+    check(
+        e > payout
+        and (payout > 0 or (payout == 0 and payout_policy == "no-cash-dividends"))
+        and s["book"] > 0,
+        "funding",
+    )
     alt = {"Repeat reported": v["income"] + replacement, "Normalize carry and tax": e}
     if adj and "adjusted" in adj:
         alt["Exclude investment item"] = adj["adjusted"] + replacement

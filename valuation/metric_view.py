@@ -139,6 +139,29 @@ def observations(r):
             )
     else:
         yield from r.get("observations", [])
+        if r.get("share_review", {}).get("method") == "immediate-retirement":
+            for slot, review in r["share_review"]["periods"].items():
+                doc = r["recovery"]["periods"]["current" if slot == "prior" else slot]["source"]
+                for role, group in review["facts"].items():
+                    for x in group:
+                        c = x["context"]
+                        yield (
+                            doc,
+                            dict(
+                                role="bridge_" + role,
+                                concept=x["concept"],
+                                slot=slot,
+                                locator=x["locator"],
+                                start=c["start"],
+                                end=c["instant"] or c["end"],
+                                unit=x["unit"][0][1].split("}")[-1],
+                                value=x["value"],
+                                context=c,
+                                axis=c["axes"],
+                                decimals=x["decimals"],
+                                sha256=x["sha256"],
+                            ),
+                        )
 
 
 def project(r, *, metrics, prices):
@@ -178,7 +201,11 @@ def project(r, *, metrics, prices):
         )
         data.update(item)
         if "slot" in item:
-            data["vintage"] = r["recovery"]["receipt"]["sha256"]
+            data["vintage"] = (
+                item["sha256"]
+                if item["role"].startswith("bridge_")
+                else r["recovery"]["receipt"]["sha256"]
+            )
         key = digest({k: v for k, v in data.items() if k not in ("value", "role")})
         check(key not in facts or facts[key] == data, "conflicting observation")
         facts[key] = data
@@ -233,8 +260,12 @@ def project(r, *, metrics, prices):
                 name != "trailing" or x["form"] == "10-Q" or x["accession"] == d["scope"]["annual"]
             )
         )
-        if "entitlement" in r and name in ("owner", "anchor", "gap", "growth"):
-            from .treasury_bridge import uses
+        retirement = r.get("share_review", {}).get("method") == "immediate-retirement"
+        if ("entitlement" in r or retirement) and name in ("owner", "anchor", "gap", "growth"):
+            if retirement:
+                from .share_review import uses
+            else:
+                from .treasury_bridge import uses
 
             selected = [k for k in links[key] if uses(name, facts[k])]
             checks[key] = sorted(set(links[key]) - set(selected))

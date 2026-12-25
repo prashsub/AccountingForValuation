@@ -56,6 +56,7 @@ class Filed:
         self.end = self.period["source"]["end"]
         self.start = self.period["start"]
         self.trace = {}
+        self.opening = (day(self.start) - timedelta(days=1)).isoformat()
         inv, receipt = sources[slot]
         self.receipt = receipt
         doc = r["recovery"]["periods"]["current" if slot == "prior" else slot]["source"]
@@ -66,7 +67,10 @@ class Filed:
             ctx = inv["contexts"][row["context"]]
             start = ctx["start"]
             end = ctx["end"] or ctx["instant"]
-            if not self.start <= (start or end) <= end <= self.end:
+            if (
+                not (start is None and end == self.opening)
+                and not self.start <= (start or end) <= end <= self.end
+            ):
                 continue
             check(
                 row["sha256"] == receipt["sha256"]
@@ -94,8 +98,8 @@ class Filed:
         for x, c, u, a, b in self.cells:
             if (
                 local(x["concept"]) not in names
-                or (a is None) != instant
-                or (instant and b != self.end)
+                or (a is None) != bool(instant)
+                or (instant and b != (self.opening if instant == "opening" else self.end))
             ):
                 continue
             if u != [[X + "unit", unit]]:

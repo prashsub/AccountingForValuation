@@ -52,7 +52,14 @@ def applicable(cfg, p, at, selection):
         name = item["treatment"]
         check(
             name
-            in ("setup", "exclude-signed", "treasury-proxy", "claim-review", "participating-units"),
+            in (
+                "setup",
+                "exclude-signed",
+                "treasury-proxy",
+                "claim-review",
+                "participating-units",
+                "share-bridge",
+            ),
             "unsupported intervention",
         )
         for k in ("reason", "pattern", "exclusions", "effect"):
@@ -67,6 +74,7 @@ def applicable(cfg, p, at, selection):
         params = item["parameters"]
         schemas = {
             "treasury-proxy": "period declared ex record payment amount",
+            "share-bridge": "presentation payout split",
             "participating-units": "class liquidation award dividend",
         }
         fields(params, schemas.get(name, ""))
@@ -86,6 +94,11 @@ def applicable(cfg, p, at, selection):
                 selection["interim"] and selection["interim"]["url"] in proof,
                 "new filing requires review",
             )
+        if name == "share-bridge" and not all(
+            x["url"] in proof for x in (selection["annual"], selection["interim"]) if x
+        ):
+            rejected.append(dict(id=key, reason="changed share evidence"))
+            continue
         if name in {"participating-units"}:
             selected = [x["url"] for x in (selection["annual"], selection["interim"]) if x]
             if not all(url in proof for url in selected) or len(set(proof) - set(selected)) < 2:

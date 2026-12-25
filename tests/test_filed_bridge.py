@@ -22,3 +22,12 @@ def test_quarter_partition_excludes_cumulative_overlap():
     for invalid in [periods[1:], periods + [("2026-01-01", "2026-09-30")], periods[:2]]:
         with pytest.raises(ValueError):
             partition(invalid, "2026-01-01", "2026-09-30")
+
+
+def test_treasury_precision_and_near_miss():
+    from valuation.share_review import agrees
+
+    # WM issued less treasury at the later balance, compared with rounded EPS note.
+    assert agrees(630282461 - 232564661, 397700000, "-5")
+    assert not agrees(630282461, 397700000, "-5")
+    assert not agrees(630282461 - 232564661, 397700000, "INF")
