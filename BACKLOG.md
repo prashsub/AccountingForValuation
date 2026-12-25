@@ -4,7 +4,7 @@ Run `python tools/check_plan.py` from the root. This table is authoritative. Row
 
 Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependencies or no evidence. Separate dependency IDs with commas. For blocked, paused or done rows link a specific [progress entry](docs/PROGRESS.md) or a commit with the required evidence. Keep each row on one line, without embedded vertical bars. Preserve IDs and existing decision rights.
 
-**Current handoff** · Resume R9-02 under the [R9 extension](ACCEPTANCE.md#r9-08-pricing-policy). Follow table order and continue independent rows through blockers. Keep the original ten and cutoffs, preserve review gates and keep #3 and #5 open. Stop before R10.
+**Current handoff** · Review [R9-02 evidence](docs/INVESTOR-REVIEW.md#settlement-comparison) and the remaining coverage shortfalls. Keep the original ten and cutoffs, preserve review gates and keep #3 and #5 open. Stop before R10.
 
 **Paused** means deliberately out of scope, including when dependencies later pass. Resume M16 only by explicit project-owner direction. Restore M16-01 through M16-03 to `todo` and M16-04 to its [previous block](docs/PROGRESS.md#review-a3d1fcf) on resumption unless separately resolved. Pausing grants no new data permission. [Three known archive failures](docs/reviews/a3d1fcf/README.md) remain visible. Neither historical Microsoft screen is newly eligible.
 
@@ -37,7 +37,7 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R8-06 | R8-03 | auto | done | [Refresh incrementally](ACCEPTANCE.md#r8-06-incremental-refresh) on real new evidence without per-date company edits. | [proof](docs/PROGRESS.md#r8-06-verified) |
 | R8-07 | R8-01 | auto | done | [Deliver the coverage comparison](ACCEPTANCE.md#r8-07-watchlist-results) for the fixed ten, measure effort and verify the watchlist. | [proof](docs/PROGRESS.md#r8-07-verified) |
 | R9-01 | R8-07 | auto | done | [Import and validate historical closes](ACCEPTANCE.md#r9-01-historical-prices) across the fixed watchlist with independent evidence and revocable permissions. | [proof](docs/PROGRESS.md#r9-01-verified) |
-| R9-02 | R9-01 | auto | blocked | [Compare COST and UNP](ACCEPTANCE.md#r9-02-costco-and-union-pacific) at both dates, separating conditional cases and unresolved claims from matched valuations. | [origin review pending](docs/PROGRESS.md#r9-02-settlement-review) |
+| R9-02 | R9-01 | auto | done | [Compare COST and UNP](ACCEPTANCE.md#r9-02-costco-and-union-pacific) at both dates, separating conditional cases and unresolved claims from matched valuations. | [proof](docs/PROGRESS.md#r9-02-verified) |
 | R9-03 | R8-07 | auto | done | [Reconcile TXN participating claims](ACCEPTANCE.md#r9-03-participating-securities) and test the common book and income allocation at both dates. | [proof](docs/PROGRESS.md#r9-03-verified) |
 | R9-04 | R8-07 | auto | done | [Reconcile CMG and WM share movements](ACCEPTANCE.md#r9-04-share-movements) and test retirement, awards and treasury treatment against UNP. | [proof](docs/PROGRESS.md#r9-04-verified) |
 | R9-05 | R8-07 | auto | done | [Separate operations, financing and outside claims](ACCEPTANCE.md#r9-05-operating-and-financing-activities) for CVX, CAT, JNJ and DHI. | [proof](docs/PROGRESS.md#r9-05-verified) |

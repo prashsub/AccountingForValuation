@@ -1,5 +1,7 @@
 # Historical comparisons and review
 
+See [settlement comparison](#settlement-comparison) for the latest coverage. Earlier matrices describe the preserved studies.
+
 ## Local closing observations
 
 For a fresh installation, follow the [optional filing reader setup](TICKER.md) before running the private financial refresh. The public demo and price import do not require the XML reader.
@@ -175,3 +177,31 @@ The earlier assessment still needs one more anchor and both need four more match
 In JSON inspect `counts` per cutoff. `tiers` classifies the comparison evidence. A conditional-only comparison counts once separately, even with multiple bounds. `conditional_growth` requires a valid central-hurdle inversion at every bound. Distinct-issuer tiers across dates report the strongest tier observed. Refusals of financial estimates and refusals of price comparisons overlap. Errors are separate. The HTML uses the same payload. Open the ticker and inspect each date, its decision evidence, the gap, role checks and filing dimensions. Restore earlier settings to replay the previous treatment.
 
 The first installed twenty-slot run took 42.11 seconds. The repeat reused 20 snapshots in 8.20 seconds. An independent staged filing trial began with four anchors in 18.63 seconds. Three further events took 3.28, 3.25 and 3.24 seconds, with nine peers reused each. The separate delivery-only trial retained all ten snapshots on unchanged replay and pointer withdrawal. See [independent session progression](#independent-session-progression) for limits.
+
+## Settlement comparison
+
+R9-02 added one indicative Tier B result for UNP on 19 December 2025. Keep the earlier [tiered study](#tiered-results) and [legacy reader](ADR-012.md) intact. The original two-source policy still rejects this single observation.
+
+| Measure | 19 Dec 2025 | 18 Dec 2026 |
+|---|---:|---:|
+| Reconciled / attempted | 10/10 | 10/10 |
+| Level anchors | 4 | 6 |
+| A / B / C / D | 1 / 1 / 0 / 8 | 1 / 0 / 0 / 9 |
+| Usable comparisons / valid growth at 10% | 2 / 2 | 1 / 1 |
+| Conditional-only / manual | 0 / 0 | 0 / 0 |
+| Valuation withheld / comparison withheld | 6 / 8 | 4 / 9 |
+| Processing errors | 0 | 0 |
+
+Valuation and price refusals overlap. Against five per date, the first period still needs one anchor and three comparisons with growth. The second needs four comparisons with growth. Keep the two COST refusals, both later interest endpoints, the later UNP refusal and all other unsupported cases. No change in financial eligibility. A single manually supplied export, one owner decision and a source review were required. Human effort was not timed. The offline refresh reused 20 accounting snapshots. No new company profiles.
+
+### Why the observation qualifies
+
+- **Permission.** The SEC's [Data.gov entry](https://catalog.data.gov/dataset/fails-to-deliver-data) names the exact second-half December 2025 resource and classifies the dataset as an open government data asset. Its [license link](https://www.usa.gov/government-copyright) cautions that third-party content can have separate rights. The SEC [FAQ](https://www.sec.gov/about/webmaster-frequently-asked-questions) links its [Website Dissemination policy](https://www.sec.gov/privacy.htm), which allows copying information on the site. The [SEC dataset instructions](https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data) specifically describe processing the supplied fields in another program. Together these support the approved private local use and derived calculations on this export. No rights inferred for other data feeds, publication, commercial use or automated collection.
+- **Session.** Use the [SEC previous-close definition](https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data) with [NSCC Rule 1, Current Market Price](https://www.dtcc.com/-/media/Files/Downloads/legal/rules/nscc_rules.pdf#page=16) and its [earlier text](https://www.dtcc.com/-/media/Files/Downloads/legal/rule-filings/2021/NSCC/SR-NSCC-2021-006.pdf#page=37). For listed shares the normal reference is the principal exchange's prior traded close. The [NYSE calendar](https://www.nyse.com/publicdocs/ICE_NYSE_2025_Yearly_Trading_Calendar.pdf) places Friday 19 December immediately before Monday 22 December settlement. The [NSCC disclosure framework, p. 63](https://www.dtcc.com/-/media/Files/Downloads/legal/policy-and-compliance/NSCC-DISCLOSURE-FRAMEWORK-2025-Q1-Marked.pdf#page=63) establishes USD settlement. The archive was published later. It supplies retrospective comparison evidence only.
+- **Limits.** The unique numeric field passed the SEC availability threshold. The same settlement's control agreed with the existing corroborated session. No contrary observation, intervening action or indication of a missing last sale was found. Rule 1 permits a discretionary price when a prior last sale is unavailable. The file does not attest to that choice row by row, and SEC warns of potential differences across sources. Treat this as an indicative unadjusted USD close under the ordinary convention. Withdraw it if evidence of substitution or conflict emerges. The control is not a second source for UNP.
+- **Claim.** The [issuer FAQ](https://investor.unionpacific.com/ir-resources/faqs) confirms common CUSIP 907818108, NYSE symbol and June 2014 split. The [declaration](https://www.up.com/press-releases/financial/4q25-dividend-declared-251118) and [NYSE Rule 235 change](https://www.sec.gov/files/rules/sro/nyse/2024/34-99871.pdf) support a detached December 5 entitlement payable December 30. Carry the September anchor 80 days, deduct the discounted 11-day payment once, then restore it once to invert the ex-rights price. The declaration stays in the equity roll.
+- **Interpretation.** The [December 19 filing](https://www.sec.gov/Archives/edgar/data/100885/000010088525000347/unp-20251219.htm) describes a merger application. Its role here is to explain uncertainty. The frozen standalone case retains reported costs but excludes the proposed combination, financing and synergies. Required residual growth could reflect deal expectations. Neither sustained reinvestment returns nor a purchase decision follows from the gap.
+
+### Verification
+
+Use the [reviewed export workflow](#versioned-price-imports) in a private successor profile. Retain the previous receipt index. After freezing, require exactly one changed receipt and identical financial snapshots. Withdraw only the new origin and verify that the other 19 assessments still match. Restore the same grant and compare both output files byte for byte. At each hurdle independently compute the price from the first distribution, closing book and capitalized second residual, discount one year, carry to the session and remove the detached amount once. Verify first crossings against the prior year and check funding against retained earnings. See [test evidence](PROGRESS.md#r9-02-verified).
