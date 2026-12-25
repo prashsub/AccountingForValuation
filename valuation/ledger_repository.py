@@ -9,7 +9,7 @@ VERSIONS = dict(reader="primary-1", mapping="gaap-primary-1", reconciliation="pe
 
 def snapshot(db, row, rules=(), versions=None):
     versions = versions or (
-        dict(reader="primary-2", mapping="gaap-primary-2", reconciliation="period-2")
+        dict(reader="primary-2", mapping="gaap-primary-3", reconciliation="period-3")
         if "selection" in row
         else VERSIONS
     )
@@ -30,7 +30,12 @@ def snapshot(db, row, rules=(), versions=None):
             continue
         evidence = p["observations"].get("current")
         if evidence:
-            review_ids.append(db.put("decision", at, [evidence], rule, "decision-1"))
+            parents = (
+                sorted(p["observations"].values())
+                if rule.get("treatment") == "combined-capital"
+                else [evidence]
+            )
+            review_ids.append(db.put("decision", at, parents, rule, "decision-1"))
 
     def build(_):
         scoped = [db.get(k, at)["data"] for k in review_ids]
@@ -39,7 +44,9 @@ def snapshot(db, row, rules=(), versions=None):
         shares = {}
         if not gaps:
             try:
-                shares = share_checks(db, p, accounts)
+                shares = accounts.get("verified_shares")
+                if shares is None:
+                    shares = share_checks(db, p, accounts)
                 require(
                     all(v["counts"]["state"] == "confirmed" for v in shares.values()),
                     "share conflict",
@@ -48,7 +55,12 @@ def snapshot(db, row, rules=(), versions=None):
                 gaps.append(issue("judgment", "share columns", links))
         for period in accounts["periods"].values():
             period["eligibility"] = {
-                field: ("reported" if field in period["reported"] else "normalized")
+                field: (
+                    "reported"
+                    if field in period["reported"]
+                    and period.get("adjustment", {}).get("role") != field
+                    else "normalized"
+                )
                 for field in period["values"]
             }
         return dict(

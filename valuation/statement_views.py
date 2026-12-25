@@ -58,6 +58,9 @@ def classify(inv, doc, start, result):
         else:
             group = "earnings"
         groups[group].append(field)
+    for rows in result["alternatives"].values():
+        for item in rows:
+            item["decimals"] = inv["rows"][item["ordinal"]]["decimals"]
     result["groups"] = groups
     result["missing_groups"] = [k for k, v in groups.items() if not v]
     extensions = []

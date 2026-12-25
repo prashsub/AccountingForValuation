@@ -222,6 +222,28 @@ def reconcile_periods(maps, identity, at, rules):
     if not required <= periods.keys():
         gaps.append(issue("missing_original", sorted(required - periods.keys()), []))
         return result
+    direct = [
+        rule for rule in rules if rule.get("treatment") == "combined-capital" and rule.get("active")
+    ]
+    if direct:
+        from copy import deepcopy
+
+        from .claim_roll import apply
+
+        candidate = deepcopy(result)
+        try:
+            require(
+                len(rules) == len(direct) == 1 and not gaps and "groups" in periods["annual"],
+                "conflicting decisions",
+            )
+            candidate["verified_shares"] = apply(candidate, maps, identity, at, direct[0])
+            return candidate
+        except (ValueError, TypeError, KeyError, ArithmeticError):
+            gaps.append(issue("judgment", "common column roll", [v[0] for v in maps.values()]))
+            if "common_rolls" in candidate:
+                result["common_rolls"] = candidate["common_rolls"]
+            result["rejected"].append(direct[0]["id"])
+        return result
     if "comparative" in maps:
         comp = maps["comparative"][1]
         for rule in rules:

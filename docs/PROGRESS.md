@@ -813,3 +813,9 @@ Reproduced missing selection support and missing archive checks before repair. S
 Reproduced an unrecognized numeric registry and in-memory unit mismatch on private originals. Added the [second reader and statement views](FINANCIAL-REPLAY.md#original-statement-views) for automatic plans. Keep columns, rejected alternatives, unknown concepts, scope and precision. A standalone quarter is separate from cumulative comparisons. Group indices are not reconciliation credit.
 
 Source and isolated wheel each passed 558 tests, planner 25, boundaries 16. Archive outcomes unchanged. Rechecked the installed build with the optional parser supplied locally. Network-denied original replay without the Penman engine reproduced the financial record and income locators. Verified annual, quarter and cumulative presentations, retained nil and unmapped evidence, explicit zero parsing, and withholding on a context collision using competing recorded facts. The new live sample remains separate.
+
+## R12-04 evidence
+
+Added the [combined capital roll](FINANCIAL-REPLAY.md#common-stock-and-paid-in-capital-presented-together) as a reversible evidence-bound treatment. Verified the signed presentation against original statement columns and retained competing note amounts. Independent capital, retained earnings, accumulated OCI, total equity and annual share movements tied exactly. Net interim movement alone cannot establish gross delivery history. Tested altered counts, removal, changed evidence, expiry and a different claim. The earlier treasury presentation reproduced its pre-adjustment gap, scoped repair, share tests and rollback separately.
+
+Both source and installed suites passed 561 tests, planner 25 and boundaries 16. Archive outcomes unchanged. The installed private checks used original recorded filings and an explicitly identified fiscal comparative. No live coverage credit or default change.

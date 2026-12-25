@@ -42,8 +42,12 @@ def trace(db, key, cutoff, slot, measure):
             for row in trace(db, key, cutoff, slot, name)
         ]
 
+    column = None
     if period.get("adjustment", {}).get("role") == measure:
-        slot = "comparative"
+        if period["adjustment"].get("column"):
+            column = period["adjustment"]["evidence"]
+        else:
+            slot = "comparative"
     ref = data["mapping_ids"][slot]
     mapping = db.get(ref, cutoff)
     require(mapping["kind"] == "mapping", "mapping")
@@ -52,7 +56,12 @@ def trace(db, key, cutoff, slot, measure):
     sources = [db.get(parent, cutoff)["data"] for parent in inventory["parents"]]
     inv = inventory["data"]["value"]
     details = []
-    for alternative in mapping["data"]["value"]["alternatives"][measure]:
+    mapped = mapping["data"]["value"]
+    selected = mapped["alternatives"][measure]
+    if column:
+        selected = [r for r in mapped["equity_columns"] if r["key"] in column]
+        require(len(selected) == len(column), "column evidence")
+    for alternative in selected:
         row = inv["rows"][alternative["ordinal"]]
         (source,) = [r for r in sources if r["sha256"] == row["sha256"]]
         require(row["key"] == alternative["key"], "broken locator")
