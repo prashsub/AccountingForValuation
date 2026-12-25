@@ -74,6 +74,17 @@ def evaluate(cfg, issuer, at, rev):
     try:
         result, hit = snapshot(cfg, issuer, at, rev)
         price(cfg, result)
+        if "bulk_close" in cfg and "history" in result and "anchors" in result:
+            from .evaluate import ERRORS
+            from .sustainability import assess, interpret
+
+            try:
+                result["challenge"] = assess(cfg, result)
+                result["reading"] = interpret(result)
+            except ERRORS:
+                result["warnings"].append(
+                    "Historical test unavailable. Check comparable prior equity and investment flows."
+                )
         result["view"] = project(result, metrics=True, prices=src.get("price_allowed"))
         return result, hit
     except ValueError:

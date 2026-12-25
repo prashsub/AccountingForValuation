@@ -59,4 +59,53 @@ The installed ten-company trial began with three anchors and one match in 23.76 
 | TXN | 2026-09-30 | Oct 24 | Oct 26 | 9 | 5.53 |
 | CMG | 2026-09-30 | Oct 30 | Oct 30 | 9 | 5.34 |
 
-The first two decisions fell on Saturdays. The last followed an after-close acceptance. No matching session supplied. Each stage changed exactly one row. Recheck participation on each new TXN period and retirement on CMG. Both final profiles excluded one expired or unapproved intervention each. No new approvals. Unchanged replay reused ten snapshots in 4.49 seconds. Withdrawing quote permission changed only the matched row and preserved accounting. Withdrawing financial permission changed one other row. Removing the last staged filing caused one error with nine hits. Restoration reproduced both files byte for byte. Public tests also interrupt publication, check amendments and reject mismatched sessions.
+The first two decisions fell on Saturdays. The last followed an after-close acceptance. No matching session supplied. Each stage changed exactly one row. Recheck participation on each new TXN period and retirement on CMG. Both final profiles excluded one expired or unapproved intervention each. No new approvals. Unchanged replay reused ten snapshots in 4.49 seconds. Withdrawing quote permission changed only the matched row and preserved accounting. Withdrawing financial permission changed one other row. Removing the last staged filing caused one error with nine hits. Restoration reproduced both files byte for byte. The final wheel repeated the sequence in 25.62 seconds initially, then 5.51, 5.01 and 4.25 seconds per event. Its clock links a historical interim receipt only to the same accession. The older weekly export lacks a capture time on this path and displays it as unavailable. Public tests also interrupt publication, check amendments and reject mismatched sessions.
+
+## Two-date results
+
+The [baseline](REFRESH.md#measured-coverage) and final installed runs used the same two decisions and filing population. Open a ticker to compare the annual and trailing figures with the conditional estimate. The watchlist shows later levels and changes. An anchor assumes constant dollar residual earnings after year one. A matched price tests the growth required to sustain that premium. The duration test counts how many years residual earnings must grow at a specified rate before leveling off. No recommendation follows.
+
+| Coverage by decision | R8 Dec 19 2025 | R9 Dec 19 2025 | R8 Dec 18 2026 | R9 Dec 18 2026 |
+|---|---:|---:|---:|---:|
+| Reconciled / attempted | 10/10 | 10/10 | 10/10 | 10/10 |
+| Parent balances and trailing income | 10 | 10 | 10 | 10 |
+| Indicative anchors | 3 | 3 | 3 | 4 |
+| Verified raw closes | 1 | 1 | 1 | 1 |
+| Full matches | 1 | 1 | 1 | 1 |
+| Supported growth at 10% | 1 | 1 | 1 | 1 |
+| Conditional-only matches | 0 | 0 | 0 | 0 |
+| Valuation withheld | 7 | 7 | 7 | 6 |
+| Processing errors | 0 | 0 | 0 | 0 |
+
+Each cell below compares R8 to R9. **Same** means the strongest layer stayed unchanged. Every case retains the reconciled financial layer. A refusal can still include additional measurements. The new retention case is indicative. A conditional-only *match* requires an eligible price.
+
+| Issuer | 2025 | 2026 | Evidence for review and next action |
+|---|---|---|---|
+| MSFT | Same matched growth | Same matched growth | Price fell and the anchor rose. Reported trailing gains more than offset the nonoperating adjustment. The required residual growth rate fell. The three-year recast returns support initial financing. Greater investment intensity, declining turnover and a smaller cash cushion challenge persistence. Check utilization and future margins. Ten-year comparability remains unavailable. |
+| COST | Same anchor | Same reference and two unpriced stresses | Preserve the special payment once. Reassess whether lower interest persists and verify independent ex-rights evidence. |
+| UNP | Same anchor | Same anchor | Standalone only. The later detached dividend reduces the claim once. Check financing, transaction probabilities and price rights. |
+| TXN | Same refusal | Same refusal | Review net award delivery and repurchase settlement before projecting owner earnings. |
+| CMG | Same refusal | Refusal to anchor | Mixed split and retirement history prevents an earlier cost proxy. Review the later retention policy and recurring credit before pricing. |
+| WM | Same refusal | Same refusal | Verify paused purchases and award replacement pricing. |
+| CVX | Same refusal | Same refusal | Tie acquisition shares and sustainable affiliate taxes. |
+| CAT | Same refusal | Same refusal | Reconcile gross delivery conflicts and finance economics. |
+| JNJ | Same refusal | Same refusal | Confirm parent comprehensive attribution and components of other income. |
+| DHI | Same refusal | Same refusal | Check the post-year-end dividend, repurchases and financial services allocation. |
+
+Two additional anchors earlier and one later would reach five. Four additional matched growth comparisons on each date would reach five. Seven would require four and three additional anchors respectively and six additional comparisons each. The first dependency for R9-02 is an independently corroborated compatible session on COST or UNP. Neither has a permitted pair on either date. The remaining seven unpriced issuers lack active price permission. Do not enable grants by inference. Only resume from [authorized records](#local-closing-observations). Rerun all twenty after a repair.
+
+### Reuse and reversal
+
+Ten assisted setups reused, zero new companies and zero unattended onboardings. Eight profiles gained 16 dated interventions in addition to 18 earlier records. Four earlier basis reviews retained. No new acquisitions for this trial. Human review time unknown. No repeat data entry for unchanged refresh. The [rolling trial](#rolling-trial) measures separate filing work. Keep these three corroborated patterns experimental pending review.
+
+| Pattern | Real transfer | Near miss and reversal |
+|---|---|---|
+| Signed outside income, retained from R8 | Two derivations and six confirmations across 16 recovered decisions | Eight rejected. Prior exclusion and reinstatement replayed. |
+| Independent parent balance check alongside the income tie | Fourteen period checks across CVX, CAT and DHI, including comparative spans | Six JNJ spans lack the independent pair. Restoring predecessor profiles removed the checks. |
+| Share columns at declared precision | Twelve period checks across UNP and WM, including comparative spans | Two current CMG retirement presentations refused the treasury check. Reversal restored prior results. |
+
+Period checks include repeated historical evidence at successive cutoffs. They are not distinct filings or additional valuations. No other observed pattern qualified for the stretch target of five. Test delivery reconciliations and outside distributions on different presentations before promotion.
+
+For the correction trial, copy the company store and use a separate output. Keep the source inventory intact. Start CMG on its preceding version 3. Restore the reviewed version 4 record for immediate retirement, refresh and open the later anchor. Follow the program share count through the dimensional fact in the [annual filing](https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/0001058090-26-000009-index.htm) and inspect the separate withholding adjustment. The trace contains 22 calculation inputs at 10%. Both dates were reconsidered, 18 peers reused, only the later anchor admitted. Restore version 3 in the trial copy and refresh. All 20 snapshots were reused and both original exports reproduced byte for byte.
+
+The numerical checks independently rebuilt the weekly, standalone and retirement inputs from filings and tested all three hurdles. Verify the dated level by carrying book plus capitalized residual and subtracting any detached right once. Reprice the inverse via the first distribution plus closing book and the continuing stream starting with the second residual, discounted one year and carried to the same date. Six supported inverses repriced within one cent. The matched issuer retained its R6 freeze, financial history and change attribution. The bulk receipt has a different source ID and adds underlying origins and entitlement. No new independent price was created.

@@ -11,6 +11,47 @@ async function test(browser, width, file) {
     await p.goto(pathToFileURL(file).href)
     const report = JSON.parse(fs.readFileSync(file.replace(/\.html$/, ".json"), "utf8"))
     assert.deepEqual(JSON.parse(await p.locator("#data").textContent()), report)
+    if ("raw" in report.total) {
+        const panel = p.locator("#panel")
+        assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+        for (const [index, row] of report.rows.entries()) {
+            const button = p.locator('.ticker[data-index="'+index+'"]')
+            await button.focus()
+            await p.keyboard.press("Enter")
+            assert.deepEqual(errors, [])
+            assert(await panel.isVisible())
+            const text = await panel.innerText()
+            for (const r of row.dates) {
+                assert(text.includes(r.cutoff))
+                if (r.price_gap) assert(text.includes(r.price_gap))
+                if (r.participating) assert(text.includes(r.participating.basis))
+                if (r.activity) assert(text.includes(r.activity.sensitivity.basis))
+                if (r.share_review) assert(text.includes(r.share_review.method.replaceAll("-", " ")))
+                if (r.market) {
+                    const mid = r.market.rows[1]
+                    if (mid.duration) assert(text.includes("How long must growth last?"))
+                    if (mid.funding) assert(text.includes("Can earnings fund the growth?"))
+                    if (r.history) {
+                        assert(r.reading)
+                        assert(text.includes(r.reading["Business evidence"]))
+                    }
+                    if (mid.growth != null) assert(text.includes((100*mid.growth).toFixed(2)+"%"))
+                }
+                for (const alt of r.alternatives || []) assert(text.includes(alt.assumption))
+            }
+            const trace = panel.locator("summary").filter({hasText:"anchor ·"}).first()
+            if (row.dates[1].anchors) {
+                await trace.click()
+                assert((await panel.innerText()).includes("Context, units and source references"))
+                await panel.locator("details[open] summary").filter({hasText:"Context, units"}).first().click()
+                assert((await panel.innerText()).includes('"accession"'))
+            }
+            assert(await panel.evaluate(el => el.scrollWidth <= el.clientWidth))
+            await p.keyboard.press("Escape")
+            assert(!await panel.isVisible())
+        }
+        console.log(width, "all original rows and evidence passed")
+    }
     const actual = report.rows.find(x => x.dates.every(r => r.status==="earnings only"))
     if (actual) {
         for (const row of [actual,...report.rows.filter(x=>x!==actual)]) {

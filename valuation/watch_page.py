@@ -39,7 +39,7 @@ tbody tr:hover{background:#f5f9f6}.ticker{font-weight:750;padding:0;border:none;
 .Priced{background:#d2f0e6;color:#005842}.Anchor{background:#f8eace;color:#80500f}.Error,.Withheld{background:#fce6de;color:#872e20}
 .arrow{color:#14725b;margin-left:6px}footer{padding:20px 2px 50px;font-size:13px}
 dialog{margin:0 0 0 auto;width:min(790px,100%);height:100%;max-height:100%;max-width:100%;border:none;padding:0;color:inherit;overflow:auto}
-dialog::backdrop{background:#071c18a3}dialog header{position:sticky;top:0;background:#123f36;color:white;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;margin:0}
+dialog::backdrop{background:#071c18a3}dialog header{position:sticky;z-index:1;top:0;background:#123f36;color:white;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;margin:0}
 dialog h2{margin:0}#body{padding:22px;overflow-wrap:anywhere}dialog table{font-size:13px;margin-bottom:13px}dialog td:last-child{width:auto;min-width:0;text-align:right}
 dialog td:first-child{white-space:normal}dialog td,dialog th{padding:9px 7px}details{margin-top:13px;padding:13px}summary{font-weight:650;color:#125f50}
 .scroll{overflow:auto}.note{border-left:4px solid #b37824;padding:12px 15px;background:#fffaf0;margin:12px 0}.note p:last-child{margin:0}
@@ -106,12 +106,66 @@ draw()
 function table(cols,rows){return '<div class="scroll" tabindex="0"><table><thead><tr>'+cols.map(s=>'<th>'+esc(s)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
 const more=(title,body)=>'<details><summary>'+esc(title)+'</summary>'+body+'</details>'
 const dump=x=>'<pre>'+esc(JSON.stringify(x,null,2))+'</pre>'
+function challenge(r){
+ const m=r.market?.rows[1],c=r.challenge
+ let out=''
+ if(m?.funding){
+  out+='<h3>Can earnings fund the growth?</h3><p>At the 10% hurdle, the first year retains '+fmt(m.funding[0].available,'income')+' under the existing payout assumption. A funding gap means less payout or additional capital.</p>'
+  out+=table(['Return on new equity','Investment','Funding gap','Net distribution'],m.funding.map(f=>[fmt(f.incremental,'growth'),f.reason||fmt(f.investment,'income'),fmt(f.payout_shortfall,'income'),fmt(f.distribution,'income')]))
+ }
+ if(m?.duration){
+  out+='<h3>How long must growth last?</h3><p>First year count that reaches the close if residual earnings then level off. Compare one fewer year with the crossing value.</p>'
+  out+=table(['RE growth','Years','Before','At crossing','Ceiling'],m.duration.map(f=>[fmt(f.growth,'growth'),f.years??(f.status==='search limit'?'Beyond '+f.limit:f.status),fmt(f.before),fmt(f.after),fmt(f.ceiling)]))
+ }
+ if(c&&r.reading){
+  out+='<h3>Can the business sustain it?</h3>'
+  out+=table(['History','Recast RE growth','Incremental return','Cash-covered years'],c.rates[1].windows.map(w=>[w.years+' years',w.missing?'Missing '+w.missing+' observations':fmt(w.common_basis.growth,'growth'),fmt(w.common_basis?.incremental,'growth'),w.funding_years??'—']))
+  out+='<p>'+esc(c.basis)+'</p>'
+  for(const [key,val] of Object.entries(r.reading))out+='<p><b>'+esc(key)+'</b> · '+esc(val)+'</p>'
+  out+=more('Annual evidence, filings and hurdle tests',dump(c))
+ }else if(r.anchors)out+='<p class="note">Historical persistence unverified. A level anchor alone cannot establish future returns on reinvestment.</p>'
+ return out
+}
+function findings(r){
+ let out=''
+ if(r.price_gap)out+='<p><b>Price withheld</b> · '+esc(r.price_gap)+'</p>'
+ if(r.raw_quote&&!r.market)out+='<p>Raw close '+fmt(r.raw_quote.close)+' · No full match. Check entitlement and valuation assumptions.</p>'+more('Close evidence',dump(r.raw_quote))
+ for(const alt of r.alternatives||[]){
+  out+='<h3>Conditional · interest lower by '+fmt(alt.reduction,'income')+'</h3><p>'+esc(alt.assumption)+'</p>'
+  out+=table(['Hurdle','Anchor','Gap','Share of price','Implied RE growth'],alt.rows.map((a,i)=>{
+   const z=alt.comparison?.[i]
+   return [fmt(a.rate,'growth'),fmt(a.dated),fmt(z?.gap,'gap',true),fmt(z?.gap_fraction,'growth'),z?.reason||fmt(z?.growth,'growth')]
+  }))
+  if(!alt.comparison)out+='<p>Comparison withheld · '+esc(r.price_gap||r.warnings.at(-1))+'</p>'
+  else out+=more('Conditional repricing and funding',dump(alt.comparison))
+ }
+ if(r.participating){
+  const t=r.participating.trailing
+  out+='<h3>Who owns the earnings?</h3><p>'+esc(r.participating.basis)+'</p>'
+  out+=table(['TTM common','Allocation','Dividend equivalents','Cash less debit'],[[t.common_income,t.allocation,t.equivalents,t.cash_less_debit].map(v=>fmt(v,'income'))])
+  out+=more('Award and book rights evidence',dump(r.participating))
+ }
+ if(r.activity){
+  const s=r.activity.sensitivity
+  out+='<h3>What if we remove '+esc(s.line.replaceAll('_',' '))+'?</h3><p>'+esc(s.basis)+'</p>'
+  out+=table(['Reported line','Earnings change','Total level effect at 10%'],[[fmt(s.reported,'income'),fmt(s.earnings_change,'income',true),fmt(s.level_change_total_usd[1].delta,'income',true)]])
+  out+='<p>Aggregate sensitivity only. Common ownership or sustainable economics remain unresolved.</p>'+more('Activity calculations and source contexts',dump(r.activity))
+ }
+ if(r.share_review){
+  const s=r.share_review,a=s.periods.annual
+  out+='<h3>Share movements · '+esc(s.method.replaceAll('-',' '))+'</h3>'
+  if(a.replacement!=null)out+='<p>Annual replacement estimate '+fmt(a.replacement,'income')+'. Confirm recurring delivery costs and the payout policy.</p>'
+  out+=more('Share evidence and reported precision',dump(s))
+ }
+ return out
+}
 function evidence(r){
  let html='<h3>'+esc(r.cutoff)+' · '+status(r)+'</h3>'
  if(r.warnings.length)html+='<div class="note">'+r.warnings.map(msg=>'<p>'+esc(msg)+'</p>').join('')+'</div>'
  if(!r.view)return html
  let k=r.knowledge,d=k.company,v=r.view
  html+='<p>'+esc(d.security)+' · '+esc(d.review)+' · '+esc(d.calendar)+' · v'+d.version+'</p><p>Period ended '+esc(k.filing.end)+' · available '+esc(k.filing.available)+' · '+esc(k.filing.acc)+'</p><p>'+esc(d.scope.rationale)+'</p>'
+ html+=findings(r)
  if(k.distribution){
   let z=k.distribution
   html+=table(['Current declaration','Paid','Adjustment','Recurring'],[[z.original,z.paid,z.effect,z.recurring].map(u=>fmt(u,'distribution'))])
@@ -133,7 +187,7 @@ function evidence(r){
   if(f.trailing.allocated!=null)html+='<p>Trailing common allocation · '+fmt(f.trailing.allocated,'income')+' after participating rights. Check the common book separately.</p>'
   html+=more('Trailing flows and source vintage',dump({flows:f.trailing,facts:f.receipt,inventory:f.quarter_inventory}))
  }
- if(r.entitlement)html+=more('Detached payment and decision',dump({payment:r.entitlement,decision:d.actions,perShare:r.anchors.rows.map(u=>[u.rate,u.detached])}))
+ if(r.entitlement&&r.anchors)html+=more('Detached payment and decision',dump({payment:r.entitlement,decision:d.actions,perShare:r.anchors.rows.map(u=>[u.rate,u.detached])}))
  if(r.claim_review){
   const t=r.claim_review
   if(t.sensitivity)html+='<h3>Interest sensitivity · conditional</h3>'+table(['Lower interest','Net carry','Owner earnings','10% anchor'],t.sensitivity.map(s=>[fmt(s.reduction,'income'),fmt(s.carry,'income'),fmt(s.earnings,'owner'),fmt(s.dated[1])]))
@@ -151,12 +205,13 @@ function evidence(r){
   let m=r.market?.rows[1],req=m?.funding?.find(f=>f.required_return!=null)
   if(m)html+='<p>Signed gap '+fmt(m.gap,'gap',true)+' · '+fmt(m.gap_fraction,'growth')+' of price. The inverse discounts the raw close to the book date, then restores the same carry in the payout check.</p>'
   if(req)html+='<p>Return required on retained earnings '+fmt(req.required_return,'growth')+'. Reinvestment earns its first full return in year two. Growth applies to dollar residual earnings, distinct from sales and EPS.</p>'
-  const flow=r.trailing||r.interim.trailing
+  const flow=r.trailing||r.interim?.trailing
   if(flow)html+='<p>Trailing operating cash '+fmt(flow.cash_flow,'income')+' · cash capex '+fmt(flow.cash_capex,'income')+'. Test whether earnings on the larger asset base can keep up with the capital charge.</p>'
+  html+=challenge(r)
   if(m)html+=more('Price evidence and conditional requirements',dump({quote:r.market.quote,case:m}))
  }
  const ids=Object.keys(v.measures).filter(id=>v.measures[id].scenario==null||v.measures[id].scenario===data.scenario)
- html+='<h3>Trace a measure</h3>'
+ html+='<h3>Trace a measure</h3><p>Open a measure for filing facts and source dimensions. For a correction, retain the original, review a successor profile and refresh offline. Restore the prior version to reverse.</p>'
  html+=ids.map(id=>{
   const m=v.measures[id],links=v.links[id],title=m.metric+' · '+fmt(m.value,m.metric)+' · '+m.period
   const facts=links.map(key=>v.facts[key])

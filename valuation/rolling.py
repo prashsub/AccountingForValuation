@@ -5,9 +5,11 @@ from html import escape
 
 from .bundles import check
 from .decisions import day
+from .evaluate import ERRORS
 from .history import encode, revision
 from .research_watch import evaluate, summary
 from .sessions import last_session
+from .transfer import blank
 
 
 def next_session(available):
@@ -27,6 +29,10 @@ def clock(r):
     due = selected.get("interim") or selected.get("annual") or doc
     at = r["cutoff"]
     q = r.get("raw_quote") or r.get("market", {}).get("quote")
+    history = r.get("history", {})
+    observed = f.get("receipt", {}).get("observed") or k.get("observed")
+    if doc and history.get("interim", {}).get("acc") == doc.get("acc"):
+        observed = history.get("interim_observed") or observed
     result = dict(
         decision=at,
         period=doc.get("end"),
@@ -34,7 +40,7 @@ def clock(r):
         selected=due.get("acc"),
         accepted=due.get("accepted"),
         available=due.get("available"),
-        acquired=f.get("receipt", {}).get("observed") or k.get("observed"),
+        acquired=observed,
         session=q and q["session"],
         matched="market" in r,
     )
@@ -81,20 +87,29 @@ def collect_live(cfg, previous):
             at = old.get("clock", {}).get("decision", start)
         inputs = dict(cfg, issuers={**cfg["issuers"], issuer: src})
         r, hit = evaluate(inputs, issuer, at, rev)
-        timeline = clock(r)
-        if src.get("intake_error"):
-            timeline["status"] = (
-                "Staged evidence withdrawn, ambiguous or changed. Restore the original or use a reviewed successor study."
-            )
-        elif "recovery" in r:
-            uid = r["recovery"].get("quarter_inventory")
-            if uid:
-                from pathlib import Path
+        try:
+            timeline = clock(r)
+            if src.get("intake_error"):
+                timeline["status"] = (
+                    "Staged evidence withdrawn, ambiguous or changed. Restore the original or use a reviewed successor study."
+                )
+            elif "recovery" in r:
+                uid = r["recovery"].get("quarter_inventory")
+                if uid:
+                    from pathlib import Path
 
-                from .assessment import load
+                    from .assessment import load
 
-                receipt = load(Path(cfg["capture"]), "quarters", uid)["receipt"]["receipt"]
-                timeline["primary_acquired"] = receipt["observed"]
+                    receipt = load(Path(cfg["capture"]), "quarters", uid)["receipt"]["receipt"]
+                    timeline["primary_acquired"] = receipt["observed"]
+        except ERRORS:
+            r = blank(src["symbol"], issuer, at)
+            r.update(status="error", error="Timeline")
+            r["warnings"].append("Recheck selection, receipt integrity and trading session.")
+            timeline = clock(r)
+            timeline["status"] = r["warnings"][0]
+            now = prior
+            hit = False
         rows.append(
             dict(
                 issuer=issuer,

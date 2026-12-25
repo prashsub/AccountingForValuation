@@ -12,7 +12,7 @@ For a private annual filing study, see [single-ticker setup and report](docs/TIC
 
 ## Two-date watchlist
 
-After [private setup](docs/REFRESH.md#one-local-command), run `valuation refresh --offline --growth --config "private-profile.json"`. Compare ten companies across two information cutoffs. Open any ticker to inspect the fiscal periods, earnings, parent equity, decisions, source records and valuation gaps. All ten have reconciled financial evidence per date. Three have conditional anchors, one of those has a compatible price and seven stop at financial evidence. No purchase decision follows. See [earlier watchlist setup](docs/WATCHLIST.md) for historical profiles.
+After [private setup](docs/REFRESH.md#one-local-command), run `valuation refresh --offline --growth --config "private-profile.json"`. Compare ten companies across two information cutoffs. Open any ticker to inspect the fiscal periods, earnings, parent equity, decisions, source records and valuation gaps. All ten have reconciled financial evidence per date. The [R9 investor review](docs/INVESTOR-REVIEW.md#two-date-results) supports three earlier and four later indicative anchors. Only one issuer has independently corroborated price comparisons. Open its growth test for funding, duration and contrary evidence. No purchase decision follows. See [earlier watchlist setup](docs/WATCHLIST.md) for historical profiles.
 
 ## Real filing research
 
