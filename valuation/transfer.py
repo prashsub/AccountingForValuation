@@ -101,6 +101,19 @@ def forward(cfg, issuer, cutoff):
 
 
 def price(cfg, r):
+    quote = None
+    if "bulk_close" in cfg:
+        from .bulk_close import lookup
+
+        try:
+            quote = lookup(cfg, r)
+            r["raw_quote"] = quote
+        except ERRORS as exc:
+            r["price_gap"] = (
+                str(exc)
+                if type(exc) is ValueError
+                else "Check the export and its permission records."
+            )
     if "anchors" not in r:
         return
     from .claim_basis import review
@@ -108,7 +121,8 @@ def price(cfg, r):
 
     try:
         check(
-            digest({k: v for k, v in r.items() if k != "snapshot"}) == r["snapshot"],
+            digest({k: v for k, v in r.items() if k not in ("snapshot", "raw_quote", "price_gap")})
+            == r["snapshot"],
             "changed freeze",
         )
         basis = review(cfg, r)
@@ -121,7 +135,15 @@ def price(cfg, r):
                 "Price permission withheld. Verify authorized local close evidence."
             )
             return
-        match(cfg, r, split=basis["split"])
+        if "bulk_close" in cfg:
+            if quote is None:
+                r["warnings"].append(r["price_gap"])
+                return
+            check(
+                quote["entitlement"] == basis.get("evidence", {}).get("treatment", "unchanged"),
+                "distribution rights mismatch",
+            )
+        match(cfg, r, split=basis["split"], verified_quote=quote)
     except ERRORS:
         r["warnings"].append(
             "No compatible price comparison. Verify snapshot, security, session, splits and entitlement history."

@@ -36,7 +36,7 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R8-05 | R8-01 | auto | done | [Extend shared valuation](ACCEPTANCE.md#r8-05-shared-valuation) beyond the original two anchors and validate cross-issuer rule reuse. | [proof](docs/PROGRESS.md#r8-05-verified) |
 | R8-06 | R8-03 | auto | done | [Refresh incrementally](ACCEPTANCE.md#r8-06-incremental-refresh) on real new evidence without per-date company edits. | [proof](docs/PROGRESS.md#r8-06-verified) |
 | R8-07 | R8-01 | auto | done | [Deliver the coverage comparison](ACCEPTANCE.md#r8-07-watchlist-results) for the fixed ten, measure effort and verify the watchlist. | [proof](docs/PROGRESS.md#r8-07-verified) |
-| R9-01 | R8-07 | auto | todo | [Import and validate historical closes](ACCEPTANCE.md#r9-01-historical-prices) across the fixed watchlist with independent evidence and revocable permissions. | - |
+| R9-01 | R8-07 | auto | done | [Import and validate historical closes](ACCEPTANCE.md#r9-01-historical-prices) across the fixed watchlist with independent evidence and revocable permissions. | [proof](docs/PROGRESS.md#r9-01-verified) |
 | R9-02 | R9-01 | auto | todo | [Compare COST and UNP](ACCEPTANCE.md#r9-02-costco-and-union-pacific) at both dates, separating conditional cases and unresolved claims from matched valuations. | - |
 | R9-03 | R8-07 | auto | todo | [Reconcile TXN participating claims](ACCEPTANCE.md#r9-03-participating-securities) and test the common book and income allocation at both dates. | - |
 | R9-04 | R8-07 | auto | todo | [Reconcile CMG and WM share movements](ACCEPTANCE.md#r9-04-share-movements) and test retirement, awards and treasury treatment against UNP. | - |
