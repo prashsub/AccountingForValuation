@@ -153,14 +153,15 @@ def bridge(cfg, report):
     )
 
 
-def dated_price(report, quote, decision):
+def dated_price(report, quote, decision, *, split=None):
     check(
         quote
         and quote["currency"] == "USD"
         and quote["basis"] == "raw"
         and quote["session"] == report["cutoff"] == decision
         and quote["security_id"] == report["profile"]["security"]
-        and quote["last_split"] == report["statement"]["identity"]["split"],
+        and quote["last_split"]
+        == (report["statement"]["identity"]["split"] if split is None else split),
         "price",
     )
     q = float(quote["close"])

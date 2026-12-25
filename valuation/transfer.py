@@ -78,14 +78,28 @@ def forward(cfg, issuer, cutoff):
 def price(cfg, r):
     if "anchors" not in r:
         return
-    if (
-        r["knowledge"]["company"]["mapping"] == "business-1"
-        and cfg["issuers"][r["issuer"]].get("price_allowed") is True
-    ):
-        match(cfg, r)
-    else:
+    from .claim_basis import review
+    from .history import digest
+
+    try:
+        check(
+            digest({k: v for k, v in r.items() if k != "snapshot"}) == r["snapshot"],
+            "changed freeze",
+        )
+        basis = review(cfg, r)
+        r["claim_review"] = basis
+        if "limitation" in basis:
+            r["warnings"].append(basis["limitation"])
+            return
+        if cfg["issuers"][r["issuer"]].get("price_allowed") is not True:
+            r["warnings"].append(
+                "Price permission withheld. Verify authorized local close evidence."
+            )
+            return
+        match(cfg, r, split=basis["split"])
+    except ERRORS:
         r["warnings"].append(
-            "No compatible price comparison. Verify local rights, session, splits and entitlement history before pairing a close."
+            "No compatible price comparison. Verify snapshot, security, session, splits and entitlement history."
         )
 
 
@@ -154,6 +168,12 @@ def detail(r):
         s += anchors(r)
     if "market" in r:
         s += market(r)
+    if "claim_review" in r:
+        s += (
+            "<details><summary>Claim and interest sensitivity</summary><pre>"
+            + h(json.dumps(r["claim_review"], indent=2))
+            + "</pre></details>"
+        )
     if "view" in r:
         v = r["view"]
         s += table(

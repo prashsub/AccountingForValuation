@@ -32,15 +32,15 @@ def solve(a, price):
     return row
 
 
-def match(cfg, report):
+def match(cfg, report, *, split=None):
     from .evaluate import ERRORS
     from .funding import challenge
 
-    check(report["freeze"], "freeze first")
+    check(report["freeze"] if split is None else report["snapshot"], "freeze first")
     try:
         q = observation(cfg, report)
         a = report["anchors"]
-        price = dated_price(report, q, a["decision"])
+        price = dated_price(report, q, a["decision"], split=split)
         report["market"] = dict(quote=q, rows=[solve(x, price) for x in a["rows"]])
     except ERRORS:
         report["warnings"].append(

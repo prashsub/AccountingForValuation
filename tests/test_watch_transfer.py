@@ -157,6 +157,7 @@ def test_render_profile_prose_is_data():
     assert payload["reason"] not in page
     assert json.loads(page.split('id="data">')[1].split("</script>")[0]) == payload
 
+
 def test_earnings_only_keeps_evidence_without_pricing():
     from valuation.research_watch import focus, summary
     from valuation.transfer import blank
@@ -167,3 +168,25 @@ def test_earnings_only_keeps_evidence_without_pricing():
     assert counts["fundamentals"] == counts["refusals"] == 1
     assert counts["anchors"] == counts["priced"] == counts["errors"] == 0
     assert "persistence" in focus(row, row)[1]
+
+
+def test_watch_price_rejects_changed_freeze(monkeypatch):
+    from valuation.transfer import price
+
+    row = dict(snapshot="invalid", warnings=[], anchors={})
+    monkeypatch.setattr("valuation.transfer.match", lambda *args: pytest.fail("read market"))
+    price({}, row)
+    assert "market" not in row and "snapshot" in row["warnings"][0]
+
+
+def test_claim_rejects_split_or_quote_basis():
+    from valuation.screen_context import dated_price
+
+    d = "2026-12-18"
+    security = template()["security"]
+    r = dict(profile=dict(security=security), cutoff=d)
+    q = dict(currency="USD", basis="raw", session=d, security_id=security, last_split=d)
+    with pytest.raises(ValueError, match="price"):
+        dated_price(r, q, d, split="2000-01-14")
+    with pytest.raises(ValueError, match="price"):
+        dated_price(r, dict(q, basis="adjusted"), d, split=d)

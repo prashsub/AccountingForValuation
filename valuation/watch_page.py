@@ -117,6 +117,11 @@ function evidence(r){
   if(a.common?.allocation)html+='<p>Participating allocation of $'+num(Number(a.common.allocation)/1e6,1)+'M reduces the common numerator to '+fmt(Number(a.common.common),'income')+'.</p>'
   html+=more('Remaining annual checks',dump({missing:a.missing,issues:a.issues,latest:k.latest,originalCommonAllocation:a.common}))
  }
+ if(r.claim_review){
+  const t=r.claim_review
+  if(t.sensitivity)html+='<h3>Interest sensitivity · conditional</h3>'+table(['Lower interest','Net carry','Owner earnings','10% anchor'],t.sensitivity.map(s=>[fmt(s.reduction,'income'),fmt(s.carry,'income'),fmt(s.earnings,'owner'),fmt(s.dated[1])]))
+  html+=more('Share basis and entitlement',dump(t))
+ }
  if(r.forecast){
   html+='<p>'+esc(r.forecast.method)+'</p><p>Forward owner earnings · '+fmt(r.forecast.earnings,'owner')+'</p>'
   if(!r.anchors)html+='<p class="note">Anchor withheld. Check the dated persistence and payout evidence before comparing a price.</p>'
