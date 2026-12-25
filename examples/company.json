@@ -1,0 +1,45 @@
+{
+  "schema": "company-1",
+  "version": 1,
+  "issuer": "0000909832",
+  "security": "0000909832:Nasdaq:common",
+  "aliases": [
+    {
+      "symbol": "COST",
+      "since": "2025-12-19",
+      "through": "2026-12-18"
+    }
+  ],
+  "calendar": "weeks",
+  "mapping": "fiscal-quarter-1",
+  "review": "assisted",
+  "triggers": [
+    "filing",
+    "amendment",
+    "claim",
+    "period",
+    "source"
+  ],
+  "scopes": [
+    {
+      "cutoff": "2026-12-18",
+      "annual": "0000909832-26-000093",
+      "interim": "0000909832-26-000185",
+      "end": "2026-11-22",
+      "rationale": "Test level residuals conditional on recurring warehouse economics. Recheck the dividend entitlement before matching any price."
+    }
+  ],
+  "rules": [
+    {
+      "name": "separate-payable-1",
+      "enabled": true,
+      "accession": "0000909832-26-000185",
+      "period": "2026-11-22",
+      "since": "2026-12-17",
+      "through": "2026-12-18",
+      "evidence": "DividendsCash, PaymentsOfDividends and DividendsPayableCurrent in the original quarter",
+      "rationale": "Isolate the outstanding extraordinary declaration only for a recurring payout sensitivity. Keep reported book ex declaration.",
+      "review": "assisted"
+    }
+  ]
+}

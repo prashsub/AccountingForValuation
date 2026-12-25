@@ -541,3 +541,7 @@ From 4fc7f37 the two installed dates passed three- and five-year comparisons at 
 ## R7-01 verified
 
 After 1feb654 both unchanged installed COST commands stopped on profile selection before calculation. See [original outcomes, periods and recovery](WATCHLIST.md). Two prior lease controls reproduced. Baseline 433 application passes in each of source and fresh wheel, 16 boundary, planner 25, independent 62 passes and [three inherited failures](TICKER.md#inherited-controls) in both environments.
+
+## R7-02 verified
+
+After 132102c four issuer-date decisions reproduced from original, issuer-only exports. The scoped quarterly payable adjustment reversed to an explicit unresolved recurring amount when disabled. Reopening recovered the old digest. Cross-issuer substitution failed. See [configuration](WATCHLIST.md#reusable-knowledge) and `test_nonrecurring_payable_requires_evidence`, `test_pin_scope_conflicts_and_expiry`, `test_revalidate_new_period_and_amendment`. Targeted 30 passed including the 16 boundaries. Full R7A gate at the dimensional checkpoint.
