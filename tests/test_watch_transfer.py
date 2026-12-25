@@ -55,3 +55,12 @@ def test_revalidate_new_period_and_amendment():
     for changed in (dict(q, form="10-Q/A"), dict(q, acc=annual["acc"]), dict(q, end="2025-11-23")):
         with pytest.raises(ValueError):
             confirm(x, annual, changed)
+
+
+def test_weekly_equity_charge_excludes_payable_once():
+    from valuation.weekly import reconcile
+
+    v = dict(book=23866, comprehensive=2163, credit=492, withheld=351, retired=274, declared=13967)
+    assert reconcile(35803, v) == -11937
+    with pytest.raises(ValueError):
+        reconcile(35803, dict(v, declared=653))

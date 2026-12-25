@@ -259,24 +259,37 @@ def forecast(r, p):
     x = business.economics(r)
     # Keep sales and operating earnings at the observed seasonal run rate for one year.
     tax = p["cases"]["base"]["tax"]
+    return one_year(
+        v,
+        r["interim"]["stock"],
+        x,
+        tax,
+        v["dividends"],
+        r["interim"]["quarter"]["end"],
+        r["adjustment"],
+    )
+
+
+def one_year(v, s, x, tax, payout, year, adj=None):
     carry = x["carry"]
     income = (v["operating"] + carry) * (1 - tax)
     replacement = (
-        (x["credit"] + x["proceeds"] - x["withheld"] - x["replacement"]) * v["sales"] / x["sales"]
+        (
+            (x["net_credit"] if "net_credit" in x else x["credit"] + x["proceeds"] - x["withheld"])
+            - x["replacement"]
+        )
+        * v["sales"]
+        / x["sales"]
     )
     e = income + replacement
-    s = r["interim"]["stock"]
-    payout = v["dividends"]
     check(e > payout > 0 and s["book"] > 0, "funding")
     alt = {"Repeat reported": v["income"] + replacement, "Normalize carry and tax": e}
-    adj = r["adjustment"]
-    if "adjusted" in adj:
+    if adj and "adjusted" in adj:
         alt["Exclude investment item"] = adj["adjusted"] + replacement
-    else:
+    elif adj:
         alt["Exclude latest Q1 item only"] = (
             v["income"] + adj["quarter"]["values"][0][1] + replacement
         )
-    year = r["interim"]["quarter"]["end"]
     return dict(
         start=(day(year) + timedelta(days=1)).isoformat(),
         end=day(year).replace(year=day(year).year + 1).isoformat(),

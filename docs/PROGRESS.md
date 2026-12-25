@@ -545,3 +545,7 @@ After 1feb654 both unchanged installed COST commands stopped on profile selectio
 ## R7-02 verified
 
 After 132102c four issuer-date decisions reproduced from original, issuer-only exports. The scoped quarterly payable adjustment reversed to an explicit unresolved recurring amount when disabled. Reopening recovered the old digest. Cross-issuer substitution failed. See [configuration](WATCHLIST.md#reusable-knowledge) and `test_nonrecurring_payable_requires_evidence`, `test_pin_scope_conflicts_and_expiry`, `test_revalidate_new_period_and_amendment`. Targeted 30 passed including the 16 boundaries. Full R7A gate at the dimensional checkpoint.
+
+## R7-03 verified
+
+From f5332f9 two installed [weekly anchors](WATCHLIST.md#weekly-transfer) passed independent decimal recomputation at three hurdles and unchanged unpriced replay. No compatible quotes. Disabling the rule preserved reconciliation and withheld the later estimate. Both original Microsoft freezes, anchors and inverse results reproduced. All four 375/1344 browser checks passed. See `test_weekly_equity_charge_excludes_payable_once`. Source and fresh wheel 437 passed each. Planner 25 and boundaries 16 passed. Both independent runs retained 62 passes and [three inherited failures](TICKER.md#inherited-controls).

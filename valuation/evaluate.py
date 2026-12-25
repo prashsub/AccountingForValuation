@@ -285,6 +285,10 @@ def main():
         parser.error("Supply a ticker and --config or AFV_PROFILE")
     try:
         cfg = read(args.config)
+        if args.growth and "company_files" in cfg:
+            from .transfer import run
+
+            return run(cfg, args.symbol, args.as_of.isoformat())
         if args.growth:
             from .earnings_power import run
 

@@ -24,7 +24,7 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R6-01 | R5-01 | auto | done | [Assess sustainability](ACCEPTANCE.md#r6-01-sustainability) and explain the two dated reports with sourced evidence and limitations. | [proof](docs/PROGRESS.md#r6-01-verified) |
 | R7-01 | R6-01 | auto | done | R7A · [Run Costco first](ACCEPTANCE.md#r7-01-costco-baseline) at both cutoffs and preserve the unchanged result and evidence gaps. | [proof](docs/PROGRESS.md#r7-01-verified) |
 | R7-02 | R7-01 | auto | done | R7A · [Persist company knowledge](ACCEPTANCE.md#r7-02-company-files) and revalidate scoped exceptions on refresh. | [proof](docs/PROGRESS.md#r7-02-verified) |
-| R7-03 | R7-02 | auto | todo | R7A · [Demonstrate the Costco anchor](ACCEPTANCE.md#r7-03-costco-transfer) through the shared engine and replay Microsoft. | - |
+| R7-03 | R7-02 | auto | done | R7A · [Demonstrate the Costco anchor](ACCEPTANCE.md#r7-03-costco-transfer) through the shared engine and replay Microsoft. | [proof](docs/PROGRESS.md#r7-03-verified) |
 | R7-04 | R7-02 | auto | todo | R7A · [Expose facts and dimensions](ACCEPTANCE.md#r7-04-dimensional-views) and trace a real measure to its filing. | - |
 | R7-05 | R7-02, R7-04 | auto | todo | R7B · [Test five companies](ACCEPTANCE.md#r7-05-five-companies) at two dates and measure onboarding and refresh effort. | - |
 | R7-06 | R7-05 | auto | todo | R7C · [Expand to ten](ACCEPTANCE.md#r7-06-ten-companies) and account for every dated result or refusal. | - |

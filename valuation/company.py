@@ -202,14 +202,17 @@ def filing_pair(cfg, d):
 
 
 def load_decision(cfg, issuer, cutoff):
+    d = bind(cfg, issuer, cutoff)
+    check(d["review"] == "assisted", "pending profile")
+    return record_decision(cfg, d, *filing_pair(cfg, d))
+
+
+def record_decision(cfg, d, gaap, docs, hashes):
     from datetime import timedelta
 
     from .assessment import store
     from .operating_history import select_cell
 
-    d = bind(cfg, issuer, cutoff)
-    check(d["review"] == "assisted", "pending profile")
-    gaap, docs, hashes = filing_pair(cfg, d)
     q = docs[-1]
     record = dict(company=d, source=hashes, filing=q)
     if d["mapping"] == "fiscal-quarter-1":
