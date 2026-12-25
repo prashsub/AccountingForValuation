@@ -1,0 +1,107 @@
+"""Apply reviewed issuer files to local identities without transferring grants between listings."""
+
+from pathlib import Path
+
+from .annual_screen import read
+from .bundles import check
+from .company import bind
+from .history import revision
+from .research_watch import evaluate
+
+
+def metrics(row):
+    result = row.get("assessment", {})
+    tier = result.get("pricing", {}).get("tier", "D")
+    market = result.get("market", {}).get("rows", [])
+    anchored = bool(result.get("anchors"))
+    full = tier in ("A", "B") and anchored and len(market) == 3
+    return dict(
+        tier=tier,
+        identified="identity" in row,
+        reconciled=result.get("status") in ("reconciled", "indicative"),
+        anchors=anchored,
+        full=full,
+        conditional=not full and any(x.get("comparison") for x in result.get("alternatives", [])),
+        growth=full and market[1].get("growth") is not None,
+        errors=row.get("status") == "error",
+    )
+
+
+def score(rows):
+    counts = dict(
+        requested=len(rows),
+        issuers=len({r["identity"]["issuer"] for r in rows if "identity" in r}),
+        tiers=dict.fromkeys("ABCD", 0),
+    )
+    for row in rows:
+        fields = metrics(row)
+        counts["tiers"][fields.pop("tier")] += 1
+        for name, value in fields.items():
+            counts[name] = counts.get(name, 0) + int(value)
+    return counts
+
+
+def assess(row, cfg, rev):
+    if "identity" not in row:
+        return False
+    item = row["identity"]
+    issuer = item["issuer"]
+    at = row["cutoff"]
+    row.update(
+        status="partial",
+        gap="Stage dated filings, common equity and share rolls and a reviewed company profile.",
+    )
+    if not cfg or issuer not in cfg["issuers"]:
+        return False
+    row["gap"] = "Verify the assisted profile, share class, filing scope and dated alias."
+    d = bind(cfg, issuer, at)
+    check(
+        item["instrument"] == "share"
+        and item["claim"] == "common"
+        and item["venue"] in ("Nasdaq", "NYSE")
+        and d["security"] == issuer + ":" + item["venue"] + ":common"
+        and d["alias"]["symbol"] in [v.upper() for v in item["aliases"]]
+        and d["review"] == "assisted",
+        "incompatible profile",
+    )
+    result, hit = evaluate(cfg, issuer, at, rev)
+    row.update(status=result["status"], assessment=result)
+    if "market" in result:
+        row.pop("gap")
+    else:
+        row["gap"] = result.get("price_gap") if "anchors" in result else None
+        row["gap"] = (
+            row["gap"] or " ".join(result["warnings"]) or "Review eligibility and dated evidence."
+        )
+    return hit
+
+
+def study(rows, config, dates):
+    rev = revision()
+    records = {}
+    if config.get("intake"):
+        for r in read(Path(config["intake"]))["rows"]:
+            key = r["input"].upper()
+            check(key not in records, "duplicate intake")
+            records[key] = r
+    hits = 0
+    for row in rows:
+        key = row["input"].upper()
+        if key in records:
+            row["review"] = records[key]
+        try:
+            issuer = row.get("identity", {}).get("issuer")
+            path = config.get("profiles", {}).get(issuer)
+            hits += int(assess(row, read(path) if path else {}, rev))
+        except ValueError:
+            row.setdefault("gap", "Verify identity, source and profile dates.")
+        except (KeyError, TypeError, OSError, AttributeError, IndexError):
+            row.update(status="error", gap="Repair the private research file and rerun.")
+    return dict(
+        schema="local-study-1",
+        revision=rev,
+        dates=dates,
+        rows=rows,
+        coverage={d: score([r for r in rows if r["cutoff"] == d]) for d in dates},
+        purchase_eligible=False,
+    ), hits

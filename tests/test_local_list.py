@@ -55,3 +55,33 @@ def test_local_identity():
     assert resolve(batch, [listing(reviewed=False)], DATE)[0]["status"] == "unresolved"
     with pytest.raises(ValueError, match="alias"):
         resolve(entries("example\ndemo"), [a], DATE)
+
+
+def test_private_receipt_review(tmp_path):
+    from valuation.bulk_close import audit, import_export
+
+    slot = dict(symbol="DEMO", security="example", date=DATE, receipts=[], reason="missing")
+    index = import_export(
+        dict(schema="close-export-1", universe={"DEMO": "example"}, dates=[DATE], attempts=[slot]),
+        tmp_path,
+    )
+    assert audit(tmp_path, index, {}) == [
+        {
+            "session": DATE,
+            "security": "example",
+            "tier": "D",
+            "reason": "No receipts. Review availability and rights.",
+        }
+    ]
+    with pytest.raises(ValueError):
+        audit(tmp_path, index, {"policy": "ignore"})
+
+def test_separate_claim_and_issuer_coverage():
+    from valuation.local_study import score
+
+    rows = resolve(entries("Demo\nOther\nMissing"),
+                   [listing(), listing(aliases=["OTHER"],claim="second")],DATE)
+    result = score(rows)
+    assert result["requested"] == 3 and result["issuers"] == 1
+    assert result["identified"] == 2 and result["tiers"]["D"] == 3
+    assert result["growth"] == result["full"] == result["anchors"] == 0

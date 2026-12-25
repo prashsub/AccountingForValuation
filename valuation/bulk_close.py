@@ -261,14 +261,47 @@ def csv_export(text):
     )
 
 
+def audit(root, index, settings):
+    """Receipt eligibility only. No price display or financial match."""
+    policy = settings.get("policy")
+    check(policy in (None, POLICY), "unknown price policy")
+    rows = []
+    for security, slots in load(root, "imports", index).items():
+        for at, uid in slots.items():
+            row = dict(session=at, security=security, tier="D")
+            rows.append(row)
+            try:
+                item = load(root, "receipts", uid)
+                check(item["security"] == security and item["date"] == at, "slot mismatch")
+                if not item["receipts"]:
+                    row.update(reason="No receipts. Review availability and rights.")
+                    continue
+                q = resolve(item, settings.get("grants", {}), policy=policy)
+                row.update(tier=q.get("tier", "A"), origins=q["origins"], receipt=uid)
+            except (KeyError, TypeError, ValueError, OSError, AttributeError):
+                row.update(reason="Check grant, session, raw basis, claim and source agreement.")
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("export", type=Path)
     parser.add_argument("store", type=Path)
+    parser.add_argument("--review", type=Path, help="Private current policy and grants JSON")
+    parser.add_argument("--report", type=Path, help="Private receipt eligibility JSON")
     args = parser.parse_args()
+    if bool(args.review) != bool(args.report):
+        parser.error("supply both --review and --report")
     text = args.export.read_text(encoding="utf-8-sig")
     data = csv_export(text) if args.export.suffix.lower() == ".csv" else parse(text)
-    print(import_export(data, args.store))
+    index = import_export(data, args.store)
+    if args.review:
+        from .history import encode
+        from .review import atomic
+
+        settings = parse(args.review.read_text(encoding="utf8"))
+        atomic(args.report, encode(dict(index=index, checks=audit(args.store, index, settings))))
+    print(index)
 
 
 if __name__ == "__main__":

@@ -675,3 +675,13 @@ Run `valuation refresh --offline --growth --config reviewed.json` twice in the p
 ## R10-01 evidence
 
 Fast-forwarded from 2566892 to 91cdc93. Reproduced 478 application and 25 planner checks. [Local intake](LOCAL-LIST.md) accepts text and batched JSON. See `test_local_identity` and `test_local_input_boundary`. Verified the separate private lookup, dated control profile and unrelated marker list from an isolated wheel. Only reviewed matches resolve. The empty-folder demo and four-step replay passed. Source and wheel each passed 488 tests, 16 boundary checks passed, lint and dependency checks passed. Both immutable archive runs returned 62 passes and the same [three inherited failures](TICKER.md#inherited-controls) with one warning. Affected conclusions remain withheld.
+
+## R10-02 evidence
+
+Added [receipt review](LOCAL-LIST.md#check-a-closing-observation) to the existing structured import. `test_private_receipt_review` and local, bulk and permission checks passed (22). Privately reviewed the public filing terms again, isolated permitted exports, verified strict and tiered agreement and rejected an incompatible session. The installed control retained identical accounting on revocation, removed dependent price results and reproduced the originals after restoration. Independent historical challenge data correctly survive. No additional grant or guaranteed daily coverage.
+
+## R10-03 evidence
+
+Implemented separate security and issuer coverage in `test_separate_claim_and_issuer_coverage`. Ran the configured pilot in order at both cutoffs. Source and isolated wheel produced identical results. Compatible reviewed accounting and permitted prices replayed. Additional reconciliation and comparison targets remain unproved. Resume with authorized bulk filing captures, acceptance timestamps, amendments, contextual equity and share rolls, then separately reviewed session evidence. A directory or filing URL alone cannot establish those facts. No previous acquisition contact reused. The alternative public bulk mirror terminated HTTPS connections before catalog retrieval.
+
+R10A checkpoint passed 490 tests each from source and isolated wheel, 25 planner and 16 boundary checks. Both archive runs matched the inherited failures above. Offline pilot reports matched byte for byte.
