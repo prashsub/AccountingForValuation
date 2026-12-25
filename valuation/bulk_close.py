@@ -199,12 +199,62 @@ def lookup(cfg, r):
     return dict(resolve(item, options["grants"], policy=policy), source=uid)
 
 
+def csv_export(text):
+    """One record per source. Empty slots stay explicit in the rectangular panel."""
+    import csv
+    from io import StringIO
+
+    reader = csv.DictReader(StringIO(text, newline=""), strict=True)
+    check(
+        reader.fieldnames == "symbol security date close instrument receipt reason".split(),
+        "CSV header",
+    )
+    universe, dates, attempts = {}, {}, {}
+    for row in reader:
+        check(None not in row and None not in row.values(), "CSV field count")
+        s, sec, d, close, inst, p, reason = row.values()
+        day(d)
+        check(
+            s.strip()
+            and sec.strip()
+            and universe.setdefault(s, sec) == sec
+            and len(set(universe.values())) == len(universe),
+            "ambiguous instrument",
+        )
+        dates[d] = None
+        key = s, d
+        if reason.strip():
+            check(key not in attempts and not (inst or close or p), "conflicting empty slot")
+            attempts[key] = dict(symbol=s, security=sec, date=d, receipts=[], reason=reason)
+            continue
+        check(inst and close and p, "incomplete CSV observation")
+        instrument, receipt = parse(inst), parse(p)
+        check(
+            isinstance(instrument, dict) and isinstance(receipt, dict) and "close" not in receipt,
+            "invalid receipt metadata",
+        )
+        attempt = attempts.setdefault(
+            key, dict(symbol=s, security=sec, date=d, instrument=instrument, receipts=[])
+        )
+        check(attempt.get("instrument") == instrument, "conflicting instrument evidence")
+        attempt["receipts"].append(dict(receipt, close=close))
+    check(attempts and len(attempts) == len(universe) * len(dates), "missing CSV slots")
+    return dict(
+        schema="close-export-1",
+        universe=universe,
+        dates=list(dates),
+        attempts=list(attempts.values()),
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("export", type=Path)
     parser.add_argument("store", type=Path)
     args = parser.parse_args()
-    print(import_export(parse(args.export.read_text(encoding="utf8")), args.store))
+    text = args.export.read_text(encoding="utf-8-sig")
+    data = csv_export(text) if args.export.suffix.lower() == ".csv" else parse(text)
+    print(import_export(data, args.store))
 
 
 if __name__ == "__main__":

@@ -109,3 +109,20 @@ Period checks include repeated historical evidence at successive cutoffs. They a
 For the correction trial, copy the company store and use a separate output. Keep the source inventory intact. Start CMG on its preceding version 3. Restore the reviewed version 4 record for immediate retirement, refresh and open the later anchor. Follow the program share count through the dimensional fact in the [annual filing](https://www.sec.gov/Archives/edgar/data/1058090/000105809026000009/0001058090-26-000009-index.htm) and inspect the separate withholding adjustment. The trace contains 22 calculation inputs at 10%. Both dates were reconsidered, 18 peers reused, only the later anchor admitted. Restore version 3 in the trial copy and refresh. All 20 snapshots were reused and both original exports reproduced byte for byte.
 
 The numerical checks independently rebuilt the weekly, standalone and retirement inputs from filings and tested all three hurdles. Verify the dated level by carrying book plus capitalized residual and subtracting any detached right once. Reprice the inverse via the first distribution plus closing book and the continuing stream starting with the second residual, discounted one year and carried to the same date. Six supported inverses repriced within one cent. The matched issuer retained its R6 freeze, financial history and change attribution. The bulk receipt has a different source ID and adds underlying origins and entitlement. No new independent price was created.
+
+## Versioned price imports
+
+See [ADR 012](ADR-012.md) for the opt-in grading rules. Preserve legacy files. A reviewed, permitted export may be historical or a new local delivery. The following commands import it without network access, subscriptions or polling.
+
+```powershell
+python -m valuation.bulk_close private.csv private-store
+python -m valuation.bulk_close private.json private-store
+```
+
+Use either format. JSON retains the existing contract. The UTF-8 CSV header is `symbol,security,date,close,instrument,receipt,reason`. Use one row per source. Keep the decimal close as text. Encode the complete instrument and the receipt excluding close as JSON objects in properly quoted CSV fields. An absent slot has only symbol, security, date and reason. Include the complete requested symbol/session grid. Use a new index for each delivery, retain previous ones and recheck grants before use. A corrected or revoked source requires another refresh. Approval covers private use only. Never export the data or results into the repository.
+
+A raw price still needs a verified exchange session, split record through that day and compatible distribution rights. Use a supported historical session after the last split or withhold pending rebasing. Never deduct a detached payment twice. Retain the source record even when the price is unusable. Test with one source removed, another grant withdrawn, an adjusted basis and a changed close. Separate new receipts from a replay of existing evidence.
+
+### Failures to deliver
+
+The [SEC file description](https://www.sec.gov/data-research/sec-markets-data/fails-deliver-data) associates the price with the preceding day, not the settlement date. A dot signals missing data. Securities with no reported balance can be absent. Publication lags the half-month and the SEC warns about differences from other prices. Investigate the following settlement observations for each Friday, with independent evidence for the weekend mapping, actual class and split basis. Do not equate the settlement date to the trading day. At review the December 2026 second half was unavailable. No verified row was admitted for either cutoff. A downstream copy of the same clearing data cannot corroborate itself. The [SEC permissions FAQ](https://www.sec.gov/about/webmaster-frequently-asked-questions) addresses government-created material and public filings. Verify origin-specific rights and [automated access rules](https://www.sec.gov/about/developer-resources) independently. No new SEC contact or grant was used.

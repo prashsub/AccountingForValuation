@@ -625,3 +625,7 @@ After 391aa33 see the [20-slot comparison, reversal and independent checks](INVE
 ## R9-08 verified
 
 Reproduced b6edc47 with 468 source passes. [Policy](ADR-012.md) tested on both original matched sessions. A and B reproduced each R6 pricing calculation with both or one of the approved filing observations. Manual-path isolation, legacy single-source refusal, withdrawal, adjustment, conflict and revocation controls preserved both freezes. No additional market evidence inferred. `python -m pytest -q tests/test_price_policy.py tests/test_market_bulk.py tests/test_rolling.py tests/test_refresh.py tests/test_watch_transfer.py tests/test_growth.py` passed 44 including `test_manual_copy_cannot_corroborate`. Planner passed 25.
+
+## R9-09 verified
+
+After e56e73c both [offline import commands](INVESTOR-REVIEW.md#versioned-price-imports) produced the same immutable index for all 20 existing attempts, including four authorized observations. No additional data rights assumed. Coverage and clearing-data limits remain explicit. `python -m pytest -q tests/test_price_policy.py tests/test_market_bulk.py tests/test_rolling.py tests/test_refresh.py tests/test_watch_transfer.py tests/test_growth.py` passed 45 including `test_csv_missing_rows_are_attempts_and_no_silent_overwrite`.

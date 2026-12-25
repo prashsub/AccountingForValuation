@@ -44,3 +44,21 @@ def test_manual_copy_cannot_corroborate():
     ):
         with pytest.raises(ValueError):
             tier([a, extra], grants)
+
+
+def test_csv_missing_rows_are_attempts_and_no_silent_overwrite():
+    from valuation.bulk_close import csv_export
+
+    header = "symbol,security,date,close,instrument,receipt,reason\n"
+    missing = "COST,0000909832:Nasdaq:common,2025-12-19,,,,No permitted export\n"
+    export = csv_export(header + missing)
+    assert export["attempts"][0]["receipts"] == []
+    for raw in (
+        header + missing + missing,
+        header + missing.replace(",,,,", ",.,,,"),
+        header + missing.replace("No permitted export", ""),
+        header + missing.rstrip() + ",extra",
+        header + missing + missing.replace("COST,", "OTHER,"),
+    ):
+        with pytest.raises(ValueError):
+            csv_export(raw)

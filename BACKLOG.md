@@ -139,7 +139,7 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | M7-03 | M7-02, M5-03, M8-04 | auto | done | Assemble a local release candidate checklist with exact SHA, evidence, privacy audit, compatibility results, limitations and reversibility. Exclude unverified cloud claims. | [proof](docs/PROGRESS.md#m7-03-attempt-1) |
 | M7-04 | M7-03 | owner | todo | Decide release scope, repository visibility, merge and distribution terms explicitly. Preserve the existing license unless separately authorized and rights are established. | - |
 | R9-08 | R9-07 | auto | done | [Version the price evidence policy](ACCEPTANCE.md#r9-08-pricing-policy). | [proof](docs/PROGRESS.md#r9-08-verified) |
-| R9-09 | R9-08 | auto | todo | [Support permitted historical and ongoing prices](ACCEPTANCE.md#r9-09-permitted-raw-prices). | - |
+| R9-09 | R9-08 | auto | done | [Support permitted historical and ongoing prices](ACCEPTANCE.md#r9-09-permitted-raw-prices). | [proof](docs/PROGRESS.md#r9-09-verified) |
 | R9-10 | R9-09 | auto | todo | [Advance from filing to eligible close](ACCEPTANCE.md#r9-10-rolling-sessions). | - |
 | R9-11 | R9-09 | auto | todo | [Retry the blocked comparison](ACCEPTANCE.md#r9-11-comparison-retry). | - |
 | R9-12 | R9-07 | auto | todo | [Test two further accounting bridges](ACCEPTANCE.md#r9-12-additional-anchors). | - |
