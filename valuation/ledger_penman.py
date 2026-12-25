@@ -3,6 +3,7 @@
 from .anchor import RATES
 from .bundles import check
 from .history import digest
+from .operating_estimate import combined, match
 from .treasury_bridge import estimate
 
 VERSION = "standalone-1"
@@ -46,7 +47,7 @@ def forward(statement, policy):
     check(
         d["id"] == digest({k: v for k, v in d.items() if k != "id"})
         and d["schema"] == "intervention-1"
-        and d["treatment"] == "treasury-proxy"
+        and match(a.get("presentation"), d["treatment"])
         and d["review"] == "assisted"
         and d["evidence"]
         and d["exclusions"].strip()
@@ -59,7 +60,10 @@ def forward(statement, policy):
     annual = a["periods"]["annual"]["source"]["acc"]
     company = dict(security=security, scope=dict(annual=annual))
     r = dict(issuer=issuer, cutoff=at, knowledge=dict(company=company), recovery=a, warnings=[])
-    estimate(r, d)
+    if d["treatment"] == "combined-replacement":
+        combined(r, d)
+    else:
+        estimate(r, d)
     anchors = r["anchors"]
     indices = [RATES.index(rate) for rate in policy["hurdles"]]
     anchors["rows"] = [anchors["rows"][i] for i in indices]

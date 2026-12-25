@@ -205,12 +205,15 @@ def reconcile_periods(maps, identity, at, rules):
                 "missing_groups",
                 "unmapped_namespace",
                 "equity_columns",
+                "program_facts",
                 "quarter",
             ):
                 if field in m:
                     p[field] = m[field]
             for group in m["missing_groups"]:
                 gaps.append(issue("context", slot + " missing " + group, [key]))
+            if "withheld_cash" in m["reported"]:
+                p["withholding_evidence"] = m["alternatives"]["withheld_cash"]
         if m["conflicts"]:
             gaps.append(issue("context", slot, [key]))
         try:

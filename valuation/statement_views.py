@@ -2,7 +2,7 @@
 
 import re
 
-from .annual_notes import USD, X
+from .annual_notes import SHARES, USD, X
 from .edgar import duration
 
 BALANCE = dict(
@@ -65,6 +65,7 @@ def classify(inv, doc, start, result):
     result["missing_groups"] = [k for k, v in groups.items() if not v]
     extensions = []
     columns = []
+    programs = []
     for r in inv["rows"]:
         c = inv["contexts"].get(r["context"], {})
         if (c.get("instant") or c.get("end")) != doc["end"] or c.get("start") not in (None, start):
@@ -76,6 +77,27 @@ def classify(inv, doc, start, result):
         if r["reason"] or c["scope"] != "dimensional" or len(c["axes"]) != 1:
             continue
         _, axis, member = c["axes"][0]
+        if (
+            c["start"] == start
+            and name in ("StockRepurchasedDuringPeriodShares", "StockRepurchasedDuringPeriodValue")
+            and re.fullmatch(
+                r"\{https?://fasb\.org/srt/" + YEAR + r"\}ShareRepurchaseProgramAxis", axis
+            )
+            and same_units(
+                inv["units"].get(r["unit"]),
+                [[X + "unit", SHARES if name.endswith("Shares") else USD]],
+            )
+        ):
+            programs.append(
+                dict(
+                    concept=name,
+                    member=member,
+                    key=r["key"],
+                    ordinal=r["ordinal"],
+                    value=r["value"],
+                    decimals=r["decimals"],
+                )
+            )
         if not (
             gaap(axis) == "StatementEquityComponentsAxis"
             or re.fullmatch(
@@ -96,7 +118,7 @@ def classify(inv, doc, start, result):
                 value=r["value"],
             )
         )
-    result.update(equity_columns=columns, unmapped_namespace=extensions)
+    result.update(equity_columns=columns, unmapped_namespace=extensions, program_facts=programs)
 
 
 def quarter_start(inv, end):

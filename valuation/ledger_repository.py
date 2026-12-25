@@ -9,7 +9,7 @@ VERSIONS = dict(reader="primary-1", mapping="gaap-primary-1", reconciliation="pe
 
 def snapshot(db, row, rules=(), versions=None):
     versions = versions or (
-        dict(reader="primary-2", mapping="gaap-primary-3", reconciliation="period-3")
+        dict(reader="primary-2", mapping="gaap-primary-4", reconciliation="period-4")
         if "selection" in row
         else VERSIONS
     )
