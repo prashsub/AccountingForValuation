@@ -107,3 +107,33 @@ def review(cfg, r):
     uid = src.get("claim_reviews", {}).get(r["cutoff"])
     proof = load(Path(cfg["company_files"]), "basis", uid) if uid else None
     return eligible(r, proof)
+
+
+def bounded(report, basis):
+    """Freeze both endpoints before looking for a close. Never replace the reference."""
+    cases = basis["sensitivity"]
+    proof = basis.get("evidence", {})
+    check(
+        proof.get("review") == "assisted"
+        and proof.get("treatment") == "settled-ex"
+        and len(cases) == 2
+        and 0 < cases[0]["reduction"] < cases[1]["reduction"]
+        and [x["reduction"] for x in cases] == proof["event"]["interest_reduction"],
+        "bounded reviewed alternatives required",
+    )
+    f, a = report["forecast"], report["anchors"]
+    alternatives = []
+    for case in cases:
+        rows = [
+            level(f["opening"], case["earnings"], f["payout"], f["shares"], x["rate"], a["days"])
+            for x in a["rows"]
+        ]
+        check([x["dated"] for x in rows] == case["dated"], "endpoint changed")
+        alternatives.append(
+            dict(
+                reduction=case["reduction"],
+                rows=rows,
+                assumption="Apply remaining-year guidance once. Hold the following like quarter and other carry unchanged. Persistence is uncertain.",
+            )
+        )
+    return alternatives

@@ -43,3 +43,25 @@ def test_permissions_are_positive_and_revocable():
     for k in a:
         with pytest.raises(ValueError):
             rights(dict(a, **{k: False}))
+
+
+def test_unconfirmed_range_cannot_authorize_a_comparison():
+    from valuation.claim_basis import bounded
+
+    with pytest.raises(ValueError, match="bounded"):
+        bounded({}, {"sensitivity": []})
+
+
+def test_conditional_results_are_not_full_matches():
+    from valuation.research_watch import summary
+
+    item = dict(
+        issuer="0000909832",
+        cutoff="2026-12-18",
+        status="indicative",
+        anchors={},
+        alternatives=[{"comparison": [{"growth": None}]}],
+    )
+    counts = summary([item])
+    assert counts["conditional"] == 1
+    assert counts["priced"] == counts["growth"] == 0

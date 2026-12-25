@@ -28,12 +28,18 @@ def summary(entries, distinct=False):
             "assisted",
         )
     }
+    if any("raw_quote" in r or "price_gap" in r or "alternatives" in r for r in entries):
+        groups.update(raw=set(), conditional=set())
     for r in entries:
         key = r["issuer"], r["cutoff"]
         check(key not in seen, "duplicate issuer date")
         seen.add(key)
         ident = r["issuer"] if distinct else key
         groups["attempts"].add(ident)
+        if "raw_quote" in r:
+            groups["raw"].add(ident)
+        if any(x.get("comparison") for x in r.get("alternatives", [])):
+            groups["conditional"].add(ident)
         if r["status"] == "error":
             groups["errors"].add(ident)
         elif "anchors" not in r:
@@ -48,6 +54,8 @@ def summary(entries, distinct=False):
             groups["priced"].add(ident)
             if "growth" in r["market"]["rows"][1]:
                 groups["growth"].add(ident)
+    if "conditional" in groups:
+        groups["conditional"] -= groups["priced"]
     return {k: len(v) for k, v in groups.items()}
 
 

@@ -56,3 +56,19 @@ def match(cfg, report, *, split=None, verified_quote=None):
             "Funding or duration unresolved. Check return spreads and numerical stability."
         )
         return
+
+
+def conditional(report, split):
+    """Compare reviewed bounds on the same claim. Publish only the complete set."""
+    from .funding import challenge
+
+    price = dated_price(report, report["raw_quote"], report["anchors"]["decision"], split=split)
+    outputs = []
+    for case in report["alternatives"]:
+        rows = []
+        for a in case["rows"]:
+            x = solve(a, price)
+            challenge(a, x, price)
+            rows.append(x)
+        outputs.append(dict(case, comparison=rows))
+    report["alternatives"] = outputs

@@ -101,49 +101,71 @@ def forward(cfg, issuer, cutoff):
 
 
 def price(cfg, r):
-    quote = None
-    if "bulk_close" in cfg:
-        from .bulk_close import lookup
-
-        try:
-            quote = lookup(cfg, r)
-            r["raw_quote"] = quote
-        except ERRORS as exc:
-            r["price_gap"] = (
-                str(exc)
-                if type(exc) is ValueError
-                else "Check the export and its permission records."
-            )
-    if "anchors" not in r:
-        return
-    from .claim_basis import review
+    from .claim_basis import bounded, review
     from .history import digest
 
+    bulk = "bulk_close" in cfg
+    if "anchors" not in r and not bulk:
+        return
     try:
         check(
-            digest({k: v for k, v in r.items() if k not in ("snapshot", "raw_quote", "price_gap")})
-            == r["snapshot"],
+            digest({k: v for k, v in r.items() if k != "snapshot"}) == r["snapshot"],
             "changed freeze",
         )
-        basis = review(cfg, r)
+        basis, alternatives = None, []
+        if "anchors" in r:
+            try:
+                basis = review(cfg, r)
+                if bulk and "sensitivity" in basis:
+                    alternatives = bounded(r, basis)
+            except ERRORS:
+                if not bulk:
+                    raise
+                basis = None
+        if bulk:
+            from .bulk_close import lookup
+
+            try:
+                r["raw_quote"] = lookup(cfg, r)
+            except ERRORS as exc:
+                r["price_gap"] = (
+                    str(exc)
+                    if type(exc) is ValueError
+                    else "Check the export and its permission records."
+                )
+        if "anchors" not in r:
+            return
+        check(basis, "unverified entitlement")
         r["claim_review"] = basis
         if "limitation" in basis:
             r["warnings"].append(basis["limitation"])
-            return
+            if not alternatives:
+                return
+            r["alternatives"] = alternatives
+        if bulk and "entitlement" in r:
+            r["warnings"].append(
+                "The price may reflect transaction probabilities, financing or synergies outside this standalone estimate. A gap cannot isolate organic growth."
+            )
         if cfg["issuers"][r["issuer"]].get("price_allowed") is not True:
             r["warnings"].append(
                 "Price permission withheld. Verify authorized local close evidence."
             )
             return
-        if "bulk_close" in cfg:
-            if quote is None:
+        if bulk:
+            if "raw_quote" not in r:
                 r["warnings"].append(r["price_gap"])
                 return
             check(
-                quote["entitlement"] == basis.get("evidence", {}).get("treatment", "unchanged"),
+                r["raw_quote"]["entitlement"]
+                == basis.get("evidence", {}).get("treatment", "unchanged"),
                 "distribution rights mismatch",
             )
-        match(cfg, r, split=basis["split"], verified_quote=quote)
+        if alternatives:
+            from .required_growth import conditional
+
+            conditional(r, basis["split"])
+            return
+        match(cfg, r, split=basis["split"], verified_quote=r.get("raw_quote"))
     except ERRORS:
         r["warnings"].append(
             "No compatible price comparison. Verify snapshot, security, session, splits and entitlement history."
