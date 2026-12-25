@@ -276,6 +276,56 @@ Seek two additional anchors starting with TXN and WM. Require sourced, dated and
 
 Run the installed one-command watchlist and verify mobile, desktop, JSON, correction, reversal, attribution, gaps, growth, investment, duration and contrary evidence. Repeat R9-07 gates against b6edc47. Aim for five anchors, five usable comparisons and five valid growth results per cutoff. Separate tiers, conditional-only cases, refusals and errors. Prepare a configurable private priority list outside Git ahead of broader onboarding. Verify identities, instrument terms and blockers separately from coverage. No onboarding execution or expansion in this phase.
 
+## R10 Private watchlists
+
+Follow the [roadmap](ROADMAP.md#r10-private-watchlists) and [queue](BACKLOG.md). Baseline [2566892](https://github.com/prashsub/AccountingForValuation/commit/2566892a8091c2e90bf7efd80f69fb96c029f22f) has 478 application tests, 25 planner checks and the [final R9 results](docs/INVESTOR-REVIEW.md#settlement-comparison). Preserve the fixed R9 study, its original grants and its 20 historical snapshots separately. Never pool its counts with the new study. Preserve the existing benchmark, sealed PG, M13 freeze, M16 pause, M11-08, issues #3 and #5 and all decision rights. No expansion beyond the configured priority queue, new forecasting engine, purchase verdict, spending, scheduling, deployment or licensing change.
+
+**Privacy and portability.** Accept ticker symbols alone. No brokerage connections, exports, account access, trading records, position sizes or cost basis. Require no login, API key, subscription or cloud service for the public workflow. Use permitted local evidence first. Keep the selection, membership, order, queue size, private profiles, identifiers, reports, source receipts and logs outside Git and build inputs. Do not reveal them through examples, tests, path names, commit messages, issues, telemetry or external assets. Verify a network-disabled run. Never transmit the list to providers. Prefer shared public datasets filtered locally. Document any authorized online request, what it exposes and how to stay offline. Keep remote access opt-in and within current permissions and terms. No implicit reuse of a prior contact or data grant.
+
+**Evidence standard.** Use the existing Penman calculation, [company knowledge](ARCHITECTURE.md#learning-from-assisted-onboarding) and [dimensional lineage](ARCHITECTURE.md#facts-dimensions-and-relationships). Freeze the accounting estimate before reading a quote. Distinguish reported facts, normalization, assumptions, market evidence and derived results. Keep contrary evidence and explicit refusals. Record each security once per date and each issuer separately. Keep unresolved inputs in the denominator. A coverage target never authorizes weaker financial tests. Each task needs working behavior and evidence. Where an input prevents a required demonstration, record a block and resume instructions, then continue independent work.
+
+### R10-01 Local watchlist
+
+Support a simple local ticker file and the existing external priority queue through the same workflow. Validate empty, duplicate, malformed and ambiguous entries. Preserve spelling and batch order privately. Bind aliases to dated issuer, class, instrument and venue. Never collapse distinct classes or guess a symbol. Reuse an existing reviewed profile only if compatible. Provide an offline quick start from a clean installed wheel using existing public examples. Demonstrate an unrelated local list without code changes, with actionable guidance when evidence is missing. Keep private queue validation separate from the public example.
+
+### R10-02 Market evidence
+
+Demonstrate an accessible, zero-cost path to historical and ongoing raw closes using permitted public sources or local non-broker CSV/JSON. Document how a fresh user obtains, validates, imports and revokes an eligible observation, along with coverage limitations. Avoid a dependency on any single vendor. Test a real permitted record and an unsupported case. Keep [ADR 012](docs/ADR-012.md), strict replay, origin-specific grants, attribution, session, currency, split and entitlement checks. No blanket approval from a prior case. A/B can qualify, C is a separate manual scenario and D withholds. Missing or revoked prices must preserve accounting and remove dependent output. Never count adjusted quotes, demos or manual scenarios as market matches.
+
+### R10-03 Pilot assessments
+
+Attempt all ten pilot securities in configured order. Measure against 2026-12-18, with 2025-12-19 comparison where evidence permits. Preserve both historical cutoffs and report later refresh events separately. Reuse the existing control and count it once. Tie common claims, trailing earnings, direct equity movements, distributions and share counts. Review reinvestment, intangible spending, compensation, repurchases, acquisitions and cycles where material. Trace each estimate to the filing available at the cutoff. Report progress toward ten reconciliations, eight anchors, seven full A/B matches and seven valid growth results. Count conditional-only comparisons separately. Investigate every miss.
+
+### R10-04 Operating companies
+
+Attempt the remaining operating businesses in the private order. Reconcile differences in fiscal periods, losses, restructuring, unusual taxes, financing, dilution and changing capital intensity. Demonstrate supported treatments on real filings and distinguish temporary adjustments from unsupported normalization. Retain the evidence, risk, affected calculation and next correction for every withheld result. Do not extrapolate nonpositive residual earnings into unsupported growth.
+
+### R10-05 Reusable judgments
+
+Assisted onboarding remains expected during the first roughly hundred companies. Version each exception, evidence, rationale, scope, exclusions, reviewer status, effect, expiry and rollback in private profiles. Promote only after a real cross-issuer application or corroboration, rejection of a near miss and reversible replay. Aim for five validated patterns in total including prior verified patterns. Separate manual setup time, new decisions, automatic transfer, repeated data entry and cache reuse. Use unknown for unmeasured effort. No ticker-specific calculation branches.
+
+### R10-06 Specialized businesses
+
+Review banks, diversified groups and holding structures using relevant claim and capital evidence. Check regulatory capital, financing as an operating input, noncontrolling interests and cross-holdings where applicable. Identify overlap without adding parent and subsidiary exposures twice. Show the boundary of the existing method. Keep new judgments reversible and conditional pending independent review. Provide a sourced partial assessment where the method is unsuitable.
+
+### R10-07 International securities
+
+Resolve foreign listings, depositary receipts and multiple classes to the actual claim. Verify dated conversion ratios, underlying shares, reporting standard, reporting and trading currencies, exchange rates, units, corporate actions and calendars. Test an incompatible claim or ratio and a currency mismatch. Do not substitute another listing or assume parity. Trace differences or withhold the affected output. Reconcile the full priority queue across the three onboarding stages without duplication.
+
+### R10-08 Incremental refresh
+
+After setup, run one installed local command across the queue. Process real permitted filing and price events independently. Distinguish period end, filing availability, capture, decision and session. Test a weekend becoming eligible, an amendment, a quote-only change, stale or revoked evidence, an isolated failure, interruption and recovery. Preserve earlier vintages. Prove stable unaffected rows, byte-identical unchanged offline replay and zero repeat data entry for unchanged mappings. Report separately which inputs required manual staging. Do not represent replay as acquisition.
+
+### R10-09 Investor dashboard
+
+Generate private offline HTML and equivalent JSON. Support sorting, filtering, status drill-down and dated comparison. Show anchor, eligible price, signed premium and share of price, implied residual growth, hurdle sensitivity, incremental returns, funding, duration and historical counterevidence. Explain changes, accounting confidence, pricing tier, freshness and missing evidence. Distinguish stale, conditional, partial, withheld and error states. Trace a correction from a source fact through refresh and reversal. Test mobile, desktop, keyboard navigation and absence of outbound requests. Provide a weekly review workflow without a scheduler.
+
+### R10-10 Final verification
+
+Account for every requested security, including unresolved identities. Deliver a private per-date scorecard, comparison with pilot targets, rule reuse, effort, shortfalls, commands and reviewer handoff. Independently reconstruct new anchors and reprice supported inversions within one cent. Run [public commands](#public-commands), [isolated wheel and controls](#installed-wheel-and-financial-controls), focused tests, planner, boundaries and immutable archives. Preserve R2–R9 controls including 108 R2 sensitivities. Report the [three inherited failures](docs/reviews/a3d1fcf/README.md) separately and withhold affected conclusions.
+
+Test privacy with a disposable marker outside the repository. Check staged changes, history of proposed commits, generated packages, examples, public logs and rendered network activity before each push. Keep only sanitized reproducible technical evidence in [progress](docs/PROGRESS.md). If a leak is detected, halt publication and resolve it before proceeding. An incomplete report cannot close unproved rows. Recheck after repairs. Stop after R10D.
+
 ## Installed-wheel and financial controls
 
 1. Build a fresh wheel into an empty temporary folder with `python -m pip wheel . --no-deps --wheel-dir <temporary-folder>`. Inspect its file list for private data. Install the exact wheel and the declared test dependencies in a clean temporary environment. Use a populated local wheelhouse when offline.

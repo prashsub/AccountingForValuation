@@ -4,7 +4,7 @@ Run `python tools/check_plan.py` from the root. This table is authoritative. Row
 
 Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependencies or no evidence. Separate dependency IDs with commas. For blocked, paused or done rows link a specific [progress entry](docs/PROGRESS.md) or a commit with the required evidence. Keep each row on one line, without embedded vertical bars. Preserve IDs and existing decision rights.
 
-**Current handoff** · Review [R9-02 evidence](docs/INVESTOR-REVIEW.md#settlement-comparison) and the remaining coverage shortfalls. Keep the original ten and cutoffs, preserve review gates and keep #3 and #5 open. Stop before R10.
+**Current handoff** · Implement [R10A through R10D](ACCEPTANCE.md#r10-private-watchlists) in planner order. R10A covers 01–03, R10B 04–05, R10C 06–07 and R10D 08–10. Use the private queue before broader validation. Keep its contents and order outside Git. No brokerage access or exports. A missing price must leave independent accounting and dashboard work available. Preserve the [R9 controls](docs/INVESTOR-REVIEW.md#settlement-comparison), PG, M13, M16, M11-08 and all decision rights. Keep #3 and #5 open. Stop after R10D.
 
 **Paused** means deliberately out of scope, including when dependencies later pass. Resume M16 only by explicit project-owner direction. Restore M16-01 through M16-03 to `todo` and M16-04 to its [previous block](docs/PROGRESS.md#review-a3d1fcf) on resumption unless separately resolved. Pausing grants no new data permission. [Three known archive failures](docs/reviews/a3d1fcf/README.md) remain visible. Neither historical Microsoft screen is newly eligible.
 
@@ -144,6 +144,16 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R9-11 | R9-09 | auto | done | [Retry the blocked comparison](ACCEPTANCE.md#r9-11-comparison-retry). | [proof](docs/PROGRESS.md#r9-11-verified) |
 | R9-12 | R9-07 | auto | done | [Test two further accounting bridges](ACCEPTANCE.md#r9-12-additional-anchors). | [proof](docs/PROGRESS.md#r9-12-verified) |
 | R9-13 | R9-07 | auto | done | [Verify results and private readiness](ACCEPTANCE.md#r9-13-review-and-readiness). | [proof](docs/PROGRESS.md#r9-13-verified) |
+| R10-01 | R9-02, R9-13 | auto | todo | R10A · [Open any local watchlist](ACCEPTANCE.md#r10-01-local-watchlist). Accept a simple ticker list and resolve dated security identities. Demonstrate a clean offline start without an account. | - |
+| R10-02 | R9-02, R9-13 | auto | todo | R10A · [Check where the price came from](ACCEPTANCE.md#r10-02-market-evidence). Use permitted non-broker sources, disclose rights and quality, and preserve price-free research. | - |
+| R10-03 | R10-01 | auto | todo | R10A · [Evaluate the priority pilot](ACCEPTANCE.md#r10-03-pilot-assessments). Reuse existing profiles and measure each step from reported facts to a defensible growth requirement. | - |
+| R10-04 | R10-01 | auto | todo | R10B · [Onboard the remaining operating businesses](ACCEPTANCE.md#r10-04-operating-companies). Explain normalization, dilution, capital needs and losses. Retain partial work when a comparison is unsafe. | - |
+| R10-05 | R10-01 | auto | todo | R10B · [Reduce repeated manual review](ACCEPTANCE.md#r10-05-reusable-judgments). Prove a reviewed exception transfers across issuers, rejects a near miss and can be reversed. | - |
+| R10-06 | R10-01 | auto | todo | R10C · [Review banks and holding companies](ACCEPTANCE.md#r10-06-specialized-businesses). Test common capital, financing and look-through claims. Show where the operating model is unsuitable. | - |
+| R10-07 | R10-01 | auto | todo | R10C · [Reconcile listings and currencies](ACCEPTANCE.md#r10-07-international-securities). Verify share classes, depositary receipts, unit ratios, currency and timing. Flag overlapping exposures. | - |
+| R10-08 | R10-01 | auto | todo | R10D · [Refresh the whole list locally](ACCEPTANCE.md#r10-08-incremental-refresh). Prove filing and price updates advance independently and isolate unavailable inputs. | - |
+| R10-09 | R10-01 | auto | todo | R10D · [Review expectations and changes](ACCEPTANCE.md#r10-09-investor-dashboard). Produce a private, interactive local dashboard with evidence, uncertainties and actionable gaps. | - |
+| R10-10 | R10-01 | auto | todo | R10D · [Verify coverage and privacy](ACCEPTANCE.md#r10-10-final-verification). Reconcile every requested security, independently check the economics and verify a public installation cannot expose private data. | - |
 <!-- plan:end -->
 
 The original M0 repair rows reflect the [verified repairs](docs/PROGRESS.md#m0-repair-review) following the [independent review](docs/reviews/e38018f/AFV-Independent-Review.md). Reconcile any newer Windows work before editing. A live deployment is independent of local release readiness. A public fixture cannot substitute for a claimed real-filing trial.

@@ -6,7 +6,7 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 
 **What growth does each price require, and can the business sustain it?** Start with reported facts, show the assumptions behind the no-growth anchor, then compare it with a compatible close. When the evidence runs out, show the exact missing input or judgment and how to correct it.
 
-**Current scope is R9-02 and R9-08 through R9-13.** Follow the [live queue](BACKLOG.md), [R9 acceptance criteria](ACCEPTANCE.md#r9-usable-valuations-and-refresh) and [research boundary](docs/ADR-011.md). Preserve R6 economics and prior replays. Keep M13 frozen, PG sealed, M16 paused and M11-08 and all owner, independent review and release gates intact. Stop before R10.
+**Current scope is R10A through R10D.** Follow the [live queue](BACKLOG.md) and [acceptance criteria](ACCEPTANCE.md#r10-private-watchlists). Prioritize the existing local queue before any broader validation panel. Keep the [research boundary](docs/ADR-011.md), R6 economics, R9 controls and all owner, independent review and release gates. Stop after R10D.
 
 | Stage | Investor outcome | Evidence of progress |
 |---|---|---|
@@ -69,9 +69,9 @@ Count each company once per measure per cutoff. Show conditional-only comparison
 
 Every onboarding saves [company knowledge](ARCHITECTURE.md#company-profiles-and-refresh) and preserves [facts, dimensions and relationships](ARCHITECTURE.md#facts-dimensions-and-relationships) for a future semantic model and ontology. Use the existing evidence and calculations. R7 through R9 use a separate development cohort comprising Costco plus the nine available M13 development issuers. Preserve the original [ten-industry test](ACCEPTANCE.md#validation-panel) unchanged.
 
-### Later work outside this sprint
+### R9 continuation
 
-**R9 continuation** · Preserve the fixed watchlist, R6 economics and legacy pricing. Freeze accounting before market evidence. Prepare a configurable private priority list outside Git. It precedes broader onboarding. Preserve the original refusals for comparison.
+The [final R9 comparison](docs/INVESTOR-REVIEW.md#settlement-comparison) reached four and six anchors and two and one valid growth comparisons at the respective cutoffs. Preserve all twenty original assessments as separate controls. Record any overlap with the new study only once within that study.
 
 - [R9-08](ACCEPTANCE.md#r9-08-pricing-policy) · Version the price evidence policy.
 - [R9-09](ACCEPTANCE.md#r9-09-permitted-raw-prices) · Support permitted historical and ongoing prices.
@@ -80,7 +80,30 @@ Every onboarding saves [company knowledge](ARCHITECTURE.md#company-profiles-and-
 - [R9-12](ACCEPTANCE.md#r9-12-additional-anchors) · Test two further accounting bridges.
 - [R9-13](ACCEPTANCE.md#r9-13-review-and-readiness) · Verify results and private readiness.
 
-- **R10 · Fifty-company validation.** Measure useful coverage, errors, manual effort and cost on a broader dated sample before expanding further.
+### R10 Private watchlists
+
+**Can someone install the open-source application, enter tickers and understand what each price requires without sharing their portfolio?** Start with a local text file, permitted financial evidence and a working offline example. No brokerage integration, brokerage exports, positions, credentials, paid subscriptions or hosted services. Keep the same workflow available to every user. Read the selection and order from local configuration only.
+
+| Stage | Task | Investor outcome | Proof |
+|---|---|---|---|
+| R10A | [R10-01](ACCEPTANCE.md#r10-01-local-watchlist) | Open any local watchlist | Accept a simple ticker list and resolve dated security identities. Demonstrate a clean offline start without an account. |
+| R10A | [R10-02](ACCEPTANCE.md#r10-02-market-evidence) | Check where the price came from | Use permitted non-broker sources, disclose rights and quality, and preserve price-free research. |
+| R10A | [R10-03](ACCEPTANCE.md#r10-03-pilot-assessments) | Evaluate the priority pilot | Reuse existing profiles and measure each step from reported facts to a defensible growth requirement. |
+| R10B | [R10-04](ACCEPTANCE.md#r10-04-operating-companies) | Onboard the remaining operating businesses | Explain normalization, dilution, capital needs and losses. Retain partial work when a comparison is unsafe. |
+| R10B | [R10-05](ACCEPTANCE.md#r10-05-reusable-judgments) | Reduce repeated manual review | Prove a reviewed exception transfers across issuers, rejects a near miss and can be reversed. |
+| R10C | [R10-06](ACCEPTANCE.md#r10-06-specialized-businesses) | Review banks and holding companies | Test common capital, financing and look-through claims. Show where the operating model is unsuitable. |
+| R10C | [R10-07](ACCEPTANCE.md#r10-07-international-securities) | Reconcile listings and currencies | Verify share classes, depositary receipts, unit ratios, currency and timing. Flag overlapping exposures. |
+| R10D | [R10-08](ACCEPTANCE.md#r10-08-incremental-refresh) | Refresh the whole list locally | Prove filing and price updates advance independently and isolate unavailable inputs. |
+| R10D | [R10-09](ACCEPTANCE.md#r10-09-investor-dashboard) | Review expectations and changes | Produce a private, interactive local dashboard with evidence, uncertainties and actionable gaps. |
+| R10D | [R10-10](ACCEPTANCE.md#r10-10-final-verification) | Verify coverage and privacy | Reconcile every requested security, independently check the economics and verify a public installation cannot expose private data. |
+
+**R10A pilot targets.** For the first ten priority securities aim for ten reconciliations, eight defensible anchors, seven full A/B price comparisons and seven valid implied growth assessments. Aim for five validated accounting patterns in total and no repeated entry for unchanged mappings. Use the latest fixed R9 cutoff for scoring. Report earlier comparisons and rolling events separately. Keep refusals visible and measure shortfalls without relaxing a check.
+
+**R10B and R10C** cover the rest of the configured queue, including cases that need specialized analysis. **R10D** brings every row together for a weekly review on demand. Keep the private report complete even when a business cannot be valued. Share only reproducible methods and privacy-safe evidence.
+
+### Later work outside this sprint
+
+- **Fifty-company validation** follows a separate decision after R10D. Assess whether the private pilot identified recurring limitations in accounting, permitted price access or onboarding before expanding.
 - **Later research.** Consider more valuation methods, semantic and ontology tooling and optional forecasting only when demonstrated investor needs justify them. Benchmark any forecasting change against simple point-in-time baselines.
 
 ### How we measure progress
