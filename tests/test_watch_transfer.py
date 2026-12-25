@@ -102,3 +102,11 @@ def test_parent_reconciliation_requires_the_outside_component():
         parent(87764, 68270, None, 19494, None)
     with pytest.raises(ValueError):
         parent(256938, 103781, 153157, 153157, 839)
+
+
+def test_consolidated_balance_cannot_become_parent_without_evidence():
+    from valuation.transfer_annual import balances
+
+    assert balances(180104, 108614, None, 71490, None) == (71490, None)
+    with pytest.raises(ValueError):
+        balances(199210, 117666, None, 71490, None)

@@ -6,6 +6,7 @@ from .operating_history import FLOW, STOCK
 
 VERSION = "metrics-1"
 DEFINITIONS = {
+    "consolidated": ("USD", "Consolidated equity including outside claims at fiscal year end."),
     "book": ("USD", "Reported parent equity at period end. Common proxy only where supported."),
     "income": ("USD", "Net income of the parent for the fiscal year. Before class allocation."),
     "trailing": ("USD", "Parent income for the trailing interval. Annual less prior Q1 plus Q1."),
@@ -240,6 +241,13 @@ def project(r, *, metrics, prices):
     annual = d["scope"]["annual"]
     if "annual" in r:
         result = r["annual"]
+        if "consolidated" in result:
+            add(
+                "consolidated",
+                result["consolidated"],
+                ["assets", "liabilities", "total_equity"],
+                period=end,
+            )
         add(
             "book",
             result["book"],

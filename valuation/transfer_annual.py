@@ -26,6 +26,19 @@ def parent(assets, liabilities, reported, total, outside):
     return reported
 
 
+def balances(assets, liabilities, reported, total, outside):
+    if reported is None and outside is None:
+        check(
+            total is not None
+            and assets is not None
+            and liabilities is not None
+            and assets == liabilities + total,
+            "unverified consolidated balance",
+        )
+        return total, None
+    return total, parent(assets, liabilities, reported, total, outside)
+
+
 def bind_annual(cfg, d):
     issuer = d["issuer"]
     at = d["scope"]["cutoff"]
@@ -139,7 +152,7 @@ def build(cfg, d, r):
         check(cell.value == int(cell.value), "fractional dollars")
         return int(cell.value)
 
-    b = parent(
+    total, b = balances(
         *[get(name) for name in ("assets", "liabilities", "book", "total_equity", "minority")]
     )
     r["annual"] = dict(
@@ -157,6 +170,11 @@ def build(cfg, d, r):
         issues=proof["issues"],
         missing=proof["missing"],
     )
+    if b is None:
+        r["annual"].update(consolidated=total, book_rule="Parent allocation withheld")
+        r["warnings"].append(
+            "Obtain a parent-only balance or explicit noncontrolling interest. Consolidated equity alone cannot establish parent book."
+        )
     r["status"] = "reconciled"
     try:
         hist = earnings.history(doc, ledger)

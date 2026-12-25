@@ -73,3 +73,17 @@ The installed command is `valuation evaluate TXN --as-of 2025-12-19 --growth` wi
 | Caterpillar | 0.71 / 0.68 s | Same annual path. Reconcile parent from consolidated less disclosed minority. | Resolve share count conflicts, financing scope and interim distributions. |
 
 All six initial R7A wheel calls returned 2 with “Check private configuration and output directory” before an issuer was registered. No assumed zero or invented market comparison. One shared annual adapter change covers these presentations. Machine times include process startup and vary with concurrent checks. No reliable analyst wall-time measurement exists. Revisit the company file after changed evidence. Use a new output directory for a new study.
+
+## Ten-company transfer
+
+The next five had no registered issuer in the five-company setup. All first installed calls exited 2 at the same configuration boundary. Each required one assisted company file with two dated scopes, plus a private runtime entry. No hand-entered amounts. Annual estimates are withheld until the missing ownership and forward inputs are reconciled.
+
+| Company | Unchanged seconds in date order | Financial coverage and recovery |
+|---|---|---|
+| Union Pacific | 0.65 / 0.84 | Annual parent presentation. Verify common numerator, payout and the later interim filing. |
+| Chipotle | 1.14 / 0.77 | Annual parent presentation. Check share history, repurchases and the later interim filing. |
+| Johnson & Johnson | 0.79 / 0.93 | Actual weekly year ends. Consolidated equity reconciles. Obtain parent-only equity or a separate minority amount. Never infer zero. |
+| D.R. Horton | 0.68 / 0.99 | September year ends already available at each cutoff. Validate direct equity movements, outside claims and common allocation. |
+| Waste Management | 0.86 / 0.92 | Annual parent presentation. Resolve opening and closing count discrepancies and subsequent distribution evidence. |
+
+Only the consolidated-only presentation required a shared change in this group. The common income allocation, period-end equity and share count have separate evidence thresholds. A tied balance does not certify an allocation. Keep fiscal labels visible when comparing year-end observations to more recent interim periods. A missing quote or valuation remains unavailable in all coverage totals.

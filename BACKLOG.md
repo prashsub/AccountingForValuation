@@ -27,7 +27,7 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R7-03 | R7-02 | auto | done | R7A · [Demonstrate the Costco anchor](ACCEPTANCE.md#r7-03-costco-transfer) through the shared engine and replay Microsoft. | [proof](docs/PROGRESS.md#r7-03-verified) |
 | R7-04 | R7-02 | auto | done | R7A · [Expose facts and dimensions](ACCEPTANCE.md#r7-04-dimensional-views) and trace a real measure to its filing. | [proof](docs/PROGRESS.md#r7-04-verified) |
 | R7-05 | R7-02, R7-04 | auto | done | R7B · [Test five companies](ACCEPTANCE.md#r7-05-five-companies) at two dates and measure onboarding and refresh effort. | [proof](docs/PROGRESS.md#r7-05-verified) |
-| R7-06 | R7-05 | auto | todo | R7C · [Expand to ten](ACCEPTANCE.md#r7-06-ten-companies) and account for every dated result or refusal. | - |
+| R7-06 | R7-05 | auto | done | R7C · [Expand to ten](ACCEPTANCE.md#r7-06-ten-companies) and account for every dated result or refusal. | [proof](docs/PROGRESS.md#r7-06-verified) |
 | R7-07 | R7-06 | auto | todo | R7C · [Deliver the watchlist](ACCEPTANCE.md#r7-07-watchlist) with offline replay, change attribution, drill-down and measured coverage. | - |
 | M0-01 | - | auto | done | Persist ordered selection independently of deduplicated filing content. Test 3000 → 6000 → 3000 after reopen, unchanged retry, timestamp ties and migration from an old database. | [proof](docs/PROGRESS.md#m0-repair-review) |
 | M0-02 | - | auto | done | Prevent older configured cutoffs advancing ordinary scan or refresh. Exercise mixed issuers, ticker and claim aliases, equal dates, explicit historical runs and current exports after rejection. | [proof](docs/PROGRESS.md#m0-repair-review) |
