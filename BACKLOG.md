@@ -144,7 +144,7 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R9-11 | R9-09 | auto | done | [Retry the blocked comparison](ACCEPTANCE.md#r9-11-comparison-retry). | [proof](docs/PROGRESS.md#r9-11-verified) |
 | R9-12 | R9-07 | auto | done | [Test two further accounting bridges](ACCEPTANCE.md#r9-12-additional-anchors). | [proof](docs/PROGRESS.md#r9-12-verified) |
 | R9-13 | R9-07 | auto | done | [Verify results and private readiness](ACCEPTANCE.md#r9-13-review-and-readiness). | [proof](docs/PROGRESS.md#r9-13-verified) |
-| R10-01 | R9-02, R9-13 | auto | todo | R10A · [Open any local watchlist](ACCEPTANCE.md#r10-01-local-watchlist). Accept a simple ticker list and resolve dated security identities. Demonstrate a clean offline start without an account. | - |
+| R10-01 | R9-02, R9-13 | auto | done | R10A · [Open any local watchlist](ACCEPTANCE.md#r10-01-local-watchlist). Accept a simple ticker list and resolve dated security identities. Demonstrate a clean offline start without an account. | [evidence](docs/PROGRESS.md#r10-01-evidence) |
 | R10-02 | R9-02, R9-13 | auto | todo | R10A · [Check where the price came from](ACCEPTANCE.md#r10-02-market-evidence). Use permitted non-broker sources, disclose rights and quality, and preserve price-free research. | - |
 | R10-03 | R10-01 | auto | todo | R10A · [Evaluate the priority pilot](ACCEPTANCE.md#r10-03-pilot-assessments). Reuse existing profiles and measure each step from reported facts to a defensible growth requirement. | - |
 | R10-04 | R10-01 | auto | todo | R10B · [Onboard the remaining operating businesses](ACCEPTANCE.md#r10-04-operating-companies). Explain normalization, dilution, capital needs and losses. Retain partial work when a comparison is unsafe. | - |
