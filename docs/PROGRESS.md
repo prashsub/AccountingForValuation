@@ -521,3 +521,7 @@ Reset verification · Planner reports 83/101 complete with R1-01 first, R2-01 in
 ## R2-04 verified
 
 Fast-forwarded through 1c6ee54. Baseline 422 source and installed, 25 planner and 62 independent passes plus three unchanged failures. Two installed, quote-free interim bridges reconciled at 2025-12-19 and 2026-12-18. Later inventory substitution withheld the forecast. Both desktop and mobile checks passed. See `test_first_year_seasonality` and `test_september_direct_movements_are_not_dividends`. See [method and commands](GROWTH.md). Source and fresh isolated wheel each passed 425 application tests, including 16 boundary cases. Planner 25 passed. Ten independent archives on both installations gave 62 passes including 12 reviewer checks and the same three [open failures](TICKER.md#inherited-controls).
+
+## R3-01 verified
+
+After bccf431 two installed, price-free one-year estimates produced six dated anchors checked against E/r. Swapping the real historical closes or removing price left all anchors identical. Absent persistence withheld the anchor only. Desktop and mobile parity passed. See `test_capital_charge_resets_with_the_hurdle`. See [method and commands](GROWTH.md). Source and fresh isolated wheel each passed 426 application tests, including 16 boundary cases. Planner 25 passed. Ten independent archives on both installations gave 62 passes including 12 reviewer checks and the same three [open failures](TICKER.md#inherited-controls).

@@ -18,7 +18,7 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R2-02 | R2-01 | auto | done | [Model the business](ACCEPTANCE.md#r2-02-business-forecast) with independent scenario drivers, terminal alternatives and distribution checks. | [proof](docs/PROGRESS.md#r2-02-attempt-1) |
 | R2-03 | R1-03, R2-02 | auto | done | [Run Microsoft end to end](ACCEPTANCE.md#r2-03-two-date-demonstration) through the same installed command, challenge the market and explain the change. | [proof](docs/PROGRESS.md#r2-03-attempt-1) |
 | R2-04 | R2-03 | auto | done | [R2.5](ACCEPTANCE.md#r2-04-interim-evidence) · Reconcile interim evidence and normalized earnings at both Microsoft cutoffs. | [proof](docs/PROGRESS.md#r2-04-verified) |
-| R3-01 | R2-04 | auto | todo | [Calculate the accounting anchor](ACCEPTANCE.md#r3-01-accounting-anchor) independently of price and reconcile it per share. | - |
+| R3-01 | R2-04 | auto | done | [Calculate the accounting anchor](ACCEPTANCE.md#r3-01-accounting-anchor) independently of price and reconcile it per share. | [proof](docs/PROGRESS.md#r3-01-verified) |
 | R4-01 | R3-01 | auto | todo | [Infer conditional growth](ACCEPTANCE.md#r4-01-implied-growth) and reprice eligible quotes across required returns. | - |
 | R5-01 | R4-01 | auto | todo | [Test funding and duration](ACCEPTANCE.md#r5-01-funding-and-duration) under explicit return and continuation assumptions. | - |
 | R6-01 | R5-01 | auto | todo | [Assess sustainability](ACCEPTANCE.md#r6-01-sustainability) and explain the two dated reports with sourced evidence and limitations. | - |

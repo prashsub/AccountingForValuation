@@ -91,12 +91,56 @@ def accounts(r):
     return s + "</section>"
 
 
+def anchors(r):
+    a = r["anchors"]
+    rows = a["rows"]
+    s = f"<section><h2>Accounting anchor · {a['decision']}</h2><p>{h(a['basis'])}</p><p>{h(a['policy']['reason'])}</p>"
+    s += '<div class="grid">'
+    for x in rows:
+        s += f'<section class="{"base" if x["rate"] == 0.10 else "case"}"><small>{x["rate"]:.0%} HURDLE</small><strong>${x["dated"]:,.2f}</strong> per share</section>'
+    s += "</div>"
+    for scope, label, fmt in [
+        ("per_share", "USD per share", lambda v: f"{v:,.3f}"),
+        ("total", "USD millions", million),
+    ]:
+        s += f"<h3>{a['at']} · {label}</h3>"
+        s += table(
+            ["Rate", "Book", "Earnings", "Charge", "Residual", "RE / r", "Anchor", "E / r"],
+            [
+                [
+                    f"{x['rate']:.0%}",
+                    *[
+                        fmt(x[scope][k])
+                        for k in (
+                            "book",
+                            "earnings",
+                            "charge",
+                            "residual",
+                            "capitalized",
+                            "anchor",
+                            "crosscheck",
+                        )
+                    ],
+                ]
+                for x in rows
+            ],
+        )
+    s += f"<p>Only the hurdle changes. Carry spans {a['days']} days. The starting book differs from the earnings anchor. These are conditional references, distinct from the prior five-year projections.</p>"
+    s += table(
+        ["Dated sensitivity", *[f"{x['rate']:.0%}" for x in rows]],
+        [[k, *[f"{x:,.2f}" for x in v]] for k, v in a["sensitivity"].items()],
+    )
+    return s + "</section>"
+
+
 def render(r):
     title = h(r["symbol"]) + " · " + h(r["cutoff"])
     s = f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{title} | Earnings power</title><style>{STYLE}</style><main>
     <header><small>COMMON EQUITY / PRIVATE RESEARCH</small><h1>{title}</h1>
     {h(r["status"])} · One-year earnings power · No investment verdict</header>"""
+    if "anchors" in r:
+        s += anchors(r)
     s += (
         '<section class="warn"><h2>Limits</h2>'
         + "".join(f"<p>{h(x)}</p>" for x in r["warnings"])
@@ -130,6 +174,11 @@ def publish(out, r):
         temp.write_text(body, encoding="utf8")
         temp.replace(path)
     print(stem, r["status"], out / (stem + ".html"))
+    if "anchors" in r:
+        print(
+            "Dated anchors (USD/share)",
+            *[f"{x['rate']:.0%} {x['dated']:.2f}" for x in r["anchors"]["rows"]],
+        )
     if "forecast" in r:
         print("One-year owner earnings, USD millions", million(r["forecast"]["earnings"]))
     else:

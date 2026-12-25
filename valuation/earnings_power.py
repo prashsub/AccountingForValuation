@@ -348,6 +348,14 @@ def build(cfg, symbol, cutoff, level):
         ]
         if "gap" in r["adjustment"]:
             r["warnings"].append(r["adjustment"]["gap"])
+        from .anchor import freeze
+
+        reason = (
+            "Earnings only. Confirm dated support for level residuals and a funded first payout."
+        )
+        r["status"] = "earnings only"
+        r["anchors"] = freeze(r, cfg["persistence"][cutoff])
+        r["status"] = "indicative"
     except ERRORS:
         r["warnings"].append(reason)
     return r
