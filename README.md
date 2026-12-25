@@ -10,6 +10,10 @@ For a private annual filing study, see [single-ticker setup and report](docs/TIC
 
 [Product](PRODUCT.md) · [Vision](VISION.md) · [Target architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Backlog](BACKLOG.md) · [Acceptance](ACCEPTANCE.md) · [Agent instructions](AGENTS.md)
 
+## Two-date watchlist
+
+After [private setup](docs/WATCHLIST.md), run `valuation watch --offline --growth --config "private-profile.json"`. Compare annual parent results, open the source trace and inspect the growth needed to explain a verified close. Ten development issuers were assessed at two cutoffs. Four issuer-date pairs have indicative anchors, two of those have priced comparisons and sixteen stop at financial evidence. No investment decisions.
+
 ## Real filing research
 
 The [development matrix](docs/BENCHMARK.md#development-transfer-results) covers nine companies at two dates. Eight dates support annual common earnings. See the [one-company command](docs/INPUTS.md#onboard-one-development-company) and [frozen rules and remaining gaps](docs/BENCHMARK.md#frozen-development-run).

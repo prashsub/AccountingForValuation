@@ -110,3 +110,49 @@ def test_consolidated_balance_cannot_become_parent_without_evidence():
     assert balances(180104, 108614, None, 71490, None) == (71490, None)
     with pytest.raises(ValueError):
         balances(199210, 117666, None, 71490, None)
+
+
+def test_watch_refusals_do_not_count_as_anchors():
+    from valuation.research_watch import summary
+    from valuation.transfer import blank
+
+    entries = [blank("COST", "0000909832", d) for d in ("2025-12-19", "2026-12-18")]
+    result = summary(entries)
+    assert result["attempts"] == 2 and result["refusals"] == 2
+    assert result["anchors"] == result["errors"] == result["growth"] == 0
+    with pytest.raises(ValueError):
+        summary(entries + entries)
+
+
+def test_watch_failure_isolated_from_other_date():
+    from valuation.research_watch import summary
+    from valuation.transfer import blank
+
+    row = blank("COST", "0000909832", "2025-12-19")
+    result = summary([row, dict(row, status="error", cutoff="2026-12-18")])
+    assert result["errors"] == result["refusals"] == 1
+
+
+def test_company_permission_withdrawal_and_isolated_read_error(tmp_path):
+    from valuation.research_watch import evaluate
+
+    p = template()
+    key = p["issuer"]
+    cfg = dict(
+        company_files=str(tmp_path), issuers={key: dict(symbol="COST", metrics_allowed=False)}
+    )
+    r, hit = evaluate(cfg, key, "2026-12-18", "test")
+    assert not hit and r["status"] == "withheld" and "market" not in r
+    cfg["issuers"][key]["metrics_allowed"] = True
+    r, hit = evaluate(cfg, key, "2026-12-18", "test")
+    assert not hit and r["status"] == "error" and "view" not in r
+    assert str(tmp_path) not in str(r)
+
+
+def test_render_profile_prose_is_data():
+    from valuation.watch_page import render
+
+    payload = {"reason": "</script><img src=x>"}
+    page = render(payload)
+    assert payload["reason"] not in page
+    assert json.loads(page.split('id="data">')[1].split("</script>")[0]) == payload

@@ -6,6 +6,8 @@ R1 and R2 add [local ticker research](TICKER.md). One assisted issuer produced t
 
 **R2.5 through R6 · experimental.** Both [dated operating studies](GROWTH.md) ran from an installed wheel. The September update, three price-independent anchors per date, conditional growth, duration, funding and history are opt-in. Comparable three- and five-year tests passed. Neither date has ten-year support. See the [handoff](ROADMAP-HANDOFF.md#r25-through-r6-review) for verification and unresolved evidence.
 
+**R7 · assisted development watchlist.** The [coverage table and operating instructions](WATCHLIST.md) distinguish the two indicative issuers, one with matched prices, from the annual evidence rows. Company files and the local view are opt-in. Preserve R6, M13 and the original validation design. No strict admission or independent validation follows from this transfer.
+
 ## Real filing status
 
 The following entries describe the earlier evidence trials. M15 withdrew current eligibility. Treat prior verification statements below as historical observations only.

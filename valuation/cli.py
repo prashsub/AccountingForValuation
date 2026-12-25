@@ -190,7 +190,34 @@ def main():
     parser.add_argument("--decisions", help="Reviewed synthetic decisions JSON (scan only)")
     parser.add_argument("--as-of")
     parser.add_argument("--offline", action="store_true")
+    parser.add_argument("--growth", action="store_true", help="Two-date opt-in research watchlist")
     args = parser.parse_args()
+    if args.growth:
+        if (
+            args.command != "watch"
+            or not args.offline
+            or not args.config
+            or any(
+                (
+                    args.security,
+                    args.inputs,
+                    args.tickers,
+                    args.watchlist,
+                    args.as_of,
+                    args.out,
+                    args.prices,
+                    args.decisions,
+                )
+            )
+        ):
+            parser.error("use watch --offline --growth --config FILE")
+        from .annual_screen import read as read_profile
+        from .research_watch import publish as publish_research
+
+        try:
+            return publish_research(read_profile(args.config))
+        except (ValueError, KeyError, TypeError, OSError, AttributeError):
+            parser.error("Check issuer registry, dates and private output folder.")
     if args.command == "watch":
         return watch(args, parser)
     if args.inputs or args.tickers:

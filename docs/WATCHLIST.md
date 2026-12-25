@@ -1,5 +1,41 @@
 # Local watchlist research
 
+## Run the two-date study
+
+Install the existing package and optional lxml reader as described in the [growth setup](GROWTH.md). With the local configuration prepared, run one command outside the checkout.
+
+```powershell
+valuation watch --offline --growth --config "private-profile.json"
+```
+
+Use the path of your private JSON file. This command is separate from the existing annual `watch` and the R6 `evaluate` path. It makes no provider requests. Open `watch/watchlist.html` under the configured output. The adjacent JSON contains the same report. Select a ticker, inspect changes, open a dated measure and follow its evidence. Use the evidence filter or sort by annual profit change, premium or required residual growth. Browser search operates on symbols and study questions. The default ordering puts matched growth tests and special distributions first. It makes no investment recommendation.
+
+## Assemble a private run
+
+1. Copy the private [R6 setup](GROWTH.md) into a dedicated research folder. Preserve the original business profiles, persistence choices, source bindings, inventories and local permissions. Set `output` to a new private directory. Set `compare_with` to one later date mapped to its earlier date. This study uses 2026-12-18 and 2025-12-19. Do not point at any mixed holdout export.
+2. Add a directory and issuer registry per [reusable knowledge](#reusable-knowledge). The registry is the watchlist. Use a unique uppercase ticker for each stable issuer. Keep the reviewed effective aliases inside the company files. The business profile uses `business-1` and the matching original annual and Q1 accessions, security, export hashes and persistence reason. The [weekly example](../examples/company.json) shows just one effective scope. Include both decisions for paired research.
+3. For other development companies use the [annual path](#annual-transfer-and-recovery). Obtain appropriate local permissions and evidence before extending a scope. Run the installed single-company command unchanged first. Save the refusal or success and its source vintage. Add a shared rule only for an observed difference, test a counterexample and repeat previous cases. R7 adds no provider, schedule or external service.
+
+## Read the coverage
+
+| Measure | Each date | Both dates, issuer-date rows | Distinct issuers |
+|---|---:|---:|---:|
+| Assisted attempts | 10 | 20 | 10 |
+| Reconciled financial evidence | 10 | 20 | 10 |
+| Parent balance | 9 | 18 | 9 |
+| Indicative anchor | 2 | 4 | 2 |
+| Matched price and implied growth | 1 | 2 | 1 |
+| Valuation withheld | 8 | 16 | 8 |
+| Processing errors | 0 | 0 | 0 |
+
+A claim can have reconciled statements and a withheld valuation. All ten setups involved assistance. Zero unassisted valuation claims. Microsoft supports a market test. Costco requires attention to a distribution and compatible price evidence. For the other eight, compare financial results without implying a dated value or a full common allocation. Profit falling while book rises identifies a productivity question. Growth on declining book calls for capital-return review. Investigate acquisitions, financing and share changes before drawing an operating conclusion. Annual primary coverage and the latest interim metadata are shown separately.
+
+## Replay, permissions and isolation
+
+The store records immutable accounting snapshots and watch vintages. `watch/current` is published last and identifies the JSON report by digest. A rerun checks active permission, decision and filing scope, reader inputs, applicable primary documents, inventories and code revision. A changed dependency invalidates the affected lookup. A quote refresh reopens authorized market evidence after loading the price-free snapshot. The lookup excludes price and quote permission. It cannot confer new evidence rights. Earlier exports remain private and must not be used after revocation. The cache assumes a trusted local directory. Remove a damaged cache from use by choosing a fresh output directory.
+
+Rerun unchanged and compare HTML and JSON hashes. On a private copy withdraw the optional market manifest, repeat with matching permission disabled, then restore. No market metrics should survive withdrawal. All twenty original accounting snapshots should still match. Test isolation on a separate profile directory with one company file omitted. Expect two date errors, the other eighteen reports unchanged and an exit code of 2. Valid valuation refusals are ordinary watchlist results. The command does not silently backfill a failed row with its older value. Invalid global configuration or a failed write can prevent publication, so check the exit code and current digest before relying on an export.
+
 ## First transfer at 1feb654
 
 After a clean fast-forward, before any application changes, used the installed R6 wheel outside the checkout with a fresh output directory and the original private business profile. Both `valuation evaluate COST --as-of 2025-12-19 --growth` and `valuation evaluate COST --as-of 2026-12-18 --growth` exited 2 with “Check active profile and filing permissions.” Times were 1.92 and 1.17 seconds. No COST profile matched. The histories, forward estimate, anchor and price comparison were withheld. Both logs and the original JSON and HTML are retained privately. The existing annual path expects a fixed year end, interim inventory, confirmed security, annual mapping, calibrated cases and dated persistence decision. The legacy lease controls reproduce on both dates but cannot supply a new valuation.
@@ -11,7 +47,7 @@ After a clean fast-forward, before any application changes, used the installed R
 
 Existing issuer-only facts and submissions identify annual accessions 0000909832-25-000101 and 0000909832-26-000093, and Q1 accessions 0000909832-25-000169 and 0000909832-26-000185. The earlier Q1 cash dividend agrees with declarations. The later declaration exceeds cash paid by the disclosed current payable. Book already reflects the declaration. Do not roll that exceptional balance into recurring payout or subtract it twice. The later entitlement timing needs separate evidence before any price comparison. Neither date has a permitted matching quote in the development manifest. The legacy observation is a different session.
 
-Smallest transfer requires binding the source pair to a dated profile, follow contiguous fiscal weeks and distinguish the equity and cash roles. Preserve the R6 one-year economics, withhold any comparison without the correct session and keep special treatments reversible.
+The transfer requires binding the source pair to a dated profile, following contiguous fiscal weeks and distinguishing equity from cash movements. Preserve the R6 one-year economics, withhold any comparison without the correct session and keep special treatments reversible.
 
 ## Reusable knowledge
 
@@ -86,4 +122,4 @@ The next five had no registered issuer in the five-company setup. All first inst
 | D.R. Horton | 0.68 / 0.99 | September year ends already available at each cutoff. Validate direct equity movements, outside claims and common allocation. |
 | Waste Management | 0.86 / 0.92 | Annual parent presentation. Resolve opening and closing count discrepancies and subsequent distribution evidence. |
 
-Only the consolidated-only presentation required a shared change in this group. The common income allocation, period-end equity and share count have separate evidence thresholds. A tied balance does not certify an allocation. Keep fiscal labels visible when comparing year-end observations to more recent interim periods. A missing quote or valuation remains unavailable in all coverage totals.
+Only the presentation without a parent balance required a shared change in this group. The common income allocation, period-end equity and share count have separate evidence thresholds. A tied balance does not certify an allocation. Keep fiscal labels visible when comparing year-end observations to more recent interim periods. A missing quote or valuation remains unavailable in all coverage totals.

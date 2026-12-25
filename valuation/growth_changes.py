@@ -12,9 +12,13 @@ def changes(before, after):
         and before["anchors"]["policy"]["version"] == after["anchors"]["policy"]["version"],
         "comparable freezes",
     )
+    prior = before["interim"]["trailing"]["income"]
+    return decompose(before, after, after["interim"]["trailing"]["income"] - prior)
+
+
+def decompose(before, after, reported):
     a, b = before["forecast"], after["forecast"]
     # Additive bridge at the old denominator, then rebase and roll.
-    reported = after["interim"]["trailing"]["income"] - before["interim"]["trailing"]["income"]
 
     def settlement(f):
         return f["replacement"] / f["sales"]
@@ -63,13 +67,16 @@ def changes(before, after):
         rows.append(row)
     return dict(
         prior=before["cutoff"],
-        freeze=before["freeze"],
+        freeze=before.get("freeze") or before["snapshot"],
         rows=rows,
         inputs=[
             dict(tax=f["tax"], carry=f["carry"], settlement=settlement(f), shares=f["shares"])
             for f in (a, b)
         ],
-        prior_sources=[before["profile"][k] for k in ("quarter", "accession")],
+        prior_sources=[
+            before["profile"]["quarter"],
+            before["profile"].get("accession") or before["knowledge"]["company"]["scope"]["annual"],
+        ],
         prior_quote=before.get("market", {}).get("quote"),
     )
 

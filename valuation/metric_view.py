@@ -287,7 +287,7 @@ def project(r, *, metrics, prices):
             add(key, x.get(key), scenario=a["rate"])
     return dict(
         schema=VERSION,
-        definitions=DEFINITIONS,
+        definitions={k: list(v) for k, v in DEFINITIONS.items()},
         annual_contexts=r.get("statement", {}).get("refs", {}),
         relationships=RELATIONS,
         decision=d,
