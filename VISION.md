@@ -8,6 +8,14 @@ AccountingForValuation aims to make that research free to run locally, open to i
 
 This is a direction for the project. See [current capabilities](docs/STATUS.md) for what works today, the [roadmap](ROADMAP.md) for priorities and the [backlog](BACKLOG.md) for authorized implementation work under the [project rules](AGENTS.md).
 
+## A weekly watchlist that remembers what we learned
+
+An investor should be able to enter a ticker, inspect an initial assessment and revisit a short watchlist after a filing or price change. Show what changed, why it matters and which businesses deserve a closer look. A research result can be useful even when a price comparison has to wait.
+
+Keep each company's reporting details in a [versioned configuration file](ARCHITECTURE.md#company-profiles-and-refresh). Save the evidence behind a special treatment, when it applies and what would invalidate it. A later filing should reuse sound judgments and flag only the ones that need attention. All companies share the same valuation logic.
+
+Preserve [facts, dimensions and relationships](ARCHITECTURE.md#facts-dimensions-and-relationships) as we onboard each company. An analyst should be able to trace a watchlist number to the correct issuer, security, period, filing and judgment. These identities and definitions will support a future semantic model and ontology.
+
 ## How to read a price
 
 1. **Start with the accounts.** Reconcile the common shareholder's claim, book value, earnings, share count and distributions. Show the reported figures alongside each normalization, its source and its effect. Let the reader reject a judgment.
@@ -48,7 +56,7 @@ Management describes a rise in distribution costs as temporary. A second disclos
 
 - Keep reported facts, accounting judgments, model outputs, relative comparisons and interpretations distinguishable. Withhold unsupported conclusions.
 - Let contributors add methods against shared fundamentals and forecasts. Explain disagreements on matched inputs. Preserve prior assessments when definitions change.
-- Build a dimensional model as a read-only view over evidence and results if research questions warrant it. Keep metric meaning and dated relationships portable. A semantic layer or ontology should remain usable without a particular cloud, database or AI provider.
+- Maintain read-only dimensional views over versioned evidence and results. Keep metric meaning and dated relationships portable. A semantic layer or ontology should remain usable without a particular cloud, database or AI provider.
 - Keep the [shared assessment contract](docs/ADR-004.md) usable offline. Any future batch, web or mobile client should consume the same authorized results and respect data permissions.
 
 Promote an idea to the roadmap when there is a concrete investor question and a way to test the answer. This page creates no implementation tasks.

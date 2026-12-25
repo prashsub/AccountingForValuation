@@ -108,6 +108,46 @@ Compare requirements with like-for-like historical residual earnings, margins, a
 
 Run both cutoffs through the installed CLI outside the checkout. Inspect HTML at desktop and mobile widths and verify JSON parity, offline replay and earlier-date immutability. Lead with the accounting anchor, price gap, conditional requirements and evidence for and against sustainability. Explain the change across dates by fundamentals, adjustments, assumptions, time and market price, identifying any remainder. Show unavailable comparisons and limitations prominently. Keep the R2 scenarios separately accessible.
 
+## R7 Watchlist transfer
+
+Use [R7 on the roadmap](ROADMAP.md#priorities), the [profile contract](ARCHITECTURE.md#company-profiles-and-refresh) and [dimensional views](ARCHITECTURE.md#facts-dimensions-and-relationships). Test the existing R6 Penman economics across companies. Skip R6.5. No new forecasting engine or investment decisions. R7A maps to R7-01 through R7-04, R7B to R7-05 and R7C to R7-06 and R7-07.
+
+**Scope and evidence.** Use 2025-12-19 and 2026-12-18 as decision cutoffs, respecting each issuer's fiscal calendar and actual information availability. Start with existing authorized real evidence. Reuse authorized imports within their permissions. No new permission to use a contact, acquire restricted data, spend, deploy or publish private material. Record missing access precisely. Only use compatible, permitted dated prices. Keep the [original panel](#validation-panel), M13 freeze, sealed PG evidence, M16 pause and all prior gates intact. Never load PG in a mixed export. These are development companies, not an unseen validation set.
+
+**Assessment rules.** Attempt the installed workflow unchanged for each new issuer before adapting it. Preserve failures. Prefer configuration for supported mappings and shared rules for observed accounting patterns. No ticker branches, executable profile formulas, stored answers or silent changes to assumptions. Keep the economics versioned and independent of price. Preserve useful lower-level results if a higher level fails. Distinguish measured facts, supported adjustments, research assumptions, indicative anchors and compatible price comparisons. Count a refusal separately from an error. Never equate a historical control, missing quote, copied output or unsupported estimate with a successful transfer.
+
+**Checks.** Follow [public commands](#public-commands) and [installed checks](#installed-wheel-and-financial-controls). At each stage run planner, source, fresh isolated wheel, boundary and independent archive tests, including the [R2 review](docs/reviews/46f3437/acceptance_cases.py). At 5169d01 the baseline was 433 application passes per installation, 25 planner passes and 62 archive passes with [three inherited failures](docs/reviews/a3d1fcf/README.md). Preserve their visibility. Block any affected claim and all new regressions. Preserve R2 sensitivities, both Microsoft R6 results and prior Costco replays. Update progress with safe commands, results, limitations and recovery steps. Keep issues #3 and #5 open.
+
+### R7-01 Costco baseline
+
+Run COST first, before changing code. Inventory the two eligible information sets, profile requirements and quote permissions. Preserve both command outcomes, including exact first failures and affected outputs. Identify the smallest reusable change or missing input. Check actual fiscal periods and distributions. Do not assume September interim timing or a Microsoft presentation. This diagnostic can close on a documented refusal.
+
+### R7-02 Company files
+
+Load one versioned, schema-validated configuration per issuer through the existing profile path. Implement [profile files](ARCHITECTURE.md#profile-files-in-r7) for COST and MSFT. Keep private evidence separate. Save and replay at least one real sourced reporting difference, showing the original fact, rule, effect and rationale. Record the profile version used by each run. Demonstrate disabling a rule, reopening its original vintage, rejecting conflicting or expired rules, isolating issuers and flagging a changed filing for revalidation. Reuse unchanged decisions. Keep review status explicit. No profile may overrule an evidence gate.
+
+### R7-03 Costco transfer
+
+Run both dates through the installed shared calculation. Reconcile common book, earnings power, shares, distributions, timing and per-share anchor to original evidence. Independently check the supported economics and rerun without price. Where comparable closes exist, show the premium, implied residual growth, historical challenge and repricing within one cent. Show specific gaps elsewhere. Require a real, reproducible price-independent Costco anchor at least once. Report two-date coverage explicitly. An older Costco replay alone does not qualify. If blocked, leave this row open and continue R7-04 onward using supported evidence.
+
+### R7-04 Dimensional views
+
+Implement the [fact grains and relationships](ARCHITECTURE.md#facts-dimensions-and-relationships) through local read-only views or equivalent projections. Include a small versioned metric dictionary and relationship map for measures actually displayed. Prove two queries on real evidence. Trace a displayed number back to its filing context and any company rule. Compare the same metric across two issuers and dates without look-ahead, duplicate joins or incompatible aggregation. Test stable IDs across refreshes, units, missing states, amendments, dated aliases and permission loss. Use the views in watchlist drill-down or reconciliation. Defer a standalone semantic service or ontology runtime.
+
+### R7-05 Five companies
+
+Keep COST and MSFT, then add TXN, CVX and CAT individually. Run all ten slots on the same workflow, retaining failures and previously supported outputs. Demonstrate a real reconciled financial measure beyond the first two companies. Test a reusable mapping against a second presentation and a counterexample before generalizing. Record first-run and repeat effort, reused decisions, assisted fields, code changes and outstanding evidence by issuer. Reachable lower-level work can proceed while R7-03 is blocked.
+
+### R7-06 Ten companies
+
+Add UNP, CMG, JNJ, DHI and WM without substitutions. Exercise all ten issuers at both cutoffs. For each of 20 slots show the best supported result, assistance, source vintage and every material gap with a recovery action. Report attempts, reconciled fundamentals, anchors, priced comparisons, implied-growth results, refusals and errors separately by date and distinct issuer. Never claim ten valuations from ten attempts. Regress the earlier five with each change.
+
+### R7-07 Watchlist
+
+Provide a documented single local command after setup, using the existing watchlist and assessment paths. Deliver sortable, filterable, mobile-friendly HTML and matching JSON with one row per issuer, both dated assessments, meaningful changes, and drill-down to facts, applied judgments and gaps. Make clear which companies merit further study and why, without a trading recommendation. Show per-share anchor, matched price, signed gap and growth requirements where supported. Separate changes in fundamentals, price, time, profile and assumptions, labeling any remainder.
+
+Verify source-to-display parity, desktop and phone layouts, offline replay, unchanged reuse, isolation of one failed issuer, and price-only refresh without modifying the accounting snapshot. Show a real priced comparison, a partial or withheld case and a traceable change. Document onboarding steps and measured coverage, including unresolved limitations. Leave any unproved required result blocked. R7 completes only when all seven rows have evidence. Stop before R8.
+
 ## M0 · Baseline and repair gate
 
 At e38018f the 96 application tests passed. Four additional regressions failed and a 1,000-case Decimal control passed. The [repair checkpoint](docs/PROGRESS.md#m0-repair-review) at 74e7324 has 112 passing tests, including all five independent cases and eleven boundary cases. Record results on the actual checkout. Count each behavior once.

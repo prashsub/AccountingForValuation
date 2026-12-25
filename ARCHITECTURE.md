@@ -45,6 +45,25 @@ Use a requested level plus an achieved status for each output. Keep estimate typ
 - Reuse the existing [provider boundary](docs/ADR-010.md). Optional records can supply permitted normalized facts with provenance. Keep material note evidence separately. Record direct, corroborated, estimated, missing and conflicting inputs distinctly. Avoid a second full extraction by default.
 - Version the evidence, profile, assumptions and method separately. A new filing or amendment revalidates affected mappings, claim, share basis and judgments. Quarantine stale exceptions. An unchanged rerun reuses the result. A quote-only update changes just the comparison. Preserve prior vintages and explain differences. Store private overrides and receipts outside Git.
 
+### Profile files in R7
+
+Prefer the existing JSON loader. Keep a schema and safe template in the repository, with actual profiles in a private, configurable directory. Resolve each company file by stable issuer ID and scope rules to the applicable claim, source and period. Separate reusable knowledge from per-run paths, quotes and receipts. Allow only validated mappings, parameters and named shared treatments. For example, an issuer's fiscal calendar may identify a 53-week period. A shared period rule decides whether comparisons need a warning. Show the applied rule, original observation, effect and evidence in the report. Never make an inferred exception permanent without an explicit recorded judgment.
+
+## Facts, dimensions and relationships
+
+R7 adds a small read-only projection over the [existing contracts](#contracts-and-ownership). Reuse identifiers and the local store. Preserve separate business-effective and information-available dates. Document keys, cardinality and missing states. These are target grains, independent of physical table names.
+
+| Fact | One row represents | Identity and context |
+|---|---|---|
+| Reported observation | One source fact in a specific filing context | Filing version, concept, period or instant, contextual dimensions, entity scope, unit, currency, scale and source locator |
+| Normalized measure or adjustment | One versioned interpretation for a metric and scope | Metric definition, period, issuer or claim, mapping and judgment versions, with links to all contributing observations |
+| Market observation | One permitted security quote in one source vintage | Security, session, source, currency and adjustment basis |
+| Assessment result | One measure or withheld status in one assessment scenario | Run, cutoff, claim, method, scenario, metric, unit, input snapshot and any comparison quote |
+
+Use conformed dimensions for issuer, security or class, period, filing, metric, unit, currency, source, method and scenario. Keep a ticker as a dated alias. Represent issuer-to-security, filing-to-issuer, evidence-to-measure and assessment-to-input relationships with stable keys. Reuse a segment or instrument ID when disclosed and relevant. Keep a bridge for many-to-many lineage so a join cannot silently multiply dollars. A consolidated issuer fact need not belong to a single class.
+
+Document the meaning, formula, sign, scope, time basis and valid aggregation for measures used by the watchlist. Reuse existing calculations. Never sum balances across time, combine currencies implicitly or add per-share values and rates across issuers. Preserve unavailable and withheld states. Apply the same evidence permissions to views and drill-down as to reports. A future semantic layer or ontology can consume this contract. R7 needs no graph service, new warehouse or separate calculation engine.
+
 ## Materiality and forecasting
 
 Block identity, rights-to-use, time, currency, unreconciled material balances, unresolved competing claims and unreliable share basis where needed. Distinguish incomplete archival paperwork from evidence of a disputed economic claim. For plausible differences document supported bounds, propagate them jointly to dollars per share and test whether the comparison changes. If it can flip, show the sensitivity and withhold the directional classification. If a material exposure cannot be bounded, withhold the affected value. Never infer economic absence from an empty tag.

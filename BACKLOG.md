@@ -4,7 +4,7 @@ Run `python tools/check_plan.py` from the root. This table is authoritative. Row
 
 Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependencies or no evidence. Separate dependency IDs with commas. For blocked, paused or done rows link a specific [progress entry](docs/PROGRESS.md) or a commit with the required evidence. Keep each row on one line, without embedded vertical bars. Preserve IDs and existing decision rights.
 
-**Current handoff** · Implement [R2.5 through R6](ACCEPTANCE.md#r25-through-r6-delivery-rules) in order. R2-04 is R2.5. Use the [review](docs/reviews/46f3437/README.md) and existing permitted Microsoft evidence for both dates. Keep the earlier research reproducible. No expansion to other issuers, new filings, SEC contact reuse, new quotes, spending, intake or release work. Preserve the M13 freeze, PG holdout, owner decisions and independent reviews. Keep #3 and #5 open.
+**Current handoff** · Run [R7A through R7C](ACCEPTANCE.md#r7-watchlist-transfer) only, starting with Costco. Skip R6.5. R7-01 to R7-04 cover Costco, company configuration and dimensional views. R7-05 covers five companies. R7-06 and R7-07 deliver the ten-company watchlist. A blocked Costco valuation stays visible while independent work proceeds. Do not claim full R7 completion while any row is blocked. Preserve the M13 freeze, sealed PG evidence, prior controls, review and owner decisions. Keep #3 and #5 open. Stop before R8.
 
 **Paused** means deliberately out of scope, including when dependencies later pass. Resume M16 only by explicit project-owner direction. Restore M16-01 through M16-03 to `todo` and M16-04 to its [previous block](docs/PROGRESS.md#review-a3d1fcf) on resumption unless separately resolved. Pausing grants no new data permission. [Three known archive failures](docs/reviews/a3d1fcf/README.md) remain visible. Neither historical Microsoft screen is newly eligible.
 
@@ -22,6 +22,13 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R4-01 | R3-01 | auto | done | [Infer conditional growth](ACCEPTANCE.md#r4-01-implied-growth) and reprice eligible quotes across required returns. | [proof](docs/PROGRESS.md#r4-01-verified) |
 | R5-01 | R4-01 | auto | done | [Test funding and duration](ACCEPTANCE.md#r5-01-funding-and-duration) under explicit return and continuation assumptions. | [proof](docs/PROGRESS.md#r5-01-verified) |
 | R6-01 | R5-01 | auto | done | [Assess sustainability](ACCEPTANCE.md#r6-01-sustainability) and explain the two dated reports with sourced evidence and limitations. | [proof](docs/PROGRESS.md#r6-01-verified) |
+| R7-01 | R6-01 | auto | todo | R7A · [Run Costco first](ACCEPTANCE.md#r7-01-costco-baseline) at both cutoffs and preserve the unchanged result and evidence gaps. | - |
+| R7-02 | R7-01 | auto | todo | R7A · [Persist company knowledge](ACCEPTANCE.md#r7-02-company-files) and revalidate scoped exceptions on refresh. | - |
+| R7-03 | R7-02 | auto | todo | R7A · [Demonstrate the Costco anchor](ACCEPTANCE.md#r7-03-costco-transfer) through the shared engine and replay Microsoft. | - |
+| R7-04 | R7-02 | auto | todo | R7A · [Expose facts and dimensions](ACCEPTANCE.md#r7-04-dimensional-views) and trace a real measure to its filing. | - |
+| R7-05 | R7-02, R7-04 | auto | todo | R7B · [Test five companies](ACCEPTANCE.md#r7-05-five-companies) at two dates and measure onboarding and refresh effort. | - |
+| R7-06 | R7-05 | auto | todo | R7C · [Expand to ten](ACCEPTANCE.md#r7-06-ten-companies) and account for every dated result or refusal. | - |
+| R7-07 | R7-06 | auto | todo | R7C · [Deliver the watchlist](ACCEPTANCE.md#r7-07-watchlist) with offline replay, change attribution, drill-down and measured coverage. | - |
 | M0-01 | - | auto | done | Persist ordered selection independently of deduplicated filing content. Test 3000 → 6000 → 3000 after reopen, unchanged retry, timestamp ties and migration from an old database. | [proof](docs/PROGRESS.md#m0-repair-review) |
 | M0-02 | - | auto | done | Prevent older configured cutoffs advancing ordinary scan or refresh. Exercise mixed issuers, ticker and claim aliases, equal dates, explicit historical runs and current exports after rejection. | [proof](docs/PROGRESS.md#m0-repair-review) |
 | M0-03 | - | auto | done | Bind decisions to versioned normalized evidence per security, claim and source. Reject changed shares under S2, preserve price moves and equivalent formatting, and test disappearing and returning sources. | [proof](docs/PROGRESS.md#m0-repair-review) |

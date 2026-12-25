@@ -4,9 +4,9 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 
 ## Priorities
 
-**What growth does the price require, and can the business sustain it?** Build on the completed R1 workflow and R2 experiments. Use Microsoft's 2025-12-19 and 2026-12-18 assessments to test a reusable method. Start with the accounts, freeze a price-independent anchor, then assess the economic demands of the quote. Keep the R2 five-year scenarios as controls. The [product decision](docs/ADR-011.md) keeps this analysis indicative. See [status](docs/STATUS.md) for shipped capabilities.
+**Can I review my watchlist and see what changed, what the market expects and which businesses deserve further study?** Microsoft demonstrated the accounting-first approach at two dates. R7 tests the same workflow on other businesses and makes their results comparable in one report. Keep the [research boundary](docs/ADR-011.md) and [existing controls](docs/STATUS.md).
 
-**Current scope covers R2.5 through R6.** Follow the [live queue](BACKLOG.md) and [proof requirements](ACCEPTANCE.md#r25-through-r6-delivery-rules). R2.5 uses task ID `R2-04` under the existing planner format. The [independent review](docs/reviews/46f3437/README.md) motivates the interim correction. Keep [M16](ACCEPTANCE.md#m16-restore-evidence-and-test-transfer) paused, its [known failures](docs/reviews/a3d1fcf/README.md) visible and every review, owner and release gate intact, including M11-08.
+**Current scope is R7A through R7C. Skip R6.5.** Start with Costco. Keep the R6 economics as the reference. Change shared code for observed transfer problems or material errors, with regression evidence. Defer additional forecasting, funding matrices and issuer-specific research. Follow the [live queue](BACKLOG.md) and [R7 acceptance criteria](ACCEPTANCE.md#r7-watchlist-transfer). M16 remains paused. Preserve the M13 freeze, PG holdout, M11-08 and all review, owner and release gates.
 
 | Stage | Investor outcome | Evidence of progress |
 |---|---|---|
@@ -17,16 +17,24 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 | [R4 · Implied growth](ACCEPTANCE.md#r4-01-implied-growth) | How much of the quote depends on future performance? | Show the signed gap, its share of price and implied residual earnings growth across required returns. Independently reproduce the quote or explain why the inversion fails. |
 | [R5 · Funding and duration](ACCEPTANCE.md#r5-01-funding-and-duration) | What must management deliver, and for how long? | Translate each scenario into required returns, reinvestment and distributions. Bound the years of growth needed under an explicit continuation rule. |
 | [R6 · Sustainability](ACCEPTANCE.md#r6-01-sustainability) | Has the business demonstrated the economics the price requires? | Deliver two dated reports. Compare historical performance with requirements, cite contrary evidence, explain changes and withhold unsupported conclusions. |
+| [R7A · Costco](ACCEPTANCE.md#r7-01-costco-baseline) | Add a second business without embedding its reporting conventions in the engine. | Run Costco first, save and replay its profile, trace measures to source facts and reproduce Microsoft unchanged. Demonstrate the new Costco anchor separately from its legacy controls. |
+| [R7B · Five companies](ACCEPTANCE.md#r7-05-five-companies) | See which company knowledge transfers and what still needs review. | Evaluate COST, MSFT, TXN, CVX and CAT at two cutoffs each. Compare first attempts with refreshes. |
+| [R7C · Ten-company watchlist](ACCEPTANCE.md#r7-06-ten-companies) | Review changes and unresolved questions in one local report. | Add UNP, CMG, JNJ, DHI and WM. Account for all 20 attempts, distinguish usable anchors from matched quotes and partial results, and prove one-command replay. |
+
+### What carries forward
+
+Every onboarding saves [company knowledge](ARCHITECTURE.md#company-profiles-and-refresh) and preserves [facts, dimensions and relationships](ARCHITECTURE.md#facts-dimensions-and-relationships) for a future semantic model and ontology. Use the existing evidence and calculations. R7 is a separate development exercise using Costco plus the nine available M13 development issuers. Preserve the original [ten-industry test](ACCEPTANCE.md#validation-panel) unchanged.
 
 ### Later work outside this sprint
 
-- **R7 · Transfer to ten companies.** Start with five diverse issuers. Measure onboarding effort, historical evidence coverage, refusals and incremental refresh on the way to ten. Preserve the original ten-company proof and PG holdout conditions. Microsoft alone cannot establish transferability.
-- **R8 · Optional forecast evaluation.** Compare simple one- or two-year baselines with alternatives using information available at each cutoff. Separate revisions and later outcomes. Require demonstrable out-of-sample improvement before adoption. Keep all providers optional.
-- **Broader screening** follows validated transfer. Stage expansion to 50 and then larger dated universes with delistings, coverage limits and separate validation for distinct claim structures.
+- **R8 · Automated refresh.** Detect newly available permitted filings and quotes, process affected inputs and explain changes. Keep the local workflow free and scheduling opt-in.
+- **R9 · Investor usability.** Simplify first-time ticker setup, watchlist management, drill-down and correction of missing inputs.
+- **R10 · Fifty-company validation.** Measure useful coverage, errors, manual effort and cost on a broader dated sample before expanding further.
+- **Later research.** Consider more valuation methods, semantic and ontology tooling and optional forecasting only when demonstrated investor needs justify them. Benchmark any forecasting change against simple point-in-time baselines.
 
 ### How we measure progress
 
-Start at [M15](docs/BENCHMARK.md#equivalent-annual-execution) with 18 development dates, eight annual common earnings observations and zero currently eligible intrinsic values. Original Microsoft figures remain frozen experiments. Publish safe aggregate evidence in the existing progress log. Count issuers as well as dates. Break out indicative, supported, matched-price, assisted, unassisted, withheld and failed results. Never count a rerun as another company. Track evidence coverage, first onboarding versus refresh time, manual interventions, material errors, forecast accuracy when outcomes mature and unexplained valuation changes. Mark unmeasured items unknown.
+Retain the historical [M15](docs/BENCHMARK.md#equivalent-annual-execution) baseline with 18 development dates, eight annual common earnings observations and zero currently eligible intrinsic values. Original Microsoft figures remain frozen experiments. Publish safe aggregate evidence in the existing progress log. Count issuers as well as dates. Break out indicative, supported, matched-price, assisted, unassisted, withheld and failed results. Never count a rerun as another company. Track evidence coverage, first onboarding versus refresh time, manual interventions, material errors, forecast accuracy when outcomes mature and unexplained valuation changes. Mark unmeasured items unknown.
 
 Keep the normalized reader optional. The equivalent workload retained 18 reconciliations and added 2,417,997 logical bytes. Revisit only for a demonstrable improvement. Additional engines, cloud delivery, Databricks, mobile clients and the semantic layer remain [future options](VISION.md).
 
