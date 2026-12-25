@@ -9,6 +9,7 @@ from .bundles import check, index_members
 from .edgar import filings
 from .financial_store import day, issue, publish, scope
 from .history import digest, encode
+from .ledger_admission import check_member, validate_component, validate_primary
 from .ledger_transport import Budget, allowed
 
 ORIGIN = "SEC-EDGAR"
@@ -66,49 +67,6 @@ def history(cik, parts, since, at):
                 if p["form"] == r["form"][:-2] and p["end"] == r["end"]
             ]
     return ordered
-
-
-def validate_primary(raw, report, cik):
-    check(
-        b"\x00" not in raw and b"<!ENTITY" not in raw and raw.rstrip().lower().endswith(b"</html>"),
-        "incomplete primary",
-    )
-    if report["form"] in ("10-K", "10-Q"):
-        # Verify the cover before admission. No financial extraction here.
-        from xml.etree import ElementTree as ET
-
-        try:
-            root = ET.fromstring(raw)
-        except ET.ParseError:
-            raise ValueError("invalid primary XML") from None
-        for concept, value in [
-            ("EntityCentralIndexKey", cik),
-            ("DocumentType", report["form"]),
-            ("DocumentPeriodEndDate", None),
-        ]:
-            values = {
-                "".join(node.itertext()).strip()
-                for node in root.iter()
-                if node.tag.endswith("}nonNumeric") and node.get("name") == "dei:" + concept
-            }
-            check(len(values) == 1, "missing or conflicting cover")
-            field = values.pop()
-            if value is None:
-                from html import unescape
-
-                field = " ".join(unescape(field).split())
-                check(
-                    field
-                    in (
-                        report["end"],
-                        datetime.strptime(report["end"], "%Y-%m-%d")
-                        .strftime("%B %d, %Y")
-                        .replace(" 0", " "),
-                    ),
-                    "wrong report date",
-                )
-            else:
-                check(field == value, "wrong primary")
 
 
 class Intake:
@@ -226,6 +184,7 @@ class Intake:
         )
 
     def collect(self, discovery, requested, extras=None, components=False):
+        check(type(components) is bool, "invalid component option")
         scope_id = discovery["identity"]
         at = scope_id["cutoff"]
         cik = scope_id["issuer"]
@@ -276,7 +235,12 @@ class Intake:
                 key, raw = self.source(r["url"], dict(common, role="index"), at, verify)
                 row["sources"]["index"] = key
                 root = r["url"].rsplit("/", 1)[0] + "/"
-                if components and r["form"] in ("10-K", "10-Q"):
+                cover = None
+                if (
+                    components
+                    and row["requested"]
+                    and r["form"].removesuffix("/A") in ("10-K", "10-Q")
+                ):
                     row["required"].update({x: root + x for x in index_members(raw, cik, r)})
                 for name, url in row["required"].items():
                     if name == "index":
@@ -284,14 +248,13 @@ class Intake:
                     check(("/" + name + '"').encode() in raw, "unlisted component")
                     role = "primary" if name == r["primary"] else "component"
 
-                    def verify_doc(body, role=role, r=r):
+                    def verify_doc(body, role=role, r=r, url=url, name=name):
+                        nonlocal cover
+                        check_member(raw, url, body, r["form"] if role == "primary" else None)
                         if role == "primary":
-                            validate_primary(body, r, cik)
+                            cover = validate_primary(body, r, cik)
                         else:
-                            check(
-                                body.rstrip().endswith(b">") and b"<!ENTITY" not in body,
-                                "component",
-                            )
+                            validate_component(body, name, r, cik, cover)
 
                     key, _ = self.source(url, dict(common, role=role, name=name), at, verify_doc)
                     row["sources"][name] = key
@@ -310,5 +273,9 @@ class Intake:
             finally:
                 self.transport = previous
         return dict(
-            schema="manifest-1", discovery=digest(discovery), identity=scope_id, documents=plan
+            schema="manifest-1",
+            discovery=digest(discovery),
+            identity=scope_id,
+            documents=plan,
+            **({"components": True} if components else {}),
         )

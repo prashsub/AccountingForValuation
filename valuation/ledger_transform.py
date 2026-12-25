@@ -56,7 +56,15 @@ def prepare(db, row, versions):
     identity = lead["identity"]
     at = identity["cutoff"]
     require(manifest["discovery"] == digest(lead) and manifest["identity"] == identity, "lead")
-    check = Intake(db).collect(lead, [])
+    # Revalidate requested members too. An index and primary alone must not
+    # promote a package whose explicitly required components failed admission.
+    required = {
+        item["report"]["acc"]: sorted(set(item["required"]) - {"index", item["report"]["primary"]})
+        for item in manifest["documents"]
+        if item["requested"]
+    }
+    requested = [d["report"]["acc"] for d in manifest["documents"] if d["requested"]]
+    check = Intake(db).collect(lead, requested, required, manifest.get("components", False))
     docs = [r["report"] for r in check["documents"]]
     slots = choose(docs)
     accepted = {r["report"]["acc"]: r for r in check["documents"] if r["state"] == "verified"}
@@ -81,7 +89,11 @@ def prepare(db, row, versions):
             uid, _ = db.derive(
                 "observation",
                 when,
-                [key, files["index"]],
+                [
+                    key,
+                    files["index"],
+                    *sorted(files[k] for k in files if k not in (doc["primary"], "index")),
+                ],
                 versions.get("readers", {}).get(acc, versions["reader"]),
                 {},
                 parse,

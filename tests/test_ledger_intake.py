@@ -66,3 +66,99 @@ def test_discovery_before_request_and_offline_denial(tmp_path):
         )
     with pytest.raises(ValueError):
         intake.discover(dict(reviewed=False), "DEMO", "2025-12-19", "2024-01-01", "2025-12-20")
+
+
+def cover(form, cik="0000000001", end="2025-12-19", context_cik="0000000001"):
+    # Structural cover only. No financial observations.
+    return f"""<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:x="http://www.xbrl.org/2003/instance"
+      xmlns:ix="http://www.xbrl.org/2013/inlineXBRL"
+      xmlns:dei="http://xbrl.sec.gov/dei/2025"><body>
+      <x:context id="c"><x:entity><x:identifier scheme="http://www.sec.gov/CIK">{context_cik}</x:identifier></x:entity>
+      <x:period><x:startDate>{end}</x:startDate><x:endDate>{end}</x:endDate></x:period></x:context>
+      <ix:nonNumeric name="dei:EntityCentralIndexKey" contextRef="c">{cik}</ix:nonNumeric>
+      <ix:nonNumeric name="dei:DocumentType" contextRef="c">{form}</ix:nonNumeric>
+      <ix:nonNumeric name="dei:DocumentPeriodEndDate" contextRef="c">{end}</ix:nonNumeric>
+    </body></html>""".encode()
+
+
+@pytest.mark.parametrize("form", ["8-K", "8-K/A", "10-K/A", "10-Q/A", "10-K", "10-Q"])
+def test_primary_cover_cannot_be_substituted(form):
+    from valuation.ledger_intake import validate_primary
+
+    doc = dict(form=form, end="2025-12-19")
+    cik = "0000000001"
+    validate_primary(cover(form), doc, cik)
+    for bad in (
+        cover("10-K" if form != "10-K" else "8-K/A"),
+        cover(form.removesuffix("/A") if form.endswith("/A") else form + "/A"),
+        cover(form, cik="0000000002"),
+        cover(form, context_cik="0000000002"),
+        cover(form, end="2025-12-18"),
+        cover(form).replace(b"sec.gov/dei/", b"invalid/dei/"),
+        cover(form).replace(b'contextRef="c"', b'contextRef="missing"'),
+        b"<html></html>",
+    ):
+        with pytest.raises(ValueError):
+            validate_primary(bad, doc, cik)
+
+
+def test_same_day_event_must_match_its_index_row():
+    from valuation.ledger_intake import check_member
+
+    body = cover("8-K")
+    path = "/Archives/edgar/data/1/000000000125000001/event.htm"
+    index = f'<tr><td>1</td><td>event</td><td><a href="/ix?doc={path}">event.htm</a></td><td>8-K</td><td>{len(body)}</td></tr>'.encode()
+    url = "https://www.sec.gov" + path
+    check_member(index, url, body, "8-K")
+    check_member(
+        index,
+        url,
+        body.replace(
+            b"</body>", b'<script type="text/javascript"  src="/assets/a"></script></body>'
+        ),
+        "8-K",
+    )
+    for page, linked, content in [
+        (index, url, body.replace(b"<body>", b"<body>other event")),
+        (index, url + "x", body),
+        (index + index, url, body),
+        (index.replace(b"8-K", b"8-K/A"), url, body),
+    ]:
+        with pytest.raises(ValueError):
+            check_member(page, linked, content, "8-K")
+
+
+@pytest.mark.parametrize(
+    "suffix", [".xsd", "_htm.xml", "_cal.xml", "_pre.xml", "_lab.xml", "_def.xml"]
+)
+def test_html_and_truncated_xml_are_not_filing_components(suffix):
+    from valuation.ledger_intake import validate_component
+
+    for raw in (cover("10-K"), b"<broken></broken", b"<empty/>"):
+        with pytest.raises(ValueError):
+            validate_component(
+                raw,
+                "report" + suffix,
+                dict(form="10-K", end="2025-12-19"),
+                "0000000001",
+                ({"report.xsd"}, {"https://example.org/schema"}),
+            )
+
+
+def test_filing_specific_schema_and_linkbase():
+    from valuation.ledger_intake import validate_component
+
+    schemas = ({"report.xsd"}, {"https://example.org/schema"})
+    xsd = b'<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="https://example.org/schema"><element name="Label" type="string"/></schema>'
+    link = b'<linkbase xmlns="http://www.xbrl.org/2003/linkbase" xmlns:xlink="http://www.w3.org/1999/xlink"><presentationLink><loc xlink:href="report.xsd#Label"/></presentationLink></linkbase>'
+    validate_component(xsd, "report.xsd", {}, None, schemas)
+    validate_component(link, "report_pre.xml", {}, None, schemas)
+    for body, name in [
+        (xsd, "other.xsd"),
+        (xsd.replace(b"example.org", b"example.net"), "report.xsd"),
+        (link, "report_cal.xml"),
+        (link.replace(b"report.xsd", b"other.xsd"), "report_pre.xml"),
+    ]:
+        with pytest.raises(ValueError):
+            validate_component(body, name, {}, None, schemas)
