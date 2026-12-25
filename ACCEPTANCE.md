@@ -328,9 +328,13 @@ Test privacy with a disposable marker outside the repository. Check staged chang
 
 ## R11 Reusable financials
 
-Use [ADR 013](docs/ADR-013.md) and [issue #6](https://github.com/prashsub/AccountingForValuation/issues/6). These are future acceptance criteria. Preserve the R10D stop, all unresolved evidence requirements, financial controls and data restrictions. Use permitted existing cases and temporary copies. Keep private inputs, watchlist membership, order, results and identifiers out of public artifacts.
+Use [ADR 013](docs/ADR-013.md) and [issue #6](https://github.com/prashsub/AccountingForValuation/issues/6). Begin only under a separate R11 assignment. Preserve the R10 evidence blocks, financial controls and data restrictions. Use temporary copies. The plan grants no new source access or contact reuse. Keep private inputs, watchlist membership, order, results and identifiers out of public artifacts.
 
 ### R11-01 Audit current paths
+
+Before implementation, fix the sample, review cutoffs, eligible evidence and selection rule privately. Include the existing control and at least three other real ordinary operating companies, prioritizing existing permitted evidence. Include an unfamiliar reporting presentation and a partial case. Hold the sample fixed through R11-09. Keep specialist and international limitations visible separately. Use the four open R10 cases to classify gaps without expanding into specialist valuation.
+
+For each security and cutoff record identity, discovery, verified original intake, context extraction, mapping, reconciliation, valuation, matched price and valid inversion separately. Count unique issuers and securities distinctly. Show numerator and denominator against all attempts, with unattempted, assisted, withheld and failed results visible. Record requests, versions reused, manual selections, configuration edits and active time on first run and refresh. Label unmeasured effort unknown.
 
 Trace one supported and one withheld result through ingestion, storage, extraction, mapping, reconciliation, valuation, pricing and rendering. Record the actual modules, persisted boundaries, duplicate transformations and cache dependencies across ticker, watchlist and history paths. Establish baseline economics, gaps, reads and writes. Identify the smallest reversible changes and existing components to reuse.
 
@@ -338,13 +342,21 @@ Trace one supported and one withheld result through ingestion, storage, extracti
 
 Define each record's grain, key, owner, version, lineage and eligibility. Test issuer versus security identity, dated aliases, filing revisions, multiple contexts, availability versus capture, currency, scale and many-to-many lineage without double counting. Demonstrate a prior-version read, rejection of incompatible input and rollback on copies. Keep reported, normalized, assumed and market quantities distinguishable.
 
+Persist the stage, status, reason, affected scope, evidence references and next action. Distinguish identity ambiguity, missing or unauthorized source, transfer or integrity failure, extraction failure, unmapped context, unresolved accounting judgment, unsupported method and incompatible price. Preserve downstream steps as skipped where prerequisites fail. Test that the same missing result can have different traceable causes.
+
 ### R11-03 Persist ingestion
+
+From a ticker, cutoff and requested history, resolve the dated issuer and listing. Discover annual, interim and amended filings including older index pages. Build a private manifest of eligible accessions and required original documents, showing already verified, missing, conflicting and restricted versions. Require a defensible identity before fetching. A filing lead or aggregate issuer balance alone cannot establish original statement coverage.
+
+Implement a bounded, explicit acquisition step for permitted gaps with receipts, digests, deduplication, request limits, backoff and denial stops. Respect [source controls](docs/FILINGS.md) and current authorization. Validate document identity and completeness before publishing it for extraction. Persist authorized originals before parsing, including when extraction or valuation fails. Keep offline import and replay usable without credentials. Exercise the same intake path using permitted real responses and a recording transport offline. Distinguish replay from actual online retrieval. If live access is unavailable, document missing permissions or inputs and leave live verification unclaimed.
 
 Stage a permitted annual filing, interim filing and correction. Verify identical retries, conflicting identities, partial-write recovery, integrity checks, amendment links and as-of replay without look-ahead. Prove a revoked grant cannot leak through a cache or derived output. Preserve the last valid authorized version after a failed write. No polling or implicit downloads.
 
 ### R11-04 Separate transformations
 
 Re-extract from retained evidence offline. Trace one value through source context, standardized concept, reconciliation, claim allocation and a reversible adjustment. Distinguish unavailable amounts from zero. Test a profile exception, a rejected near miss and reversal. Retain the original observation and explain every difference. A missing claim withholds only dependent measures.
+
+Reproduce an unavailable document, an extraction failure and a reconciliation exception with distinct remedies. Store the reason, evidence, scope, effective dates and invalidation conditions for assisted mappings or treatments. Reuse valid decisions across filings. Reopen changed contexts for review. Avoid issuer-specific code branches.
 
 ### R11-05 Financial repository
 
@@ -358,15 +370,21 @@ Reconnect Penman through the versioned financial contract. Deny access to provid
 
 Exercise every row of the [refresh matrix](docs/ADR-013.md#what-changes-on-refresh). Record stage executions, reads and reused identities. Verify unrelated issuers and earlier cutoffs, safe restart, restoration after reversal and clean-run equivalence. A quote-only refresh must leave financials and the forward estimate unchanged. A later filing must avoid reacquiring unchanged inputs.
 
+On a temporary copy with a missing historical period, capture the request manifest, restore only the missing evidence, apply a later filing and repeat unchanged. Verify the exact requests and writes. Require no repeat entry of still-valid profile decisions and no duplicate document retrieval. Change applicability and verify that only affected judgments return for review. Replay the original cutoff unchanged.
+
 ### R11-08 Demonstrate the investor review
 
 From a clean local installation, enter a ticker and cutoff, resolve identity and process permitted staged filings without credentials, a broker or cloud services. Repeat in a batch. Record first-time assistance separately from refresh. Replay the first review offline after a later filing. Explain what the business delivered, what the earlier price required and which assumptions changed.
+
+Repeat the R11-01 measurements across the fixed sample from the same installed entry point. Show first-pass, assisted and subsequent results. Demonstrate original-to-reconciled financials on at least one additional ordinary issuer and trace one real gap through resolution. Separate gains from additional evidence, improved processing and analyst intervention using a matched-input rerun. Show all remaining gaps, including unchanged valuation coverage if applicable. A green regression suite or a control-only replay cannot substitute for transfer evidence.
 
 Show sustainable earnings, a conditional Penman value or range under explicit assumptions and a separately identified no-growth benchmark. Use the latest eligible raw close by the review cutoff under the [quote policy](docs/ADR-012.md). Show session, freshness, basis, tier, signed gap, share of price and implied residual earnings growth. Reprice valid inversions independently within one cent. Test reinvestment, incremental returns and duration against comparable history, including contrary evidence and gaps. Explain alternative assumptions and transaction effects. Never treat the implied rate as a unique forecast or issue a purchase verdict.
 
 Demonstrate a missing or incompatible close, unresolved accounting and an unsupported security. Preserve supported work, reasons and the next evidence needed. Produce matching local HTML and JSON. Run [public checks](#public-commands), [installed controls](#installed-wheel-and-financial-controls), planner, boundary and archive regressions. Prepare a sanitized review packet with reproducible commands, changes, coverage denominators and remaining exceptions.
 
 ### R11-09 Independent architecture review
+
+Independently check the sample and denominators against the baseline. Reproduce a non-control issuer from original documents, a failure with its remedy, historical backfill and a later filing. Verify request counts, assistance claims, disclosure of untested live access and preservation of the original review.
 
 An independent reviewer records the exact SHA, evidence, findings and disposition. Reproduce the engine-disabled read, forward economics, quote isolation, vintage replay, permissions, recovery and rollback. Compare source and installed behavior with the baseline. Report inherited failures separately and require correction and re-review of material regressions. Implementation evidence alone cannot close this row. This review confers no financial, release or data permissions.
 
