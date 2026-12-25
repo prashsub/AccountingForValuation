@@ -1,10 +1,25 @@
 # Research vision
 
-An investor should be able to reopen a valuation years later, see what the price required the business to earn, and challenge the conclusion using only evidence available at the time.
+**What growth am I paying for, and can this business sustain it?**
+
+AccountingForValuation starts with what a business has reported. Estimate what its existing earnings power supports, uncover what else the quoted price requires and test those expectations against the economics of the business. An investor should be able to reopen that assessment years later and challenge it using only evidence available at the time.
 
 AccountingForValuation aims to make that research free to run locally, open to inspection and reproducible by another analyst. Stephen Penman’s *Accounting for Value* is the starting point. The [methodology](docs/METHODOLOGY.md) documents the calculations and the assumptions we own.
 
 This is a direction for the project. See [current capabilities](docs/STATUS.md) for what works today, the [roadmap](ROADMAP.md) for priorities and the [backlog](BACKLOG.md) for authorized implementation work under the [project rules](AGENTS.md).
+
+## How to read a price
+
+1. **Start with the accounts.** Reconcile the common shareholder's claim, book value, earnings, share count and distributions. Show the reported figures alongside each normalization, its source and its effect. Let the reader reject a judgment.
+2. **Estimate an anchor before looking at price.** Add to book value the capitalized earnings above the required return on that book. Assume those residual earnings remain level. This is a conditional reference value. Sustainable earnings, persistence and the investor's required return are judgments. Zero growth in residual earnings can coexist with growing sales or EPS.
+3. **Work backwards from the quote.** Show the premium or discount to that anchor in dollars and as a share of price. A price admits many combinations of growth, risk and duration. Explain what must hold under each stated assumption and check that the calculation reproduces the quote. A premium alone cannot establish overvaluation.
+4. **Challenge the implied economics.** How long would exceptional returns have to last? What investment, margins and returns on new capital would fund the growth? Compare these requirements with the company's history. Show the strongest contrary evidence, what a future filing could resolve and when the evidence is insufficient.
+
+## A limited role for forecasting
+
+Forecasting supports the estimate of current earnings power. Use the latest eligible annual and interim reports and a transparent one-year estimate where needed. Extend to a second year only for a specific, documented reason. Keep longer projections available as separately labeled scenarios. Never tune the anchor to the quote.
+
+Keep reported facts, accounting judgments, investor assumptions, forward estimates and market-implied expectations separately inspectable. The investor can change the required return without rewriting the underlying facts. A new forecasting method must earn its place through point-in-time tests against a simple baseline. The core assessment must remain reproducible offline without a forecasting service.
 
 ## Four questions for every assessment
 
@@ -36,4 +51,4 @@ Management describes a rise in distribution costs as temporary. A second disclos
 - Build a dimensional model as a read-only view over evidence and results if research questions warrant it. Keep metric meaning and dated relationships portable. A semantic layer or ontology should remain usable without a particular cloud, database or AI provider.
 - Keep the [shared assessment contract](docs/ADR-004.md) usable offline. Any future batch, web or mobile client should consume the same authorized results and respect data permissions.
 
-Revisit these questions after the Penman audit. Promote an idea to the roadmap when there is a concrete investor question and a way to test the answer. This page creates no implementation tasks.
+Promote an idea to the roadmap when there is a concrete investor question and a way to test the answer. This page creates no implementation tasks.

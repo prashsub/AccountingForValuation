@@ -4,7 +4,7 @@ Run `python tools/check_plan.py` from the root. This table is authoritative. Row
 
 Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependencies or no evidence. Separate dependency IDs with commas. For blocked, paused or done rows link a specific [progress entry](docs/PROGRESS.md) or a commit with the required evidence. Keep each row on one line, without embedded vertical bars. Preserve IDs and existing decision rights.
 
-**Current handoff** · Run [R1 and R2](ACCEPTANCE.md#r1-and-r2-delivery-rules) only. Deliver a real single-ticker report and a defensible Microsoft scenario analysis from existing permitted evidence. Start with [the decision](docs/ADR-011.md). Do not start R3, M16, intake or release work. No new filings, SEC contact reuse, new quotes or spending. Preserve the M13 freeze, PG holdout, owner decisions and independent reviews. Keep #3 and #5 open.
+**Current handoff** · Implement [R2.5 through R6](ACCEPTANCE.md#r25-through-r6-delivery-rules) in order. R2-04 is R2.5. Use the [review](docs/reviews/46f3437/README.md) and existing permitted Microsoft evidence for both dates. Keep the earlier research reproducible. No expansion to other issuers, new filings, SEC contact reuse, new quotes, spending, intake or release work. Preserve the M13 freeze, PG holdout, owner decisions and independent reviews. Keep #3 and #5 open.
 
 **Paused** means deliberately out of scope, including when dependencies later pass. Resume M16 only by explicit project-owner direction. Restore M16-01 through M16-03 to `todo` and M16-04 to its [previous block](docs/PROGRESS.md#review-a3d1fcf) on resumption unless separately resolved. Pausing grants no new data permission. [Three known archive failures](docs/reviews/a3d1fcf/README.md) remain visible. Neither historical Microsoft screen is newly eligible.
 
@@ -17,6 +17,11 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R2-01 | - | auto | done | [Explain Microsoft](ACCEPTANCE.md#r2-01-microsoft-evidence) from two historical snapshots and diagnose the original earnings decline. | [proof](docs/PROGRESS.md#r2-01-attempt-1) |
 | R2-02 | R2-01 | auto | done | [Model the business](ACCEPTANCE.md#r2-02-business-forecast) with independent scenario drivers, terminal alternatives and distribution checks. | [proof](docs/PROGRESS.md#r2-02-attempt-1) |
 | R2-03 | R1-03, R2-02 | auto | done | [Run Microsoft end to end](ACCEPTANCE.md#r2-03-two-date-demonstration) through the same installed command, challenge the market and explain the change. | [proof](docs/PROGRESS.md#r2-03-attempt-1) |
+| R2-04 | R2-03 | auto | todo | [R2.5](ACCEPTANCE.md#r2-04-interim-evidence) · Reconcile interim evidence and normalized earnings at both Microsoft cutoffs. | - |
+| R3-01 | R2-04 | auto | todo | [Calculate the accounting anchor](ACCEPTANCE.md#r3-01-accounting-anchor) independently of price and reconcile it per share. | - |
+| R4-01 | R3-01 | auto | todo | [Infer conditional growth](ACCEPTANCE.md#r4-01-implied-growth) and reprice eligible quotes across required returns. | - |
+| R5-01 | R4-01 | auto | todo | [Test funding and duration](ACCEPTANCE.md#r5-01-funding-and-duration) under explicit return and continuation assumptions. | - |
+| R6-01 | R5-01 | auto | todo | [Assess sustainability](ACCEPTANCE.md#r6-01-sustainability) and explain the two dated reports with sourced evidence and limitations. | - |
 | M0-01 | - | auto | done | Persist ordered selection independently of deduplicated filing content. Test 3000 → 6000 → 3000 after reopen, unchanged retry, timestamp ties and migration from an old database. | [proof](docs/PROGRESS.md#m0-repair-review) |
 | M0-02 | - | auto | done | Prevent older configured cutoffs advancing ordinary scan or refresh. Exercise mixed issuers, ticker and claim aliases, equal dates, explicit historical runs and current exports after rejection. | [proof](docs/PROGRESS.md#m0-repair-review) |
 | M0-03 | - | auto | done | Bind decisions to versioned normalized evidence per security, claim and source. Reject changed shares under S2, preserve price moves and equivalent formatting, and test disappearing and returning sources. | [proof](docs/PROGRESS.md#m0-repair-review) |
@@ -114,4 +119,4 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | M7-04 | M7-03 | owner | todo | Decide release scope, repository visibility, merge and distribution terms explicitly. Preserve the existing license unless separately authorized and rights are established. | - |
 <!-- plan:end -->
 
-The first six rows reflect the [verified repairs](docs/PROGRESS.md#m0-repair-review) following the [independent review](docs/reviews/e38018f/AFV-Independent-Review.md). Reconcile any newer Windows work before editing. A live deployment is independent of local release readiness. A public fixture cannot substitute for a claimed real-filing trial.
+The original M0 repair rows reflect the [verified repairs](docs/PROGRESS.md#m0-repair-review) following the [independent review](docs/reviews/e38018f/AFV-Independent-Review.md). Reconcile any newer Windows work before editing. A live deployment is independent of local release readiness. A public fixture cannot substitute for a claimed real-filing trial.

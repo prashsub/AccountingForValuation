@@ -1,21 +1,28 @@
 # Delivery roadmap
 
-Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTANCE.md) for proof. The [research vision](VISION.md) describes future possibilities outside the queue. Milestones express outcomes. Independent tasks may proceed while a decision is pending. A milestone remains open until all its rows have evidence.
+Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTANCE.md) for proof. The [research vision](VISION.md) sets the investment question and the limits of forecasting. Milestones express outcomes. Independent tasks may proceed while a decision is pending. A milestone remains open until all its rows have evidence.
 
 ## Priorities
 
-**One ticker, one useful report, then a repeatable refresh.** Start with an investor's short watchlist. Take permitted annual statements, estimate what one common share could be worth under explicit assumptions, compare a compatible market price and explain the difference. The [product decision](docs/ADR-011.md) separates an indicative research range from verified ownership and investment decisions. See [status](docs/STATUS.md) for current capabilities.
+**What growth does the price require, and can the business sustain it?** Build on the completed R1 workflow and R2 experiments. Use Microsoft's 2025-12-19 and 2026-12-18 assessments to test a reusable method. Start with the accounts, freeze a price-independent anchor, then assess the economic demands of the quote. Keep the R2 five-year scenarios as controls. The [product decision](docs/ADR-011.md) keeps this analysis indicative. See [status](docs/STATUS.md) for shipped capabilities.
 
-**Active work is limited to R1 and R2.** [M16](ACCEPTANCE.md#m16-restore-evidence-and-test-transfer) is paused in full. Its [known failures](docs/reviews/a3d1fcf/README.md) remain open. M11-08 and every existing review, owner and release decision retain their original standards. Windows Codex uses the [live queue](BACKLOG.md). R3–R6 describe direction only.
+**Current scope covers R2.5 through R6.** Follow the [live queue](BACKLOG.md) and [proof requirements](ACCEPTANCE.md#r25-through-r6-delivery-rules). R2.5 uses task ID `R2-04` under the existing planner format. The [independent review](docs/reviews/46f3437/README.md) motivates the interim correction. Keep [M16](ACCEPTANCE.md#m16-restore-evidence-and-test-transfer) paused, its [known failures](docs/reviews/a3d1fcf/README.md) visible and every review, owner and release gate intact, including M11-08.
 
 | Stage | Investor outcome | Evidence of progress |
 |---|---|---|
 | [R1 · One ticker](ACCEPTANCE.md#r1-01-one-ticker) | Evaluate one real operating company locally with one command. | An installed run produces a sourced indicative range, warnings and reusable HTML/JSON. Exercise an update, an ambiguous case and a refusal. |
 | [R2 · Microsoft](ACCEPTANCE.md#r2-01-microsoft-evidence) | Understand the business assumptions behind two dated estimates. | Reconstruct the old path, produce a defensible independent range, show matched price comparisons where supported, challenge expectations and explain changes. Track missing comparisons explicitly. |
-| R3 · Five companies | Onboard five real companies with different reporting and business models. | Store effective-dated profiles. Measure first-run effort versus refresh. Promote recurring exceptions only after independent transfer and rejection tests. |
-| R4 · Ten companies | Run the same command on a diverse watchlist, then update only changed inputs. | Measure incremental coverage, unattended refresh and new code required. Preserve the original ten-company proof and first PG holdout until its prerequisites pass. |
-| R5 · Historical validation | Understand when forecasts mislead. | Freeze inputs at each cutoff, measure subsequent earnings and return forecast errors against simple baselines, separate revisions, and test sensitivity and false acceptances. Market price is not ground truth for intrinsic value. |
-| R6 · Broader screening | Expand first to 50, then toward the S&P 500 and Russell 2000. | Use permitted dated membership, delistings and representative cohorts. Report unsupported sectors and losses. Validate separate methods for financials and other distinct claims before coverage claims. |
+| [R2.5 · Interim evidence](ACCEPTANCE.md#r2-04-interim-evidence) | What was already known by each assessment date? | Reconcile the September quarter to annual and trailing figures. Explain the remaining nine months, bridge equity and distributions once, and isolate normalization effects. |
+| [R3 · Accounting anchor](ACCEPTANCE.md#r3-01-accounting-anchor) | What does sustainable earnings power support without growth in residual earnings? | Show book, capital charge, residual earnings and anchor per share under explicit assumptions. Repeat without a quote. |
+| [R4 · Implied growth](ACCEPTANCE.md#r4-01-implied-growth) | How much of the quote depends on future performance? | Show the signed gap, its share of price and implied residual earnings growth across required returns. Independently reproduce the quote or explain why the inversion fails. |
+| [R5 · Funding and duration](ACCEPTANCE.md#r5-01-funding-and-duration) | What must management deliver, and for how long? | Translate each scenario into required returns, reinvestment and distributions. Bound the years of growth needed under an explicit continuation rule. |
+| [R6 · Sustainability](ACCEPTANCE.md#r6-01-sustainability) | Has the business demonstrated the economics the price requires? | Deliver two dated reports. Compare historical performance with requirements, cite contrary evidence, explain changes and withhold unsupported conclusions. |
+
+### Later work outside this sprint
+
+- **R7 · Transfer to ten companies.** Start with five diverse issuers. Measure onboarding effort, historical evidence coverage, refusals and incremental refresh on the way to ten. Preserve the original ten-company proof and PG holdout conditions. Microsoft alone cannot establish transferability.
+- **R8 · Optional forecast evaluation.** Compare simple one- or two-year baselines with alternatives using information available at each cutoff. Separate revisions and later outcomes. Require demonstrable out-of-sample improvement before adoption. Keep all providers optional.
+- **Broader screening** follows validated transfer. Stage expansion to 50 and then larger dated universes with delistings, coverage limits and separate validation for distinct claim structures.
 
 ### How we measure progress
 

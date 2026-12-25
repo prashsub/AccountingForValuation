@@ -27,7 +27,7 @@ Check native command exit codes individually in PowerShell. Record failures befo
 
 ## R1 and R2 delivery rules
 
-**Deliver the report first.** Follow [ADR 011](docs/ADR-011.md) and the [architecture](ARCHITECTURE.md#single-ticker-research-path). Run one automatic row at a time in planner order. R2-01 and R2-02 can contain useful independent work if the R1 path blocks. Record the exact missing input and the highest supported result, then continue eligible work. Preserve the existing M gates and frozen replays. R3–R6 are future plans. M16 is paused even if an old condition changes.
+**Deliver the report first.** Follow [ADR 011](docs/ADR-011.md) and the [architecture](ARCHITECTURE.md#single-ticker-research-path). Run one automatic row at a time in planner order. R2-01 and R2-02 can contain useful independent work if the R1 path blocks. Record the exact missing input and the highest supported result, then continue eligible work. Preserve the existing M gates and frozen replays. The [next sprint](#r25-through-r6-delivery-rules) builds on these completed tasks. M16 is paused even if an old condition changes.
 
 - Use existing permitted local real captures only. No purchases, new quotes, filing downloads, SEC contact reuse, PG access, synthetic financial examples or hosted services. No new infrastructure, company hardcoding, vendor surveys or changes to defaults. Read-only reference to the existing [Penman audit](docs/PENMAN-AUDIT.md) is sufficient. Keep restricted materials outside Git.
 - Reproduce the reviewed baseline once. Follow [public commands](#public-commands) and the [wheel controls](#installed-wheel-and-financial-controls). Run the archived cases listed under [M11](#m11-intrinsic-value-and-entry-price) explicitly. Record the exact [three inherited failures](docs/reviews/a3d1fcf/README.md) at 793145e, two partitions of the incorporated accession test and one spaced item test. Do not edit, skip or mark them expected. Report them separately and never claim the full archive is green while they persist. Only unchanged, unrelated baseline failures can remain open for these research tasks. A new regression or reliance on a compromised conclusion blocks the affected work.
@@ -70,6 +70,43 @@ Separate returns on existing capital from returns on incremental investment. Der
 Run both dates through the same installed R1 command. Preserve the original 108 sensitivities and old experiments separately. Deliver two real, price-independent Microsoft ranges with evidence, explanations, sensitivities and explicit achieved status. Explain changes due to filings, business assumptions, valuation method, passage of time and price. Label any unexplained residual. Prove that the later run cannot change the earlier one. A report with an unsupported range is partial work.
 
 For every eligible price comparison, show price relative to the range, implied residual growth or return if identifiable, and test economic feasibility. Reprice within one cent. Label implied expectations separately from forward estimates. Attempt both permitted historical closes. If a match cannot be supported, retain the valid annual range and record the specific gap. Count a missing comparison explicitly and leave this end-to-end task blocked if neither date has a defensible comparison. Report the exact counts for ranges, comparisons and refusals. No new GO or NO-GO follows.
+
+## R2.5 through R6 delivery rules
+
+Follow the [vision](VISION.md), [queue](BACKLOG.md) and [R1 and R2 controls](#r1-and-r2-delivery-rules) on evidence, privacy, regressions and installed runs. Use Microsoft at 2025-12-19 and 2026-12-18 with the existing permitted captures. Reuse the installed ticker workflow, shared model and report formats. Keep the new analysis opt-in and indicative. No financial default, investment decision or issue closure changes. Preserve the frozen R1/R2 outputs, 108 sensitivities, M13 freeze, PG holdout and M16 pause.
+
+- Reproduce the [review findings](docs/reviews/46f3437/README.md) first. Include its [12 checks](docs/reviews/46f3437/acceptance_cases.py) alongside existing archives. Run the [public commands](#public-commands) and [wheel checks](#installed-wheel-and-financial-controls) at each milestone. Record inherited failures separately. Protect all earlier evidence and record new assumptions by version. No tuning to a quote or later outcome.
+- Exercise each stage on both dates. Test supported calculations independently and invalid inputs explicitly. Record exact counts, missing prerequisites and safe evidence in the progress log. Missing private inputs block the corresponding demonstration. A mathematical refusal with verified inputs is a valid outcome. Demonstrate a successful real calculation for each quantitative stage before closing it. Never commit private inputs, quotes, inferred rates or generated reports.
+
+### R2-04 Interim evidence
+
+R2.5 addresses the flat first year documented in the review. Reconstruct the annual and September-quarter evidence as known at each cutoff. For additive flows reconcile trailing twelve months to annual less prior comparable quarter plus current quarter. Reconcile common earnings, book, investment, shares, net distributions and the remaining date adjustment. Use period-end balances for stocks. Prove no duplicate quarter, dividend, capital charge or use of later filings.
+
+Show the original implied remaining nine months beside a transparent seasonal baseline using actual Q1 plus the prior comparable nine months. Explain any departures. Keep this fiscal-year diagnostic separate from forward twelve-month earnings power. Reconcile each permitted normalization to the reported amount and show sensitivity to material nonrecurring items. Label unsupported adjustments. Limit new forward estimates to one year unless a second is justified. No forecasting platform or model search.
+
+### R3-01 Accounting anchor
+
+At one economic date and on a consistent common equity basis show opening book B, sustainable next-year earnings E, required equity return r, capital charge rB and residual earnings RE = E − rB. For positive r and a defensible level stream, compute A = B + RE/r. Cross-check against E/r before date adjustments. Show total and per-share reconciliation, share basis, timing, persistence assumption and sensitivity to normalization. Withhold unsupported persistence.
+
+Distinguish the anchor from reported book, the original five-year model and any investment conclusion. Use the existing 8%, 10% and 12% research hurdles as sensitivities with other economic inputs held fixed. Prove that removing or changing a quote leaves the frozen inputs and anchors unchanged.
+
+### R4-01 Implied growth
+
+Match only compatible dated quotes. Report signed price less dated anchor in currency per share and as a fraction of the positive quote. Reconcile book, capitalized residuals, timing and gap to price. For each hurdle recompute RE. On the same date and basis as B, solve P = B + RE/(r − g) for perpetual residual earnings growth. Reverse the date bridge before solving and restore it when checking the quote. Keep the existing post-year-five inversion separate.
+
+Independently reprice every accepted solution to within one cent per share. Test zero and negative growth, missing quotes, near-zero denominators, nonpositive residuals, incompatible signs, instability and non-convergence. Explain any refusal or ambiguity. Require g < r for this perpetuity. Show that growth is conditional on the assumptions and distinct from sales or EPS growth.
+
+### R5-01 Funding and duration
+
+Under stated, consistent incremental equity returns, translate required changes in residual earnings into earnings, reinvestment, retention and feasible distributions. Reconcile book roll-forward and funding timing. Separate measured returns from assumed ones. Flag insufficient spreads, payout conflicts and external capital needs. Distinguish a limiting retention ratio from the first year's funding need.
+
+For a disclosed range of growth rates, vary the number of growth years from a common first residual, then hold residual earnings level. Document the first growth period and terminal timing. Verify the crossing with adjacent annual values or independently reprice an exact solution. Distinguish an anchor already sufficient, a finite crossing, a search bound and mathematical impossibility. A finite growth phase may exceed r. Keep duration conditional on the continuation rule and separate from the life of the business.
+
+### R6-01 Sustainability
+
+Compare requirements with like-for-like historical residual earnings, margins, asset turnover, capital intensity, incremental returns and funding capacity. Show comparable 3-, 5- and 10-year windows where supported, actual periods used and explicit gaps. Avoid growth rates across invalid bases. Flag distortion from financing, acquisitions, share changes and investment gains where material. Cite filing context, dates, calculation and contrary evidence for each judgment. Explain what a later filing could confirm or disprove. No opaque score or forced verdict.
+
+Run both cutoffs through the installed CLI outside the checkout. Inspect HTML at desktop and mobile widths and verify JSON parity, offline replay and earlier-date immutability. Lead with the accounting anchor, price gap, conditional requirements and evidence for and against sustainability. Explain the change across dates by fundamentals, adjustments, assumptions, time and market price, identifying any remainder. Show unavailable comparisons and limitations prominently. Keep the R2 scenarios separately accessible.
 
 ## M0 · Baseline and repair gate
 
