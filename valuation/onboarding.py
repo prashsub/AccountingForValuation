@@ -139,3 +139,50 @@ def exposures(rows):
                 if s != row["input"]
             }
         )
+
+
+def listing_review(row):
+    """Route private research leads to checks. Never certify a claim from intake text."""
+    review = row.get("review", {})
+    lead = review.get("classification", {})
+    item = row.get("identity", {})
+    claim = lead.get("claim")
+    ratio = lead.get("ordinary_per_receipt", item.get("ordinary_per_receipt"))
+    basis = lead.get("basis")
+    quote = review.get("quote_currency")
+    questions = {}
+    if not item or row.get("catalog", {}).get("venue_conflict"):
+        questions["calendar"] = (
+            "Confirm the dated exchange, symbol changes, local session and corporate actions."
+        )
+    if claim == "depositary receipt" or ratio is not None or item.get("instrument") == "receipt":
+        questions["conversion"] = (
+            "Verify the effective agreement, ordinary shares per receipt, underlying count, fees, splits and distribution rights."
+        )
+    if (claim and claim not in ("common candidate", "common")) or (
+        item and item.get("claim") != "common"
+    ):
+        questions["class"] = (
+            "Tie voting, conversion, dividend and liquidation rights to the actual class and period-end count."
+        )
+    if (basis and basis != "US GAAP / USD") or item.get("standard", "US-GAAP") != "US-GAAP":
+        questions["policy"] = (
+            "Verify reporting standard, consolidation scope and accounting policy differences."
+        )
+    if (
+        "conversion" in questions
+        or (quote and quote != "USD")
+        or (basis and not basis.endswith(" / USD"))
+        or any(item.get(k, "USD") != "USD" for k in ("reporting_currency", "trading_currency"))
+    ):
+        questions["FX"] = (
+            "Check reported and traded units, currency and dated FX source, time and direction. Never assume parity."
+        )
+    if questions:
+        return dict(
+            claim_lead=claim,
+            ratio_lead=ratio,
+            basis_lead=basis,
+            quote_lead=quote,
+            questions=questions,
+        )

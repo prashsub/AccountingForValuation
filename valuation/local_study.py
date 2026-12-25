@@ -6,7 +6,7 @@ from .annual_screen import read
 from .bundles import check
 from .company import bind
 from .history import revision
-from .onboarding import SPECIAL, exposures, investigate, listing_gap, trace
+from .onboarding import SPECIAL, exposures, investigate, listing_gap, listing_review, trace
 from .refresh_watch import commit, staged
 from .research_watch import shift
 from .rolling import clock, refresh_session
@@ -52,6 +52,23 @@ def assess(row, cfg, rev):
         basis["ordinary_per_receipt"] = classification["ordinary_per_receipt"]
     if basis:
         row["listing_gap"] = listing_gap(basis)
+    listing = listing_review(row)
+    if listing:
+        row["listing_review"] = listing
+        checks = listing["questions"]
+        if "identity" in row and not row.get("listing_gap"):
+            for problem in ("conversion", "class", "policy", "FX"):
+                # An unverified domestic currency lead requests a check. It cannot
+                # replace a reviewed USD basis or authorize a price.
+                if (
+                    problem == "FX"
+                    and listing["quote_lead"] == "USD candidate"
+                    and listing["basis_lead"] == "US GAAP / USD"
+                ):
+                    continue
+                if problem in checks:
+                    row["listing_gap"] = checks[problem]
+                    break
     if route in SPECIAL:
         row.update(status="withheld", gap=" ".join(SPECIAL[route]), overlap_check=True)
         return False
@@ -134,6 +151,18 @@ def study(rows, config, dates):
         previous[key] = row
         if key in records:
             row["review"] = records[key]
+        if (
+            "capital" in config
+            and row.get("review", {}).get("classification", {}).get("route") == "bank"
+        ):
+            from .capital_review import review_capital
+
+            try:
+                row["capital_review"] = review_capital(config["capital"], row)
+            except (KeyError, OSError, TypeError, ValueError, ArithmeticError, AttributeError):
+                row["capital_gap"] = (
+                    "Verify the dated capital review, regulator identifiers, Table 1 and original disclosures."
+                )
         if "screen" in config:
             try:
                 attach(screen, screens, row)

@@ -38,14 +38,17 @@ function update(){
  const sort=get("sort").value;
  const matches=(k,v)=>!get(k).value || get(k).value===v;
  let visible=0;
+ const results=get("results");
  items.sort((a,b)=>sort==="name"?a.dataset.name.localeCompare(b.dataset.name):
    Number(b.dataset[sort])-Number(a.dataset[sort]) || Number(b.dataset.order)-Number(a.dataset.order));
- for(const item of items){
+ for(const [index,item] of items.entries()){
    const d=item.dataset;
    item.hidden=!(matches("status",d.status)&&matches("date",d.date)&&
      d.name.toLowerCase().includes(get("filter").value.trim().toLowerCase()));
    if(!item.hidden) visible++;
-   get("results").append(item);
+   // A filter change also fires on blur, between pointer down and click.
+   // Reparenting a summary during that event cancels the click.
+   if(results.children[index]!==item) results.insertBefore(item,results.children[index]);
  }
  get("count").textContent=visible+" assessments shown";
 }
@@ -135,6 +138,27 @@ def screen_notes(row):
     return s
 
 
+def capital_notes(row):
+    if "capital_gap" in row:
+        return "<p>" + h(row["capital_gap"]) + "</p>"
+    data = row.get("capital_review")
+    if not data:
+        return ""
+    actual, stress, required = data["reported"], data["projected"], data["required_pct"]
+    return f"""<h3>Bank capital · assisted review</h3>
+    <p>Federal Reserve · {h(data["legal_name"])} · requirements table 1, p. {data["page"]}</p>
+    <p>Reported {actual["as_of"]} · common equity tier 1 (CET1) {actual["cet1_pct"]}% ·
+    standardized risk-weighted assets USD {actual["standardized_rwa_usd_bn"]} billion.</p>
+    <p>Required CET1 at the review date · {required["minimum"]}% minimum +
+    {required["stress_buffer"]}% stress buffer + {required["surcharge"]}% surcharge =
+    <b>{required["total"]}%</b>.</p>
+    <p>Hypothetical severe stress · CET1 low {stress["minimum_pct"]}% ·
+    starting ratio less low {stress["decline_pp"]} percentage points · end {stress["ending_pct"]}%.
+    Projected net interest income across the stress horizon USD {stress["net_interest_usd_bn"]} billion.</p>
+    <p>The starting balance predates the decision. The stress path measures a scenario.
+    Neither establishes current surplus, common book or distributable earnings.</p>"""
+
+
 def card(i, row):
     name = h(row["input"])
     date = row["cutoff"]
@@ -166,16 +190,35 @@ def card(i, row):
             + "</p>"
         )
     s += economics(row)
+    s += capital_notes(row)
     s += screen_notes(row)
     s += filing_notes(row)
+    listing = row.get("listing_review")
+    if listing:
+        s += "<h3>Listing leads · unverified</h3>"
+        for field, label in (
+            ("claim_lead", "Claim"),
+            ("ratio_lead", "Ordinary shares per receipt"),
+            ("basis_lead", "Reporting basis"),
+            ("quote_lead", "Quote currency"),
+        ):
+            if listing[field] is not None:
+                s += f"<p>{label} · {h(str(listing[field]))}</p>"
+        s += (
+            "<ul>"
+            + "".join(f"<li>{h(question)}</li>" for question in listing["questions"].values())
+            + "</ul>"
+        )
     for msg in result.get("warnings", []):
         s += "<p>" + h(msg) + "</p>"
-    if row.get("overlap_check") or row.get("related"):
+    if row.get("related"):
         s += (
-            "<p>Review overlapping claims before aggregation. "
+            "<p>Possible exposure overlap with "
             + h(", ".join(row["related"]))
-            + "</p>"
+            + ". Confirm dated ownership and eliminations before aggregation.</p>"
         )
+    elif row.get("overlap_check"):
+        s += "<p>Check for overlapping claims before aggregation.</p>"
     s += "<h3>What to check next</h3>"
     for msg in dict.fromkeys(
         [row.get("gap"), row.get("listing_gap"), note["next"], note["risk"], *note.get("tests", [])]

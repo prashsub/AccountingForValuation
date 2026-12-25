@@ -191,3 +191,41 @@ def test_dashboard_stable_after_snapshot_load():
 
     report, _ = study(resolve(entries("DEMO"), [], DATE), {}, [DATE])
     assert render(report) == render(parse(encode(report)))
+
+
+def test_unresolved_receipt_keeps_every_missing_bridge():
+    from valuation.local_study import study
+
+    row = resolve(entries("DEMO"), [], DATE)[0]
+    row["review"] = dict(
+        classification=dict(
+            claim="depositary receipt", basis="IFRS / EUR", ordinary_per_receipt="1/2"
+        ),
+        quote_currency="USD candidate",
+    )
+    study([row], {}, [DATE])
+    lead = row["listing_review"]
+    assert lead["ratio_lead"] == "1/2"
+    assert "FX" in lead["questions"] and "conversion" in lead["questions"]
+    assert "calendar" in lead["questions"] and "policy" in lead["questions"]
+    assert "assessment" not in row
+
+
+@pytest.mark.parametrize("claim", ["Class A candidate", "depositary receipt"])
+def test_common_profile_cannot_override_incompatible_intake(claim):
+    from valuation.local_study import assess
+
+    row = resolve(entries("DEMO"), [listing(venue="NYSE", claim="common")], DATE)[0]
+    row["review"] = dict(classification=dict(claim=claim))
+    assert not assess(row, {}, "revision")
+    assert row["status"] == "withheld"
+
+
+def test_exposure_leads_do_not_cross_dates():
+    from valuation.onboarding import exposures
+
+    rows = resolve(entries("DEMO\nOTHER"), [], DATE) + resolve(entries("DEMO"), [], "2026-12-18")
+    for row in rows:
+        row["review"] = {"exposures": ["check relationship"]}
+    exposures(rows)
+    assert [r["related"] for r in rows] == [["OTHER"], ["DEMO"], []]
