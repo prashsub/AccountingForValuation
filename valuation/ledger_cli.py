@@ -114,14 +114,12 @@ def main(argv=None):
     try:
         cfg = json.loads(args.config.read_bytes())
         if args.action == "price":
-            from .ledger_market import capture, compare
+            from .close_sources import admit
             from .ledger_transport import Budget
 
             db = Archive(args.store, cfg["rights"])
             request = Budget(args.store, cfg["limit"]) if args.acquire else None
-            source = capture(db, cfg["review"], request)
-            key, _ = compare(db, cfg["review"], source)
-            print(encode(dict(source=source, comparison=key)))
+            print(encode(admit(db, cfg["review"], request)))
             return 0
         if args.action != "intake":
             require(args.offline, "offline only")

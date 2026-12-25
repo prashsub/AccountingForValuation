@@ -6,6 +6,7 @@ from io import BytesIO
 from zipfile import BadZipFile, ZipFile
 
 from .bulk_close import resolve
+from .close_sources import archive_name, compatible
 from .financial_store import day, require
 from .funding import challenge
 from .history import digest
@@ -82,21 +83,11 @@ def verify(db, cfg):
     record = db.get(cfg["estimate"], at)
     require(record["kind"] == "estimate", "freeze first")
     m = record["data"]["value"]
-    i = m["identity"]
     inst = cfg["instrument"]
+    compatible(m, inst, scope["security"], scope["symbol"], at)
     require(
-        m["schema"] == "forward-1"
-        and i["cutoff"] == at
-        and i["symbol"] == scope["symbol"] == inst["symbol"]
-        and m["profile"]["security"] == scope["security"] == inst["security"]
-        and i["listing"]["venue"] == "NYSE"
-        and inst["session"] == at
-        and inst["basis"] == "raw"
-        and inst["currency"] == "USD"
-        and inst["last_split"] <= m["anchors"]["at"] <= at <= inst["through"]
-        and inst["entitlement"] == "detached"
-        and m["entitlement"]["ex"] <= at < m["entitlement"]["payment"]
-        and m["entitlement"] == cfg["distribution"],
+        m["entitlement"] == cfg["distribution"]
+        and cfg["url"].endswith("/" + archive_name(scope["settlement"])),
         "claim or entitlement",
     )
     return m
@@ -126,6 +117,16 @@ def capture(db, cfg, transport=None):
         url, identity, vintage, lambda raw: parse_close(raw, s), origin=ORIGIN
     )
     return key
+
+
+def expectations(model, quote):
+    rows = []
+    price = float(quote["close"])
+    for a in model["anchors"]["rows"]:
+        x = solve(a, price)
+        challenge(a, x, price)
+        rows.append(x)
+    return rows
 
 
 def compare(db, cfg, source):
@@ -177,12 +178,7 @@ def compare(db, cfg, source):
             symbol=s["symbol"],
         )
         quote = resolve(item, {ORIGIN: d["rights"]}, policy=cfg["policy"])
-        rows = []
-        price = float(quote["close"])
-        for a in model["anchors"]["rows"]:
-            x = solve(a, price)
-            challenge(a, x, price)
-            rows.append(x)
+        rows = expectations(model, quote)
         return dict(
             schema="comparison-1",
             quote=quote,
