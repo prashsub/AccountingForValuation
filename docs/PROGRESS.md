@@ -749,3 +749,7 @@ R10-10 recheck after R10-06, R10-07 and R10-09 passed 516 tests each on source a
 ## R11-01 evidence
 
 Fast-forwarded the R10D checkpoint to 2da13d1. Reproduced 516 tests from source and a clean wheel, 25 planner and 16 boundary checks, offline demo and staged replay. Both archive runs returned 62 passes, the three inherited failures and one warning. Froze the private sample, prior hashes, review dates and scope before implementation. The first trial missed a dated alias window. Restored the verified second record from the pinned intake and retained both attempts. Installed first-pass and repeat runs used no network, reused all available accounting snapshots on repeat and retained prior economics. The [path audit](FINANCIAL-REPLAY.md) identifies the valuation embedded in the current cache. `test_denominator_includes_skipped_and_separate_claims` checks denominator preservation. Private records separate file activity, assistance, coverage and skipped stages. No change to R10 blocks.
+
+## R11-02 evidence
+
+Added the [opt-in financial contract](FINANCIAL-REPLAY.md#private-contract-and-rollback). `test_stage_keys_and_rollback`, `test_permission_overrides_vintage_and_content` and the scope and gap tests passed. Verified complete numeric inventory identity including dimensional and nil contexts against an original filing. Rolled the reader version forward and back without altering the prior inventory. Inspected 131 wheel entries. Old stores are unchanged.
