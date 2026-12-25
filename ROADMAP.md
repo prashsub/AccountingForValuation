@@ -2,11 +2,28 @@
 
 Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTANCE.md) for proof. The [research vision](VISION.md) sets the investment question and the limits of forecasting. Milestones express outcomes. Independent tasks may proceed while a decision is pending. A milestone remains open until all its rows have evidence.
 
+## V1 shipping plan
+
+**Ship local V1.0 on March 19, 2027. Freeze features on February 19, 2027.** Baseline agreed December 25, 2026. See the [five investor questions](VISION.md#v1-definition-of-done), [release evidence](ACCEPTANCE.md#v1-release-evidence) and [V1 release issue #8](https://github.com/prashsub/AccountingForValuation/issues/8). The dates below are delivery targets. A milestone passes when its evidence is recorded.
+
+| Target in 2027 | Milestone | Evidence at the checkpoint |
+|---|---|---|
+| January 8 | [R12 · Operating-company coverage](#r12-operating-company-coverage) | Independently verify a new live priced valuation, a second reconciliation, offline replay and measured shortfalls. |
+| January 22 | [Private beta](ACCEPTANCE.md#r13-01-private-beta) | An investor reviews the private list at both cutoffs without a developer. A second user follows the guide independently with separate inputs. |
+| February 5 | [R13 · Supported security types](ACCEPTANCE.md#r13-02-supported-security-types) | Record which claims can be valued, which need review and which are withheld. Test the boundaries. |
+| **February 19** | [R14 · Investment history](ACCEPTANCE.md#r14-01-investment-history) and [feature freeze](ACCEPTANCE.md#r14-02-feature-freeze) | Revisit a prior thesis after a filing. Freeze the supported scope and move enhancements out of V1. |
+| March 5 | [Release candidate](ACCEPTANCE.md#r15-01-release-candidate) | A fresh user installs the versioned candidate and reproduces the documented example, a supported ticker and a refusal. |
+| **March 19** | [Ship V1.0](ACCEPTANCE.md#r15-03-ship-v1) | After independent acceptance and explicit owner approval, distribute the artifact and verify a clean install from the approved channel. |
+
+**Every Friday**, review the fraction of all in-scope security dates with a valid implied growth result, first-run assistance and repeat work, financial defects, independent usability and the next forecast date. Keep denominators and exclusions fixed and sensitive results private. Record the largest blocker, responsible person and next test. Reforecast after R12. Coverage targets measure progress. Each release requirement still needs evidence.
+
+**From February 19**, accept only work that fixes a demonstrated release blocker. Narrow unsupported scope with documented refusals before compromising a financial or privacy control. If a required gate remains open, report the slip, preserve March 19 as the baseline and publish a revised forecast in the plan. April 2 is the two-week contingency review point, with no automatic extension or release approval.
+
 ## Priorities
 
 **What growth does each price require, and can the business sustain it?** Start with reported facts, show the assumptions behind the no-growth anchor, then compare it with a compatible close. When the evidence runs out, show the exact missing input or judgment and how to correct it.
 
-**Next assignment · [R12 operating-company coverage](#r12-operating-company-coverage).** The [independent R11 review](docs/reviews/d4aaf61/README.md) established a working live path. Test it across the existing private universe before expanding. Keep R10 evidence gaps visible and preserve the [research boundary](docs/ADR-011.md), R6 economics, R9 controls and all independent review and release gates.
+**Current assignment · [R12 operating-company coverage](#r12-operating-company-coverage).** The [independent R11 review](docs/reviews/d4aaf61/README.md) established a working live path. Test it across the existing private universe before expanding. Keep R10 evidence gaps visible and preserve the [research boundary](docs/ADR-011.md), R6 economics, R9 controls and all independent review and release gates.
 
 Follow the [long-term review charter](VISION.md#long-term-investment-reviews). Measure how often the same installed workflow produces traceable accounts, a defensible estimate and a testable explanation of the price. A faster replay alone cannot establish improved coverage.
 
@@ -140,11 +157,11 @@ The [independent R11 review](docs/reviews/d4aaf61/README.md) accepted the repair
 
 ### After operating company coverage
 
-- **R13 · Specialized claims.** Address regulated capital, holding-company ownership and international listings, including depositary rights and currency. Keep distinct denominators and retain existing R10 blockers until evidence resolves them.
-- **R14 · Investment history.** Test the original thesis against subsequent earning power, reinvestment and through-cycle returns. Preserve the original evidence vintage.
-- **V1 · Local release.** Demonstrate reliable installation, reproducible ticker reviews and useful explanations of unsupported cases under the existing release gates.
+The [V1 shipping plan](#v1-shipping-plan) governs the next assignments. The private beta opens the R13 work cycle. R13 bounds specialist support and R14 completes the dated investment review. R15 groups packaging, verification and delivery. Each assignment remains subject to the [backlog](BACKLOG.md) and project decision rights.
 
-These later milestones are provisional. Reassess them after R12. Defer additional engines, complex forecasting, major interface work, hosted services, physical star schemas, Databricks metric views and ontology infrastructure. Preserve portable inputs and lineage.
+- **V1.x** · Expand reviewed coverage of banks, holding companies, international claims and additional accounting patterns. Keep outstanding R10 evidence blocks visible until individually resolved.
+- **V2 candidates** · Additional methods, peer research, advanced forecasting, hosted services, physical star schemas, Databricks metric views and ontology work. Preserve portable inputs and lineage. Require a specific investor need before committing.
+- **Outside the charter** · Continuous market monitoring, brokerage integration and trading execution.
 
 ### How we measure progress
 

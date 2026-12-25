@@ -468,6 +468,50 @@ Run [public checks](#public-commands), [clean wheel and controls](#installed-whe
 
 An independent reviewer follows the public instructions from a clean install and records the exact SHA, commands, findings and disposition. Verify scope and denominators against the frozen list privately, including all exclusions and assisted cases. Inspect both live receipt trails, rights, claims and amounts. Reproduce the new priced case, second reconciliation, refusal, profile transfer, repricing, offline replay, price withdrawal and rollback. Confirm unchanged historical controls and privacy. Valid receipts allow review without duplicate downloads. Resolve material findings and repeat affected gates on the repaired revision. Only independent acceptance closes this row. Verify the remote commit before closing the sprint issue. No release or further acquisition follows from review.
 
+## V1 release evidence
+
+Use the [definition of done](VISION.md#v1-definition-of-done), [shipping plan](ROADMAP.md#v1-shipping-plan) and [V1 release issue #8](https://github.com/prashsub/AccountingForValuation/issues/8). The current R12 assignment stops after R12-09. These future tasks grant no acquisition, merge, publication or distribution rights. Keep private evidence, watchlist details, contacts and reports out of Git, packages and public issues. Use sanitized evidence in the progress log.
+
+### R13-01 Private beta
+
+**January 22, 2027.** Run the installed workflow for the frozen list at both review dates with permitted inputs. An investor must be able to review a priced case, inspect evidence and handle a partial case without a code change, a developer or a Codex session. Demonstrate an on-demand update after a filing without repeating still-valid judgments. Record first-time intervention, manual time, unresolved cases and what prevented completion. Reconcile the full private denominator with R12 and explain any missed targets.
+
+A second user follows the guide on a clean setup with separate safe inputs. Record setup dependencies, questions and failures. Correct instructions or workflow defects that prevent independent use and repeat the affected test.
+
+### R13-02 Supported security types
+
+**February 5, 2027.** Publish a privacy-safe support table by business and security type. Exercise ordinary common shares, regulated capital, holding-company ownership, depositary or other share rights and currency differences. Address losses and multiple classes where relevant. For each category demonstrate a supported result, a documented assistance requirement or an actionable refusal. Never force the ordinary-company model onto an incompatible claim.
+
+Limit specialist work to this window. Keep unsupported calculations withheld until independently substantiated. Record unresolved extensions for V1.x. Retain original denominators and R10 holds. A documented scope limit does not resolve a blocked accounting task.
+
+### R14-01 Investment history
+
+**February 19, 2027.** Reopen a real saved review with its original cutoff, source versions, profile, assumptions, price and implied requirement intact. Add a later eligible filing. Show realized changes in earnings, capital investment and returns where comparable. Label revised expectations separately. Explain changes in the estimate, share basis and price, and disclose any unexplained remainder. Never treat a forecast revision as realized performance. Test a missing later price, visible contrary evidence and network-denied replay of the original review.
+
+### R14-02 Feature freeze
+
+**February 19, 2027.** The calendar freeze applies regardless of task status. An independent reviewer records the revision, support table and evidence for all five investor questions. Record omissions and unresolved risks. Keep this gate open until material gaps are resolved or the affected cases are explicitly excluded with tested refusals. Retain the core operating-company workflow.
+
+After freeze, permit only fixes essential to financial correctness, evidence integrity, privacy, source rights, security, installation, reproducibility or completing the agreed supported workflow. For each, record the blocking failure, affected scope, smallest repair, regression proof and reviewer disposition. Defer enhancements to V1.x or later. No date overrides required review.
+
+### R15-01 Release candidate
+
+**March 5, 2027.** Build a versioned local release candidate from an exact revision. Record artifact digest, supported environments, dependencies, permissions, installation, upgrades and rollback. Include a worked example, troubleshooting, known limitations, supported-case table and draft release notes. Keep distribution private pending approval. Prior development builds do not count.
+
+Run [public commands](#public-commands), [clean wheel and financial controls](#installed-wheel-and-financial-controls), planner, boundaries, historical controls and immutable archives. Confirm a fresh user can install the candidate without developer assistance, run the offline demo, review a supported ticker with permitted inputs, inspect a refusal and reproduce the result. Check HTML and JSON parity and the package contents.
+
+### R15-02 Release verification
+
+**Before shipping on March 19, 2027.** An independent reviewer checks the exact candidate revision and artifact digest against the frozen scope. Reproduce the five answers, source lineage, conditional value, cent-level inverse repricing, later filing comparison, offline replay, price withdrawal and restoration. Verify installation, documented refusals, private-data isolation, rights, license continuity and rollback. Record the commands, results, outstanding risks and explicit disposition.
+
+Require zero unresolved critical correctness, security or privacy defects in supported paths. For each inherited failure or open hold, show a verified repair or demonstrate that affected results remain excluded and fail closed. Preserve M11-08, the sealed holdout, M13 freeze, M16 pause and outstanding issue restrictions. Never infer another gate's clearance. Rebuild and repeat affected verification after a change. Withhold acceptance if the evidence is incomplete.
+
+### R15-03 Ship V1
+
+**March 19, 2027.** Require R15-02 acceptance and an affirmative M7-04 owner decision covering the exact scope, visibility, merge and distribution channel. Confirm the artifact still matches the approved digest. A declined decision, draft, tag alone or build on a feature branch cannot establish shipment.
+
+Only under explicit authorization, deliver the approved V1.0 package, release notes, installation guide, support limits and rollback instructions. Retrieve the distributed artifact through the intended user channel, verify the digest, install in a clean environment and run the documented example. Record version, released revision, channel, delivery date and smoke-test result. Close the release issue only after delivery and verification. If blocked, keep the issue open and report the blocker, owner, next check and revised forecast. A failed distribution check requires recovery and a new verification before closure.
+
 ## Installed-wheel and financial controls
 
 1. Build a fresh wheel into an empty temporary folder with `python -m pip wheel . --no-deps --wheel-dir <temporary-folder>`. Inspect its file list for private data. Install the exact wheel and the declared test dependencies in a clean temporary environment. Use a populated local wheelhouse when offline.
