@@ -30,6 +30,8 @@ def decompose(before, after, reported):
         "Replacement volume": settlement(a) * (b["sales"] - a["sales"]),
         "Replacement rate": b["sales"] * (settlement(b) - settlement(a)),
     }
+    if "participating" in before or "participating" in after:
+        diff["Common allocation"] = a["owner_deduction"] - b["owner_deduction"]
     rows = []
     for i, (u, v) in enumerate(
         zip(before["anchors"]["rows"], after["anchors"]["rows"], strict=True)

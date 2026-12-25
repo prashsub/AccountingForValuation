@@ -637,3 +637,7 @@ After fb06772 the [per-issuer session inbox](INVESTOR-REVIEW.md#independent-sess
 ## R9-11 verified
 
 After 357ed18 reran the 20 original attempts under `tiers-1` with `valuation refresh --offline --growth --config private-profile.json`. MSFT retained A at both cutoffs. COST and UNP initially lacked permitted receipts on both dates. CMG price permission withheld. Decimal checks reproduced all COST and UNP anchors, both lower interest endpoints and the later CMG retirement estimate at all rates. Existing pricing rows unchanged. `test_unconfirmed_range_cannot_authorize_a_comparison` and all 46 focused controls passed. R9-02 remains a separate positive demonstration. Reopen on a compatible reviewed A or B observation under [ADR 012](ADR-012.md), then repeat the coverage check.
+
+## R9-12 verified
+
+After 5af788d the [assisted reserve](INVESTOR-REVIEW.md#annual-award-reserve) produced three additional dated anchors on two issuers. Independent Decimal reconstruction passed nine hurdle calculations. Earlier TXN failed cash coverage. Preserved 24 WM and 26 TXN calculation inputs including dimensions. Rejected swapped presentations and restored predecessor snapshots. `python -m pytest -q tests/test_award_anchor.py tests/test_price_policy.py tests/test_market_bulk.py tests/test_rolling.py tests/test_refresh.py tests/test_watch_transfer.py tests/test_growth.py` passed 49 including `test_insufficient_cash_before_award_replacement`.

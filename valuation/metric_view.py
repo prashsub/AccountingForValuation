@@ -139,8 +139,12 @@ def observations(r):
             )
     else:
         yield from r.get("observations", [])
-        if r.get("share_review", {}).get("method") == "immediate-retirement":
-            for slot, review in r["share_review"]["periods"].items():
+        if (
+            "award_reserve" in r
+            or r.get("share_review", {}).get("method") == "immediate-retirement"
+        ):
+            bridge = r.get("share_review") or r["participating"]
+            for slot, review in bridge["periods"].items():
                 doc = r["recovery"]["periods"]["current" if slot == "prior" else slot]["source"]
                 for role, group in review["facts"].items():
                     for x in group:
@@ -262,7 +266,13 @@ def project(r, *, metrics, prices):
         )
         retirement = r.get("share_review", {}).get("method") == "immediate-retirement"
         if ("entitlement" in r or retirement) and name in ("owner", "anchor", "gap", "growth"):
-            if retirement:
+            if "award_reserve" in r:
+                from functools import partial
+
+                from .award_anchor import inputs
+
+                uses = partial(inputs, cost=r["award_reserve"]["cost_period"])
+            elif retirement:
                 from .share_review import uses
             else:
                 from .treasury_bridge import uses

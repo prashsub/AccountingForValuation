@@ -86,6 +86,24 @@ def forward(cfg, issuer, cutoff):
                         r["warnings"].append(
                             "Reopen share precision, split transition, equity movements and recurring replacement economics."
                         )
+                if "award-reserve" in treatments:
+                    from .award_anchor import assess as award_estimate
+
+                    check(
+                        "treasury-proxy" not in treatments and "anchors" not in r,
+                        "overlapping estimates",
+                    )
+                    try:
+                        award_estimate(r, treatments["award-reserve"])
+                    except ERRORS as exc:
+                        r["warnings"].append(
+                            "Award reserve withheld. "
+                            + (
+                                str(exc)
+                                if type(exc) is ValueError
+                                else "Review claim, payout and program inputs."
+                            )
+                        )
                 decision = treatments.get("treasury-proxy")
                 if decision:
                     try:

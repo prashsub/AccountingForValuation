@@ -60,6 +60,7 @@ def applicable(cfg, p, at, selection):
                 "participating-units",
                 "share-bridge",
                 "activity-bridge",
+                "award-reserve",
             ),
             "unsupported intervention",
         )
@@ -76,6 +77,7 @@ def applicable(cfg, p, at, selection):
         schemas = {
             "treasury-proxy": "period declared ex record payment amount",
             "activity-bridge": "presentation",
+            "award-reserve": "presentation cost_period period declared ex record payment amount",
             "share-bridge": "presentation payout split",
             "participating-units": "class liquidation award dividend",
         }
@@ -96,7 +98,7 @@ def applicable(cfg, p, at, selection):
                 selection["interim"] and selection["interim"]["url"] in proof,
                 "new filing requires review",
             )
-        if name in ("share-bridge", "activity-bridge") and not all(
+        if name in ("share-bridge", "activity-bridge", "award-reserve") and not all(
             x["url"] in proof for x in (selection["annual"], selection["interim"]) if x
         ):
             rejected.append(dict(id=key, reason="changed selected evidence"))
