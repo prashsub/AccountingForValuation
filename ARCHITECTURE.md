@@ -2,16 +2,22 @@
 
 The [current system](docs/IMPLEMENTATION.md) already has a working local CLI, accounting functions and two persistence paths. This document guides incremental changes. [Status](docs/STATUS.md) records what actually runs. Preserve existing public commands while extracting the smallest independently testable interfaces.
 
+## Preserve financials before valuation
+
+[ADR 013](docs/ADR-013.md) defines the next architectural change. Store permitted evidence, extracted facts, standardized statements and reconciled financials before any forecast or valuation. Keep the price on its own path. An independent reader must be able to inspect the same dated financials with Penman disabled. Preserve partial results, permissions and historical replay. [R11 acceptance](ACCEPTANCE.md#r11-reusable-financials) describes how to prove this incrementally.
+
 ## Single-ticker research path
 
 The [reset decision](docs/ADR-011.md) adds a local opt-in research workflow. Start with one issuer and one cutoff. Resolve the ticker to the correct historical issuer, security and class. Reuse current package boundaries and immutable records. Store the setup once so subsequent filings can be evaluated with one command. This diagram describes intended behavior.
 
 ```mermaid
 flowchart TD
-    Source["Permitted filings and optional normalized records"] --> Facts["Dated observations"]
+    Source["Permitted source versions"] --> Facts["Dated observations"]
+    Facts --> Mapped["Standardized statements"]
     Profile["Versioned company profile"] --> Select["Selection and reconciliation"]
-    Facts --> Select
-    Select --> Snapshot["Financial snapshot and gaps"]
+    Mapped --> Select
+    Select --> Snapshot["Stored financials and gaps"]
+    Snapshot --> Reader["Independent financial reader"]
     Snapshot --> Gate["Evidence required for each output"]
     Gate --> Drivers["Business scenarios"]
     Drivers --> Engine["Residual earnings valuation"]
@@ -71,7 +77,7 @@ R7 adds a small read-only projection over the [existing contracts](#contracts-an
 
 Use conformed dimensions for issuer, security or class, period, filing, metric, unit, currency, source, method and scenario. Keep a ticker as a dated alias. Represent issuer-to-security, filing-to-issuer, evidence-to-measure and assessment-to-input relationships with stable keys. Reuse a segment or instrument ID when disclosed and relevant. Keep a bridge for many-to-many lineage so a join cannot silently multiply dollars. A consolidated issuer fact need not belong to a single class.
 
-Document the meaning, formula, sign, scope, time basis and valid aggregation for measures used by the watchlist. Reuse existing calculations. Never sum balances across time, combine currencies implicitly or add per-share values and rates across issuers. Preserve unavailable and withheld states. Apply the same evidence permissions to views and drill-down as to reports. A future semantic layer or ontology can consume this contract. R7 needs no graph service, new warehouse or separate calculation engine.
+Document the meaning, formula, sign, scope, time basis and valid aggregation for measures used by the watchlist. Reuse existing calculations. Never sum balances across time, combine currencies implicitly or add per-share values and rates across issuers. Preserve unavailable and withheld states. Apply the same evidence permissions to views and drill-down as to reports. The local `valuation.metric_view` projection is a starting point. Stable keys, grains and lineage leave room for a future star schema, Databricks metric views and an ontology. Physical tables, warehouse deployment and graph tooling remain deferred. Keep the local contracts portable.
 
 ## Materiality and forecasting
 

@@ -6,6 +6,8 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 
 **Current handoff** · Implement [R10A through R10D](ACCEPTANCE.md#r10-private-watchlists) in planner order. R10A covers 01–03, R10B 04–05, R10C 06–07 and R10D 08–10. Use the private queue before broader validation. Keep its contents and order outside Git. No brokerage access or exports. A missing price must leave independent accounting and dashboard work available. Preserve the [R9 controls](docs/INVESTOR-REVIEW.md#settlement-comparison), PG, M13, M16, M11-08 and all decision rights. Keep #3 and #5 open. Stop after R10D.
 
+**Next handoff** · [R11](ROADMAP.md#r11-reusable-financials) protects the [long-term review charter](VISION.md#long-term-investment-reviews). See the handoff in [issue #6](https://github.com/prashsub/AccountingForValuation/issues/6). When starting a separate R11 assignment, change only R11-01 from `paused` to `todo` to enter the sequence. Preserve the R10 evidence blocks and independent review gates.
+
 **Paused** means deliberately out of scope, including when dependencies later pass. Resume M16 only by explicit project-owner direction. Restore M16-01 through M16-03 to `todo` and M16-04 to its [previous block](docs/PROGRESS.md#review-a3d1fcf) on resumption unless separately resolved. Pausing grants no new data permission. [Three known archive failures](docs/reviews/a3d1fcf/README.md) remain visible. Neither historical Microsoft screen is newly eligible.
 
 <!-- plan:start -->
@@ -154,6 +156,15 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R10-08 | R10-01 | auto | done | R10D · [Refresh the whole list locally](ACCEPTANCE.md#r10-08-incremental-refresh). Prove filing and price updates advance independently and isolate unavailable inputs. | [evidence](docs/PROGRESS.md#r10-08-evidence) |
 | R10-09 | R10-01 | auto | done | R10D · [Review expectations and changes](ACCEPTANCE.md#r10-09-investor-dashboard). Produce a private, interactive local dashboard with evidence, uncertainties and actionable gaps. | [evidence](docs/PROGRESS.md#r10-09-evidence) · [follow-up](docs/PROGRESS.md#r10-09-follow-up) |
 | R10-10 | R10-01 | auto | done | R10D · [Verify coverage and privacy](ACCEPTANCE.md#r10-10-final-verification). Reconcile every requested security, independently check the economics and verify a public installation cannot expose private data. | [evidence](docs/PROGRESS.md#r10-10-evidence) |
+| R11-01 | R10-08, R10-09, R10-10 | auto | paused | [Audit current paths](ACCEPTANCE.md#r11-01-audit-current-paths). Trace a supported and a withheld assessment to persisted inputs. | [handoff](docs/PROGRESS.md#r11-planning-boundary) |
+| R11-02 | R11-01 | auto | todo | [Version the contracts](ACCEPTANCE.md#r11-02-version-the-contracts). Test keys, timing, provenance, compatibility and rollback. | - |
+| R11-03 | R11-02 | auto | todo | [Persist ingestion](ACCEPTANCE.md#r11-03-persist-ingestion). Recover interrupted writes and replay revisions under current grants. | - |
+| R11-04 | R11-03 | auto | todo | [Separate transformations](ACCEPTANCE.md#r11-04-separate-transformations). Trace reported observations through reversible reconciliation. | - |
+| R11-05 | R11-04 | auto | todo | [Financial repository](ACCEPTANCE.md#r11-05-financial-repository). Read supported and partial financials offline without a valuation engine. | - |
+| R11-06 | R11-05 | auto | todo | [Isolate Penman](ACCEPTANCE.md#r11-06-isolate-penman). Reproduce forward economics from financials and explicit assumptions. | - |
+| R11-07 | R11-06 | auto | todo | [Prove incremental refresh](ACCEPTANCE.md#r11-07-prove-incremental-refresh). Measure which stages rerun for each change and reversal. | - |
+| R11-08 | R11-07 | auto | todo | [Demonstrate the investor review](ACCEPTANCE.md#r11-08-demonstrate-the-investor-review). Repeat a ticker assessment in a batch and explain changes over time. | - |
+| R11-09 | R11-08 | review | todo | [Independent architecture review](ACCEPTANCE.md#r11-09-independent-architecture-review). Record the reviewed SHA, reproduced evidence, findings and disposition. | - |
 <!-- plan:end -->
 
 The original M0 repair rows reflect the [verified repairs](docs/PROGRESS.md#m0-repair-review) following the [independent review](docs/reviews/e38018f/AFV-Independent-Review.md). Reconcile any newer Windows work before editing. A live deployment is independent of local release readiness. A public fixture cannot substitute for a claimed real-filing trial.
