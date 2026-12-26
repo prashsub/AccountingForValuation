@@ -21,8 +21,21 @@ def snapshot(db, row, rules=(), versions=None):
     links = sorted(set(refs.values()) | set(p["observations"].values()))
     if not links:
         return None, dict(status="withheld", issues=p["gaps"], identity=identity)
+    from .component_bridge import COLUMNS, METHOD, bridge
     from .ledger_profiles import checks
 
+    special = [r for r in rules if r.get("treatment") in (METHOD, COLUMNS)]
+    rules = [r for r in rules if r not in special]
+    active = [
+        r for r in special if r.get("active") and r.get("since", "") <= at <= r.get("through", "")
+    ]
+    if active:
+        try:
+            require(len(active) == 1 and not rules, "competing rules")
+            return bridge(db, row, p, active[0])
+        except (ValueError, KeyError, ArithmeticError, TypeError, IndexError) as exc:
+            detail = str(exc) if isinstance(exc, (KeyError, ValueError)) else "invalid components"
+            p["gaps"].append(issue("judgment", "component review: " + detail, links))
     rules, confirmations, confirmed, review_gaps = checks(db, p, rules)
     review_ids = []
     for rule in rules:

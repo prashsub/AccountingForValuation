@@ -24,8 +24,31 @@ def trace(db, key, cutoff, slot, measure):
             for row in trace(db, key, cutoff, role, measure)
         ]
     period = data["accounts"]["periods"][slot]
+    supplemental = period.get("adjusted_sources", {})
+    if "adjusted_sources" in period:
+        dependencies = {
+            "liabilities": (
+                "LiabilitiesCurrent",
+                "OperatingLeaseLiabilityNoncurrent",
+                "FinanceLeaseLiabilityNoncurrent",
+                "LongTermDebtNoncurrent",
+                "OtherLiabilitiesNoncurrent",
+            ),
+            "shares": ("issued", "treasury_shares"),
+        }
+        if (
+            measure in dependencies
+            and measure not in period["reported"]
+            and measure in period["values"]
+        ):
+            return [
+                dict(row, component=name)
+                for name in dependencies[measure]
+                for row in trace(db, key, cutoff, slot, name)
+            ]
     if (
-        measure in period["values"]
+        measure not in supplemental
+        and measure in period["values"]
         and measure not in period["reported"]
         and period.get("adjustment", {}).get("role") != measure
     ):
@@ -57,7 +80,7 @@ def trace(db, key, cutoff, slot, measure):
     inv = inventory["data"]["value"]
     details = []
     mapped = mapping["data"]["value"]
-    selected = mapped["alternatives"][measure]
+    selected = supplemental[measure] if measure in supplemental else mapped["alternatives"][measure]
     if column:
         selected = [r for r in mapped["equity_columns"] if r["key"] in column]
         require(len(selected) == len(column), "column evidence")

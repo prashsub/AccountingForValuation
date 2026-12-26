@@ -13,6 +13,20 @@ def history(accounts):
         interim = k == "trailing"
         p = accounts["periods"]["current" if interim else k]
         v = accounts["trailing"] if interim else p["values"]
+        if accounts.get("presentation") == "employee-plan":
+            rows.append(
+                dict(
+                    period=k,
+                    end=p["source"]["end"],
+                    income=v["income"],
+                    book=p["values"]["book"],
+                    margin=v["operating"] / v["sales"],
+                    intensity=v["cash_capex"] / v["sales"],
+                    surplus=v["cash_flow"] - v["cash_capex"],
+                    basis="before financing",
+                )
+            )
+            continue
         if (
             not all(
                 field in v
@@ -161,8 +175,14 @@ def render(row):
                     ],
                 )
         buf.append("<h3>Can the business sustain it?</h3>")
+        gross = "cash_before_financing" in f
         table(
-            ["Period end", "Operating margin", "Cash capex / sales", "After payouts $bn"],
+            [
+                "Period end",
+                "Operating margin",
+                "Cash capex / sales",
+                "Before financing $bn" if gross else "After payouts $bn",
+            ],
             [
                 (
                     v["end"] + (" trailing" if v["period"] == "trailing" else ""),
@@ -174,7 +194,9 @@ def render(row):
             ],
         )
         note(
-            "After payouts means operating cash less cash capex, dividends paid and repurchases. Trailing and annual periods overlap. Compare margins with investment intensity and funding. Buybacks can change. Earnings retention alone cannot establish cash coverage or durable returns on new equity."
+            "Operating cash less spending on productive assets. This excludes financing, hypothetical replacement and noncash leases. Annual and trailing periods overlap."
+            if gross
+            else "After payouts means operating cash less cash capex, dividends paid and repurchases. Trailing and annual periods overlap. Compare margins with investment intensity and funding. Buybacks can change. Earnings retention alone cannot establish cash coverage or durable returns on new equity."
         )
         for warning in m["warnings"]:
             note(warning)
@@ -184,6 +206,8 @@ def render(row):
         s = row["statements"]
         for k, v in s["accounts"]["periods"].items():
             note(k + " · " + v["source"]["acc"] + " · " + v["source"]["end"] + " · " + v["mapping"])
+        for limitation in s["accounts"].get("limitations", []):
+            note(limitation)
         for d in s["decisions"]:
             note(d["reason"] + " · " + d["id"])
         buf.append("</details>")
