@@ -4,7 +4,18 @@ The [current system](docs/IMPLEMENTATION.md) already has a working local CLI, ac
 
 ## Preserve financials before valuation
 
-[ADR 013](docs/ADR-013.md) defines the next architectural change. Store permitted evidence, extracted facts, standardized statements and reconciled financials before any forecast or valuation. Keep the price on its own path. An independent reader must be able to inspect the same dated financials with Penman disabled. Preserve partial results, permissions and historical replay. [R11 acceptance](ACCEPTANCE.md#r11-reusable-financials) describes how to prove this incrementally.
+[ADR 013](docs/ADR-013.md) defines the financial storage boundary. Store permitted evidence, extracted facts, standardized statements and reconciled financials before any forecast or valuation. Keep the price on its own path. An independent reader must be able to inspect the same dated financials with Penman disabled. Preserve partial results, permissions and historical replay. [R11 acceptance](ACCEPTANCE.md#r11-reusable-financials) describes how to prove this incrementally.
+
+## Method independence
+
+The [charter](CHARTER.md) requires two separate proofs. The existing [financial reader](valuation/financial_reader.py) can reopen a stored statement independently. The current [study](valuation/ledger_profiles.py) calls Penman directly. R17 must prove interchangeable computation and reporting.
+
+| Boundary | Contract to verify |
+|---|---|
+| Financial reader | Return a dated, versioned snapshot, claim, units, reported and normalized values, reasons and lineage. Preserve partial data. Keep model eligibility separate from financial reconciliation. |
+| Method selection | Declare required financial measures and allowed assumptions. Select by method and version. Pass authorized snapshots and explicit policies. Prohibit provider requests and issuer-specific code inside an engine. |
+| Results | Store financial ID, claim, cutoff, method version, assumption digest, units, scenario, outputs or reasons. Retain prior methods and versions. A missing input withholds only the affected method. |
+| Comparison and report | Bind a compatible price to a frozen result. Expose only applicable inverse calculations. Revocation removes dependent outputs. Consumers select a method without recalculating it. |
 
 ## Single-ticker research path
 
@@ -46,6 +57,10 @@ Use a requested level plus an achieved status for each output. Keep estimate typ
 
 ## Company profiles and refresh
 
+**R15 invariant.** Every verified issuer gets one durable private file keyed by issuer ID. Provision it when identity is confirmed, including for partial statements and unsupported claims. Keep multiple dated securities under that identity. Never create an issuer from an unverified alias. Record unmet evidence separately. Creation is atomic and repeatable. Empty rules imply no approval. Reconcile existing files on copies and preserve manual work. Reject conflicts for review. Audit profile coverage on every batch.
+
+Consider shared accounting patterns, then industry-specific applicability and issuer-scoped exceptions. Record the selected rule and why alternatives were excluded. No silent precedence when treatments conflict. Keep provider setup, access grants, evidence receipts, forecast assumptions and prices separately versioned.
+
 - Keep canonical facts immutable. Profiles are declarative data keyed by stable issuer and security IDs. Record fiscal calendar, effective interval, version, source and mapping references, supported reporting patterns, reversible exceptions, assumptions, rationale, reviewer or assistance status and conditions for revalidation. A ticker is a lookup alias. Never execute profile code or store an expected valuation as an input.
 - Start with generic mappings and typed observations. A scoped profile can resolve a documented presentation or propose an adjustment. Keep reported figures visible. Reject overlapping or stale overrides and unresolved conflicts. Log each applied exception. Reuse across companies only after testing a distinct issuer and a counterexample. Keep the valuation engine issuer-independent.
 - Reuse the existing [provider boundary](docs/ADR-010.md). Optional records can supply permitted normalized facts with provenance. Keep material note evidence separately. Record direct, corroborated, estimated, missing and conflicting inputs distinctly. Avoid a second full extraction by default.
@@ -73,15 +88,23 @@ R7 adds a small read-only projection over the [existing contracts](#contracts-an
 | Reported observation | One source fact in a specific filing context | Filing version, concept, period or instant, contextual dimensions, entity scope, unit, currency, scale and source locator |
 | Normalized measure or adjustment | One versioned interpretation for a metric and scope | Metric definition, period, issuer or claim, mapping and judgment versions, with links to all contributing observations |
 | Market observation | One permitted security quote in one source vintage | Security, session, source, currency and adjustment basis |
+| Reconciliation | One named check on a dated financial snapshot | Claim or entity, test version, inputs, difference, tolerance, state and reason |
+| Forward estimate | One projected measure for a forecast period | Financial snapshot, security, method, policy, scenario, horizon and forecast vintage |
 | Assessment result | One measure or withheld status in one assessment scenario | Run, cutoff, claim, method, scenario, metric, unit, input snapshot and any comparison quote |
+| Growth solution | One inverse outcome or refusal for a matched estimate and close | Comparison, hurdle, continuation, solution version, status and repricing error |
+| Review history | One comparison of an opening snapshot with a later review | Both review IDs, comparable scope, attribution component, evidence and residual |
 
 Use conformed dimensions for issuer, security or class, period, filing, metric, unit, currency, source, method and scenario. Keep a ticker as a dated alias. Represent issuer-to-security, filing-to-issuer, evidence-to-measure and assessment-to-input relationships with stable keys. Reuse a segment or instrument ID when disclosed and relevant. Keep a bridge for many-to-many lineage so a join cannot silently multiply dollars. A consolidated issuer fact need not belong to a single class.
 
-Document the meaning, formula, sign, scope, time basis and valid aggregation for measures used by the watchlist. Reuse existing calculations. Never sum balances across time, combine currencies implicitly or add per-share values and rates across issuers. Preserve unavailable and withheld states. Apply the same evidence permissions to views and drill-down as to reports. The local `valuation.metric_view` projection is a starting point. Keep the local contracts portable. Carry stable keys, grains, definitions and lineage into the dimensional model. An ontology can follow when a concrete use case justifies it.
+Document the meaning, formula, sign, scope, time basis and valid aggregation for measures used by the watchlist. Reuse existing calculations. Never sum balances across time, combine currencies implicitly or add per-share values and rates across issuers. Preserve unavailable and withheld states. Apply the same evidence permissions to views and drill-down as to reports. The local `valuation.metric_view` projection is a starting point. Keep the local contracts portable. Carry stable keys, grains, definitions and lineage into the dimensional model. R22 uses dated relationships to explain which inputs changed an estimate and which results depend on a revoked source.
 
 ## Databricks investment review
 
-Target a periodic batch pipeline. The following design defines the owner's hands-on test environment. Workspace execution, storage permissions and spending require separate authorization.
+Target a periodic batch pipeline. R19 retains authorized raw evidence in Bronze and standardized, reconciled data in Silver. R20 persists Gold facts and dimensions. Use separate grains for reconciliation checks, adjustments, forecast versions, assessment measures, comparisons, growth solutions and investment reviews. Conform fiscal and calendar dates, classification and policy versions. Store both effective and knowledge dates. Keep source lineage separate from numeric contributions.
+
+R21 provides governed metrics. R22 connects those same keys through dated relationships. R23 presents the investor review. A local projection or staged bundle establishes design compatibility only.
+
+The following design defines the owner's hands-on test environment. Workspace execution, storage permissions and spending require separate authorization.
 
 | Layer | What to persist and verify |
 |---|---|

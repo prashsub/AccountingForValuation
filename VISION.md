@@ -10,7 +10,7 @@ This is a direction for the project. See [current capabilities](docs/STATUS.md) 
 
 ## V1 definition of done
 
-**Ship the local application on March 19, 2027. Feature freeze is February 19, 2027.** The product should support a weekend investment review. An investor installs the released package, enters a supported ticker and review date or a private list, and revisits the assessment after a filing without editing code or needing a developer.
+**Start with a ticker and date. Finish with a review the investor can verify.** After one-time source setup, a single request or private list follows the same path. Identify the claim, persist permitted evidence, reconcile the accounts, value the business and challenge the growth embedded in the price. Preserve the work for the next filing and for other valuation methods. Follow the [product charter and scorecard](CHARTER.md).
 
 | Investor question | What the installed application must explain |
 |---|---|
@@ -22,9 +22,9 @@ This is a direction for the project. See [current capabilities](docs/STATUS.md) 
 
 V1 supports ordinary operating companies first. Use permitted, on-demand sources and retain reusable statements for offline replay. First-time accounting judgments are allowed. Explain and save them privately. Reuse them while valid. When evidence is insufficient, preserve the supported work, withhold the affected conclusion and identify the next evidence needed. No mandatory paid provider, cloud account, brokerage access or trading feed.
 
-**Finish line.** An independent reviewer verifies the candidate. After explicit owner approval, deliver a versioned package, installation guide, supported cases, limitations and release notes. Confirm a fresh installation from the approved distribution channel. The [shipping plan](ROADMAP.md#v1-shipping-plan) and [release evidence](ACCEPTANCE.md#v1-release-evidence) define the milestones.
+**Product completion.** Demonstrate the five answers locally and through an end-to-end governed Databricks application. Meet the [coverage and reuse targets](CHARTER.md#product-scorecard) on fixed samples. Demonstrate a second method on the same financials, a real two-date repricing and a justified refusal. Provide drill-through to filings, decisions and source rights. Keep local installation independent of a workspace.
 
-Before adding work, name the investor question it improves and the acceptance test it enables. Defer enhancements that can wait until V1.x or V2. After the freeze, only release-blocking fixes enter V1. Protect financial correctness, reproducibility and privacy even if the supported scope or delivery date must change.
+**Release decision.** Freeze supported scope after independent product review. Only then build a release candidate. Require independent verification of the exact artifact, owner approval, distribution and a clean installation from the approved channel. Follow the [milestones](ROADMAP.md#v1-shipping-plan) and [release evidence](ACCEPTANCE.md#v1-release-evidence). No calendar date substitutes for a gate.
 
 ## Reliable modules and the final investment review
 
@@ -50,11 +50,11 @@ Refresh in local batches when the investor chooses. Exclude streaming quotes, po
 
 Keep a dated research history. Show what changed, why it matters and which businesses deserve a closer look.
 
-Keep each company's reporting details in a [versioned configuration file](ARCHITECTURE.md#company-profiles-and-refresh). Save the evidence behind a special treatment, when it applies and what would invalidate it. A later filing should reuse sound judgments and flag only the ones that need attention. All companies share the same valuation logic.
+Create or reuse a private file for every verified issuer, including those with no known exceptions. Keep its reporting details in a [versioned configuration file](ARCHITECTURE.md#company-profiles-and-refresh). Save the evidence behind a special treatment, when it applies and what would invalidate it. A later filing should reuse sound judgments and flag only the ones that need attention. All companies share the same valuation logic.
 
 Expect hands-on onboarding for roughly the first hundred companies. This is a planning assumption, never a quota or a reason to defer automation. Record why each unfamiliar presentation needed attention. When the same pattern appears elsewhere, test what can be reused, retain the exceptions and measure the work saved on the next filing. The goal is for a familiar case to pass automatically and an unfamiliar case to arrive with the evidence needed for review.
 
-Preserve [facts, dimensions and relationships](ARCHITECTURE.md#facts-dimensions-and-relationships) as we onboard each company. An analyst should be able to trace a watchlist number to the correct issuer, security, period, filing and judgment. These identities and definitions will support a future semantic model and ontology.
+Preserve [facts, dimensions and relationships](ARCHITECTURE.md#facts-dimensions-and-relationships) as we onboard each company. An analyst should be able to trace a watchlist number to the correct issuer, security, period, filing and judgment. Use those identities in the dimensional model, Unity Catalog metric views and a dated financial ontology. Show how a change to one judgment affects the investment thesis.
 
 ## How to read a price
 

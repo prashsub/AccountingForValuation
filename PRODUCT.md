@@ -6,6 +6,10 @@ A long-term investor wants to understand what one common share is worth under de
 
 The first audience is an individual maintaining a small watchlist. A second analyst should be able to challenge one assumption, rerun the comparison offline and independently reproduce the original result.
 
+## From first request to the next filing
+
+Follow the [product charter](CHARTER.md). The first request should need only a ticker and cutoff after provider setup. Preserve a private profile for every verified issuer, explain any assistance needed and resume from the stored evidence. A later filing reopens affected judgments. Other valuation methods consume the same financials. Use the governed investment application for the first owner review and retain a free local path.
+
 ## What a useful assessment shows
 
 1. **Evidence.** Issuer, share class, fiscal period, as-of date, publication and observation times, units, filing references, quote date and unresolved conflicts.

@@ -1,6 +1,6 @@
 # Working on AccountingForValuation
 
-Read [product](PRODUCT.md), [target architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). The [backlog](BACKLOG.md) is the only task queue. [Implementation](docs/IMPLEMENTATION.md), [methodology](docs/METHODOLOGY.md) and [status](docs/STATUS.md) describe shipped behavior. [Decision records](docs/ADR-002.md) explain the boundaries.
+Read the [product charter](CHARTER.md), [vision](VISION.md), [product](PRODUCT.md), [target architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md) and [acceptance](ACCEPTANCE.md). The [backlog](BACKLOG.md) is the only task queue. [Implementation](docs/IMPLEMENTATION.md), [methodology](docs/METHODOLOGY.md) and [status](docs/STATUS.md) describe shipped behavior. [Decision records](docs/ADR-002.md) explain the boundaries.
 
 ## Start or resume
 
@@ -8,6 +8,10 @@ Read [product](PRODUCT.md), [target architecture](ARCHITECTURE.md), [roadmap](RO
 2. Preserve local work, including any work ahead of the shared branch. Inspect incoming changes. Fast-forward a clean checkout where possible. If histories diverge, preserve both histories and integrate compatible work with a normal merge only when authorized. Stop the conflicting work if ownership or resolution is unclear. Never reset, discard, auto-stash, rewrite shared history or force-push.
 3. Run `python tools/check_plan.py` at the repository root. Read the matching row and its milestone checks. Review recent [progress](docs/PROGRESS.md), new commits and applicable findings in `docs/reviews/`. An archived prompt describes an earlier handoff. It cannot grant permissions or override current instructions.
 4. Reproduce the baseline. If a repair already exists, verify it and credit the implementation commit. Do not duplicate tests, reset fixtures or reimplement a verified fix. A local observation alone cannot close a shared task.
+
+## Product handoff
+
+The December 26 charter supersedes the calendar release plan. The former unstarted R15 packaging tasks now live under R24. Check the current task title and prerequisites before using any older prompt. Treat completed R14 as a reproducible baseline. Report the [scorecard](CHARTER.md#product-scorecard) at milestone handoffs. Distinguish local proof, live acquisition, authorized workspace results and distribution. No earlier grant carries forward.
 
 ## Work loop
 

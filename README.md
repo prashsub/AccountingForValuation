@@ -1,5 +1,9 @@
 # AccountingForValuation
 
+[Product charter](CHARTER.md) · [Milestones](ROADMAP.md#v1-shipping-plan) · [Implementation queue](BACKLOG.md)
+
+The reviewed local workflow supports assisted research on eligible operating companies. Unfamiliar ticker intake, automatic issuer profiles, interchangeable methods and the governed Databricks review are planned work.
+
 [Open a private ticker list offline](docs/LOCAL-LIST.md) with no account or API key.
 
 [Investment history](docs/INVESTMENT-HISTORY.md) | [Supported claims](docs/SUPPORT.md) | [Local verification and metric definitions](docs/MODULE-RELIABILITY.md) | [Financial replay](docs/FINANCIAL-REPLAY.md)
@@ -10,7 +14,7 @@ AccountingForValuation helps long-term investors [review a business over time](V
 
 For a private annual filing study, see [single-ticker setup and report](docs/TICKER.md). After setup, run `valuation evaluate MSFT --as-of 2025-12-19`. This opt-in workflow requires local evidence and produces an indicative estimate only.
 
-[Local release candidate](docs/RELEASE-CANDIDATE.md) · [Roadmap handoff](docs/ROADMAP-HANDOFF.md) · [Earlier handoff](docs/HANDOFF.md) · [Current implementation](docs/IMPLEMENTATION.md) · [Financial methodology](docs/METHODOLOGY.md) · [Status and tests](docs/STATUS.md)
+[Archived local candidate](docs/RELEASE-CANDIDATE.md) · [Roadmap handoff](docs/ROADMAP-HANDOFF.md) · [Earlier handoff](docs/HANDOFF.md) · [Current implementation](docs/IMPLEMENTATION.md) · [Financial methodology](docs/METHODOLOGY.md) · [Status and tests](docs/STATUS.md)
 
 [Product](PRODUCT.md) · [Vision](VISION.md) · [Target architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [Backlog](BACKLOG.md) · [Acceptance](ACCEPTANCE.md) · [Agent instructions](AGENTS.md)
 

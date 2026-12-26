@@ -891,3 +891,9 @@ At `7c9559f` source and clean wheel each passed 593. Candidate source and isolat
 ## R14-02 Independent review
 
 As independent reviewer I [accepted `890c1fb53b557fc5d0775a19a09a21cbe92fa72a`](reviews/890c1fb/README.md) for the [supported local scope](SUPPORT.md). I verified the conditional value, dated close, cent repricing, funding and duration, and filing-based changes on an offline installed copy. Permission withdrawal, restoration and unsupported claims behaved as documented. Distinct paired repricing remains unverified. The application suite passed. The inherited archive findings, coverage gaps and earlier gates remain open. The February 19, 2027 calendar freeze applies regardless of status. Only documented blocking fixes qualify afterward. Keep #8 open. No trial or release approval.
+
+## Product charter reset
+
+December 26, 2026 · [R14 baseline](https://github.com/prashsub/AccountingForValuation/commit/e5ad8ee4dc7da33d6bb7c5700ac39beaab04c361) · [Product #8](https://github.com/prashsub/AccountingForValuation/issues/8) · [Intake #9](https://github.com/prashsub/AccountingForValuation/issues/9)
+
+The owner prioritized the full [investment workflow](../CHARTER.md) over calendar packaging. Retain R14 acceptance for its original scope. The prior freeze and release dates are historical. Move the three unstarted release tasks from R15 to R24 and begin R15 with a private intake baseline. Check the [current backlog](../BACKLOG.md) before acting on older prompts. This planning change claims no new implementation, acquisition, coverage, workspace run, review or distribution. Preserve all historical holds and explicit authorization requirements.

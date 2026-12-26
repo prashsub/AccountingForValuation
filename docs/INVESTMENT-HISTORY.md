@@ -38,4 +38,4 @@ Only sales and operating profit are compared with original assumptions over the 
 
 ## Review evidence
 
-Run `python -m pytest -q tests/test_investment_history.py` for public integrity and refusal checks. The [progress entry](PROGRESS.md#r14-01-investment-history) describes separate installed, original-document and browser checks. Reproducing private results requires the authorized store. No historical price, holding or receipt is distributed. The February 19, 2027 freeze applies independently of review status. See [the freeze rule](../ACCEPTANCE.md#r14-02-feature-freeze) for permitted repairs.
+Run `python -m pytest -q tests/test_investment_history.py` for public integrity and refusal checks. The [progress entry](PROGRESS.md#r14-01-investment-history) describes separate installed, original-document and browser checks. Reproducing private results requires the authorized store. No historical price, holding or receipt is distributed. Preserve the [R14 review](reviews/890c1fb/README.md) as a local baseline. The [product plan](../ROADMAP.md#v1-shipping-plan) sets the next scope freeze after integrated validation.

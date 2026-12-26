@@ -470,7 +470,9 @@ An independent reviewer follows the public instructions from a clean install and
 
 ## V1 release evidence
 
-Use the [definition of done](VISION.md#v1-definition-of-done), [shipping plan](ROADMAP.md#v1-shipping-plan) and [V1 release issue #8](https://github.com/prashsub/AccountingForValuation/issues/8). These tasks grant no acquisition, workspace, merge, publication or distribution rights. Keep private evidence, contacts and results outside the repository. Personal testing is deferred to the [Databricks review](ARCHITECTURE.md#databricks-investment-review). Independent verification, package usability and explicit owner release approval remain required.
+Use the [charter](CHARTER.md), [milestones](ROADMAP.md#v1-shipping-plan) and [product issue #8](https://github.com/prashsub/AccountingForValuation/issues/8). R13–R14 preserve the historical local acceptance criteria. Dates on those tasks are historical. The December 26 plan moved the three unstarted release tasks to R24 with their original decision rights. The current R15 covers intake.
+
+For R15–R24 record exact revisions, commands, versions, expected and observed results, failure recovery, rollback and unresolved limits. At module handoffs run the applicable [installed controls](#installed-wheel-and-financial-controls) and update the [scorecard](CHARTER.md#product-scorecard) or state why a measure was unaffected. Keep private evidence local unless specifically authorized for transfer. The personal priority cohort must remain outside Git and public issues. No grant follows from a task. Independent reviewers must verify affected repairs on the actual revision.
 
 <a id="r13-01-private-beta"></a>
 
@@ -500,25 +502,99 @@ Limit specialist work to this window. Keep unsupported calculations withheld unt
 
 ### R14-02 Feature freeze
 
-**February 19, 2027.** The calendar freeze applies regardless of task status. An independent reviewer records the revision, support table and evidence for all five investor questions. Record omissions and unresolved risks. Keep this gate open until material gaps are resolved or the affected cases are explicitly excluded with tested refusals. Retain the core operating-company workflow.
+The [independent review](docs/reviews/890c1fb/README.md) accepted the assisted local scope and recorded exclusions. Preserve this baseline and its tested refusals. The later charter supersedes the calendar restriction and places the next product freeze at [R23-03](#r23-investor-application). Historical review evidence does not certify new capabilities.
 
-After freeze, permit only fixes essential to financial correctness, evidence integrity, privacy, source rights, security, installation, reproducibility or completing the agreed supported workflow. For each, record the blocking failure, affected scope, smallest repair, regression proof and reviewer disposition. Defer enhancements to V1.x or later. No date overrides required review.
+### R15-01 Intake baseline
 
-### R15-01 Release candidate
+Freeze the private priority list, original R12 denominator and a separate, previously unseen sample before tuning. Use two review dates. Split unseen cases into a development set for R15 and a sealed evaluation set for R16. Run the latter only after rules are fixed. Record inclusion rules, first-seen status, immutable sample identifiers and known exclusions privately. Keep the sealed holdout untouched. Run the installed R14 baseline with authorized evidence on the priority and development cohorts. Log missing setup and halted cases as results. Capture commands, stage counts, elapsed time, assistance and [scorecard](CHARTER.md#product-scorecard) by cohort. Distinguish historical controls, new first attempts and cached refresh. If the baseline consumes a blind case for development, reserve a fresh blind sample before claiming generalization.
 
-**March 5, 2027.** Build a versioned local release candidate from an exact revision. Record artifact digest, supported environments, dependencies, permissions, installation, upgrades and rollback. Include a worked example, troubleshooting, known limitations, supported-case table and draft release notes. Keep distribution private pending approval. Prior development builds do not count.
+### R15-02 Dated discovery
+
+From a ticker and cutoff after one-time provider setup, resolve issuer, dated alias, exact class and exchange. Verify the original cover and select eligible filing versions including relevant amendments, interim comparatives and events. Require no per-issuer directory, accession list or supplied financial IDs. Test rename, symbol reuse, ambiguous class, missing originals, later disclosures and interrupted retrieval. Persist a resumable request with the reason for each gap. Never bind an ambiguous claim or use a future filing.
+
+### R15-03 Issuer profiles
+
+On each verified issuer identity, atomically create or reuse one versioned private configuration even with zero exceptions, incomplete accounts or an unsupported claim. Include schema, dated aliases, securities, calendar where known, review state, rules and unresolved questions. An unknown issuer remains an unresolved request. Prove duplicate retries, two classes and renames cannot overwrite decisions or create duplicate issuer files. Migrate existing profiles on copies, show rollback and reject stale or conflicting rules. Test partial and successful runs, concurrent creation and a failed write. Audit all verified issuers against the profile store. Require 100% valid profile coverage. A blank rule list grants no approvals.
+
+### R15-04 Integrated workflow
+
+Connect single and batch requests to the same installed orchestration. Accept ticker and cutoff or a private list with dates. Reuse existing acquisition, financial, valuation and comparison modules. Allow offline replay and explicit opt-in acquisition within current grants. Retain supported work at each stop. Explain the next evidence or judgment needed. Resume an assisted case without editing source or hand-entering ledger IDs. Keep methods and prices out of company facts. Prove an unrelated issuer and a prior assessment remain unchanged after a correction.
+
+### R15-05 Transfer and refresh
+
+From an empty store, demonstrate a previously unseen eligible operating company through original filings, accounts, conditional Penman estimate, compatible dated raw close, implied growth, funding, duration and report. Use actual permitted inputs. Distinguish imported originals from fresh downloads and require a live filing and free price receipt for the same new case under separate authorization. Record assistance. Reprice within one cent at each valid hurdle. Show an unresolved case, assisted correction, later filing, quote withdrawal and restoration. Require offline agreement of single and batch results, unchanged valid judgments, zero needless retrievals and no duplicate facts on replay. Keep the application usable if a quote fails.
+
+### R15-06 Intake review
+
+Independently reproduce the exact installed revision and inspect private evidence for discovery, profile coverage, live receipts, price independence, refusal, recovery, refresh and scorecard denominators. Repair and recheck findings. Distinguish evidence of transfer from broad coverage. Close the intake issue only after acceptance and remote verification.
+
+### R16 Accounting knowledge and coverage
+
+- **R16-01** Rank actual stops by lost security dates and analyst effort. Preserve the private list order and test the largest recoverable gaps first. Reconcile claims, financing, equity movements, distributions, periods and shares against original disclosures. Keep reported and adjusted records and rejected paths. Route unsupported structures explicitly.
+- **R16-02** Capture decisions in the [profile contract](ARCHITECTURE.md#company-profiles-and-refresh). Record reason, references, dates, exclusions, effects and invalidation. Prove a general or industry rule on a distinct issuer and a rejected near match. Reverse it, replay history and show later filing revalidation. Count interventions and measure minutes saved where a comparable baseline exists. Require review before adopting financial policy.
+- **R16-03** Run the unchanged priority benchmark and unseen cohort from clean stores, then repeat assisted and refreshed. Apply the [scorecard](CHARTER.md#product-scorecard) without changing denominators or relaxing checks. Report all attempts, tier splits, counts, failed inversions and remaining causes. Retain private measurements. Repair deficits or record the specific block and resumption evidence.
+- **R16-04** Independently verify the cohort selection, exclusions, stage counts, traceability and targets. Keep the gate open while a required target is missed. Report automatic success separately. R17 can proceed independently.
+
+### R17 Financial platform
+
+- **R17-01** Define and test versioned financial inputs, method requirements, assumptions, eligibility and result contracts. Separate reusable accounting from method-specific exclusions. Reopen complete and partial records without a parser, provider or valuation import. Verify rights, revisions, invalidation and backwards replay.
+- **R17-02** Route Penman and one small independent reference method through the same installed interface. Use a documented method with its own inputs and refusal conditions. Verify its result by an independent calculation. Both must consume the same financial ID. Run the second with Penman disabled, networking denied and source parsing disabled. Verify unchanged snapshot hashes, method-specific invalidation and result selection in reports.
+- **R17-03** Independently inspect the import boundary, storage, method selection and reports. Reproduce legacy Penman results, isolate an unsupported method and show that adding the reference method required no change to ingestion or re-entry of accounting judgments.
+
+### R18 Penman validation
+
+- **R18-01** Trace the [methodology](docs/METHODOLOGY.md) and [existing audit](docs/PENMAN-AUDIT.md) to exercised calculations and limitations. Check common ownership, clean surplus, operating and financing separation, nonrecurring items, tax, dilution, reinvestment and capital charges. Demonstrate reversal, contradictory evidence and a refusal. Preserve source-dependent judgments and review policy changes separately.
+- **R18-02** On one real claim with two different supported forecasts and corresponding compatible closes, rebuild each date without hindsight. Freeze the forecast before price. Verify the anchor, premium, residual growth, return, funding and duration under the supported hurdles. Explain realized changes, judgments, revisions and price effects, including any remainder. Reproduce each valid close within one cent. Same-date sensitivities cannot satisfy the pair. Preserve R14's later refusal where proof is missing.
+- **R18-03** Independently recompute both dates, challenge persistence against historical profitability and capital intensity, withdraw and restore market permission and verify all existing financial controls. Document omissions and keep unsupported claims outside the assessed scope.
+
+### R19 Databricks ingestion
+
+- **R19-01** Specify an optional batch adapter, schema evolution, source-by-source transfer rights, access boundaries, cost controls and reversible migration. Exercise offline parity and interruption recovery using the same package and [stage contracts](ARCHITECTURE.md#databricks-investment-review).
+- **R19-02** The owner authorizes a specific workspace, purpose, permitted sources, principals, retention, cost ceiling and cleanup. Record exclusions. Keep M6-02's separate trial decision intact. A prior local grant cannot authorize transfer.
+- **R19-03** Within that grant, run the actual Bronze and Silver pipeline. Retain permitted originals, receipts, facts, mappings, profiles where allowed, judgments, reconciliations and historical versions. Demonstrate a cold run, interruption and retry, no-op refresh, amendment, quarantine and restoration. Compare keys, counts, values, rights and exceptions with local results. Record usage, cleanup and rollback. No mock or local-only completion.
+
+### R20 Dimensional model
+
+- **R20-01** Build governed Delta facts, conformed dimensions and lineage bridges at the [defined grains](ARCHITECTURE.md#facts-dimensions-and-relationships). Persist financial and valuation outcomes, scenarios, price comparisons and historical reviews separately. Preserve effective and available dates, split and class history, currencies and missing states.
+- **R20-02** Compare two cutoffs and both methods with the local records. Verify uniqueness, referential integrity, many-to-many lineage, non-overlapping history, late corrections and incremental rebuild. Prove no fan-out of dollars from evidence, share classes or scenarios and no look-ahead.
+
+### R21 Governed metrics
+
+- **R21-01** Deploy versioned Unity Catalog metric views over reviewed facts. Document each measure's units, sign, formula, time basis, population, eligibility and permitted aggregation. Cover book value, earnings, profitability, investment, residual earnings, anchor, price, premium, implied growth, required returns and duration. Expose reasons for missing values.
+- **R21-02** Verify independent queries against local results for comparable and withheld cases. Test period, security, method, hurdle and currency filters. Reject invalid totals of balances, ratios and per-share values. Trace one measure to original evidence. Test unauthorized access, exports and quote revocation with accounts intact.
+
+### R22 Financial ontology
+
+- **R22-01** Represent typed, dated issuer, security, filing, period, financial concept, adjustment, method, estimate and price relationships. Reuse governed keys and access controls. Document direction, cardinality, effective dates and provenance. Keep judgments and reported facts distinguishable.
+- **R22-02** Answer which source or decision changed the anchor and which comparisons depend on a withdrawn quote. Reproduce the prior graph as of its cutoff, test ambiguous ownership and prove restricted edges cannot expose private records. Compare answers with the governed measures.
+
+### R23 Investor application
+
+- **R23-01** Deliver a periodic single-ticker and watchlist review over governed metrics. Answer the [five questions](VISION.md#v1-definition-of-done) with assumptions, evidence drill-through, uncertainty, contrary evidence and actionable gaps. Include method comparison and thesis history. Verify report and exported values with the underlying views.
+- **R23-02** Run the [end-to-end investment review](ARCHITECTURE.md#databricks-investment-review) from a clean authorized workspace. Verify the entire chain on two dated assessments plus an unsupported case. Demonstrate receipt-to-metric lineage, conditional value, price withdrawal, unchanged refresh, later filing, access denial and local parity. Provide a reproducible handoff for the owner's first hands-on test.
+- **R23-03** Independently verify the exact revision, R16 coverage, R17 interchangeability, R18 financial evidence and R19–R23 live results. Record supported scope, exclusions, unresolved defects, reproducibility and disposition. Freeze scope only on acceptance. Thereafter permit only documented release blockers, with a failing case, narrow repair, regression proof and renewed review. An owner trial cannot replace this review.
+
+<a id="r15-01-release-candidate"></a>
+
+### R24-01 Release candidate
+
+After R23-03 acceptance, build a versioned local release candidate from an exact revision. Record artifact digest, supported environments, dependencies, permissions, installation, upgrades and rollback. Include a worked example, troubleshooting, known limitations, supported-case table and draft release notes. Keep distribution private pending approval. Include versioned workspace artifacts, deployment prerequisites, metric and ontology definitions, parity evidence and rollback instructions. Keep the local package usable independently. Prior development builds do not count.
 
 Run [public commands](#public-commands), [clean wheel and financial controls](#installed-wheel-and-financial-controls), planner, boundaries, historical controls and immutable archives. Confirm a fresh user can install the candidate without developer assistance, run the offline demo, review a supported ticker with permitted inputs, inspect a refusal and reproduce the result. Check HTML and JSON parity and the package contents.
 
-### R15-02 Release verification
+<a id="r15-02-release-verification"></a>
 
-**Before shipping on March 19, 2027.** An independent reviewer checks the exact candidate revision and artifact digest against the frozen scope. Reproduce the five answers, source lineage, conditional value, cent-level inverse repricing, later filing comparison, offline replay, price withdrawal and restoration. Verify installation, documented refusals, private-data isolation, rights, license continuity and rollback. Record the commands, results, outstanding risks and explicit disposition.
+### R24-02 Release verification
+
+An independent reviewer checks the exact candidate revision and artifact digest against the frozen scope. Reproduce the five answers, source lineage, conditional value, cent-level inverse repricing, later filing comparison, offline replay, price withdrawal and restoration. Verify the integrated build against the accepted workspace evidence, both method paths, the release scorecard, installation, documented refusals, private-data isolation, rights, license continuity and rollback. Record the commands, results, outstanding risks and explicit disposition.
 
 Require zero unresolved critical correctness, security or privacy defects in supported paths. For each inherited failure or open hold, show a verified repair or demonstrate that affected results remain excluded and fail closed. Preserve M11-08, the sealed holdout, M13 freeze, M16 pause and outstanding issue restrictions. Never infer another gate's clearance. Rebuild and repeat affected verification after a change. Withhold acceptance if the evidence is incomplete.
 
-### R15-03 Ship V1
+<a id="r15-03-ship-v1"></a>
 
-**March 19, 2027.** Require R15-02 acceptance and an affirmative M7-04 owner decision covering the exact scope, visibility, merge and distribution channel. Confirm the artifact still matches the approved digest. A declined decision, draft, tag alone or build on a feature branch cannot establish shipment.
+### R24-03 Ship V1
+
+Require R24-02 acceptance and an affirmative M7-04 owner decision covering the exact scope, visibility, merge and distribution channel. Confirm the artifact still matches the approved digest. A declined decision, draft, tag alone or build on a feature branch cannot establish shipment.
 
 Only under explicit authorization, deliver the approved V1.0 package, release notes, installation guide, support limits and rollback instructions. Retrieve the distributed artifact through the intended user channel, verify the digest, install in a clean environment and run the documented example. Record version, released revision, channel, delivery date and smoke-test result. Close the release issue only after delivery and verification. If blocked, keep the issue open and report the blocker, owner, next check and revised forecast. A failed distribution check requires recovery and a new verification before closure.
 

@@ -4,26 +4,28 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 
 ## V1 shipping plan
 
-**Ship local V1.0 on March 19, 2027. Freeze features on February 19, 2027.** Baseline agreed December 25, 2026. See the [five investor questions](VISION.md#v1-definition-of-done), [release evidence](ACCEPTANCE.md#v1-release-evidence) and [V1 release issue #8](https://github.com/prashsub/AccountingForValuation/issues/8). The dates below are delivery targets. A milestone passes when its evidence is recorded.
+**Advance on demonstrated capability.** The [charter](CHARTER.md) replaces the calendar plan on December 26, 2026. The February 19 freeze, March 5 candidate, March 19 shipment and April 2 contingency in 2027 are historical targets. No replacement date is set. The [R14 review](docs/reviews/890c1fb/README.md) protects the accepted local baseline. It leaves the new development scope open.
 
-| Target in 2027 | Milestone | Evidence at the checkpoint |
+| Milestone | Outcome | Proof before completion |
 |---|---|---|
-| January 8 | [R12 · Operating-company coverage](#r12-operating-company-coverage) | [Accepted](docs/reviews/27ba4c8/README.md). Preserve the live demonstration and track the identity, reconciliation and valuation shortfalls. |
-| January 22 | [R13-01 · Module reliability](ACCEPTANCE.md#r13-01-module-reliability) | Reproduce two dated runs from stored evidence. Verify each module independently and together, including failure recovery, lineage and downstream results. |
-| February 5 | [R13 · Supported security types](ACCEPTANCE.md#r13-02-supported-security-types) | Record which claims can be valued, which need review and which are withheld. Test the boundaries. |
-| **February 19** | [R14 · Investment history](ACCEPTANCE.md#r14-01-investment-history) and [feature freeze](ACCEPTANCE.md#r14-02-feature-freeze) | Revisit a prior thesis after a filing. Freeze the supported scope and move enhancements out of V1. |
-| March 5 | [Release candidate](ACCEPTANCE.md#r15-01-release-candidate) | A fresh user installs the versioned candidate and reproduces the documented example, a supported ticker and a refusal. |
-| **March 19** | [Ship V1.0](ACCEPTANCE.md#r15-03-ship-v1) | After independent acceptance and explicit owner approval, distribute the artifact and verify a clean install from the approved channel. |
+| [R15](ACCEPTANCE.md#r15-01-intake-baseline) | Ticker intake and issuer profiles | Start cold with an unseen supported ticker and date. Create a private profile, produce a priced assessment, explain a refusal and replay offline. |
+| [R16](ACCEPTANCE.md#r16-accounting-knowledge-and-coverage) | Accounting knowledge and coverage | Reuse a reviewed pattern across issuers, reject a near match and meet the scorecard on separate cohorts. |
+| [R17](ACCEPTANCE.md#r17-financial-platform) | Reusable financial platform | Run a second method from the same statements without Penman or new ingestion. |
+| [R18](ACCEPTANCE.md#r18-penman-validation) | Penman validation | Audit accounting and assumptions. Reprice two distinct reviews of the same claim and explain sustainability and change. |
+| [R19](ACCEPTANCE.md#r19-databricks-ingestion) | Databricks ingestion | Persist permitted Bronze and Silver records, replay a later filing and verify local parity, rights and recovery. |
+| [R20](ACCEPTANCE.md#r20-dimensional-model) | Dimensional financial model | Reconcile Gold facts, conformed dimensions, history and evidence bridges without duplicate amounts. |
+| [R21](ACCEPTANCE.md#r21-governed-metrics) | Semantic layer | Query governed Unity Catalog metric views, verify aggregation and demonstrate revocation. |
+| [R22](ACCEPTANCE.md#r22-financial-ontology) | Financial ontology | Follow a dated relationship from a common share to the evidence and decisions that change its valuation. |
+| [R23](ACCEPTANCE.md#r23-investor-application) | Investor application | Answer all five questions through governed views, verify the end-to-end workflow independently and freeze the tested scope. |
+| [R24](ACCEPTANCE.md#r24-01-release-candidate) | Product validation and release | Verify the exact candidate, obtain explicit owner authorization and check the delivered installation. |
 
-**Every Friday**, review the fraction of all in-scope security dates with a valid implied growth result, first-run assistance and repeat work, financial defects, module regressions and the next forecast date. Keep denominators and exclusions fixed and sensitive results private. Record the largest blocker, responsible person and next test. Carry the R12 coverage gaps into the next comparison. Coverage targets measure progress. Each release requirement still needs evidence.
-
-**From February 19**, accept only work that fixes a demonstrated release blocker. Narrow unsupported scope with documented refusals before compromising a financial or privacy control. If a required gate remains open, report the slip, preserve March 19 as the baseline and publish a revised forecast in the plan. April 2 is the two-week contingency review point, with no automatic extension or release approval.
+Use [issue #8](https://github.com/prashsub/AccountingForValuation/issues/8) for the product outcome and [issue #9](https://github.com/prashsub/AccountingForValuation/issues/9) for intake. Review the [scorecard](CHARTER.md#product-scorecard) at each checkpoint. Prioritize the largest verified source of lost coverage. Preserve the historical R12–R14 evidence and report current performance separately.
 
 ## Priorities
 
 **What growth does each price require, and can the business sustain it?** Start with reported facts, show the assumptions behind the no-growth anchor, then compare it with a compatible close. When the evidence runs out, show the exact missing input or judgment and how to correct it.
 
-**Next milestone · [R13-01 module reliability](ACCEPTANCE.md#r13-01-module-reliability).** Use the accepted R12 revision as the reference. Reuse the existing checks, repair reproducible failures and keep portable, versioned data at each boundary. Retain R10 evidence gaps, the [research boundary](docs/ADR-011.md), R6 economics, R9 controls and all independent review and release gates.
+**Next milestone · [R15 intake](ACCEPTANCE.md#r15-01-intake-baseline).** Measure the accepted workflow before changing it. Start with permitted evidence and keep assisted onboarding visible. Preserve R10 holds, the [research boundary](docs/ADR-011.md), R6 economics, R9 controls and all independent review and owner gates.
 
 Follow the [long-term review charter](VISION.md#long-term-investment-reviews). Measure how often the same installed workflow produces traceable accounts, a defensible estimate and a testable explanation of the price. A faster replay alone cannot establish improved coverage.
 
@@ -157,18 +159,15 @@ The [independent R11 review](docs/reviews/d4aaf61/README.md) accepted the repair
 
 ### After operating company coverage
 
-The [V1 shipping plan](#v1-shipping-plan) governs the next assignments. R13 verifies the modules and bounds specialist support and R14 completes the dated investment review. R15 groups packaging, verification and delivery. Each assignment remains subject to the [backlog](BACKLOG.md) and project decision rights.
+R13 demonstrated local module reliability and support boundaries. R14 linked a prior review to a later filing. Distinct paired repricing remains open. The [new plan](#v1-shipping-plan) requires measured transfer, portable methods and the complete investment review. Independent work on financial interfaces may proceed while coverage gaps are repaired. Keep release downstream of both.
 
-- **V1.x** · Expand reviewed coverage of banks, holding companies, international claims and additional accounting patterns. Keep outstanding R10 evidence blocks visible until individually resolved.
-- **Databricks integration** · The [end-to-end investment review](#databricks-review-milestone) is the destination for personal testing. Preserve the required data contracts in each V1 deliverable.
-- **Later candidates** · Additional methods, peer research, advanced forecasting, hosted services and ontology work require a specific investor need before commitment.
-- **Outside the charter** · Continuous market monitoring, brokerage integration and trading execution.
+Specialist valuation methods for banks, holding structures and international claims require separate evidence. Keep their limitations visible. Defer broad forecasting, peer research and hosting. Brokerage integration, trading and continuous monitoring remain outside the charter.
 
 ### Databricks review milestone
 
 Plan the project owner's first hands-on review after the [Databricks pipeline](ARCHITECTURE.md#databricks-investment-review) stores permitted source evidence and every derived stage, builds a dimensional model and exposes the five investment questions through Unity Catalog metric views. First verify financial parity, traceability, access controls and incremental refresh with a supported case and a withheld case across two cutoffs. A local demonstration cannot establish this milestone.
 
-This milestone is separate from the March 19 local package. Schedule workspace execution under a separate authorized assignment. No personal trial is required to advance R13–R15. Independent testing and the release decision still apply.
+R19–R23 require separately authorized workspace evidence for completion. Keep local modules usable throughout. Prepare the owner's first hands-on review only after independent verification of the integrated application. Packaging follows this milestone. No personal trial is needed to progress the earlier modules.
 
 ### How we measure progress
 
