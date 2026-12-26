@@ -863,3 +863,11 @@ Repeated the milestone gate on a new isolated build. Source and installed wheel 
 ## R12-09 independent review
 
 As the independent local Codex reviewer, I [accepted 27ba4c8888e745088721c42a29db6ebeb1a6b5d9](reviews/27ba4c8/README.md). I verified the attribution and event-amendment repairs, installed replay, original filing and price receipts, financial calculations, separate reconciliation, refusal, transfer, revocation, restoration and private coverage audit. Identity, reconciliation and valuation coverage remain below target. The inherited archive exceptions and R10 holds remain. No new acquisition or release is authorized.
+
+## R13-01 Module reliability
+
+Reviewed implementation `5fb2aaab43e4fcf8113ddaf06249d40a7ccf04f7` against `0a47961` and the accepted R12 evidence. [Module handoff](MODULE-RELIABILITY.md) records versions, commands, failures, measurement rules and rollback. Reproduced unnecessary normalization on a cache hit and a contradictory currency accepted by comparison. Preserved original financial IDs. Verified selective parser and mapping invalidation, interrupted receipt recovery, rejection of mismatches, engine-free complete and partial reads, decision reversal and later-filing isolation.
+
+The offline, two-date source rebuild and unchanged repeat reproduced both frozen workloads. The installed projection checked evidence links and signed fiscal groups, including duplicate locators, withdrawals and exact restoration. Rechecked cent repricing, financing, duration, single versus batch and HTML versus JSON. Filing and market permissions remained separate. No new acquisition. Coverage and gaps were unchanged. Identity, reconciliation and valuation remain below target. Measurements and cases remain private.
+
+Windows, Python 3.12.16, Ruff 0.17.8. Baseline source and clean wheel each passed 578. Candidate source and clean wheel each passed 582. Planner 25, boundary 16, sensitivities 108, historical controls, lint, dependency checks, staged comparison, demo and replay passed. Each archive run returned 62 passes, the three inherited failures in a3d1fcf and one warning. Only after clean tests, added the local filings parser to exercise original statements. Local evidence only. Issue #8 remains open.
