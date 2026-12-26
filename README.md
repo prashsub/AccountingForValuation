@@ -2,6 +2,8 @@
 
 [Open a private ticker list offline](docs/LOCAL-LIST.md) with no account or API key.
 
+[Supported claims](docs/SUPPORT.md) | [Local verification and metric definitions](docs/MODULE-RELIABILITY.md) | [Financial replay](docs/FINANCIAL-REPLAY.md)
+
 AccountingForValuation helps long-term investors [review a business over time](VISION.md#long-term-investment-reviews). Start with its filings, assess sustainable earnings power and compare a Penman residual earnings estimate with a dated closing price. Review on demand when new evidence matters. The report explains changes and flags missing evidence.
 
 **What growth am I paying for, and can this business sustain it?** With [private growth-study setup](docs/GROWTH.md), run `valuation evaluate MSFT --as-of 2026-12-18 --growth`. Inspect a price-independent earnings anchor, implied residual growth, funding, duration and the historical challenge in local HTML and JSON. It is opt-in, indicative and offline.
