@@ -238,6 +238,10 @@ def render(row):
 
 def html(report):
     body = "".join(map(render, report["rows"]))
+    if "change" in report:
+        from .investment_history import summary
+
+        body = summary(report["change"]) + body
     data = encode(report).replace("<", "\\u003c")
     return (
         """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

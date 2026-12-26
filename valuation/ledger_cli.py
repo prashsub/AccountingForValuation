@@ -103,7 +103,8 @@ def acquire(cfg, folder, online):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "action", choices=["intake", "accounts", "read", "freeze", "price", "report", "study"]
+        "action",
+        choices=["intake", "accounts", "read", "freeze", "price", "report", "study", "history"],
     )
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--store", type=Path, required=True)
@@ -124,7 +125,11 @@ def main(argv=None):
         if args.action != "intake":
             require(args.offline, "offline only")
             db = Archive(args.store, cfg["rights"])
-            if args.action == "study":
+            if args.action == "history":
+                from .investment_history import run
+
+                print(encode(run(db, cfg)))
+            elif args.action == "study":
                 from .ledger_profiles import study
 
                 print(encode(study(db, cfg)))
