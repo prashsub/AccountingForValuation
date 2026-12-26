@@ -13,7 +13,11 @@ def history(accounts):
         interim = k == "trailing"
         p = accounts["periods"]["current" if interim else k]
         v = accounts["trailing"] if interim else p["values"]
-        if accounts.get("presentation") == "employee-plan":
+        if (
+            accounts.get("presentation") == "employee-plan"
+            and v.get("sales", 0) > 0
+            and {"income", "operating", "cash_capex", "cash_flow"} <= v.keys()
+        ):
             rows.append(
                 dict(
                     period=k,
@@ -104,6 +108,24 @@ def render(row):
             f"One year to {f['end']} · Conditional common earnings ${f['earnings'] / 1e9:,.3f}bn or ${f['earnings'] / f['shares']:.2f} per share. Retained after distributions ${f['retained'] / 1e9:,.3f}bn."
         )
         note(f["method"])
+        if "investee_change" in f:
+            table(
+                ["From trailing income to conditional earnings", "USD billions"],
+                [
+                    (label, f"{f[field] / 1e9:+.3f}")
+                    for label, field in [
+                        ("Reported trailing income", "reported"),
+                        ("Pretax carry including new interest", "carry_change"),
+                        ("Change in tax expense (benefit positive)", "tax_change"),
+                        ("After-tax investee change", "investee_change"),
+                        ("Net plan replacement", "replacement"),
+                        ("Conditional earnings", "earnings"),
+                    ]
+                ],
+            )
+            note(
+                "The investee contribution is already after tax. The tax bridge covers only the pretax operating and financing result."
+            )
         note(m["assumptions"]["decision"]["reason"])
         note(a["basis"])
         note(

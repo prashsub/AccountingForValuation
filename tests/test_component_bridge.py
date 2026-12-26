@@ -26,3 +26,28 @@ def test_column_aggregation_rejects_holes_and_overlaps():
     assert contiguous([q1, q2], q1[0], q2[1])
     for rows in ([q1], [q2], [q1, q1, q2], [q1, (q1[1], q2[1])], [(q1[0], q2[1]), q2]):
         assert not contiguous(rows, q1[0], q2[1])
+
+
+@pytest.mark.parametrize(
+    "form,verified,review",
+    [("8-K/A", True, True), ("8-K", False, True), ("8-K", True, False), ("8-K/A", False, False)],
+)
+def test_selected_event_never_drops_without_review(form, verified, review):
+    from valuation.ledger_transform import event_gaps
+
+    doc = dict(form=form, acc="notice", original_candidates=["original"])
+    row = dict(
+        report=doc,
+        requested=True,
+        sources={"index": "evidence"},
+        state="verified" if verified else "missing",
+    )
+    gaps = event_gaps([row], {"notice"}, scoped=review)
+    assert gaps and "notice" in gaps[0]["scope"]
+    assert "evidence" in gaps[0]["evidence"]
+    if form == "8-K/A":
+        assert "original" in gaps[0]["evidence"]
+    elif verified:
+        assert not event_gaps([row], {"notice"}, scoped=True)
+    row["requested"] = False
+    assert event_gaps([row], {"notice"}, scoped=True)

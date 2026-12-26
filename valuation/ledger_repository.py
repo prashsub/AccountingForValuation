@@ -36,6 +36,9 @@ def snapshot(db, row, rules=(), versions=None):
         except (ValueError, KeyError, ArithmeticError, TypeError, IndexError) as exc:
             detail = str(exc) if isinstance(exc, (KeyError, ValueError)) else "invalid components"
             p["gaps"].append(issue("judgment", "component review: " + detail, links))
+    for gap in p.get("event_gaps", []):
+        if gap not in p["gaps"]:
+            p["gaps"].append(gap)
     rules, confirmations, confirmed, review_gaps = checks(db, p, rules)
     review_ids = []
     for rule in rules:

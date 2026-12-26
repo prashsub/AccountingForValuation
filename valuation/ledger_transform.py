@@ -48,6 +48,23 @@ def choose(docs):
     return slots
 
 
+def event_gaps(documents, required, *, scoped):
+    """A primary body without a scoped event decision is not economic review."""
+    issues = []
+    for item in documents:
+        r = item["report"]
+        if r["form"] not in ("8-K", "8-K/A") or r["acc"] not in required:
+            continue
+        evidence = [*item["sources"].values(), *r.get("original_candidates", [])]
+        if r["form"] == "8-K/A":
+            issues.append(issue("judgment", "event amendment " + r["acc"], evidence))
+        elif not item["requested"] or item["state"] != "verified":
+            issues.append(issue("missing_original", "event " + r["acc"], evidence))
+        elif not scoped:
+            issues.append(issue("judgment", "review event " + r["acc"], evidence))
+    return issues
+
+
 def prepare(db, row, versions):
     from .ledger_intake import Intake
 
@@ -133,7 +150,15 @@ def prepare(db, row, versions):
             )
     if not slots:
         gaps.append(issue("missing_original", "annual history", []))
-    return dict(identity=identity, at=at, gaps=gaps, observations=observations, maps=outputs)
+    prepared = dict(identity=identity, at=at, gaps=gaps, observations=observations, maps=outputs)
+    if "selection" in row:
+        from .filing_selection import select
+
+        plan = select(docs, at)
+        require(plan == row["selection"], "selection changed")
+        prepared["event_gaps"] = event_gaps(check["documents"], plan["required"], scoped=False)
+        gaps.extend(event_gaps(check["documents"], plan["required"], scoped=True))
+    return prepared
 
 
 def review(rule, identity, at):

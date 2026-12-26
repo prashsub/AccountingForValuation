@@ -270,9 +270,17 @@ def forecast(r, p):
     )
 
 
-def one_year(v, s, x, tax, payout, year, adj=None, *, payout_policy=None):
+def one_year(v, s, x, tax, payout, year, adj=None, *, payout_policy=None, after_tax_investee=None):
     carry = x["carry"]
     income = (v["operating"] + carry) * (1 - tax)
+    attribution = {}
+    if after_tax_investee is not None:
+        check(v["pretax"] - v["tax"] + v["equity_method"] == v["income"], "investee basis")
+        income += after_tax_investee
+        attribution = dict(
+            reported=v["income"],
+            investee_change=after_tax_investee - v["equity_method"],
+        )
     replacement = (
         (
             (x["net_credit"] if "net_credit" in x else x["credit"] + x["proceeds"] - x["withheld"])
@@ -314,6 +322,7 @@ def one_year(v, s, x, tax, payout, year, adj=None, *, payout_policy=None):
         closing=s["book"] + e - payout,
         alternatives=alt,
         settlement=x,
+        **attribution,
         method="Hold observed trailing sales and operating income for one forward year. Replace net nonoperating income with the three-year median and use pooled tax. Scale annual net share replacement by sales. Hold shares and declared dividends flat. No new OCI or unrelated direct movements assumed.",
     )
 

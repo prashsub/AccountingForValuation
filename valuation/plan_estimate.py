@@ -84,13 +84,34 @@ def plan_estimate(r, d):
         net_credit=annual["plan_credit"],
         replacement=unit * annual["net"],
         sales=v["sales"],
-        carry=carry - coupon + investee / (1 - tax),
+        carry=carry - coupon,
         annual_vesting_price=unit,
         normalized_carry=carry,
         after_tax_investee=investee,
         notes=debt,
     )
-    f = one_year(t, live, settlement, tax, 0, end.isoformat(), payout_policy="no-cash-dividends")
+    f = one_year(
+        t,
+        live,
+        settlement,
+        tax,
+        0,
+        end.isoformat(),
+        payout_policy="no-cash-dividends",
+        after_tax_investee=investee,
+    )
+    require(
+        abs(
+            f["reported"]
+            + f["carry_change"]
+            + f["tax_change"]
+            + f["investee_change"]
+            + f["replacement"]
+            - f["earnings"]
+        )
+        < 0.01,
+        "forward income bridge",
+    )
     f["method"] = (
         "Hold trailing sales and operating income for a year. Use median annual nonoperating income, signed pooled tax including losses and separate median after-tax investee results. Charge new debt coupons ACT/365 without any proceeds return. Assume no cash dividends. Replace annual net plan deliveries at the disclosed average vesting value, offset by the direct plan credit. Scale the net adjustment by sales."
     )

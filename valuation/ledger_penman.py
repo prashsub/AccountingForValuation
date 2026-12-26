@@ -98,7 +98,8 @@ def freeze(db, key, at, policy):
 
     s = reopen(db, key, at)
     check(s["identity"]["cutoff"] == at, "review date changed")
-    return db.derive("estimate", at, [key], VERSION, policy, lambda _: forward(s, policy))
+    version = "vesting-2" if s["accounts"].get("presentation") == "employee-plan" else VERSION
+    return db.derive("estimate", at, [key], version, policy, lambda _: forward(s, policy))
 
 
 def batch(db, accounts, options):
