@@ -171,6 +171,10 @@ def watch(args, parser):
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="backslashreplace")
+    if sys.argv[1:2] == ["research"]:
+        from .ticker_review import main as research
+
+        return research(sys.argv[2:])
     if sys.argv[1:2] == ["local"]:
         from .local_list import main as local
 
