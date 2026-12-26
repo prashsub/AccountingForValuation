@@ -77,7 +77,21 @@ R7 adds a small read-only projection over the [existing contracts](#contracts-an
 
 Use conformed dimensions for issuer, security or class, period, filing, metric, unit, currency, source, method and scenario. Keep a ticker as a dated alias. Represent issuer-to-security, filing-to-issuer, evidence-to-measure and assessment-to-input relationships with stable keys. Reuse a segment or instrument ID when disclosed and relevant. Keep a bridge for many-to-many lineage so a join cannot silently multiply dollars. A consolidated issuer fact need not belong to a single class.
 
-Document the meaning, formula, sign, scope, time basis and valid aggregation for measures used by the watchlist. Reuse existing calculations. Never sum balances across time, combine currencies implicitly or add per-share values and rates across issuers. Preserve unavailable and withheld states. Apply the same evidence permissions to views and drill-down as to reports. The local `valuation.metric_view` projection is a starting point. Stable keys, grains and lineage leave room for a future star schema, Databricks metric views and an ontology. Physical tables, warehouse deployment and graph tooling remain deferred. Keep the local contracts portable.
+Document the meaning, formula, sign, scope, time basis and valid aggregation for measures used by the watchlist. Reuse existing calculations. Never sum balances across time, combine currencies implicitly or add per-share values and rates across issuers. Preserve unavailable and withheld states. Apply the same evidence permissions to views and drill-down as to reports. The local `valuation.metric_view` projection is a starting point. Keep the local contracts portable. Carry stable keys, grains, definitions and lineage into the dimensional model. An ontology can follow when a concrete use case justifies it.
+
+## Databricks investment review
+
+Target a periodic batch pipeline. The following design defines the owner's hands-on test environment. Workspace execution, storage permissions and spending require separate authorization.
+
+| Layer | What to persist and verify |
+|---|---|
+| Source evidence | Retain authorized filing versions, market observations, receipts, permissions and digests. Preserve the original availability and acquisition times. If an origin forbids retention or cloud transfer, withhold the affected output and document the gap. |
+| Statements | Persist contextual facts, standardized measures, mappings, reported and normalized financials, reversible judgments and reconciliation exceptions. Prove independent reuse without the valuation engine. |
+| Valuation | Run the same versioned engine. Store assumptions, forward estimates, benchmarks and sensitivities separately from dated price comparisons, inverse solutions and thesis history. Persist rejected states and reasons. |
+| Semantic model | Publish governed Delta facts, conformed dimensions and lineage bridges at the grains above. Define Unity Catalog metric views over reviewed measures. Retain issuer, security, cutoff, scenario, method and currency filters. Prevent duplicate joins and invalid aggregation of balances, rates and per-share results. |
+| Investor report | Consume the governed measures. Trace a reported value through inputs, decisions and methodology to its filing context. Show the price receipt separately. Do not implement a second valuation formula in the reporting layer. |
+
+**Ready for personal testing.** From a clean authorized workspace run, reproduce two cutoffs, a priced case and a refusal through the metric views. Match local record identities where portable, eligibility, amounts and explanations, independently reprice valid inversions within one cent and verify all five [investor questions](VISION.md#v1-definition-of-done). Repeat unchanged without duplicate facts. Apply a later filing, preserve the prior view and revoke a quote grant. Confirm the comparison disappears from the views and report while the permitted accounts and forecast remain unchanged. Verify that unauthorized readers cannot retrieve restricted data through drill-down or exports.
 
 ## Materiality and forecasting
 

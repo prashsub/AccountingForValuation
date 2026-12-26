@@ -470,13 +470,23 @@ An independent reviewer follows the public instructions from a clean install and
 
 ## V1 release evidence
 
-Use the [definition of done](VISION.md#v1-definition-of-done), [shipping plan](ROADMAP.md#v1-shipping-plan) and [V1 release issue #8](https://github.com/prashsub/AccountingForValuation/issues/8). The current R12 assignment stops after R12-09. These future tasks grant no acquisition, merge, publication or distribution rights. Keep private evidence, watchlist details, contacts and reports out of Git, packages and public issues. Use sanitized evidence in the progress log.
+Use the [definition of done](VISION.md#v1-definition-of-done), [shipping plan](ROADMAP.md#v1-shipping-plan) and [V1 release issue #8](https://github.com/prashsub/AccountingForValuation/issues/8). These tasks grant no acquisition, workspace, merge, publication or distribution rights. Keep private evidence, contacts and results outside the repository. Personal testing is deferred to the [Databricks review](ARCHITECTURE.md#databricks-investment-review). Independent verification, package usability and explicit owner release approval remain required.
 
-### R13-01 Private beta
+<a id="r13-01-private-beta"></a>
 
-**January 22, 2027.** Run the installed workflow for the frozen list at both review dates with permitted inputs. An investor must be able to review a priced case, inspect evidence and handle a partial case without a code change, a developer or a Codex session. Demonstrate an on-demand update after a filing without repeating still-valid judgments. Record first-time intervention, manual time, unresolved cases and what prevented completion. Reconcile the full private denominator with R12 and explain any missed targets.
+### R13-01 Module reliability
 
-A second user follows the guide on a clean setup with separate safe inputs. Record setup dependencies, questions and failures. Correct instructions or workflow defects that prevent independent use and repeat the affected test.
+**January 22, 2027.** Use the [accepted R12 evidence](docs/reviews/27ba4c8/README.md) and permitted private copies. Exercise a clean installed build with networking denied and real retained evidence at both review cutoffs. Reuse existing tests. Add focused regression coverage for missing checks and repair reproducible defects. No owner walkthrough, additional download or live workspace is needed.
+
+| Module | Minimum evidence for the handoff |
+|---|---|
+| Identity and intake | Resolve the dated security, verify original receipts and restore after interruption. Reject a mismatched filing or revoked source. |
+| Extraction and standardization | Trace contexts, periods, units and mapping versions. Demonstrate that a parser or mapping change recomputes only affected records. |
+| Accounting | Reconcile statements and common claims, reopen complete and partial snapshots with Penman disabled, then reverse a decision. Explain every withheld claim. |
+| Penman and price comparison | Rebuild the estimate without a quote. Verify funding, duration and inverse repricing within one cent. Withdraw and restore the price while keeping financial and forward records unchanged. |
+| Reporting and downstream reuse | Reconcile single and batch outputs, HTML and JSON. Verify keys, grain, metric definitions, valid aggregation, missing states and lineage against the [dimensional contracts](ARCHITECTURE.md#facts-dimensions-and-relationships). Test for double counting. |
+
+**Integrated proof.** For each module record the reviewed revision, input and output versions, commands, expected and actual results, failure handling and rollback evidence. Run the connected pipeline on a priced case and an unsupported case. Rebuild from sources, repeat unchanged and introduce a later filing. Check for duplicate records, unnecessary work and repeated valid judgments. Preserve earlier results and reconcile coverage against the frozen R12 denominator. Explain unresolved gaps, effort and changes separately. Run the [installed controls](#installed-wheel-and-financial-controls). Keep the full evidence private and record a sanitized handoff. A passing local run establishes local reliability only.
 
 ### R13-02 Supported security types
 

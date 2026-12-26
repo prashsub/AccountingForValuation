@@ -8,14 +8,14 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 
 | Target in 2027 | Milestone | Evidence at the checkpoint |
 |---|---|---|
-| January 8 | [R12 · Operating-company coverage](#r12-operating-company-coverage) | Independently verify a new live priced valuation, a second reconciliation, offline replay and measured shortfalls. |
-| January 22 | [Private beta](ACCEPTANCE.md#r13-01-private-beta) | An investor reviews the private list at both cutoffs without a developer. A second user follows the guide independently with separate inputs. |
+| January 8 | [R12 · Operating-company coverage](#r12-operating-company-coverage) | [Accepted](docs/reviews/27ba4c8/README.md). Preserve the live demonstration and track the identity, reconciliation and valuation shortfalls. |
+| January 22 | [R13-01 · Module reliability](ACCEPTANCE.md#r13-01-module-reliability) | Reproduce two dated runs from stored evidence. Verify each module independently and together, including failure recovery, lineage and downstream results. |
 | February 5 | [R13 · Supported security types](ACCEPTANCE.md#r13-02-supported-security-types) | Record which claims can be valued, which need review and which are withheld. Test the boundaries. |
 | **February 19** | [R14 · Investment history](ACCEPTANCE.md#r14-01-investment-history) and [feature freeze](ACCEPTANCE.md#r14-02-feature-freeze) | Revisit a prior thesis after a filing. Freeze the supported scope and move enhancements out of V1. |
 | March 5 | [Release candidate](ACCEPTANCE.md#r15-01-release-candidate) | A fresh user installs the versioned candidate and reproduces the documented example, a supported ticker and a refusal. |
 | **March 19** | [Ship V1.0](ACCEPTANCE.md#r15-03-ship-v1) | After independent acceptance and explicit owner approval, distribute the artifact and verify a clean install from the approved channel. |
 
-**Every Friday**, review the fraction of all in-scope security dates with a valid implied growth result, first-run assistance and repeat work, financial defects, independent usability and the next forecast date. Keep denominators and exclusions fixed and sensitive results private. Record the largest blocker, responsible person and next test. Reforecast after R12. Coverage targets measure progress. Each release requirement still needs evidence.
+**Every Friday**, review the fraction of all in-scope security dates with a valid implied growth result, first-run assistance and repeat work, financial defects, module regressions and the next forecast date. Keep denominators and exclusions fixed and sensitive results private. Record the largest blocker, responsible person and next test. Carry the R12 coverage gaps into the next comparison. Coverage targets measure progress. Each release requirement still needs evidence.
 
 **From February 19**, accept only work that fixes a demonstrated release blocker. Narrow unsupported scope with documented refusals before compromising a financial or privacy control. If a required gate remains open, report the slip, preserve March 19 as the baseline and publish a revised forecast in the plan. April 2 is the two-week contingency review point, with no automatic extension or release approval.
 
@@ -23,7 +23,7 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 
 **What growth does each price require, and can the business sustain it?** Start with reported facts, show the assumptions behind the no-growth anchor, then compare it with a compatible close. When the evidence runs out, show the exact missing input or judgment and how to correct it.
 
-**Current assignment · [R12 operating-company coverage](#r12-operating-company-coverage).** The [independent R11 review](docs/reviews/d4aaf61/README.md) established a working live path. Test it across the existing private universe before expanding. Keep R10 evidence gaps visible and preserve the [research boundary](docs/ADR-011.md), R6 economics, R9 controls and all independent review and release gates.
+**Next milestone · [R13-01 module reliability](ACCEPTANCE.md#r13-01-module-reliability).** Use the accepted R12 revision as the reference. Reuse the existing checks, repair reproducible failures and keep portable, versioned data at each boundary. Retain R10 evidence gaps, the [research boundary](docs/ADR-011.md), R6 economics, R9 controls and all independent review and release gates.
 
 Follow the [long-term review charter](VISION.md#long-term-investment-reviews). Measure how often the same installed workflow produces traceable accounts, a defensible estimate and a testable explanation of the price. A faster replay alone cannot establish improved coverage.
 
@@ -157,17 +157,24 @@ The [independent R11 review](docs/reviews/d4aaf61/README.md) accepted the repair
 
 ### After operating company coverage
 
-The [V1 shipping plan](#v1-shipping-plan) governs the next assignments. The private beta opens the R13 work cycle. R13 bounds specialist support and R14 completes the dated investment review. R15 groups packaging, verification and delivery. Each assignment remains subject to the [backlog](BACKLOG.md) and project decision rights.
+The [V1 shipping plan](#v1-shipping-plan) governs the next assignments. R13 verifies the modules and bounds specialist support and R14 completes the dated investment review. R15 groups packaging, verification and delivery. Each assignment remains subject to the [backlog](BACKLOG.md) and project decision rights.
 
 - **V1.x** · Expand reviewed coverage of banks, holding companies, international claims and additional accounting patterns. Keep outstanding R10 evidence blocks visible until individually resolved.
-- **V2 candidates** · Additional methods, peer research, advanced forecasting, hosted services, physical star schemas, Databricks metric views and ontology work. Preserve portable inputs and lineage. Require a specific investor need before committing.
+- **Databricks integration** · The [end-to-end investment review](#databricks-review-milestone) is the destination for personal testing. Preserve the required data contracts in each V1 deliverable.
+- **Later candidates** · Additional methods, peer research, advanced forecasting, hosted services and ontology work require a specific investor need before commitment.
 - **Outside the charter** · Continuous market monitoring, brokerage integration and trading execution.
+
+### Databricks review milestone
+
+Plan the project owner's first hands-on review after the [Databricks pipeline](ARCHITECTURE.md#databricks-investment-review) stores permitted source evidence and every derived stage, builds a dimensional model and exposes the five investment questions through Unity Catalog metric views. First verify financial parity, traceability, access controls and incremental refresh with a supported case and a withheld case across two cutoffs. A local demonstration cannot establish this milestone.
+
+This milestone is separate from the March 19 local package. Schedule workspace execution under a separate authorized assignment. No personal trial is required to advance R13–R15. Independent testing and the release decision still apply.
 
 ### How we measure progress
 
 Retain the historical [M15](docs/BENCHMARK.md#equivalent-annual-execution) baseline with 18 development dates, eight annual common earnings observations and zero currently eligible intrinsic values. Original Microsoft figures remain frozen experiments. Publish safe aggregate evidence in the existing progress log. Count issuers as well as dates. Break out indicative, supported, matched-price, assisted, unassisted, withheld and failed results. Never count a rerun as another company. Track evidence coverage, first onboarding versus refresh time, manual interventions, material errors, forecast accuracy when outcomes mature and unexplained valuation changes. Mark unmeasured items unknown.
 
-Keep the normalized reader optional. The equivalent workload retained 18 reconciliations and added 2,417,997 logical bytes. Revisit only for a demonstrable improvement. Additional engines, cloud delivery, Databricks, mobile clients and the semantic layer remain [future options](VISION.md).
+Keep the normalized reader optional. The equivalent workload retained 18 reconciliations and added 2,417,997 logical bytes. Revisit only for a demonstrable improvement. Preserve the [metric definitions and relationships](ARCHITECTURE.md#facts-dimensions-and-relationships) needed for the Databricks review.
 
 ## Earlier milestones and retained safeguards
 

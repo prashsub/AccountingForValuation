@@ -10,7 +10,7 @@ This is a direction for the project. See [current capabilities](docs/STATUS.md) 
 
 ## V1 definition of done
 
-**Ship the local application on March 19, 2027. Feature freeze is February 19, 2027.** The test is a weekend investment review. An investor installs the released package, enters a supported ticker and review date or a private list, and revisits the assessment after a filing without editing code or needing a developer.
+**Ship the local application on March 19, 2027. Feature freeze is February 19, 2027.** The product should support a weekend investment review. An investor installs the released package, enters a supported ticker and review date or a private list, and revisits the assessment after a filing without editing code or needing a developer.
 
 | Investor question | What the installed application must explain |
 |---|---|
@@ -25,6 +25,12 @@ V1 supports ordinary operating companies first. Use permitted, on-demand sources
 **Finish line.** An independent reviewer verifies the candidate. After explicit owner approval, deliver a versioned package, installation guide, supported cases, limitations and release notes. Confirm a fresh installation from the approved distribution channel. The [shipping plan](ROADMAP.md#v1-shipping-plan) and [release evidence](ACCEPTANCE.md#v1-release-evidence) define the milestones.
 
 Before adding work, name the investor question it improves and the acceptance test it enables. Defer enhancements that can wait until V1.x or V2. After the freeze, only release-blocking fixes enter V1. Protect financial correctness, reproducibility and privacy even if the supported scope or delivery date must change.
+
+## Reliable modules and the final investment review
+
+Ship each module with versioned inputs and outputs, evidence of correct calculations, an explicit failure case and a repeatable recovery test. Verify the installed modules together at every handoff. Keep the package usable locally and preserve the same accounting and valuation logic across environments.
+
+The project owner's first hands-on test belongs at the [Databricks end-to-end review](ARCHITECTURE.md#databricks-investment-review). Run the complete pipeline, persist all permitted inputs, intermediate records and results, and present the five answers through a governed dimensional model and Unity Catalog metric views. Require agreement with the reviewed local results and drill-through to evidence before asking for that test. Local milestones proceed through engineering checks and independent review. Owner approval for release remains separate.
 
 ## Long-term investment reviews
 
