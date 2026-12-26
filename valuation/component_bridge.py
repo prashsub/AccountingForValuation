@@ -353,7 +353,6 @@ def notes(raw):
 def bridge(db, row, p, rule):
     """Admit a reviewed presentation only on the exact originals and subsequent events."""
     from .financial_store import scope
-    from .history import digest
     from .ledger_intake import Intake
     from .ledger_transform import review
 
@@ -398,6 +397,24 @@ def bridge(db, row, p, rule):
         set(events) == set(rule["events"]) and all(str(x).strip() for x in rule["events"].values()),
         "reopen events",
     )
+    parents = list(p["observations"].values())
+    if links:
+        parents.append(db.put("observation", at, links, events, "subsequent-events-1"))
+    decision = db.put("decision", at, parents, rule, "component-review-1")
+    return db.derive(
+        "financial",
+        at,
+        refs + parents + [decision],
+        "component-1",
+        [i],
+        lambda _: _reconcile(db, p, rule, events),
+        bind_output=True,
+    )
+
+
+def _reconcile(db, p, rule, events):
+    maps, i, at = p["maps"], p["identity"], p["at"]
+    mode = rule["treatment"]
     periods = {}
     readers = {}
     for slot in SLOTS:
@@ -459,11 +476,7 @@ def bridge(db, row, p, rule):
         applied=[rule["id"]],
         rejected=[],
     )
-    parents = list(p["observations"].values())
-    if links:
-        parents.append(db.put("observation", at, links, events, "subsequent-events-1"))
-    decision = db.put("decision", at, parents, rule, "component-review-1")
-    data = dict(
+    return dict(
         schema="statements-1",
         identity=i,
         accounts=accounts,
@@ -475,12 +488,4 @@ def bridge(db, row, p, rule):
         observations=p["observations"],
         units="USD, shares, USD/share in base units",
         conditional="Common claim through the statement date. Subsequent events require separate assessment.",
-    )
-    return db.derive(
-        "financial",
-        at,
-        refs + parents + [decision],
-        "component-1",
-        [i, digest(data)],
-        lambda _: data,
     )

@@ -40,7 +40,12 @@ def comparison(rows, metric, scenario=None):
         if x["metric"] != metric or x["scenario"] != scenario:
             continue
         key = x["issuer"], x["security"], x["cutoff"]
-        check(key not in result and x["unit"] == UNITS[metric], "duplicate or incompatible grain")
+        check(
+            key not in result
+            and x["unit"] == UNITS[metric]
+            and ("currency" not in x or x["currency"] == ("USD" if "USD" in x["unit"] else None)),
+            "duplicate or incompatible grain",
+        )
         result[key] = x
     return [result[k] for k in sorted(result)]
 

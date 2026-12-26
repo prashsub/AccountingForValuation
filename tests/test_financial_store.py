@@ -114,3 +114,38 @@ def test_stage_keys_and_rollback(tmp_path):
     path.write_text("{}")
     with pytest.raises(ValueError):
         version("one", [a, b])
+
+
+def test_component_replay_reuses_output_bound_id_and_checks_inputs(tmp_path):
+    from valuation.history import digest
+
+    db, rights = permit(tmp_path)
+    source = db.retain(
+        "public",
+        "https://www.sec.gov/privacy.htm",
+        b"original",
+        DAY,
+        "2025-12-20T01:00:00+00:00",
+        {"role": "reference"},
+    )
+    observed = db.put("observation", DAY, [source], {}, "reader")
+    args = ("financial", DAY, [observed], "component-1")
+    value = {"status": "partial"}
+    legacy = db.derive(*args, ["scope", digest(value)], lambda _: value)
+    calls = []
+
+    def read(scope):
+        return db.derive(*args, [scope], lambda _: calls.append(scope) or value, bind_output=True)
+
+    assert read("scope") == read("scope") == legacy
+    assert calls == ["scope"]
+    other = read("changed")
+    assert other != legacy and calls == ["scope", "changed"]
+    index = db.path("index", digest(["output-bound", *args, ["scope"]]))
+    index.write_text(other[0])
+    with pytest.raises(ValueError, match="index mismatch"):
+        read("scope")
+    index.write_text(legacy[0])
+    rights.write_text("{}")
+    with pytest.raises(ValueError, match="rights"):
+        read("scope")

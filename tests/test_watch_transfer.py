@@ -79,7 +79,7 @@ def test_metric_comparison_rejects_duplicate_grain_and_unit():
         scenario=None,
     )
     assert comparison([x], "book") == [x]
-    for rows in ([x, x], [dict(x, unit="shares")]):
+    for rows in ([x, x], [dict(x, unit="shares")], [dict(x, currency="EUR")]):
         with pytest.raises(ValueError):
             comparison(rows, "book")
 

@@ -260,10 +260,19 @@ class Archive:
         )
         return self._write("record", encode(r).encode())
 
-    def derive(self, kind, at, parents, version, params, build):
+    def derive(self, kind, at, parents, version, params, build, *, bind_output=False):
         """Materialize once per inputs and policy. Recheck ancestors on every hit."""
         deps = sorted(set(parents))
-        signature = digest([kind, at, list(parents), version, params])
+        # Legacy component records include the output digest in their identity.
+        # Index by inputs so a repeat can verify that identity without rebuilding.
+        inputs_key = [kind, at, list(parents), version]
+        signature = digest(
+            ["output-bound", *inputs_key, params] if bind_output else [*inputs_key, params]
+        )
+
+        def record_signature(value):
+            return digest([*inputs_key, [*params, digest(value)]]) if bind_output else signature
+
         pointer = self.path("index", signature)
         if pointer.is_file():
             uid = pointer.read_text(encoding="ascii")
@@ -271,7 +280,7 @@ class Archive:
             require(
                 (result["kind"], result["available"], result["parents"], result["version"])
                 == (kind, at, deps, version)
-                and result["data"]["signature"] == signature,
+                and result["data"]["signature"] == record_signature(result["data"]["value"]),
                 "index mismatch",
             )
             self.activity.append(("hit", kind, uid))
@@ -279,6 +288,8 @@ class Archive:
         inputs = [self.get(uid, at) for uid in parents]
         self.activity.append(("run", kind, signature))
         value = build(inputs)
-        uid = self.put(kind, at, deps, dict(value=value, signature=signature), version)
+        uid = self.put(
+            kind, at, deps, dict(value=value, signature=record_signature(value)), version
+        )
         publish(pointer, uid.encode("ascii"))
         return uid, value
