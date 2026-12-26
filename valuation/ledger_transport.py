@@ -12,8 +12,12 @@ from urllib.request import Request, build_opener
 from .bundles import Direct, check
 from .history import digest
 
+DIRECTORY = "https://www.sec.gov/files/company_tickers_exchange.json"
+
 
 def allowed(url):
+    if url == DIRECTORY:
+        return
     check(
         re.fullmatch(
             r"https://(?:data\.sec\.gov/(?:submissions/CIK[0-9]{10}(?:-submissions-[0-9]{3})?|api/xbrl/companyfacts/CIK[0-9]{10})\.json|www\.sec\.gov/(?:Archives/edgar/data/[0-9]+/[0-9]{18}/[A-Za-z0-9][A-Za-z0-9_.-]*|files/data/fails-deliver-data/cnsfails[0-9]{6}[ab]\.zip))",

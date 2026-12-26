@@ -49,7 +49,7 @@ def select(reports, at):
     )
 
 
-def listing(raw, symbol, cik, end, at, source):
+def cover_fields(raw, symbol, cik, end, at, source):
     """Join exchange, symbol and registered title in one issuer-period context."""
     from io import BytesIO
     from xml.etree import ElementTree as ET
@@ -93,7 +93,13 @@ def listing(raw, symbol, cik, end, at, source):
         and context.findtext(f"{XBRL}period/{XBRL}endDate") == end,
         "different listing context",
     )
-    title = v.get("Security12bTitle", "")
+    require(v.get("Security12bTitle") and v.get("SecurityExchangeName"), "incomplete cover")
+    return ref, v
+
+
+def listing(raw, symbol, cik, end, at, source):
+    ref, v = cover_fields(raw, symbol, cik, end, at, source)
+    title = v["Security12bTitle"]
     exchange = v.get("SecurityExchangeName", "").casefold()
     venues = {
         "nyse": "NYSE",
@@ -154,7 +160,11 @@ def discover(intake, row, cfg):
         return
     r = item["report"]
     uid = item["sources"][r["primary"]]
-    identity = listing(intake.db.raw(uid, at), symbol, cik, r["end"], at, uid)
+    raw = intake.db.raw(uid, at)
+    if "lookup" in row:
+        ref, fields = cover_fields(raw, symbol, cik, r["end"], at, uid)
+        row["verified_issuer"] = dict(issuer=cik, source=uid, context=ref, fields=fields)
+    identity = listing(raw, symbol, cik, r["end"], at, uid)
     row["identity"] = identity
     lead = dict(catalog, identity=scope(identity, symbol, at))
     row["lead"] = lead
