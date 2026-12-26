@@ -2,7 +2,7 @@
 
 [Open a private ticker list offline](docs/LOCAL-LIST.md) with no account or API key.
 
-[Supported claims](docs/SUPPORT.md) | [Local verification and metric definitions](docs/MODULE-RELIABILITY.md) | [Financial replay](docs/FINANCIAL-REPLAY.md)
+[Investment history](docs/INVESTMENT-HISTORY.md) | [Supported claims](docs/SUPPORT.md) | [Local verification and metric definitions](docs/MODULE-RELIABILITY.md) | [Financial replay](docs/FINANCIAL-REPLAY.md)
 
 AccountingForValuation helps long-term investors [review a business over time](VISION.md#long-term-investment-reviews). Start with its filings, assess sustainable earnings power and compare a Penman residual earnings estimate with a dated closing price. Review on demand when new evidence matters. The report explains changes and flags missing evidence.
 
