@@ -1,6 +1,7 @@
 """Project authorized content at read time. Never use a prior report as financial input."""
 
 from .financial_store import issue, require
+from .onboarding import operating_gap
 
 
 def view(db, row, quote=None):
@@ -17,6 +18,10 @@ def view(db, row, quote=None):
         require(identity["symbol"] == out["symbol"] and identity["cutoff"] == at, "listing")
         out.update(financial=key, status=data["status"], statements=data)
         if not row.get("estimate"):
+            return out
+        gap = operating_gap(identity["listing"])
+        if gap:
+            out["issues"] = [issue("unsupported", gap, [key])]
             return out
         uid = row["estimate"]
         record = db.get(uid, at)

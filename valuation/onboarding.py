@@ -186,3 +186,28 @@ def listing_review(row):
             quote_lead=quote,
             questions=questions,
         )
+
+
+def operating_gap(listing, classification=None):
+    """Known restrictions veto ordinary modeling. A lead can never authorize it."""
+    problem = listing_gap(listing)
+    if problem:
+        return problem
+    for lead in (listing.get("classification", {}), classification):
+        if lead is None:
+            continue
+        if not isinstance(lead, dict):
+            return "Verify the dated business classification and common claim."
+        route = lead.get("route")
+        if not isinstance(route, (str, type(None))):
+            return "Verify the business model and ownership structure."
+        if route in SPECIAL:
+            return " ".join(SPECIAL[route])
+        if route and route != "operating review":
+            return "Verify the business model before using operating-company assumptions."
+        details = listing_review(dict(identity=listing, review=dict(classification=lead)))
+        if details:
+            for category in ("conversion", "class", "policy", "FX"):
+                if category in details["questions"]:
+                    return details["questions"][category]
+    return None

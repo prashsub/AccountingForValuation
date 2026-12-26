@@ -5,6 +5,7 @@ from datetime import date
 from .bulk_close import resolve
 from .financial_store import day, require
 from .history import digest, encode
+from .onboarding import operating_gap
 
 
 def archive_name(when):
@@ -29,6 +30,8 @@ def distinct(receipts):
 
 def compatible(model, inst, security, symbol, at):
     i = model["identity"]
+    gap = operating_gap(i["listing"])
+    require(not gap, gap)
     venue = i["listing"]["venue"]
     basis = model["entitlement"]
     require(

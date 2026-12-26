@@ -109,6 +109,8 @@ def snapshot(db, row, rules=(), versions=None):
 
 
 def materialize(db, plan, options):
+    from .onboarding import operating_gap
+
     require(plan["schema"] == "intake-1", "unknown plan")
     rows = []
     for row in plan["rows"]:
@@ -133,6 +135,10 @@ def materialize(db, plan, options):
             scope = options.get("profiles", {}).get(identity["issuer"], {})
             key, value = snapshot(db, row, scope.get("decisions", []))
             result.update(financial=key, status=value["status"], issues=value["issues"])
+            if value["status"] == "reconciled":
+                gap = operating_gap(identity["listing"], scope.get("classification"))
+                if gap:
+                    result.update(status="withheld", issues=[issue("unsupported", gap, [key])])
         except (ValueError, IndexError, KeyError, TypeError, OSError) as exc:
             result.update(
                 status="withheld",

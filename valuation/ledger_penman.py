@@ -3,6 +3,7 @@
 from .anchor import RATES
 from .bundles import check
 from .history import digest
+from .onboarding import operating_gap
 from .operating_estimate import combined, match
 from .plan_estimate import plan_estimate
 from .treasury_bridge import estimate
@@ -29,6 +30,8 @@ def forward(statement, policy):
     identity = statement["identity"]
     at = identity["cutoff"]
     issuer = identity["issuer"]
+    gap = operating_gap(identity["listing"])
+    check(not gap, gap)
     venue = identity["listing"]["venue"]
     security = f"{issuer}:{venue}:common"
     a = statement["accounts"]
@@ -93,11 +96,20 @@ def forward(statement, policy):
     )
 
 
-def freeze(db, key, at, policy):
+class UnsupportedClaim(ValueError):
+    """An explicit listing or business restriction blocks operating assumptions."""
+
+
+def freeze(db, key, at, policy, *, profiles=None):
     from .financial_reader import reopen
 
     s = reopen(db, key, at)
     check(s["identity"]["cutoff"] == at, "review date changed")
+    identity = s["identity"]
+    profile = profiles.get(identity["issuer"], {}) if profiles else {}
+    gap = operating_gap(identity["listing"], profile.get("classification"))
+    if gap:
+        raise UnsupportedClaim(gap)
     version = "vesting-2" if s["accounts"].get("presentation") == "employee-plan" else VERSION
     return db.derive("estimate", at, [key], version, policy, lambda _: forward(s, policy))
 
@@ -114,9 +126,17 @@ def batch(db, accounts, options):
             continue
         key = item["financial"]
         try:
-            uid, model = freeze(db, key, item["cutoff"], options["assumptions"][key])
+            uid, model = freeze(
+                db,
+                key,
+                item["cutoff"],
+                options["assumptions"][key],
+                profiles=options.get("profiles"),
+            )
             check(model["identity"]["symbol"] == row["input"], "listing")
             item.update(estimate=uid, status=model["status"])
+        except UnsupportedClaim as exc:
+            item.update(status="withheld", issues=[issue("unsupported", str(exc), [key])])
         except (OSError, KeyError, ValueError, TypeError, IndexError, ArithmeticError) as exc:
             code = "rights" if str(exc) == "rights" else "unsupported"
             item.update(
