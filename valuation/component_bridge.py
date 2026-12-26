@@ -4,6 +4,7 @@ from collections import defaultdict
 from datetime import date, timedelta
 from decimal import Decimal
 
+from . import deferred_units as units
 from .annual_notes import SHARES, USD, X
 from .claim_roll import AWARD, radius
 from .financial_store import require
@@ -130,7 +131,10 @@ def normalize(mapping, inventory, mode, slot):
         "review ownership",
     )
     v["treasury"] = take("treasury", "TreasuryStockCommonValue", instant=True)
-    if mode == METHOD:
+    extra = {}
+    if mode == units.MODE:
+        extra["share_precision"] = units.ownership(data, v, mapping)
+    elif mode == METHOD:
         v["liabilities"] = sum(
             take(k, k, instant=True)
             for k in (
@@ -177,7 +181,12 @@ def normalize(mapping, inventory, mode, slot):
         v["assets"] == v["balance_total"]
         and v["parent"]
         == v["book"]
-        == v["common"] + v["capital"] + v["oci"] + v["retained"] - v["treasury"],
+        == v["common"]
+        + v["capital"]
+        + v["oci"]
+        + v["retained"]
+        - v["treasury"]
+        + (v["deferred"] if mode == units.MODE else 0),
         "common book",
     )
     require(
@@ -199,6 +208,7 @@ def normalize(mapping, inventory, mode, slot):
         adjusted_sources=data.sources,
         conflicts=mapping["conflicts"],
         eps_checks=eps,
+        **extra,
         eligibility={k: "reported" if k in raw else "normalized" for k in v},
     )
 
@@ -360,12 +370,12 @@ def bridge(db, row, p, rule):
     at = p["at"]
     mode = rule["treatment"]
     require(
-        mode in (METHOD, COLUMNS)
+        mode in (METHOD, COLUMNS, units.MODE)
         and review(rule, i, at)
         and i["listing"]["claim"] == "common"
         and i["listing"]["instrument"] == "share"
         and scope(i["listing"], i["symbol"], at) == i
-        and not p["gaps"]
+        and (not p["gaps"] or mode == units.MODE)
         and "selection" in row
         and not row["selection"]["missing"],
         "check scope",
@@ -380,16 +390,35 @@ def bridge(db, row, p, rule):
     manifest = Intake(db).collect(row["lead"], list(selection["required"]))
     events = {}
     links = []
+    resolved = []
     for x in manifest["documents"]:
         if not x["requested"]:
             continue
         require(x["state"] == "verified", "missing selected document")
         doc = x["report"]
-        if doc["form"] == "8-K":
+        if doc["form"] == "8-K" or (mode == units.MODE and doc["form"] == "8-K/A"):
             key = x["sources"][doc["primary"]]
             events[key] = dict(
                 items=doc["items"], filed=doc["filed"], end=doc["end"], accession=doc["acc"]
             )
+            if mode == units.MODE:
+                events[key]["form"] = doc["form"]
+                if doc["form"] == "8-K/A":
+                    from .financial_store import issue
+
+                    events[key]["original"] = units.amendment(
+                        doc,
+                        row["lead"]["reports"],
+                        maps["current"][1]["source"]["end"],
+                        rule["events"][key],
+                    )
+                    resolved.append(
+                        issue(
+                            "judgment",
+                            "event amendment " + doc["acc"],
+                            [*x["sources"].values(), *doc["original_candidates"]],
+                        )
+                    )
             if mode == METHOD and doc["items"] == "8.01,9.01":
                 events[key]["notes"] = notes(db.raw(key, at))
             links.extend(x["sources"].values())
@@ -397,6 +426,9 @@ def bridge(db, row, p, rule):
         set(events) == set(rule["events"]) and all(str(x).strip() for x in rule["events"].values()),
         "reopen events",
     )
+    require(p["gaps"] == resolved, "unresolved statement or event")
+    if mode == units.MODE:
+        refs.append(maps["comparative"][0])
     parents = list(p["observations"].values())
     if links:
         parents.append(db.put("observation", at, links, events, "subsequent-events-1"))
@@ -422,6 +454,16 @@ def _reconcile(db, p, rule, events):
         inv = db.get(uid, at)["data"]["value"]
         readers[slot], ps = normalize(maps[slot][1], inv, mode, slot)
         periods[slot] = dict(ps, mapping=maps[slot][0])
+    if mode == units.MODE:
+        comp = maps["comparative"][1]
+        prior = periods["prior"]
+        require(
+            comp["source"] == prior["source"]
+            and comp["start"] == prior["start"]
+            and not comp["conflicts"]
+            and all(prior["reported"].get(k) == amount for k, amount in comp["reported"].items()),
+            "comparative changed",
+        )
     rolls = {}
     shares = {}
 
@@ -430,7 +472,13 @@ def _reconcile(db, p, rule, events):
 
     for opening, k in (("previous", "annual"), ("annual", "current"), ("previous", "prior")):
         b, v = values(opening), values(k)
-        rolls[k] = movements(readers[k], b, v, mode, k == "annual")
+        if mode == units.MODE:
+            inv = db.get(p["observations"][k], at)["data"]["value"]
+            rolls[k] = units.movement(
+                readers[k], b, v, k == "annual", inv, maps[k][1]["alternatives"]
+            )
+        else:
+            rolls[k] = movements(readers[k], b, v, mode, k == "annual")
         shares[k] = dict(
             counts=dict(state="confirmed", outstanding=v["shares"], eps=periods[k]["eps_checks"]),
             receipt=maps[k][0],
@@ -447,6 +495,8 @@ def _reconcile(db, p, rule, events):
     ]
     if mode == METHOD:
         fields.append("equity_method")
+    elif mode == units.MODE:
+        fields.append("purchases")
     else:
         fields += ["paid", "purchases"]
     a, c, y = map(values, ("annual", "current", "prior"))
@@ -484,7 +534,7 @@ def _reconcile(db, p, rule, events):
         status="reconciled",
         issues=[],
         decisions=[rule],
-        mapping_ids={k: maps[k][0] for k in SLOTS},
+        mapping_ids={k: maps[k][0] for k in (maps if mode == units.MODE else SLOTS)},
         observations=p["observations"],
         units="USD, shares, USD/share in base units",
         conditional="Common claim through the statement date. Subsequent events require separate assessment.",

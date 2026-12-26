@@ -35,7 +35,7 @@ def accounting(db, row, statement, doc):
     events = {}
     for item in row["manifest"]["documents"]:
         report = item["report"]
-        if item["requested"] and report["form"] == "8-K":
+        if item["requested"] and report["form"] in ("8-K", "8-K/A"):
             if item["state"] != "verified":
                 return doc
             events[report["acc"]] = item["sources"][report["primary"]]
@@ -58,7 +58,14 @@ def accounting(db, row, statement, doc):
         return doc
     mode = d["treatment"]
     require(
-        mode in ("employee-plan", "quarter-columns", "combined-capital", "retained-income-1"),
+        mode
+        in (
+            "deferred-units",
+            "employee-plan",
+            "quarter-columns",
+            "combined-capital",
+            "retained-income-1",
+        ),
         "named accounting review",
     )
     at = row["cutoff"]
@@ -73,7 +80,7 @@ def accounting(db, row, statement, doc):
         evidence=evidence,
         **{k: d[k] for k in ("reason", "exclusions", "invalidate", "rollback")},
     )
-    if mode in ("employee-plan", "quarter-columns"):
+    if mode in ("deferred-units", "employee-plan", "quarter-columns"):
         require(
             set(d["events"]) == set(events)
             and all(isinstance(t, str) and t.strip() for t in d["events"].values()),
@@ -91,6 +98,7 @@ def policy(db, row, key, s):
     i = s["identity"]
     at = i["cutoff"]
     treatment = {
+        "deferred-units": "net-delivery",
         "employee-plan": "vesting-proxy",
         "combined-capital": "combined-replacement",
         None: "treasury-proxy",
@@ -98,7 +106,11 @@ def policy(db, row, key, s):
     if not treatment:
         return None
     params = dict(period=a["balance_date"])
-    if treatment == "vesting-proxy":
+    if treatment == "net-delivery":
+        from .delivery_estimate import parameters
+
+        params = parameters(a["balance_date"])
+    elif treatment == "vesting-proxy":
         params.update(
             replacement="vested unit cost",
             tax="signed pool",
@@ -140,7 +152,7 @@ def policy(db, row, key, s):
         "scope",
     )
     evidence = [s["mapping_ids"][k] for k in SLOTS]
-    if treatment == "vesting-proxy":
+    if treatment in ("vesting-proxy", "net-delivery"):
         evidence.extend(sorted(a["events"]))
     decision = signed(
         dict(

@@ -22,9 +22,10 @@ def snapshot(db, row, rules=(), versions=None):
     if not links:
         return None, dict(status="withheld", issues=p["gaps"], identity=identity)
     from .component_bridge import COLUMNS, METHOD, bridge
+    from .deferred_units import MODE
     from .ledger_profiles import checks
 
-    special = [r for r in rules if r.get("treatment") in (METHOD, COLUMNS)]
+    special = [r for r in rules if r.get("treatment") in (METHOD, COLUMNS, MODE)]
     rules = [r for r in rules if r not in special]
     active = [
         r for r in special if r.get("active") and r.get("since", "") <= at <= r.get("through", "")

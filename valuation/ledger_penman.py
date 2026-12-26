@@ -66,6 +66,10 @@ def forward(statement, policy):
     r = dict(issuer=issuer, cutoff=at, knowledge=dict(company=company), recovery=a, warnings=[])
     if d["treatment"] == "combined-replacement":
         combined(r, d)
+    elif d["treatment"] == "net-delivery":
+        from .delivery_estimate import estimate_delivery
+
+        estimate_delivery(r, d)
     elif d["treatment"] == "vesting-proxy":
         plan_estimate(r, d)
     else:

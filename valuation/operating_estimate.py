@@ -13,6 +13,7 @@ from .earnings_power import one_year
 def match(presentation, treatment):
     return (presentation, treatment) in (
         (None, "treasury-proxy"),
+        ("deferred-units", "net-delivery"),
         ("employee-plan", "vesting-proxy"),
         ("combined-capital", "combined-replacement"),
     )

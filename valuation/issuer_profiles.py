@@ -103,6 +103,7 @@ def validate(doc, cik):
                 "retained-income-1",
                 "quarter-columns",
                 "employee-plan",
+                "deferred-units",
                 "combined-capital",
                 "filed-comparative",
             }

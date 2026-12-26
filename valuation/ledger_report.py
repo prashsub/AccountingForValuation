@@ -14,7 +14,7 @@ def history(accounts):
         p = accounts["periods"]["current" if interim else k]
         v = accounts["trailing"] if interim else p["values"]
         if (
-            accounts.get("presentation") == "employee-plan"
+            accounts.get("presentation") in ("employee-plan", "deferred-units")
             and v.get("sales", 0) > 0
             and {"income", "operating", "cash_capex", "cash_flow"} <= v.keys()
         ):
@@ -108,6 +108,25 @@ def render(row):
             f"One year to {f['end']} · Conditional common earnings ${f['earnings'] / 1e9:,.3f}bn or ${f['earnings'] / f['shares']:.2f} per share. Retained after distributions ${f['retained'] / 1e9:,.3f}bn."
         )
         note(f["method"])
+        if "deferred_units" in f:
+            table(
+                ["Earnings bridge", "USD millions"],
+                [
+                    (label, f"{f[key] / 1e6:+,.3f}")
+                    for label, key in (
+                        ("Trailing reported", "reported"),
+                        ("Change in financing and other income", "carry_change"),
+                        ("Tax effect", "tax_change"),
+                        ("Normalized", "normalized"),
+                        ("Net plan adjustment", "replacement"),
+                        ("Conditional earnings", "earnings"),
+                    )
+                ],
+            )
+            settlement = f["settlement"]
+            note(
+                f"Annual net delivery {settlement['net_delivery']:,} common equivalents at a historical program cost of ${settlement['program_unit_cost']:,.2f} each. The plan adjustment scales the net credit less replacement cost by trailing sales relative to annual sales."
+            )
         if "investee_change" in f:
             table(
                 ["From trailing income to conditional earnings", "USD billions"],
