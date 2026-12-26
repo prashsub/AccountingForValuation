@@ -5,6 +5,7 @@ import os
 import re
 import time
 from datetime import UTC, datetime
+from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.request import Request, build_opener
 
@@ -44,6 +45,47 @@ def fetch(url):
         raise ValueError("transfer") from None
 
 
+def audit_requests(rows):
+    """Pair terminal events without inventing a response for an interrupted transfer."""
+    attempts = []
+    ceiling = 250
+    stopped = False
+    pending = None
+    for row in rows:
+        check(isinstance(row, dict) and not stopped, "invalid journal")
+        number, cap = row.get("number"), row.get("limit")
+        state, status, key = row.get("state"), row.get("status"), row.get("request")
+        check(
+            type(number) is int
+            and type(cap) is int
+            and 0 < number <= cap <= ceiling
+            and isinstance(key, str)
+            and re.fullmatch("[a-f0-9]{64}", key)
+            and "status" in row,
+            "invalid journal",
+        )
+        if state == "request":
+            check(number == len(attempts) + 1 and status is None, "invalid request")
+            ceiling = cap
+            pending = number, key
+            attempts.append((row, None))
+        else:
+            check(pending == (number, key) and cap == ceiling, "unmatched response")
+            check(
+                (state == "failed" and status is None)
+                or (
+                    state in ("response", "denied")
+                    and type(status) is int
+                    and (state == "denied" or status not in (401, 403, 429))
+                ),
+                "invalid response",
+            )
+            stopped = state == "denied"
+            attempts[-1] = (attempts[-1][0], row)
+            pending = None
+    return attempts
+
+
 class Budget:
     """Cumulative cap across restarts of a private acquisition workspace."""
 
@@ -58,12 +100,16 @@ class Budget:
         self.attempted = set()
         self.reserve = 0
         self.stopped = False
+        self.unanswered = ()
         if self.log.exists():
-            rows = [json.loads(line) for line in self.log.read_text().splitlines()]
-            self.calls = sum(x["state"] == "request" for x in rows)
-            self.stopped = any(x["state"] == "denied" for x in rows)
-            if rows:
-                self.limit = min(limit, rows[0]["limit"])
+            with self.log.open(encoding="ascii") as stream:
+                history = audit_requests(json.loads(line) for line in stream)
+            self.calls = len(history)
+            self.unanswered = tuple(r["number"] for r, reply in history if reply is None)
+            if history:
+                last, reply = history[-1]
+                self.limit = min(limit, last["limit"])
+                self.stopped = reply is not None and reply["state"] == "denied"
 
     def record(self, url, state, status=None):
         with self.log.open("a", encoding="ascii") as f:
@@ -95,7 +141,7 @@ class Budget:
             self.sleep(1)
             try:
                 status, raw, delay = self.transport(url)
-            except (OSError, ValueError):
+            except (OSError, ValueError, HTTPException):
                 self.record(url, "failed")
                 raise ValueError("transfer") from None
             self.stopped = status in (401, 403, 429) or any(

@@ -162,3 +162,58 @@ def test_filing_specific_schema_and_linkbase():
     ]:
         with pytest.raises(ValueError):
             validate_component(body, name, {}, None, schemas)
+
+
+def test_unanswered_attempt_remains_charged_after_recovery(tmp_path):
+    import json
+
+    url = "https://data.sec.gov/submissions/CIK0000000001.json"
+
+    def interrupted(_):
+        raise KeyboardInterrupt
+
+    with pytest.raises(KeyboardInterrupt):
+        Budget(tmp_path, 3, transport=interrupted, sleep=lambda _: None)(url)
+    log = tmp_path / "requests.jsonl"
+    original = log.read_bytes()
+    retry = Budget(tmp_path, 2, transport=lambda _: (200, b"ok", 0), sleep=lambda _: None)
+    assert retry.calls == 1 and retry.unanswered == (1,)
+    assert retry(url) == b"ok" and log.read_bytes().startswith(original)
+    again = Budget(tmp_path, 250)
+    assert again.unanswered == (1,) and again.calls == again.limit == 2
+    assert [json.loads(line)["number"] for line in log.read_bytes().splitlines()] == [1, 2, 2]
+    with pytest.raises(ValueError):
+        again(url)
+
+
+def test_mismatched_response_cannot_unlock_intake(tmp_path):
+    import json
+
+    url = "https://data.sec.gov/submissions/CIK0000000001.json"
+    Budget(tmp_path, 3, transport=lambda _: (200, b"ok", 0), sleep=lambda _: None)(url)
+    log = tmp_path / "requests.jsonl"
+    request, response = map(json.loads, log.read_bytes().splitlines())
+    for rows in (
+        [response],
+        [request, dict(response, request="f" * 64)],
+        [request, response, response],
+        [request, response, dict(request, number=2, limit=4)],
+        [request, response, dict(request, number=3)],
+    ):
+        log.write_text("".join(json.dumps(x) + "\n" for x in rows))
+        with pytest.raises(ValueError):
+            Budget(tmp_path, 3)
+
+
+def test_partial_http_body_is_a_failed_attempt_without_logging_bytes(tmp_path):
+    from http.client import IncompleteRead
+
+    def dropped(_):
+        raise IncompleteRead(b"partial payload")
+
+    url = "https://data.sec.gov/submissions/CIK0000000001.json"
+    with pytest.raises(ValueError, match="transfer"):
+        Budget(tmp_path, 2, transport=dropped, sleep=lambda _: None)(url)
+    raw = (tmp_path / "requests.jsonl").read_bytes()
+    assert b"failed" in raw and b"payload" not in raw
+    assert Budget(tmp_path, 2).calls == 1
