@@ -110,6 +110,61 @@ def render(row):
                 ["Period", "Explicit repurchase shares", "Evidence"],
                 [(k, v["shares"], v["mapping"]) for k, v in accounts["share_disclosures"].items()],
             )
+    if "sensitivity" in row:
+        c = row["sensitivity"]
+        f = c["forecast"]
+        buf.append("<h3>What does the reporting date support?</h3>")
+        note(
+            c["period"]
+            + " · Conditional arithmetic only. Comparison withheld for "
+            + row["cutoff"]
+            + "."
+        )
+        note(c["decision"]["reason"])
+        note(c["decision"]["exclusions"])
+        note(f["method"])
+        table(
+            ["Earnings bridge", "USD millions"],
+            [
+                (k, f"{v / 1e6:+,.2f}")
+                for k, v in [
+                    ("Trailing income", c["reported"]),
+                    ("Change in nonoperating income", f["carry_change"]),
+                    ("Change in tax cost (benefit positive)", f["tax_change"]),
+                    ("Normalized earnings", f["normalized"]),
+                    ("Net replacement adjustment", f["replacement"]),
+                    ("One-year earnings", f["earnings"]),
+                    ("Retained after distributions", f["retained"]),
+                ]
+            ],
+        )
+        note(
+            f"Opening common book ${f['opening'] / 1e6:,.2f}m · {f['shares']:,} closing shares · conditional EPS ${f['earnings'] / f['shares']:.3f}."
+        )
+        table(
+            ["Hurdle", "Charge $m", "Residual $m", "Level $/share", "Expiry $/share"],
+            [
+                (
+                    f"{x['rate']:.0%}",
+                    f"{x['charge'] / 1e6:,.2f}",
+                    f"{x['residual'] / 1e6:,.2f}",
+                    f"{x['level']:.2f}",
+                    f"{x['expiry']:.2f}",
+                )
+                for x in c["rows"]
+            ],
+        )
+        note(
+            "Level holds the first residual constant indefinitely at the reporting date. Expiry assumes no further residual earnings after year one."
+        )
+        table(
+            ["Sensitivity", "Earnings $m"],
+            [(k, f"{v / 1e6:,.2f}") for k, v in sorted(f["alternatives"].items())],
+        )
+        note(
+            f"Historical cash after productive purchases ${c['cash_before_financing'] / 1e6:,.2f}m. Modeled distributions and net cash settlement ${c['spending'] / 1e6:,.2f}m. Difference ${c['headroom_before_commitments'] / 1e6:,.2f}m before other commitments and debt service. Future funding remains unverified."
+        )
+        note("Frozen reporting-date check " + row["period_check"])
     if "model" in row:
         m = row["model"]
         f = m["forecast"]

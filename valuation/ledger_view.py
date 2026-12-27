@@ -17,6 +17,25 @@ def view(db, row, quote=None):
         identity = data["identity"]
         require(identity["symbol"] == out["symbol"] and identity["cutoff"] == at, "listing")
         out.update(financial=key, status=data["status"], statements=data)
+        if "period_check" in row:
+            from .period_sensitivity import VERSION
+
+            record = db.get(row["period_check"], at)
+            check = record["data"]["value"]
+            require(
+                record["kind"] == "report"
+                and record["available"] == at
+                and record["version"] == VERSION
+                and record["parents"] == [key]
+                and check["schema"] == VERSION
+                and check["identity"] == identity
+                and check["period"] == data["accounts"]["balance_date"]
+                and not row.get("estimate")
+                and not quote,
+                "invalid period check",
+            )
+            out.update(period_check=row["period_check"], sensitivity=check)
+            return out
         if not row.get("estimate"):
             return out
         gap = operating_gap(identity["listing"])

@@ -128,7 +128,15 @@ def run(db, requests, config, *, filings=False, prices=False):
             pass
         one = dict(schema="accounts-1", rows=[account])
         output = batch(db, one, dict(assumptions=policies, profiles={doc["issuer"]: doc}))
-        estimates.append(output["rows"][0])
+        item = output["rows"][0]
+        if config.get("statement_sensitivity") is True and not item.get("estimate"):
+            from .retirement_columns import MODE
+
+            if s["accounts"].get("presentation") == MODE:
+                from .period_sensitivity import attach
+
+                attach(db, row, item, s, doc.get("classification"))
+        estimates.append(item)
     frozen = save(db, "frozen", dict(schema="frozen-1", rows=estimates))
     quotes = {}
     for row, decision in zip(rows, estimates, strict=True):
