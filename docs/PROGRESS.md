@@ -1033,3 +1033,11 @@ The [independent reviewer](reviews/fcd0c54/README.md) verified the frozen measur
 ## R17 planning handoff
 
 The [R16 independent decision](reviews/fcd0c54/README.md) verifies the measurement and withholds coverage acceptance. [Issue #10](https://github.com/prashsub/AccountingForValuation/issues/10) stays open. [Issue #11](https://github.com/prashsub/AccountingForValuation/issues/11) targets reusable financials, a private intake inventory and independent method selection under the [R17 criteria](../ACCEPTANCE.md#r17-financial-platform). First-time assistance is acceptable. Preserve the original approval policy, blind measurement and coverage targets. This handoff records planning only.
+
+## R17-01 Independent financial reads
+
+`ddb30999e461142ef02888cb40d7588a0ae1c49e` adds the [reader and contract](ADR-014.md). The [installed path](INTAKE.md#installed-workflow) supplies the pinned run. The private inventory reconciled the original order, exclusions, unique verified issuers, attempts, first stops and growth numerator to the unchanged benchmark. Partial, complete and unattempted requests stay distinct. No new grant, forecast approval or coverage credit is implied.
+
+The installed reader executed offline with provider, parser and engine imports denied. The complete store remained byte-identical. Reconstructed onboarding on original-only copies created profiles automatically. A retained credit revalidated on a different annual filing without repeating approval. An incompatible credit reopened review. Reversal, reinstatement and the earlier report matched. Analyst minutes remain unknown. A separate acquisition ceiling and empty journal were reserved privately. Existing evidence sufficed.
+
+Source and isolated install each passed 631 tests, planner 25 and boundary 16. The archive retained 62 passes, three inherited failures and one warning on both paths. Sensitivities, historical controls, both browser widths, JSON agreement, keyboard navigation and replay passed. Preserve R16-04 and #10.
