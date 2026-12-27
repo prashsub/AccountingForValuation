@@ -101,6 +101,14 @@ def render(row):
         note(gap["reason"] + " · " + str(gap.get("scope", "")) + " · " + gap["next"])
     if "statements" in row:
         note("Financial snapshot " + row["financial"])
+        accounts = row["statements"].get("accounts", {})
+        if accounts.get("share_disclosures"):
+            for limit in accounts["limitations"]:
+                note(limit)
+            table(
+                ["Period", "Explicit repurchase shares", "Evidence"],
+                [(k, v["shares"], v["mapping"]) for k, v in accounts["share_disclosures"].items()],
+            )
     if "model" in row:
         m = row["model"]
         f = m["forecast"]

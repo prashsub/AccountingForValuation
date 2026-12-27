@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .financial_store import day, publish, require
 from .history import digest, encode
+from .share_disclosures import PROOF
 
 
 def path(root, cik):
@@ -103,6 +104,7 @@ def validate(doc, cik):
                 "retained-income-1",
                 "quarter-columns",
                 "employee-plan",
+                PROOF,
                 "deferred-units",
                 "combined-capital",
                 "filed-comparative",

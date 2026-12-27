@@ -8,6 +8,7 @@ from . import deferred_units as units
 from .annual_notes import SHARES, USD, X
 from .claim_roll import AWARD, radius
 from .financial_store import require
+from .share_disclosures import BOUGHT, PROOF, evidence
 from .statement_views import gaap, same_units
 
 SLOTS = ("oldest", "previous", "annual", "prior", "current")
@@ -230,7 +231,7 @@ def changes_compatible(periods, mode):
     )
 
 
-def movements(data, b, v, mode, annual):
+def movements(data, b, v, mode, annual, *, proof=None):
     pick = data.pick
     delta = v["shares"] - b["shares"]
     if mode == METHOD:
@@ -260,7 +261,7 @@ def movements(data, b, v, mode, annual):
                     shares=True,
                 )
                 == delta
-                and v["purchases"] == 0,
+                and (v.get("purchases") == 0 or (proof and "purchases" not in v)),
                 "annual buybacks or issuance",
             )
         flows = dict(par=par, capital=credit, retained=earned, oci=other)
@@ -368,7 +369,7 @@ def bridge(db, row, p, rule):
 
     i = p["identity"]
     at = p["at"]
-    mode = rule["treatment"]
+    mode = METHOD if rule["treatment"] == PROOF else rule["treatment"]
     require(
         mode in (METHOD, COLUMNS, units.MODE)
         and review(rule, i, at)
@@ -427,8 +428,17 @@ def bridge(db, row, p, rule):
         "reopen events",
     )
     require(p["gaps"] == resolved, "unresolved statement or event")
-    if mode == units.MODE:
+    if mode == units.MODE or rule["treatment"] == PROOF:
         refs.append(maps["comparative"][0])
+    proofs = {}
+    if rule["treatment"] == PROOF:
+        for k in ("annual", "current", "prior", "comparative"):
+            mapping = maps[k][1]
+            uid = p["observations"]["current" if k == "comparative" else k]
+            ref, proof = evidence(db, uid, at, BOUGHT, mapping["start"], mapping["source"]["end"])
+            require(proof and proof["shares"] == 0, "missing explicit no-repurchase disclosure")
+            proofs[k] = dict(proof, mapping=ref)
+            refs.append(ref)
     parents = list(p["observations"].values())
     if links:
         parents.append(db.put("observation", at, links, events, "subsequent-events-1"))
@@ -437,16 +447,16 @@ def bridge(db, row, p, rule):
         "financial",
         at,
         refs + parents + [decision],
-        "component-1",
+        "component-share-proof-1" if rule["treatment"] == PROOF else "component-1",
         [i],
-        lambda _: _reconcile(db, p, rule, events),
+        lambda _: _reconcile(db, p, rule, events, proofs),
         bind_output=True,
     )
 
 
-def _reconcile(db, p, rule, events):
+def _reconcile(db, p, rule, events, proofs):
     maps, i, at = p["maps"], p["identity"], p["at"]
-    mode = rule["treatment"]
+    mode = METHOD if rule["treatment"] == PROOF else rule["treatment"]
     periods = {}
     readers = {}
     for slot in SLOTS:
@@ -464,6 +474,25 @@ def _reconcile(db, p, rule, events):
             and all(prior["reported"].get(k) == amount for k, amount in comp["reported"].items()),
             "comparative changed",
         )
+    if proofs:
+        require("purchases" not in periods["annual"]["values"], "use original cash review")
+        comp = maps["comparative"][1]
+        prior = periods["prior"]
+        require(
+            comp["source"] == prior["source"]
+            and comp["start"] == prior["start"]
+            and all(prior["values"].get(k) == amount for k, amount in comp["reported"].items())
+            and all(
+                k in ("pretax", "tax") and precise(comp["alternatives"][k]) == prior["values"][k]
+                for k in comp["conflicts"]
+            ),
+            "comparative changed",
+        )
+        for k, proof in proofs.items():
+            if k != "comparative":
+                periods[k]["adjusted_sources"]["repurchased"] = proof["refs"]
+                periods[k]["values"]["repurchased"] = proof["shares"]
+                periods[k]["eligibility"]["repurchased"] = "explicit share disclosure"
     rolls = {}
     shares = {}
 
@@ -478,7 +507,7 @@ def _reconcile(db, p, rule, events):
                 readers[k], b, v, k == "annual", inv, maps[k][1]["alternatives"]
             )
         else:
-            rolls[k] = movements(readers[k], b, v, mode, k == "annual")
+            rolls[k] = movements(readers[k], b, v, mode, k == "annual", proof=proofs.get(k))
         shares[k] = dict(
             counts=dict(state="confirmed", outstanding=v["shares"], eps=periods[k]["eps_checks"]),
             receipt=maps[k][0],
@@ -512,8 +541,13 @@ def _reconcile(db, p, rule, events):
             "Conflicting oldest issued versus outstanding count. Excluded from all share calculations."
         )
     require(changes_compatible(periods, mode), "distribution or ownership change")
+    if proofs:
+        limited.append(
+            "Statement-date share roll only. No repurchases disclosed in shares. Cash cost is unreported. Subsequent financing and dilution require separate review. No forecast."
+        )
     accounts = dict(
-        presentation=mode,
+        presentation=rule["treatment"],
+        **(dict(share_disclosures=proofs) if proofs else {}),
         periods=periods,
         common_rolls=rolls,
         trailing=trailing,
@@ -534,7 +568,7 @@ def _reconcile(db, p, rule, events):
         status="reconciled",
         issues=[],
         decisions=[rule],
-        mapping_ids={k: maps[k][0] for k in (maps if mode == units.MODE else SLOTS)},
+        mapping_ids={k: maps[k][0] for k in (maps if mode == units.MODE or proofs else SLOTS)},
         observations=p["observations"],
         units="USD, shares, USD/share in base units",
         conditional="Common claim through the statement date. Subsequent events require separate assessment.",

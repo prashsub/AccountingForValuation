@@ -5,6 +5,7 @@ import json
 from . import issuer_profiles as profiles
 from .financial_store import publish, require
 from .history import digest, encode
+from .share_disclosures import PROOF
 
 SLOTS = ("oldest", "previous", "annual", "prior", "current")
 
@@ -62,6 +63,7 @@ def accounting(db, row, statement, doc):
         in (
             "deferred-units",
             "employee-plan",
+            PROOF,
             "quarter-columns",
             "combined-capital",
             "retained-income-1",
@@ -80,7 +82,7 @@ def accounting(db, row, statement, doc):
         evidence=evidence,
         **{k: d[k] for k in ("reason", "exclusions", "invalidate", "rollback")},
     )
-    if mode in ("deferred-units", "employee-plan", "quarter-columns"):
+    if mode in ("deferred-units", "employee-plan", PROOF, "quarter-columns"):
         require(
             set(d["events"]) == set(events)
             and all(isinstance(t, str) and t.strip() for t in d["events"].values()),

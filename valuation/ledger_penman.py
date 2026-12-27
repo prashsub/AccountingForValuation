@@ -114,6 +114,8 @@ def freeze(db, key, at, policy, *, profiles=None):
     gap = operating_gap(identity["listing"], profile.get("classification"))
     if gap:
         raise UnsupportedClaim(gap)
+    if s["accounts"].get("share_disclosures"):
+        raise UnsupportedClaim("Historical share proof only. Review financing and dilution.")
     version = "vesting-2" if s["accounts"].get("presentation") == "employee-plan" else VERSION
     return db.derive("estimate", at, [key], version, policy, lambda _: forward(s, policy))
 

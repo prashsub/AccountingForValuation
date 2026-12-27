@@ -3,6 +3,7 @@
 from .financial_store import issue, require
 from .history import digest
 from .ledger_transform import prepare, reconcile_periods, share_checks
+from .share_disclosures import PROOF
 
 VERSIONS = dict(reader="primary-1", mapping="gaap-primary-1", reconciliation="period-1")
 
@@ -25,7 +26,7 @@ def snapshot(db, row, rules=(), versions=None):
     from .deferred_units import MODE
     from .ledger_profiles import checks
 
-    special = [r for r in rules if r.get("treatment") in (METHOD, COLUMNS, MODE)]
+    special = [r for r in rules if r.get("treatment") in (METHOD, PROOF, COLUMNS, MODE)]
     rules = [r for r in rules if r not in special]
     active = [
         r for r in special if r.get("active") and r.get("since", "") <= at <= r.get("through", "")
