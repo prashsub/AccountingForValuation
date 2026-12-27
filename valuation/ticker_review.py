@@ -145,7 +145,16 @@ def run(db, requests, config, *, filings=False, prices=False):
         report=report,
         coverage=coverage,
     )
-    return dict(result, run=save(db, "runs", result), html=f"reviews/{report}/review.html")
+    from .intake_coverage import summarize
+
+    published = json.loads((db.root / "reviews" / report / "review.json").read_bytes())
+    require(digest(published) == report, "changed report")
+    return dict(
+        result,
+        run=save(db, "runs", result),
+        html=f"reviews/{report}/review.html",
+        outcomes=summarize(rows, published["rows"]),
+    )
 
 
 def main(argv=None):

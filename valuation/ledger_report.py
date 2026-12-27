@@ -96,6 +96,8 @@ def render(row):
         buf.append("</tbody></table></div>")
 
     for gap in row["issues"]:
+        if gap.get("admission"):
+            note("Original rejected · " + gap["admission"])
         note(gap["reason"] + " · " + str(gap.get("scope", "")) + " · " + gap["next"])
     if "statements" in row:
         note("Financial snapshot " + row["financial"])

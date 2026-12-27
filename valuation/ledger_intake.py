@@ -89,6 +89,38 @@ def required_pages(files, since, at):
     return selected
 
 
+def admission_reason(error):
+    # Only fixed validator diagnostics may enter a persistent report.
+    reason = str(error)
+    return (
+        reason
+        if reason
+        in {
+            "index",
+            "unlisted component",
+            "ambiguous index member",
+            "missing member size",
+            "wrong document type",
+            "unverified component role",
+            "wrong component length",
+            "member length mismatch",
+            "incomplete or unsupported primary",
+            "invalid primary XML",
+            "primary must be inline HTML",
+            "duplicate context",
+            "unsupported cover namespace",
+            "missing cover context",
+            "wrong cover issuer",
+            "wrong primary",
+            "missing cover",
+            "invalid XML",
+            "missing primary schema reference",
+            "wrong instance cover",
+        }
+        else "document validation failed"
+    )
+
+
 class Intake:
     def __init__(self, archive, transport=None):
         self.db = archive
@@ -116,6 +148,29 @@ class Intake:
                     origin, url, raw, identity["available"], receipt["observed"], identity
                 )
                 publish(pointer, uid.encode("ascii"))
+        rejected = self.db.root / "rejected" / pointer.name
+        if not pointer.exists() and rejected.exists():
+            # Preserve rejected bytes apart from the source index. Only the current
+            # validator may promote the exact response under the original grant.
+            key = rejected.read_text(encoding="ascii")
+            receipt = json.loads(self.db._read("raw", key))
+            check(
+                receipt["url"] == url
+                and receipt["revision"] == revision
+                and receipt["identity"] == identity
+                and receipt["origin"] == origin
+                and day(identity["available"]) <= day(at),
+                "integrity",
+            )
+            check(receipt["grant"] == self.db.grant(origin, url), "rights")
+            body = self.db._read("raw", receipt["sha256"])
+            validate(body)
+            uid = self.db.retain(
+                origin, url, body, identity["available"], receipt["observed"], identity
+            )
+            publish(pointer, uid.encode("ascii"))
+            self.events.append(dict(state="revalidated", key=uid))
+            return uid, body
         if pointer.exists():
             uid = pointer.read_text(encoding="ascii")
             r = self.db.get(uid, at)
@@ -134,7 +189,23 @@ class Intake:
             raw = self.transport(url)
             observed = datetime.now(UTC).isoformat()
             check(raw and len(raw) <= 64000000, "integrity")
-            validate(raw)
+            try:
+                validate(raw)
+            except (ValueError, TypeError, KeyError, IndexError) as exc:
+                if origin == ORIGIN and identity.get("role") in ("index", "primary", "component"):
+                    receipt = dict(
+                        url=url,
+                        revision=revision,
+                        identity=identity,
+                        origin=origin,
+                        observed=observed,
+                        grant=self.db.grant(origin, url, online),
+                        sha256=self.db._write("raw", raw),
+                        reason=admission_reason(exc),
+                    )
+                    key = self.db._write("raw", encode(receipt).encode())
+                    publish(rejected, key.encode("ascii"))
+                raise
             publish(
                 pending,
                 encode(
@@ -309,6 +380,8 @@ class Intake:
                     reason, "missing"
                 )
                 row["gap"] = issue(reason, acc, row["sources"].values())
+                if reason == "integrity":
+                    row["gap"]["admission"] = admission_reason(exc)
             finally:
                 self.transport = previous
         return dict(

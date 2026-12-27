@@ -965,3 +965,9 @@ Reproduced the R15 installed benchmark on clean copies with source receipts only
 Reproduced a failure in `test_only_correlated_cover_claims` on the exchange names seen in actual dated covers. Added exact exchange spellings, retaining the title, context, issuer, class and later change checks. Near matches still fail. Installed affected-case reruns verified additional dated claims in both cohorts. An intervening security change correctly blocked one initially expected match. No additional reconciliations, valuations or valid inversions from this change. Original admission and common equity remain the next tests. No new human decisions and no measured analyst savings.
 
 Source and isolated wheel 613 passed each, 25 planner tests, 16 boundaries, lint, dependencies, demo and comparison passed. Both archives reproduced 62 passes, one warning and three inherited failures. Private measurements and initial failure records retained separately.
+
+## R16-01 Admission diagnostics
+
+The installed ticker and list commands count one earliest unmet dependency per requested date. A rejected response used to become a generic missing document on offline replay. `test_failed_admission_reopens_only_under_current_grant` covers quarantine, changed identity, rights withdrawal and revalidation. A real wrong-period primary on a disposable copy reproduced the length conflict twice offline without admission. Full assisted reruns retained all prior financial, estimate and comparison IDs. This diagnostic repair adds no reconciliations, valuations or inversions. Admission remains the largest measured loss. Human effort by cause is unknown.
+
+Source and isolated install each passed 617 tests, plus 25 planner and 16 boundary checks. Both review runs retained the three known historical failures, 62 passes and one warning. Original cohort measurements and rejection evidence remain private.

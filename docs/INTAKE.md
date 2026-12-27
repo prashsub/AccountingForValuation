@@ -67,3 +67,9 @@ The separate `net-delivery` forecast is a sensitivity for this presentation. Cou
 * Hold common equivalents flat. The one-year forecast, dated level-residual anchors, inverse, funding and duration use the existing engines. The illustrative cash check deducts replacement cost from trailing operating cash less capex before plan proceeds and tax settlements. It cannot establish future funding or determine an investment action.
 
 Rollback uses the existing profile and form procedure. The new treatment is opt-in. Earlier versioned financial and model records remain readable. A changed amendment set generates a new form. Unresolved cases retain their partial financials.
+
+## Locating a first stop
+
+Read `outcomes.valid_growth` over `outcomes.attempts` in the installed command's JSON. Each requested date contributes once. A successful inverse requires every requested hurdle and a finite growth rate repricing within one cent. The first unresolved step appears under `outcomes.rows` with its detail and downstream dependencies. `first_stops` ranks these counts. A blocked step has no credit for completion. Partial observations and the other diagnostics remain available in the dated reports. Command summaries are derived from the verified report and plan and do not change their identifiers.
+
+A successful HTTP response can still fail original-document validation. Newly rejected filing bodies remain private under `raw` with a separate `rejected` receipt pointer. They cannot supply financial inputs. Offline replay checks the original scope, grant and content and reruns admission before reuse, retaining the cause on failure. A corrected validator can admit the original bytes. To investigate a changed upstream response, preserve the existing store and use a separately authorized capture in a fresh store. Never edit or promote a receipt by hand. Historic failures without preserved bytes still require an authorized source.
