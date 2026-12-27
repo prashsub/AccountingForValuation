@@ -234,7 +234,7 @@ def applicable(doc, row):
     ]
 
 
-def record(root, row, financial, statement, issues):
+def record(root, row, financial, statement, issues, *, baseline=None):
     c = case(row)
     periods = statement.get("accounts", {}).get("periods", {})
     note = dict(
@@ -251,6 +251,32 @@ def record(root, row, financial, statement, issues):
         },
         rejected=statement.get("accounts", {}).get("rejected", []),
     )
-    return update(
-        root, c["cover"]["issuer"], lambda doc: doc["reviews"].setdefault(digest(note), note)
-    )
+
+    def append(doc):
+        rules = applicable(doc, row)
+        if rules:
+            # An unchanged replay must retain the original comparison, even
+            # when the approved result now comes directly from the cache.
+            for previous in doc["reviews"].values():
+                if all(previous.get(k) == v for k, v in note.items()) and [
+                    i["rule"] for i in previous.get("interventions", [])
+                ] == [d["id"] for d in rules]:
+                    return
+            before = dict(financial=baseline[0], status=baseline[1]) if baseline else None
+            after = dict(financial=financial, status=note["status"])
+            note["interventions"] = [
+                dict(
+                    rule=d["id"],
+                    category="shared accounting rule",
+                    review=d["review"],
+                    treatment=d["treatment"],
+                    state="verified" if d["id"] in note["rules"] else "unresolved",
+                    before=before,
+                    after=after,
+                )
+                for d in rules
+            ]
+            note["confirmations"] = statement.get("accounts", {}).get("confirmations", [])
+        doc["reviews"].setdefault(digest(note), note)
+
+    return update(root, c["cover"]["issuer"], append)

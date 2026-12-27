@@ -3,7 +3,7 @@
 import json
 
 from . import issuer_profiles as profiles
-from .financial_store import publish, require
+from .financial_store import day, publish, require
 from .history import digest, encode
 from .share_disclosures import PROOF
 
@@ -27,6 +27,16 @@ def draft(db, row, kind, basis, fields):
     data = json.loads(path.read_bytes())
     require(data["scope"] == scope and type(data["approved"]) is bool, "review scope")
     return data if data["approved"] else None
+
+
+def review_end(mode, at, form):
+    """Only an unchanged confirmation test may be rerun across a dated interval."""
+    end = form.get("through", at)
+    require(
+        isinstance(end, str) and day(end) >= day(at) and (end == at or mode == "retained-income-1"),
+        "dated confirmation only",
+    )
+    return end
 
 
 def accounting(db, row, statement, doc):
@@ -77,7 +87,7 @@ def accounting(db, row, statement, doc):
         review="assisted",
         security=row["lead"]["identity"]["security"],
         since=at,
-        through=at,
+        through=review_end(mode, at, d),
         treatment=mode,
         evidence=evidence,
         **{k: d[k] for k in ("reason", "exclusions", "invalidate", "rollback")},

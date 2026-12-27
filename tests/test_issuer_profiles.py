@@ -103,3 +103,47 @@ def test_failed_publication_and_tampered_revision(tmp_path, monkeypatch):
         ip.audit(tmp_path, [lead()])
     with pytest.raises(ValueError):
         ip.read(tmp_path, "../other")
+
+
+def test_only_retained_credit_confirmation_may_extend_from_form():
+    from valuation.assistance import review_end
+
+    later = "2026-12-18"
+    assert review_end("retained-income-1", DAY, {"through": later}) == later
+    assert review_end("retained-income-1", DAY, {}) == DAY
+    with pytest.raises(ValueError):
+        review_end("retained-income-1", later, {"through": DAY})
+    for name in (
+        "employee-plan",
+        "employee-plan-share-proof",
+        "quarter-columns",
+        "deferred-units",
+        "combined-capital",
+    ):
+        with pytest.raises(ValueError):
+            review_end(name, DAY, {"through": later})
+
+
+def test_effect_record_separates_review_from_resolved_accounting(tmp_path):
+    row = lead()
+    ip.ensure(tmp_path, row)
+    d = rule()
+    ip.migrate(tmp_path, CIK, dict(decisions=[d]))
+    doc = ip.record(
+        tmp_path,
+        row,
+        "after",
+        dict(status="partial", decisions=[d]),
+        [],
+        baseline=("before", "partial"),
+    )
+    (note,) = doc["reviews"].values()
+    (item,) = note["interventions"]
+    assert item["rule"] == d["id"] and item["category"] == "shared accounting rule"
+    assert item["before"]["financial"] == "before" and item["after"]["financial"] == "after"
+    assert item["after"]["status"] == "partial"
+    assert ip.record(tmp_path, row, "after", dict(status="partial", decisions=[d]), []) == doc
+    assert ip.record(tmp_path, row, "changed", dict(status="partial", decisions=[]), []) != doc
+    latest = ip.read(tmp_path, CIK)
+    (rejected,) = [n for n in latest["reviews"].values() if n["financial"] == "changed"]
+    assert rejected["interventions"][0]["state"] == "unresolved"

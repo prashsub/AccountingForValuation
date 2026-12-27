@@ -41,6 +41,7 @@ def financial(db, row):
         return compute(None), None, None
     doc = profiles.ensure(db.root, row)
     account = compute(doc)
+    original = account if not profiles.applicable(doc, row) else None
     key = account.get("financial")
     at = row["cutoff"]
     s = db.get(key, at)["data"]["value"] if key else {}
@@ -63,7 +64,15 @@ def financial(db, row):
                     )
                 ],
             )
-    doc = profiles.record(db.root, row, key, s, account["issues"])
+    if original is None and not any(
+        note["case"] == digest(profiles.case(row))
+        and note["financial"] == key
+        and "interventions" in note
+        for note in doc["reviews"].values()
+    ):
+        original = compute(None)
+    baseline = (original.get("financial"), original["status"]) if original else None
+    doc = profiles.record(db.root, row, key, s, account["issues"], baseline=baseline)
     return account, s, doc
 
 

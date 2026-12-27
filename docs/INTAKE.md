@@ -81,3 +81,17 @@ The optional `employee-plan-share-proof` accounting treatment applies only to an
 The application reopens the source-linked, undimensioned GAAP share disclosures for the year, current and previous interim periods and the later filed comparative. It requires the explicit word “no” with a supported `fixed-zero` transformation, even on nested facts. A program-specific statement or rounded number alone cannot supply this proof. The original reader's rejected observations stay intact. Supplemental mappings preserve the precise fact locators. Read `accounts.share_disclosures` and trace `repurchased` back to each primary. Missing cash purchases stay missing. The result applies through the statement date only. The application withholds forecasting and pricing on this treatment.
 
 To reverse a decision on a copy, disable its dated form and restore the prior issuer revision with `issuer_profiles.rollback`. Keep later versions and all original records. Restore both inputs to reinstate. Never replace source values or alter an archived report.
+
+## Reusing an accounting check
+
+Only `retained-income-1` on an accounts form accepts an optional later `through` date in ISO format. Omitting it limits the review to the original cutoff. This confirmation compares a single full-year retained earnings credit with the annual parent income fact. Review allocation, other ownership, evidence and event limitations first. Record a separate rationale and evidence for each issuer. A later filing must pass both the old and new checks under the same verified security, original permissions and review interval. Missing or conflicting observations reopen the question. A confirmation cannot clear other outstanding issues. All other accounts forms remain limited to their own dates.
+
+Inspect the dated `reviews` in the private issuer history. An intervention links the signed rule to its original and resulting financial snapshots and accounting status. A verified component can still leave partial accounts. Rejected confirmations remain unresolved. Reuse the same dated facts and decision to replay. To undo an interval, disable the originating form and restore the preceding profile version on a copy. Preserve the form and version to reinstate. Forecast judgments belong to separate policies keyed to the financial snapshot. Changing a quote cannot approve either stage.
+
+| Intervention | Classification and evidence |
+|---|---|
+| Exact venue spelling and rejected-response retention | Ingestion fixes, validated against the dated cover or original member |
+| Named reconciliation and retained credit checks | Shared accounting rules, with an independently scoped approval for each claim |
+| Selection of a treatment, reading subsequent events, forecast assumptions and dated price compatibility | Analyst judgments, retained separately at their corresponding stages |
+
+No industry rule or issuer exception was added. Keep such cases unresolved until a supported treatment is reviewed.
