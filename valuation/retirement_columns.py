@@ -59,8 +59,11 @@ def ownership(reader, mapping, slot):
         v["issued_value"] = reader.pick("issued_value", "ProceedsFromStockPlans")
     v["sales"] = reader.pick("sales", "Revenues")
     v["preferred"] = reader.pick("preferred", "PreferredStockValueOutstanding", instant=True)
-    if slot != "oldest":
-        v["cash_capex"] = reader.pick("cash_capex", "PaymentsToAcquireProductiveAssets")
+    productive = reader.pick(
+        "cash_capex", "PaymentsToAcquireProductiveAssets", optional=slot == "oldest"
+    )
+    if productive is not None:
+        v["cash_capex"] = productive
     v["parent"] = v["assets"] - v["liabilities"]
     require(
         v["preferred"] == 0

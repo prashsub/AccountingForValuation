@@ -33,3 +33,14 @@ def test_incompatible_reporting_contexts_never_score():
 def test_reported_line_cannot_clear_a_gap(reason):
     assert field_status({"gap": reason}, None, None, None) == reason
     assert field_status(None, None, None, None) == "absent"
+
+
+def test_original_and_stored_axes_are_compared_in_their_persisted_form():
+    from valuation.statement_audit import same_context
+
+    extracted = dict(axes=[("segment", "axis", "member")])
+    stored = dict(axes=[["segment", "axis", "member"]])
+    assert same_context(extracted, stored)
+    assert not same_context(extracted, dict(axes=[["segment", "axis", "other"]]))
+    assert not same_context(extracted, dict(axes=[]))
+    assert not same_context(extracted, dict(stored, extra="unreviewed"))

@@ -7,7 +7,7 @@ from .annual_notes import EPS, SHARES, USD, X, measure
 from .edgar import duration
 from .financial_platform import COMPONENTS, CORE, unit
 from .financial_store import require
-from .history import digest
+from .history import digest, encode
 from .ledger_facts import extract
 from .statement_views import same_units
 
@@ -81,6 +81,11 @@ def supported(line, values):
     return calculated == amount
 
 
+def same_context(original, stored):
+    """Extraction uses axis tuples. The immutable ledger serializes them as arrays."""
+    return encode(original) == encode(stored)
+
+
 def field_status(line, period, view, original):
     if not line:
         return "absent"
@@ -117,7 +122,7 @@ def field_status(line, period, view, original):
         inv = original(obs["receipt"], source)
         if (
             inv["rows"][fact["ordinal"]] != fact
-            or inv["contexts"][fact["context"]] != obs["context"]
+            or not same_context(inv["contexts"][fact["context"]], obs["context"])
             or not same_units(inv["units"][fact["unit"]], obs["unit"])
             or fact["nil"]
             or fact["reason"]

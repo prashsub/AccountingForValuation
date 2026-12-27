@@ -462,7 +462,9 @@ def bridge(db, row, p, rule):
         "financial",
         at,
         refs + parents + [decision],
-        "component-share-proof-1" if rule["treatment"] == PROOF else "component-1",
+        {PROOF: "component-share-proof-1", retirement.MODE: "component-retirement-2"}.get(
+            rule["treatment"], "component-1"
+        ),
         [i],
         lambda _: _reconcile(db, p, rule, events, proofs),
         bind_output=True,
