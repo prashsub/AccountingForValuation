@@ -19,13 +19,15 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 | [R23](ACCEPTANCE.md#r23-investor-application) | Investor application | Answer all five questions through governed views, verify the end-to-end workflow independently and freeze the tested scope. |
 | [R24](ACCEPTANCE.md#r24-01-release-candidate) | Product validation and release | Verify the exact candidate, obtain explicit owner authorization and check the delivered installation. |
 
-Use [issue #8](https://github.com/prashsub/AccountingForValuation/issues/8) for the product outcome and [issue #9](https://github.com/prashsub/AccountingForValuation/issues/9) for intake. Review the [scorecard](CHARTER.md#product-scorecard) at each checkpoint. Prioritize the largest verified source of lost coverage. Preserve the historical R12–R14 evidence and report current performance separately.
+Use [issue #8](https://github.com/prashsub/AccountingForValuation/issues/8) for the product outcome and [issue #10](https://github.com/prashsub/AccountingForValuation/issues/10) for accounting coverage. [Issue #9](https://github.com/prashsub/AccountingForValuation/issues/9) records the accepted intake milestone. Review the [scorecard](CHARTER.md#product-scorecard) at each checkpoint. Prioritize the largest verified source of lost coverage. Preserve the historical R12–R15 evidence and report current performance separately.
 
 ## Priorities
 
 **What growth does each price require, and can the business sustain it?** Start with reported facts, show the assumptions behind the no-growth anchor, then compare it with a compatible close. When the evidence runs out, show the exact missing input or judgment and how to correct it.
 
-**Next milestone · [R15 intake](ACCEPTANCE.md#r15-01-intake-baseline).** Measure the accepted workflow before changing it. Start with permitted evidence and keep assisted onboarding visible. Preserve R10 holds, the [research boundary](docs/ADR-011.md), R6 economics, R9 controls and all independent review and owner gates.
+**Next milestone · [R16 accounting knowledge and coverage](ACCEPTANCE.md#r16-accounting-knowledge-and-coverage).** [R15](docs/reviews/876d54f/README.md) proved assisted intake and refresh. Start with original documents that failed admission and unresolved common claims. Deliver each repair through the existing installed workflow. Count additional defensible valuations and valid growth comparisons, then check how much work the next filing needs. Preserve R10 holds, the [research boundary](docs/ADR-011.md), R6 economics, R9 controls and all review and owner gates.
+
+**Delivery discipline.** Use an observed failure to choose the next change. Verify the smallest reusable fix, rerun affected cases and save a working checkpoint before taking on another pattern. If progress requires unavailable evidence or a separate decision, record the blocker and the test that would clear it. R17 can reuse the verified financials under a separate assignment while R16 stays open. Coverage remains required before integrated product acceptance.
 
 Follow the [long-term review charter](VISION.md#long-term-investment-reviews). Measure how often the same installed workflow produces traceable accounts, a defensible estimate and a testable explanation of the price. A faster replay alone cannot establish improved coverage.
 

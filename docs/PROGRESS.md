@@ -953,3 +953,7 @@ The [implementation checks](#r15-05-assisted-financial-transfer) also passed the
 ## R15-06 Independent intake review
 
 The [independent review](reviews/876d54f/README.md) accepted assisted local intake and refresh at `876d54f160ff245145371ae935efff13899cd77b`. The installed package matched the revision. Independent checks covered dated discovery, private profiles, source and price receipts, conditional estimates, repricing, refusals, rollback, later filings, offline replay and scorecard denominators. The indicative price limitation and coverage gaps remain. Keep the evaluation sample sealed and preserve all existing holds.
+
+## R16 planning handoff
+
+[Issue #10](https://github.com/prashsub/AccountingForValuation/issues/10) follows the [accepted R15 intake](reviews/876d54f/README.md). Start with document admission and common-claim reconciliation. Report what each verified repair adds to the investor's usable results and the effort to refresh them. The [queue](../BACKLOG.md) preserves independent R17 eligibility and the final coverage gate. This planning update records no new financial result, permission or implementation.
