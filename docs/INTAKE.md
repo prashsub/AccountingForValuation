@@ -12,6 +12,10 @@ A retained submissions archive can be searched offline with `lookup` set to `ret
 
 For each cutoff the ledger selects accepted eligible filings from a four-calendar-year lookback starting January 1. It checks older submissions pages, accession indexes and primary documents. It uses actual fiscal boundaries, including prior-year interim comparatives, and retains amendments and post-period event review. A later disclosure cannot enter the earlier selection. The original reporting context must tie issuer, symbol, security title and venue together. Unconfirmed or competing claims stay out of valuation. Review amendment and listing changes before relying on the accounts. Foreign and specialist structures can stop earlier than the ordinary-company path.
 
+A successful response can still fail admission. For example, a historical `dei/2021q4` namespace and full English month names with an optional day zero are supported. The reported calendar date must match exactly. A wrong issuer, form, ambiguous index entry or unexplained length mismatch still stops admission. Keep rejected evidence separate from accepted sources. A fresh offline search may report a missing document where a live search stopped at its request limit. Use the frozen report to reproduce the original diagnostic.
+
+A complete annual package can still lack the current and comparative interim slots required by the accounting bridge. Check the latest available period before requesting more documents. Never use a later release to complete a historical cutoff.
+
 Run `python -m pytest -q tests/test_ticker_discovery.py tests/test_filing_selection.py tests/test_ledger_intake.py`. Offline archive checks additionally remove and restore original evidence on a copy. Never delete the working request journal to reset a limit.
 
 ## Issuer memory
