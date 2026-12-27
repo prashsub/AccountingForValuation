@@ -103,6 +103,34 @@ def test_primary_cover_cannot_be_substituted(form):
             validate_primary(bad, doc, cik)
 
 
+@pytest.mark.parametrize(
+    ("namespace", "display"),
+    [
+        ("2021q4", "2025-12-03"),
+        ("2025", "December 03, 2025"),
+        ("2025", "DECEMBER\u00a03, 2025"),
+    ],
+)
+def test_primary_cover_equivalent_period_displays(namespace, display):
+    from valuation.ledger_intake import validate_primary
+
+    doc = dict(form="8-K", end="2025-12-03")
+    cik = "0000000001"
+    raw = cover(doc["form"], end=doc["end"]).replace(b"dei/2025", f"dei/{namespace}".encode())
+    raw = raw.replace(b"2025-12-03</ix:", display.encode() + b"</ix:")
+    validate_primary(raw, doc, cik)
+    for bad in (
+        raw.replace(display.encode() + b"</ix:", b"December 04, 2025</ix:"),
+        raw.replace(display.encode() + b"</ix:", b"December 003, 2025</ix:"),
+        raw.replace(display.encode() + b"</ix:", b"Dec 03, 2025</ix:"),
+        raw.replace(b"8-K", b"8-k"),
+        raw.replace(f"dei/{namespace}".encode(), b"dei/2021q5"),
+        raw.replace(f"dei/{namespace}".encode(), b"dei/2021q4/other"),
+    ):
+        with pytest.raises(ValueError):
+            validate_primary(bad, doc, cik)
+
+
 def test_same_day_event_must_match_its_index_row():
     from valuation.ledger_intake import check_member
 

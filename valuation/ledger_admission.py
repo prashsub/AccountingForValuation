@@ -74,7 +74,13 @@ def validate_primary(raw, report, cik):
         check(key and key not in contexts, "duplicate context")
         contexts[key] = node
     end = report["end"]
-    dates = {end, datetime.strptime(end, "%Y-%m-%d").strftime("%B %d, %Y").replace(" 0", " ")}
+    period = datetime.strptime(end, "%Y-%m-%d")
+    # SEC covers use English month names regardless of the local machine's locale.
+    months = (
+        "january february march april may june july august september october november december"
+    ).split()
+    month = months[period.month - 1]
+    dates = {end, f"{month} {period.day}, {period.year}", f"{month} {period.day:02}, {period.year}"}
     expected = {
         "EntityCentralIndexKey": {cik},
         "DocumentType": {report["form"]},
@@ -97,6 +103,8 @@ def validate_primary(raw, report, cik):
             "wrong cover issuer",
         )
         field = " ".join(unescape("".join(node.itertext())).split())
+        if name == "DocumentPeriodEndDate" and field.isascii():
+            field = field.lower()
         check(field in expected[name], "wrong primary")
         found.add(name)
     check(found == expected.keys(), "missing cover")
@@ -109,7 +117,7 @@ def validate_primary(raw, report, cik):
 LINK = "{http://www.xbrl.org/2003/linkbase}"
 HREF = "{http://www.w3.org/1999/xlink}href"
 XBRL = "{http://www.xbrl.org/2003/instance}"
-DEI = r"https?://xbrl\.sec\.gov/dei/[0-9]{4}(?:-[0-9]{2}-[0-9]{2})?"
+DEI = r"https?://xbrl\.sec\.gov/dei/(?:2021q4|[0-9]{4}(?:-[0-9]{2}-[0-9]{2})?)"
 
 
 def validate_component(raw, name, report, cik, cover):
