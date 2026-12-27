@@ -1075,3 +1075,13 @@ See `test_intervening_governance_item_needs_separate_evidence`, `test_only_trail
 The [fresh independent review](reviews/c24819e/README.md) accepted `c24819eea84bfe7990a9704c834a359c4b759aff` and its exact installed wheel for conditional local research. Both methods, the ordered reconciliation, judgment reversal, distinct dated freezes, six inverse checks, history, funding, duration, refusal and permission changes reproduced. Network-denied replay matched both file formats byte for byte. With one unmatched session the unaffected date remained available and the market change was withheld.
 
 The executable checkpoint passed 648 tests each on source and wheel, 25 planner tests, 16 boundary cases, 108 sensitivity controls and offline desktop and narrow browser checks. The separate archive still has 62 passes, three inherited failures and one warning on each path. The missing governance primary requires source review if obtained. No new collection or coverage credit. R16-04, #10 and unrelated holds stay open. Close #12 only after verifying the remote review record.
+
+## Local foundation hold
+
+December 27, 2026 · Owner direction after [R18](reviews/c24819e/README.md) at `1754149`. Hold R19 and all successors. R18 demonstrated conditional method reconciliation and two dated assessments. The [coverage review](reviews/fcd0c54/README.md) remains withheld. Return to [ordinary ticker recovery](../ACCEPTANCE.md#local-valuation-recovery) under #10 and retain all prior gates.
+
+A structural check of `ledger_transform.reconcile_periods` at this revision supplied mapped sales, assets and book equity without liabilities. The reported fields survived, but the period returned no standardized values and only a generic judgment for that balance failure. Removing book equity from the check allowed sales through. This isolates a diagnostic problem. Its prevalence in real filings requires private replay. No financial result or benchmark count changes here.
+
+The [offline diagnostic](INTAKE.md#offline-field-availability-diagnostic) and its five structural tests provide a starting point for R16-05. They do not complete the private baseline, establish causality or change production accounting. Run the planner and check that R16-05 is the next automatic task.
+
+Resume R19-01 only after R16-04 independently accepts the unchanged charter scorecard and the owner explicitly lifts the hold. No acquisition, workspace or release authority is implied.

@@ -544,13 +544,27 @@ Demonstrate a shared treatment on a distinct issuer and reject a similar incompa
 
 Report all attempts and charter targets with counts, denominators, price tiers, successful and failed inversions, reasons, effort and repeated work. Check offline replay, price withdrawal and restoration, and the effect of new filings. Keep measurements private. Publish a sanitized handoff. Repair supported deficits or record the precise blocker, next test and required evidence. Missed thresholds keep the coverage gate open.
 
-**R16-04 · Independent coverage review.** Verify the exact revision, protected sample boundaries, original denominators, exclusions, effort records, rule transfer, financial lineage and every charter target by cohort. Recompute valid prices independently within one cent and inspect justified refusals. Recheck affected repairs. Close [issue #10](https://github.com/prashsub/AccountingForValuation/issues/10) only after independent acceptance and remote verification. If blocked, preserve the working checkpoints and leave a reproducible handoff. R17 remains independently eligible. R23 still requires R16-04.
+**R16-04 · Independent coverage review.** Verify the exact revision, protected sample boundaries, original denominators, exclusions, effort records, rule transfer, financial lineage and every charter target by cohort. Recompute valid prices independently within one cent and inspect justified refusals. Recheck affected repairs. Close [issue #10](https://github.com/prashsub/AccountingForValuation/issues/10) only after independent acceptance and remote verification. If blocked, preserve the working checkpoints and leave a reproducible handoff. Reconsider this blocked review after R16-07. Require the unchanged scorecard and independent verification of the new ticker results before R19.
 
 #### Statement completeness for coverage recovery
 
 Under [issue #10](https://github.com/prashsub/AccountingForValuation/issues/10), add three separate rates to the private inventory for the income statement, balance sheet and cash flow statement. Freeze a versioned list of required core fields, applicable periods and evidence checks for each before scoring. Count a security date as complete for that statement only if every applicable field is supported, correctly scoped, standardized and traceable. Show field counts, missing and conflicting items, reasons and exclusions. Separate inapplicable fields from unknowns. Keep original cohort denominators, separate automatic and assisted runs and label the scope of these measures.
 
 The [R17 reader](docs/ADR-014.md#read-contract) can show L1 with one located observation and L2 with one standardized line. Retain both definitions. Core completeness alone establishes neither full filing coverage nor a reconciled common claim. These diagnostics belong to R16 recovery. They do not change R18 prerequisites or count toward valuation or inversion targets.
+
+#### Local valuation recovery
+
+**R16-05 · Find the first repairable failure.** Reproduce the frozen priority and development runs separately through the installed ticker entry point. Preserve the original inputs, cutoff dates, exclusions and first blind result. For each date record the first failed step, exact missing or conflicting field, source and period, corrective action and downstream steps never reached. Add the three core statement measures above. Rank recoverable failures by affected dates and observed effort. Trace a failed ordinary case to the originals and record the test that will demonstrate recovery.
+
+Check for cross-statement loss. For example, when book equity is present but liabilities are missing, verify what happens to separately supported sales. Preserve field lineage and distinguish an absent input from a failed balance check or an analyst decision. Keep financial eligibility strict. Never infer that a located line, a standardized line or a successful download means a usable statement.
+
+**R16-06 · Repair the highest-impact cause.** Work through the original package, contexts, period boundaries, ownership, share movements and financing as the specific failure requires. Reconcile parent and common equity, earnings available to common and the per-share denominator against disclosures. Preserve independently supported partial results and exact refusals. An annual-only route requires evidence no interim was due, a supported measurement period and independent approval. Never invent a missing interim or use subsequent evidence at an earlier cutoff.
+
+Apply R16-02 to each change. Keep ingestion and standardized data reusable without Penman. Record scoped judgments in private issuer profiles. Demonstrate a shared repair on a distinct issuer and reject a similar incompatible case. Measure newly reconciled dates. Verify withdrawal, reinstatement, unchanged refresh without repeated decisions and a new filing that either revalidates or reopens affected decisions.
+
+**R16-07 · Prove a ticker works.** Require at least one previously unsuccessful in-scope date to reach a newly supported priced Penman result through the ordinary installed ticker and date path. Keep input assistance visible. No hand-built snapshots, demo-only paths, imported estimates or replacement cohorts. Independently reconstruct the common claim, earnings adjustments, capital charge, residual earnings, timing, share basis and anchor from dated evidence before exposing a price. Compare a permitted same-claim close, label its quality, and independently reprice at 8%, 10% and 12% within one cent. Check funding and persistence assumptions. A matching inverse alone cannot validate the accounting.
+
+Verify a genuine refusal, price withdrawal and restoration with unchanged accounting and forecast, network-denied replay, source and clean-wheel regressions and preserved controls. Report original and new results side by side for every charter metric, valid inversions and analyst effort. Keep clean first pass, assisted and repeat runs distinct. Preserve the original blind run and reserve fresh unseen evidence for new transfer claims. Never use the sealed holdout. Continue targeted repair and remeasurement while recoverable gaps remain. If blocked, name the next decisive evidence or decision. One success cannot close #10 or release the R19 hold.
 
 ### R17 Financial platform
 
@@ -589,6 +603,8 @@ At 8%, 10% and 12% show common book, forward and residual earnings, anchor per s
 Close [issue #12](https://github.com/prashsub/AccountingForValuation/issues/12) only after independent acceptance and remote verification. If a required result is unavailable, save the verified work and record the exact gap and next test. Keep #10 and R16-04 open. No coverage credit, analyst-review label or policy change follows from software acceptance alone.
 
 ### R19 Databricks ingestion
+
+Start only after R16-04 independent acceptance and explicit owner direction to lift the [foundation hold](docs/PROGRESS.md#local-foundation-hold).
 
 - **R19-01** Specify an optional batch adapter, schema evolution, source-by-source transfer rights, access boundaries, cost controls and reversible migration. Exercise offline parity and interruption recovery using the same package and [stage contracts](ARCHITECTURE.md#databricks-investment-review).
 - **R19-02** The owner authorizes a specific workspace, purpose, permitted sources, principals, retention, cost ceiling and cleanup. Record exclusions. Keep M6-02's separate trial decision intact. A prior local grant cannot authorize transfer.

@@ -99,3 +99,19 @@ Inspect the dated `reviews` in the private issuer history. An intervention links
 | Selection of a treatment, reading subsequent events, forecast assumptions and dated price compatibility | Analyst judgments, retained separately at their corresponding stages |
 
 No industry rule or issuer exception was added. Keep such cases unresolved until a supported treatment is reviewed.
+
+## Offline field availability diagnostic
+
+Use [diagnose_ticker.py](../tools/diagnose_ticker.py) with the installed environment and private working directory used for `afv_financials`. Supply the pinned ordinary ticker run digest, the original `request-list-1` inventory and an unused private output path. The script reopens the run through the reader with current local permissions. It makes no requests and refuses to overwrite an existing output.
+
+```text
+python "<repo>/tools/diagnose_ticker.py" --config "<config>" --run "<run digest>" --inventory "<request list>" --pass-type assisted --output "<new private file>"
+```
+
+Use a separate run for each of `first`, `assisted` and `refresh`. The label is supplied by the operator. Preserve the evidence of how each run was produced. Positions are one-based in the original inventory. Excluded rows retain their positions. Unattempted in-scope dates remain in the denominator.
+
+- `first_stop` reports the reader's decision once per in-scope date. Independently verify the financial result.
+- `all_slots_available` checks the displayed R18 core fields across all five fiscal slots. Verify applicability, scope and supporting originals before scoring [statement completeness](../ACCEPTANCE.md#statement-completeness-for-coverage-recovery).
+- `dates_to_check_by_absent_balance_input` counts candidates once per missing input per date. The categories can overlap. Inspect the original mappings to determine whether a balance issue has obscured unrelated reported lines. Keep partial evidence and withheld valuations intact.
+
+Run `python -m pytest -q tools/test_diagnose_ticker.py` from the repository root. The period-loss test characterizes the R18 behavior. When correcting it, require a precise explanation, continued refusal of the unsupported claim and preservation of independently supported lines. Keep diagnostic output private.

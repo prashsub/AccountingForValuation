@@ -46,7 +46,7 @@ Record first-pass, assisted and refresh runs separately, including actual analys
 
 ## Decision rights and delivery
 
-[Acceptance](ACCEPTANCE.md#v1-release-evidence) defines proof. [BACKLOG.md](BACKLOG.md) alone sets order, mode and status. A local module ships to the next module with versioned inputs and outputs, a positive case, a failure, recovery and independently reproducible evidence. Retain review gates for financial policy and exact revisions. A coverage miss leaves the coverage gate open while independent work can proceed.
+[Acceptance](ACCEPTANCE.md#v1-release-evidence) defines proof. [BACKLOG.md](BACKLOG.md) alone sets order, mode and status. A local module ships to the next module with versioned inputs and outputs, a positive case, a failure, recovery and independently reproducible evidence. Retain review gates for financial policy and exact revisions. A coverage miss keeps R16-04 open. Continue local correctness and coverage work. R19 and later milestones require independent coverage acceptance and an explicit owner decision to resume.
 
 The owner's first hands-on review follows the integrated Databricks demonstration. Prior calendar targets for freeze, candidate and release are retired. Freeze the verified scope at R23 and consider distribution at R24 only after separate acceptance and explicit authorization. Keep the R14 baseline reproducible.
 
