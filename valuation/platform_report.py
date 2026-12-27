@@ -82,9 +82,11 @@ function show(r,focus){
  const box=el(a,'section');el(box,'h3',name(key)+' · '+m.status);
  if(m.reason)el(box,'p',m.reason,'alert');
  if(m.output?.anchors){
+ el(box,'p','Existing standalone policy \u00b7 '+m.output.assumptions.decision.treatment+' \u00b7 '+m.output.anchors.at+' basis');
+ for(const warning of m.output.warnings||[])el(box,'p',warning,'note');
  const t=grid(box,['Hurdle','Dated anchor (USD/share)','Residual growth','Repriced']);
  m.output.anchors.rows.forEach((x,i)=>{const y=m.comparison?.rows[i];line(t,[fmt(x.rate*100)+'%',x.dated,y?.growth==null?null:fmt(y.growth*100)+'%',y?.repriced])})
- }else if(m.output){const x=m.output;el(box,'p',fmt(x.per_share)+' USD/share at '+x.period+' · '+fmt(x.earnings)+' USD / '+fmt(x.shares)+' shares / '+fmt(x.rate*100)+'%');el(box,'p',x.limitation)}
+ }else if(m.output){const x=m.output;el(box,'p',fmt(x.per_share)+' USD/share at '+x.period+' · '+fmt(x.earnings)+' USD / '+fmt(x.shares)+' shares / '+fmt(x.rate*100)+'%');el(box,'p','Assume common earnings from '+x.start+' through '+x.period+' recur with full annual payout. Use period-end shares.');el(box,'p',x.limitation)}
  fold(box,'Method, assumptions and lineage',m)
  }
  if(s){
@@ -101,7 +103,7 @@ function show(r,focus){
  const t=grid(section,['Measure','Unit','Reported','Standardized','Evidence']);
  for(const x of items){const tr=line(t,[name(x.measure),x.unit,x.reported,x.standardized]);const cell=el(tr,'td');
  const evidence={...x,details:x.facts.map(id=>({...s.facts[id],source:s.sources[s.facts[id].receipt]}))};
- fold(cell,x.gap||x.facts.length+' locators',evidence).style.whiteSpace='normal'}
+ fold(cell,x.gap||(x.reconciled_conflict?'Reconciled conflict':x.facts.length+' locators'),evidence).style.whiteSpace='normal'}
  }
  }
  const slots=Object.keys(s.periods);for(const k of slots)button(nav,k,()=>period(k));

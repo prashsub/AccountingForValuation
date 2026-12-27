@@ -241,8 +241,11 @@ def inventory(db, run_id, original=None, *, ticker=None, cutoff=None, evaluate=N
                         info["market"] = penman["comparison"]
             stage, detail = stop(p, info)
             if evaluate is not None and "penman" not in row["methods"] and stage == "valuation":
-                stage = "method"
-                detail = "Selected method only"
+                failures = [m["reason"] for m in row["methods"].values() if not m.get("eligible")]
+                stage = "method" if failures else None
+                detail = failures[0] if failures else None
+            if stage == "valuation" and row["methods"].get("penman", {}).get("reason"):
+                detail = row["methods"]["penman"]["reason"]
             if view:
                 row["levels"].update(view["levels"])
             row["levels"]["L3"] = bool(
@@ -308,6 +311,8 @@ def inventory(db, run_id, original=None, *, ticker=None, cutoff=None, evaluate=N
             excluded=sum(bool(x["request"]["excluded"]) for x in results),
             verified_issuers=len({x["issuer"] for x in results if x.get("issuer")}),
             financials=len({x["financial"] for x in results if x.get("financial")}),
-            valid_growth=sum(x["growth"] is True for x in results),
+            valid_growth=sum(x["growth"] is True for x in results)
+            if any(x["growth"] is not None for x in results)
+            else None,
         ),
     )

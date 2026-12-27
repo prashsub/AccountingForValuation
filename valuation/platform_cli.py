@@ -42,7 +42,28 @@ def main(argv=None):
     parser.add_argument("--ticker")
     parser.add_argument("--inventory", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--method",
+        action="append",
+        help="penman or capitalization, optionally @1. Repeat to compare.",
+    )
+    parser.add_argument("--required-return", help="Annual decimal hurdle for capitalization")
+    parser.add_argument("--earnings-basis", choices=["repeat-trailing-common"])
     args = parser.parse_args(argv)
+    evaluate = None
+    if args.method:
+        if args.financial:
+            parser.error("Select methods on a pinned --run with an optional --ticker and --as-of")
+        from .platform_methods import select
+
+        try:
+            evaluate = select(args.method, args.required_return, args.earnings_basis)
+        except ValueError as exc:
+            parser.error(str(exc))
+    if (args.required_return or args.earnings_basis) and not any(
+        m.partition("@")[0] == "capitalization" for m in args.method or []
+    ):
+        parser.error("Reference assumptions require --method capitalization")
     config = json.loads(args.config.read_bytes())
     db = Archive(config["store"], config["rights"])
     if args.financial:
@@ -51,7 +72,9 @@ def main(argv=None):
         report = single(db, args.financial, args.as_of)
     else:
         original = json.loads(args.inventory.read_bytes()) if args.inventory else None
-        report = inventory(db, args.run, original, ticker=args.ticker, cutoff=args.as_of)
+        report = inventory(
+            db, args.run, original, ticker=args.ticker, cutoff=args.as_of, evaluate=evaluate
+        )
     key = export(args.output, report)
     print(json.dumps(dict(report=key, counts=report["counts"], html=key + "/review.html")))
     return 0

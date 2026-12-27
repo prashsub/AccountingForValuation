@@ -125,8 +125,14 @@ def statements(db, key, cutoff):
                         parts[part] = items
                         ids.extend(items)
             conflict = name in conflicts
-            value = None if conflict else values.get(name)
-            gap = "competing contexts" if conflict else None
+            resolved = (
+                conflict
+                and s["status"] == "reconciled"
+                and name in values
+                and period.get("eligibility", {}).get(name) == "normalized"
+            )
+            value = None if conflict and not resolved else values.get(name)
+            gap = "competing contexts" if conflict and not resolved else None
             if not ids:
                 gap = "no supported fact locator"
                 value = None
@@ -141,6 +147,7 @@ def statements(db, key, cutoff):
                     standardized=value,
                     facts=ids,
                     components=parts,
+                    reconciled_conflict=resolved,
                     gap=gap,
                     adjustment=period.get("adjustment")
                     if period.get("adjustment", {}).get("role") == name
