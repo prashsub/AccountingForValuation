@@ -58,6 +58,14 @@ def test_only_correlated_cover_claims():
         return listing(raw, "EXAMPLE", "0000000001", "2025-09-30", "2025-11-30", "receipt")
 
     assert bind(body())["claim"] == "common"
+    for title, venue in (
+        (b"The Nasdaq Global Select Market", "Nasdaq"),
+        (b"The Nasdaq Stock Market", "Nasdaq"),
+        (b"The New York Stock Exchange", "NYSE"),
+    ):
+        assert bind(body().replace(b"NYSE", title))["venue"] == venue
+        with pytest.raises(ValueError):
+            bind(body().replace(b"NYSE", title + b" Europe"))
     for raw in [
         body("OTHER"),
         body(context="other"),

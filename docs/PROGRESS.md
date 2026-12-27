@@ -957,3 +957,11 @@ The [independent review](reviews/876d54f/README.md) accepted assisted local inta
 ## R16 planning handoff
 
 [Issue #10](https://github.com/prashsub/AccountingForValuation/issues/10) follows the [accepted R15 intake](reviews/876d54f/README.md). Start with document admission and common-claim reconciliation. Report what each verified repair adds to the investor's usable results and the effort to refresh them. The [queue](../BACKLOG.md) preserves independent R17 eligibility and the final coverage gate. This planning update records no new financial result, permission or implementation.
+
+## R16-01 Dated venue evidence
+
+Reproduced the R15 installed benchmark on clean copies with source receipts only. The first runs produced no valid growth inversions. Reapplying the existing approved decisions reproduced both assisted reports. Full repeats matched the same runs without new facts, decisions or requests. Preserved original order, exclusions and two dates. Evaluation and separate holdouts remain sealed.
+
+Reproduced a failure in `test_only_correlated_cover_claims` on the exchange names seen in actual dated covers. Added exact exchange spellings, retaining the title, context, issuer, class and later change checks. Near matches still fail. Installed affected-case reruns verified additional dated claims in both cohorts. An intervening security change correctly blocked one initially expected match. No additional reconciliations, valuations or valid inversions from this change. Original admission and common equity remain the next tests. No new human decisions and no measured analyst savings.
+
+Source and isolated wheel 613 passed each, 25 planner tests, 16 boundaries, lint, dependencies, demo and comparison passed. Both archives reproduced 62 passes, one warning and three inherited failures. Private measurements and initial failure records retained separately.

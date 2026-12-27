@@ -104,8 +104,11 @@ def listing(raw, symbol, cik, end, at, source):
     venues = {
         "nyse": "NYSE",
         "new york stock exchange": "NYSE",
+        "the new york stock exchange": "NYSE",
         "nasdaq": "Nasdaq",
         "the nasdaq stock market llc": "Nasdaq",
+        "the nasdaq stock market": "Nasdaq",
+        "the nasdaq global select market": "Nasdaq",
         "nasdaq global select market": "Nasdaq",
     }
     require(
