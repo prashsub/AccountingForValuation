@@ -1057,3 +1057,9 @@ Python 3.12.16, pytest 9.2.0, pip 26.3 and Ruff 0.17.8. Source and wheel each pa
 ## R18 planning handoff
 
 [Issue #12](https://github.com/prashsub/AccountingForValuation/issues/12) builds on the [accepted R17 financial platform](reviews/0c1f922/README.md). The [R18 checks](../ACCEPTANCE.md#r18-penman-validation) separate a same-snapshot method reconciliation from two distinct historical Penman reviews. [Issue #10](https://github.com/prashsub/AccountingForValuation/issues/10) retains statement completeness measurement and coverage recovery. R16-04 remains blocked. This planning change records no new financial result, approval, acquisition or workspace activity.
+
+## R18-01 Method reconciliation
+
+The [installed audit](METHOD-AUDIT.md) rebuilt both approved-scope outputs from the original financial ID. Matched earnings controls agreed. Ordered components, interactions, timing, cent rounding and the separately measured remainder reconcile. The recorded-compensation reversal and restoration, competing tax evidence, financing exclusion, price withdrawal and original refusal all reproduced. The policy diagnostic confers no approvals. See `test_mismatched_financial_ids_cannot_bridge` and `test_no_approval_from_standard_policy_check`.
+
+Baseline 640 application and 25 planner passes. Source and clean wheel each passed 643 application tests, boundary 16, planner 25 and all 108 sensitivities. Historical economics, private single and full inventory replay, desktop and narrow browser checks and embedded data matched. Both archive runs retained 62 passes, three inherited failures and one warning. No new acquisition. Separate paired and independent checks remain.

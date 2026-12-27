@@ -78,6 +78,32 @@ function show(r,focus){
  el(a,'p','Financial record '+(r.financial||'unavailable')+' · Judgments reused '+(r.reused?.decisions?.length||0)+' · Later filing reuse '+r.refresh,'note');
  }
  if(r.penman!==undefined)el(a,'p','Penman '+(r.penman?'indicative':'withheld')+' · '+(r.price?'Close '+r.price.currency+' '+r.price.close+' · Tier '+r.price.tier:'No verified price')+' · Growth '+(r.growth?'supported':'unavailable'));
+ if(r.audit){
+ const d=r.audit;
+ const box=el(a,'section');el(box,'h3','Why the two values differ');
+ if(d.status!=='reconciled')el(box,'p',d.reason,'alert');
+ else{
+ const signed=n=>(Number(n)>0?'+':'')+Number(n).toFixed(4);
+ el(box,'p','At '+fmt(d.rate*100)+'%, move from '+fmt(Number(d.reference))+' at statement date to '+fmt(Number(d.anchor))+' at review. Penman less reference = '+signed(d.difference)+' USD/share.','alert');
+ const t=grid(box,['Substitution','USD/share','Evidence or assumption']);
+ for(const x of d.effects)line(t,[x.label,signed(x.per_share),x.basis]);
+ el(box,'p','Unexplained USD/share '+Number(d.remainder).toExponential(3)+'. Difference between rounded endpoints less individually cent-rounded effects '+d.display_difference+'.');
+ el(box,'p','Order matters. The tax step includes '+signed(d.financing_tax_interaction)+' from interest. Timing last includes '+signed(d.timing_interaction)+' from carrying the revised value instead of the original. Both effects are already counted.');
+ el(box,'h3','Same earnings, same shares, same date');
+ const u=grid(box,['Basis','Book + residual / rate','Earnings / rate','Both after carry']);
+ for(const x of d.matched)line(u,[x.label,fmt(+x.level),fmt(+x.capitalized),fmt(+x.dated)]);
+ el(box,'p','Equality is algebraic. It cannot establish recurrence. The reference assumes full payout. The level residual case allows retained funds to earn the hurdle.');
+ el(box,'p','Annual expense '+fmt(d.annual_recorded)+' USD versus plan credit '+fmt(d.annual_credit)+' USD. Net deliveries '+fmt(d.net_deliveries)+' shares. Inspect competing tax contexts in each period before relying on the pooled rate of '+fmt(Number(d.tax)*100)+'%.');
+ el(box,'p','Retained earnings in the scenario '+fmt(d.retained)+' USD. Beginning capital charge '+fmt(d.capital_charge)+' USD. Retained funds earn the hurdle under level residual earnings.');
+ el(box,'h3','What if recorded compensation stands?');
+ el(box,'p','Removing both settlement adjustments gives '+fmt(+d.reversal.dated)+' USD/share. Restoring them gives '+fmt(+d.reversal.restored)+'. This is a sensitivity, with no new approval.');
+ el(box,'p','Trailing cash after investment '+fmt(d.cash_before)+' USD. After hypothetical gross replacement '+fmt(d.cash_after)+' USD, before extra financing costs. A deficit challenges constant shares.');
+ el(box,'p','Common roll in USD: '+fmt(d.prior_book)+' opening + '+fmt(d.trailing_income)+' income + '+fmt(d.oci)+' OCI + '+fmt(d.direct)+' direct plan credits = '+fmt(d.book)+'.');
+ el(box,'p','Nonoperating income is a net proxy. Individual financing, leases and operating assets have not been independently reformulated. Interim net issues cannot establish gross settlement.');
+ }
+ el(box,'p','Standard assumptions withheld. '+d.screen.reason,'note');
+ fold(box,'Full precision, evidence keys and policy screen',d)
+ }
  for(const [key,m] of Object.entries(r.methods)){
  const box=el(a,'section');el(box,'h3',name(key)+' · '+m.status);
  if(m.reason)el(box,'p',m.reason,'alert');

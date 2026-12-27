@@ -49,7 +49,15 @@ def main(argv=None):
     )
     parser.add_argument("--required-return", help="Annual decimal hurdle for capitalization")
     parser.add_argument("--earnings-basis", choices=["repeat-trailing-common"])
+    parser.add_argument(
+        "--audit", action="store_true", help="Explain two selected methods on the same snapshot"
+    )
     args = parser.parse_args(argv)
+    if args.audit and (
+        not args.run
+        or {x.partition("@")[0] for x in args.method or []} != {"penman", "capitalization"}
+    ):
+        parser.error("Audit requires a run and both methods")
     evaluate = None
     if args.method:
         if args.financial:
@@ -75,6 +83,11 @@ def main(argv=None):
         report = inventory(
             db, args.run, original, ticker=args.ticker, cutoff=args.as_of, evaluate=evaluate
         )
+    if args.audit:
+        from .method_audit import audit
+
+        for row in report["rows"]:
+            row["audit"] = audit(db, row)
     key = export(args.output, report)
     print(json.dumps(dict(report=key, counts=report["counts"], html=key + "/review.html")))
     return 0
