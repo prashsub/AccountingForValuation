@@ -14,8 +14,12 @@ def test_reproduce_period_loss_without_statement_amounts():
     maps = {"annual": ("mapping", mapping)}
     outcome = reconcile_periods(maps, {}, None, [])
     assert outcome["periods"]["annual"]["reported"]["sales"] is values["sales"]
-    assert outcome["periods"]["annual"]["values"] == {}
+    period = outcome["periods"]["annual"]
+    assert period["values"]["sales"] is values["sales"]
+    assert "liabilities" not in period["values"] and "parent" not in period["values"]
     assert outcome["issues"][0]["reason"] == "judgment"
+    assert outcome["issues"][0]["scope"] == "annual missing liabilities"
+    assert "trailing" not in outcome
     del values["book"]
     control = reconcile_periods(maps, {}, None, [])
     assert control["periods"]["annual"]["values"]["sales"] is values["sales"]

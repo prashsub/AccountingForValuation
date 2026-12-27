@@ -43,6 +43,24 @@ def scope_matches(ctx, issuer, start, end):
     )
 
 
+def common_column(view, name, fact, ctx, end):
+    """Allow only the directly checked common column on the reviewed historical bridge."""
+    from .statement_views import gaap
+
+    return (
+        name == "shares"
+        and view.get("status") == "reconciled"
+        and any(d.get("treatment") == "separate-retirement-1" for d in view.get("decisions", []))
+        and gaap(fact["concept"]) == "CommonStockSharesOutstanding"
+        and ctx["scope"] == "dimensional"
+        and ctx["entity"] == view["identity"]["issuer"]
+        and (ctx["instant"], ctx["start"], ctx["end"]) == (end, None, None)
+        and len(ctx["axes"]) == 1
+        and [gaap(x) for x in ctx["axes"][0][1:]]
+        == ["StatementEquityComponentsAxis", "CommonStockMember"]
+    )
+
+
 def supported(line, values):
     amount = Decimal(str(line["standardized"]))
     parts = line["components"]
@@ -105,7 +123,9 @@ def field_status(line, period, view, original):
             or fact["reason"]
         ):
             return "changed original"
-        if not scope_matches(obs["context"], issuer, start, period["end"]):
+        if not scope_matches(obs["context"], issuer, start, period["end"]) and not common_column(
+            view, name, fact, obs["context"], period["end"]
+        ):
             return "context"
         if line["unit"] != units or not same_units(obs["unit"], expected):
             return "unit"

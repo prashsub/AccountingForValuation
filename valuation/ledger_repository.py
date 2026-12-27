@@ -10,7 +10,7 @@ VERSIONS = dict(reader="primary-1", mapping="gaap-primary-1", reconciliation="pe
 
 def snapshot(db, row, rules=(), versions=None):
     versions = versions or (
-        dict(reader="primary-2", mapping="gaap-primary-4", reconciliation="period-4")
+        dict(reader="primary-2", mapping="gaap-primary-4", reconciliation="period-5")
         if "selection" in row
         else VERSIONS
     )
@@ -26,7 +26,11 @@ def snapshot(db, row, rules=(), versions=None):
     from .deferred_units import MODE
     from .ledger_profiles import checks
 
-    special = [r for r in rules if r.get("treatment") in (METHOD, PROOF, COLUMNS, MODE)]
+    special = [
+        r
+        for r in rules
+        if r.get("treatment") in (METHOD, PROOF, COLUMNS, MODE, "separate-retirement-1")
+    ]
     rules = [r for r in rules if r not in special]
     active = [
         r for r in special if r.get("active") and r.get("since", "") <= at <= r.get("through", "")
@@ -64,6 +68,17 @@ def snapshot(db, row, rules=(), versions=None):
         gaps = p["gaps"] + accounts["issues"] + review_gaps
         if confirmed:
             accounts["confirmations"] = confirmed
+            # A verified point is usable in the reader. It cannot clear a statement or claim gap.
+            for info in confirmed:
+                for point in info.get("points", []):
+                    period = accounts["periods"][point["slot"]]
+                    field = point["field"]
+                    require(
+                        field in period["conflicts"] and field not in period["values"],
+                        "conflicting resolution",
+                    )
+                    period["values"][field] = point["value"]
+                    period.setdefault("precision_reviews", {})[field] = info["decision"]
         shares = {}
         if not gaps:
             try:

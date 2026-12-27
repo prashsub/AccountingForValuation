@@ -49,6 +49,56 @@ def select(reports, at):
     )
 
 
+def common_among_notes(root, namespaces, matches, cik, end):
+    """Resolve only an explicit common class alongside distinctly named debt."""
+    from .statement_views import gaap
+
+    def qualified(text):
+        prefix, sep, name = text.partition(":")
+        require(sep and len(namespaces.get(prefix, ())) == 1, "unconfirmed symbol")
+        return "{" + next(iter(namespaces[prefix])) + "}" + name
+
+    member = "{http://xbrl.org/2006/xbrldi}explicitMember"
+    require(len({v.get("SecurityExchangeName") for _, v in matches}) == 1, "unconfirmed symbol")
+    common = []
+    starts = set()
+    for ref, v in matches:
+        candidates = [c for c in root.iter(XBRL + "context") if c.get("id") == ref]
+        require(ref and len(candidates) == 1, "unconfirmed symbol")
+        c = candidates[0]
+        ids = c.findall(f"{XBRL}entity/{XBRL}identifier")
+        axes = c.findall(f"{XBRL}entity/{XBRL}segment/{member}")
+        start = c.findtext(f"{XBRL}period/{XBRL}startDate")
+        require(
+            len(ids) == 1
+            and (ids[0].text or "").strip() == cik
+            and ids[0].get("scheme") in ("http://www.sec.gov/CIK", "https://www.sec.gov/CIK")
+            and start
+            and day(start) <= end
+            and c.findtext(f"{XBRL}period/{XBRL}endDate") == end
+            and c.find(XBRL + "scenario") is None
+            and len(axes) == 1
+            and len(c.findall(f"{XBRL}entity/{XBRL}segment/*")) == 1
+            and gaap(qualified(axes[0].get("dimension", ""))) == "StatementClassOfStockAxis",
+            "unconfirmed symbol",
+        )
+        starts.add(start)
+        name = qualified((axes[0].text or "").strip())
+        title = v.get("Security12bTitle", "")
+        if gaap(name) == "CommonStockMember" and re.fullmatch(
+            r"common stock(?:, \$[0-9.]+ par value per share)?", title, re.I
+        ):
+            common.append((ref, v))
+        else:
+            require(
+                re.fullmatch(r"\d+(?:\.\d+)?% Notes due \d{4}", title, re.I)
+                and re.fullmatch(r"Notes[A-Za-z0-9]+Due[A-Za-z0-9]+Member", name.split("}")[-1]),
+                "unconfirmed symbol",
+            )
+    require(len(starts) == 1 and len(common) == 1, "unconfirmed symbol")
+    return common
+
+
 def cover_fields(raw, symbol, cik, end, at, source):
     """Join exchange, symbol and registered title in one issuer-period context."""
     from io import BytesIO
@@ -80,6 +130,8 @@ def cover_fields(raw, symbol, cik, end, at, source):
     matches = [
         (k, v) for k, v in fields.items() if v.get("TradingSymbol", "").upper() == symbol.upper()
     ]
+    if len(matches) > 1:
+        matches = common_among_notes(root, namespaces, matches, cik, end)
     require(len(matches) == 1, "unconfirmed symbol")
     ref, v = matches[0]
     contexts = [c for c in root.iter(XBRL + "context") if c.get("id") == ref]

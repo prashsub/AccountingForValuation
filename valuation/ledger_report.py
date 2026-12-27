@@ -14,7 +14,8 @@ def history(accounts):
         p = accounts["periods"]["current" if interim else k]
         v = accounts["trailing"] if interim else p["values"]
         if (
-            accounts.get("presentation") in ("employee-plan", "deferred-units")
+            accounts.get("presentation")
+            in ("employee-plan", "deferred-units", "separate-retirement-1")
             and v.get("sales", 0) > 0
             and {"income", "operating", "cash_capex", "cash_flow"} <= v.keys()
         ):

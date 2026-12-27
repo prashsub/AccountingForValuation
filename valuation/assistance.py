@@ -33,7 +33,9 @@ def review_end(mode, at, form):
     """Only an unchanged confirmation test may be rerun across a dated interval."""
     end = form.get("through", at)
     require(
-        isinstance(end, str) and day(end) >= day(at) and (end == at or mode == "retained-income-1"),
+        isinstance(end, str)
+        and day(end) >= day(at)
+        and (end == at or mode in ("retained-income-1", "reported-precision-1")),
         "dated confirmation only",
     )
     return end
@@ -74,9 +76,11 @@ def accounting(db, row, statement, doc):
             "deferred-units",
             "employee-plan",
             PROOF,
+            "separate-retirement-1",
             "quarter-columns",
             "combined-capital",
             "retained-income-1",
+            "reported-precision-1",
         ),
         "named accounting review",
     )
@@ -92,15 +96,30 @@ def accounting(db, row, statement, doc):
         evidence=evidence,
         **{k: d[k] for k in ("reason", "exclusions", "invalidate", "rollback")},
     )
-    if mode in ("deferred-units", "employee-plan", PROOF, "quarter-columns"):
+    if mode in (
+        "deferred-units",
+        "employee-plan",
+        PROOF,
+        "quarter-columns",
+        "separate-retirement-1",
+    ):
         require(
             set(d["events"]) == set(events)
             and all(isinstance(t, str) and t.strip() for t in d["events"].values()),
             "read every selected event",
         )
         rule["events"] = {key: d["events"][acc] for acc, key in events.items()}
-    else:
+    elif mode != "reported-precision-1":
         rule["evidence"] = [m["annual"]] if mode == "retained-income-1" else evidence[1:]
+    if mode == "separate-retirement-1":
+        credits = d.get("award_credits", {})
+        require(
+            isinstance(credits, dict)
+            and set(credits) <= set(SLOTS[2:])
+            and all(isinstance(v, str) and len(v) == 64 for v in credits.values()),
+            "award credit references",
+        )
+        rule["award_credits"] = credits
     return profiles.migrate(db.root, row["candidate"], dict(decisions=[signed(rule)]))
 
 

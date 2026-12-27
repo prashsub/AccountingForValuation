@@ -135,12 +135,155 @@ def study(db, cfg):
     return audit
 
 
+PRECISION = "reported-precision-1"
+
+
+def consistent(rows):
+    """Only identical economic bases. Never average contested points or change units."""
+    from .component_bridge import precise
+
+    require(
+        len(rows) > 1 and len({(r["concept"], r["start"], r["end"], r["unit"]) for r in rows}) == 1,
+        "different basis",
+    )
+    require(
+        len({r["value"] for r in rows}) > 1
+        and not (min(r["value"] for r in rows) < 0 < max(r["value"] for r in rows)),
+        "check signs",
+    )
+    return precise(rows)
+
+
+def duplicate_points(db, identity, ids):
+    from .assistance import SLOTS
+
+    require(len(ids) == len(set(ids)) == len(SLOTS), "mapping set")
+    points = []
+    observations = []
+    for slot, uid in zip(SLOTS, ids, strict=True):
+        m = db.get(uid, identity["cutoff"])
+        require(m["kind"] == "mapping" and m["version"] == "gaap-primary-4", "recheck mapping")
+        (oid,) = m["parents"]
+        ob = db.get(oid, identity["cutoff"])
+        data = m["data"]["value"]
+        require(
+            ob["kind"] == "observation"
+            and any(
+                (doc := db.get(key, identity["cutoff"])["data"]["identity"])["issuer"]
+                == identity["issuer"]
+                and doc["role"] == "primary"
+                and doc["accession"] == data["source"]["acc"]
+                for key in ob["parents"]
+            ),
+            "different filing",
+        )
+        observations.append(oid)
+        for field in data["conflicts"]:
+            require(
+                field
+                in {
+                    "pretax",
+                    "tax",
+                    "cash_flow",
+                    "compensation",
+                    "purchases",
+                    "paid",
+                    "retirement_value",
+                    "basic",
+                    "diluted",
+                },
+                "review other fields",
+            )
+            rows = data["alternatives"][field]
+            value = consistent(rows)
+            require(
+                rows[0]["start"] == data["start"] and rows[0]["end"] == data["source"]["end"],
+                "period",
+            )
+            inv = ob["data"]["value"]
+            same_period = [
+                n
+                for n in inv["rows"]
+                if gaap(n["concept"]) == rows[0]["concept"]
+                and (ctx := inv["contexts"].get(n["context"], {})).get("scope") == "undimensioned"
+                and ctx["start"] == data["start"]
+                and ctx["end"] == data["source"]["end"]
+            ]
+            require(
+                len({n["concept"] for n in same_period}) == 1
+                and {n["key"] for n in same_period} == {r["key"] for r in rows},
+                "unreviewed point",
+            )
+            for r in rows:
+                fact = inv["rows"][r["ordinal"]]
+                ctx = inv["contexts"][fact["context"]]
+                require(
+                    fact["key"] == r["key"]
+                    and fact["decimals"] == r["decimals"]
+                    and not fact["nil"]
+                    and gaap(fact["concept"]) == r["concept"]
+                    and fact["unit"] == r["unit"]
+                    and Decimal(fact["value"]) == r["value"]
+                    and ctx["entity"] == identity["issuer"]
+                    and ctx["scope"] == "undimensioned"
+                    and ctx["start"] == r["start"]
+                    and ctx["end"] == r["end"],
+                    "recheck fact",
+                )
+            points.append(
+                dict(
+                    slot=slot,
+                    field=field,
+                    concept=rows[0]["concept"],
+                    value=value,
+                    keys=[x["key"] for x in rows],
+                )
+            )
+    require(points, "no duplicate points")
+    return points, observations
+
+
+def precision_decision(db, rule, prepared):
+    from .assistance import SLOTS
+
+    identity = prepared["identity"]
+    at = identity["cutoff"]
+    require(
+        review(rule, identity, at)
+        and scope(identity["listing"], identity["symbol"], at) == identity,
+        "precision scope",
+    )
+    old = rule["evidence"]
+    now = [prepared["maps"][s][0] for s in SLOTS]
+    before, original = duplicate_points(db, dict(identity, cutoff=rule["since"]), old)
+    current, observations = (
+        duplicate_points(db, identity, now) if old != now else (before, original)
+    )
+    require(
+        (at != rule["since"] or old == now)
+        and {(x["field"], x["concept"]) for x in current}
+        <= {(x["field"], x["concept"]) for x in before},
+        "changed duplicate basis",
+    )
+    uid = db.put("decision", at, sorted(set(original + observations)), rule, "precision-review-1")
+    return uid, dict(decision=rule["id"], baseline=old, current=now, points=current)
+
+
 def checks(db, prepared, rules):
     evidence = []
     confirmed = []
     gaps = []
     financial = []
     for rule in rules:
+        if rule.get("treatment") == PRECISION:
+            if rule.get("active"):
+                try:
+                    uid, info = precision_decision(db, rule, prepared)
+                    evidence.append(uid)
+                    confirmed.append(info)
+                except (ValueError, KeyError, TypeError, IndexError, OSError, ArithmeticError):
+                    gaps.append(issue("judgment", "reopen reported precision", [rule.get("id")]))
+            continue
         if rule.get("treatment") != PATTERN:
             financial.append(rule)
             continue

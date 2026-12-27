@@ -95,6 +95,7 @@ def validate(doc, cik):
                 "evidence",
                 "events",
                 "field",
+                "award_credits",
             }
             and rule["id"] == digest({k: v for k, v in rule.items() if k != "id"})
             and rule["review"] == "assisted"
@@ -102,6 +103,8 @@ def validate(doc, cik):
             and rule["treatment"]
             in {
                 "retained-income-1",
+                "reported-precision-1",
+                "separate-retirement-1",
                 "quarter-columns",
                 "employee-plan",
                 PROOF,

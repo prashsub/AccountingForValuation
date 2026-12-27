@@ -38,6 +38,7 @@ def trace(db, key, cutoff, slot, measure):
         }
         if (
             measure in dependencies
+            and measure not in supplemental
             and measure not in period["reported"]
             and measure in period["values"]
         ):

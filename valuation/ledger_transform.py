@@ -209,6 +209,40 @@ def apply_comparative(periods, current, rule, identity, at):
     )
 
 
+def isolated_lines(reported):
+    """Keep independently supported fields when a statement identity fails."""
+    from .interventions import signed_parent
+    from .transfer_annual import balances
+
+    values = dict(reported)
+    gaps = []
+    if "book" in values or "total" in values:
+        absent = [name for name in ("assets", "liabilities") if name not in values]
+        if absent:
+            gaps.extend("missing " + name for name in absent)
+        else:
+            try:
+                balances(
+                    values["assets"],
+                    values["liabilities"],
+                    values.get("book"),
+                    values.get("total"),
+                    values.get("minority"),
+                )
+            except (ArithmeticError, ValueError):
+                gaps.append("balance or ownership conflict")
+                for name in ("assets", "liabilities", "book", "total", "minority"):
+                    values.pop(name, None)
+    try:
+        signed_parent(values)
+    except (ArithmeticError, ValueError):
+        gaps.append("conflicting parent income")
+        for name in ("income", "profit", "outside", "allocated", "eps", "diluted_eps"):
+            values.pop(name, None)
+    # No derived claims, participation or denominator on the partial path.
+    return values, gaps
+
+
 def reconcile_periods(maps, identity, at, rules):
     periods = {}
     gaps = []
@@ -244,7 +278,11 @@ def reconcile_periods(maps, identity, at, rules):
         try:
             p["values"] = reconcile(m["reported"])
         except (ValueError, KeyError, ArithmeticError):
-            gaps.append(issue("judgment", slot, [key]))
+            values, failures = isolated_lines(m["reported"])
+            if failures:
+                p["values"] = values
+            for failure in failures or ["unresolved period identity"]:
+                gaps.append(issue("judgment", slot + " " + failure, [key]))
     required = {"oldest", "previous", "annual", "prior", "current"}
     result = dict(periods=periods, issues=gaps, applied=[], rejected=[])
     if not required <= periods.keys():

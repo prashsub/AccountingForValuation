@@ -127,7 +127,7 @@ def statements(db, key, cutoff):
             conflict = name in conflicts
             resolved = (
                 conflict
-                and s["status"] == "reconciled"
+                and (s["status"] == "reconciled" or name in period.get("precision_reviews", {}))
                 and name in values
                 and period.get("eligibility", {}).get(name) == "normalized"
             )

@@ -114,6 +114,10 @@ def freeze(db, key, at, policy, *, profiles=None):
     gap = operating_gap(identity["listing"], profile.get("classification"))
     if gap:
         raise UnsupportedClaim(gap)
+    if s["accounts"].get("presentation") == "separate-retirement-1":
+        raise UnsupportedClaim(
+            "Statement date only. Recheck awards, financing, distributions and intervening shares."
+        )
     if s["accounts"].get("share_disclosures"):
         raise UnsupportedClaim("Historical share proof only. Review financing and dilution.")
     version = "vesting-2" if s["accounts"].get("presentation") == "employee-plan" else VERSION

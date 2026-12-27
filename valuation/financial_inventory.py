@@ -275,7 +275,9 @@ def inventory(db, run_id, original=None, *, ticker=None, cutoff=None, evaluate=N
                 if any(c["baseline"] != c["current"] for c in view["confirmations"]):
                     row["refresh"] = "revalidated on a different filing"
                 if any(
-                    g["scope"] == "reopen retained earnings confirmation" for g in view["issues"]
+                    g["scope"]
+                    in ("reopen retained earnings confirmation", "reopen reported precision")
+                    for g in view["issues"]
                 ):
                     row["refresh"] = "reopened for review"
             if (
