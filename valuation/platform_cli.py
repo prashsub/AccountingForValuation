@@ -39,6 +39,16 @@ def main(argv=None):
     source.add_argument("--financial")
     source.add_argument("--run")
     parser.add_argument("--as-of", type=day)
+    parser.add_argument(
+        "--pair",
+        type=day,
+        nargs=2,
+        metavar=("EARLIER", "LATER"),
+        help="Rebuild two approved one-year research profiles",
+    )
+    parser.add_argument(
+        "--prices", type=Path, help="Private paired price permissions and evidence settings"
+    )
     parser.add_argument("--ticker")
     parser.add_argument("--inventory", type=Path)
     parser.add_argument("--output", type=Path, required=True)
@@ -58,6 +68,14 @@ def main(argv=None):
         or {x.partition("@")[0] for x in args.method or []} != {"penman", "capitalization"}
     ):
         parser.error("Audit requires a run and both methods")
+    if args.prices and not args.pair:
+        parser.error("--prices requires --pair")
+    if args.pair and (
+        not args.run or not args.ticker or args.as_of or args.inventory or args.method or args.audit
+    ):
+        parser.error(
+            "Use --pair with one --ticker and pinned --run. Separate from method selection."
+        )
     evaluate = None
     if args.method:
         if args.financial:
@@ -74,7 +92,38 @@ def main(argv=None):
         parser.error("Reference assumptions require --method capitalization")
     config = json.loads(args.config.read_bytes())
     db = Archive(config["store"], config["rights"])
-    if args.financial:
+    if args.pair:
+        from .paired_review import pair
+
+        try:
+            report = pair(db, config, args.run, args.ticker, args.pair, args.output, args.prices)
+        except (
+            ValueError,
+            KeyError,
+            TypeError,
+            OSError,
+            ImportError,
+            ArithmeticError,
+            IndexError,
+        ) as exc:
+            reason = str(exc)
+            if reason not in {
+                "review class rights or restatement",
+                "unreviewed intervening event",
+                "cover mismatch",
+                "catalog vintage",
+                "unsupported financial basis",
+                "rights",
+                "financial rights",
+                "incomparable periods or rights",
+                "changed instrument references",
+                "review revised interim flows",
+                "unverified cover",
+                "event terms changed",
+            }:
+                reason = "Check the two dated profiles, original receipts, current permissions and optional filing reader."
+            parser.error("Pair withheld. " + reason)
+    elif args.financial:
         if not args.as_of or args.inventory or args.ticker:
             parser.error("Use --financial with --as-of only")
         report = single(db, args.financial, args.as_of)

@@ -5,11 +5,17 @@ from .history import digest, encode
 
 
 def export(folder, report):
-    require(report["schema"] == "financial-review-1", "report version")
+    if report["schema"] == "paired-research-1":
+        from .pair_report import page_template
+
+        template = page_template(PAGE)
+    else:
+        require(report["schema"] == "financial-review-1", "report version")
+        template = PAGE
     key = digest(report)
     path = folder / key
     body = encode(report)
-    page = PAGE.replace("{{REPORT}}", body.replace("<", "\\u003c"))
+    page = template.replace("{{REPORT}}", body.replace("<", "\\u003c"))
     for name, value in (("review.json", body), ("review.html", page)):
         target = path / name
         if target.exists():
