@@ -115,3 +115,19 @@ Use a separate run for each of `first`, `assisted` and `refresh`. The label is s
 - `dates_to_check_by_absent_balance_input` counts candidates once per missing input per date. The categories can overlap. Inspect the original mappings to determine whether a balance issue has obscured unrelated reported lines. Keep partial evidence and withheld valuations intact.
 
 Run `python -m pytest -q tools/test_diagnose_ticker.py` from the repository root. The period-loss test characterizes the R18 behavior. When correcting it, require a precise explanation, continued refusal of the unsupported claim and preservation of independently supported lines. Keep diagnostic output private.
+
+## Core statement measurement
+
+Add `--verify-core` to the diagnostic command in the installed environment with the filings extra. Use a new output file for each pass. The extra section is private. It records run and financial IDs, periods and mapping references, per-field reasons and complete statement counts. The normal availability summary remains separate.
+
+`core-field-1` freezes the original reader fields below. Every ordinary date requires the oldest, previous and latest full fiscal years and both current and comparable prior interim year-to-date spans. A first quarter is itself year to date. Use closing instants for balance fields. An annual-only file, missing period, unsupported claim or unknown applicability earns no completion credit. There are no presumed inapplicable fields within this ordinary-company list. Keep original route exclusions outside the denominator and unavailable in-scope requests inside it.
+
+| Statement | Required fields per slot |
+|---|---|
+| Income | Sales, operating profit, pretax, tax, parent income, weighted basic and diluted shares, basic EPS |
+| Balance | Assets, liabilities, parent book equity, cash and outstanding shares |
+| Cash flows | Operating, investing, financing and cash capital expenditure |
+
+`statement_audit.verify` reopens the pinned graph under current permissions and re-extracts original inline rows. It checks receipt, issuer, period, mapping, ordinal, context, unit and value. Direct points must be present in the selected evidence. For the supported component calculations, require every distinct component and recompute the sum of obligations or issued shares less treasury shares. Unresolved contexts, unlocated amounts and unsupported transformations withhold credit. A report can still show L1 or L2 with incomplete statements. Completion does not establish distribution rights, common allocation or eligibility.
+
+For a first-stop investigation, join the one-based position to the private request list, then the run's plan, accounts and frozen row. Inspect the first requested original that failed and the selected fiscal slots before blaming a mapping. Preserve rejected pending receipts on copies or a member-length failure can appear as a missing download. Check tax, ownership and other conflicts independently after isolating a failed balance test. Keep unmeasured human time unknown. Run `python -m pytest -q tools/test_diagnose_ticker.py tools/test_core_statements.py`.

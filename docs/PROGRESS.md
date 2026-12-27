@@ -1085,3 +1085,11 @@ A structural check of `ledger_transform.reconcile_periods` at this revision supp
 The [offline diagnostic](INTAKE.md#offline-field-availability-diagnostic) and its five structural tests provide a starting point for R16-05. They do not complete the private baseline, establish causality or change production accounting. Run the planner and check that R16-05 is the next automatic task.
 
 Resume R19-01 only after R16-04 independently accepts the unchanged charter scorecard and the owner explicitly lifts the hold. No acquisition, workspace or release authority is implied.
+
+## R16-05 Ticker diagnosis
+
+Reproduced the pinned priority and development runs, including the pre-assistance, assisted and refresh IDs, with the installed ticker application and source-only stores. A separate single-ticker call matched its batch row. Preserved the first blind record and cumulative journal. The [versioned core audit](INTAKE.md#core-statement-measurement) compares the displayed lines with re-extracted original evidence. Private traces retain exclusions, exact failures, unreached stages, source requirements, effort and intervention history. Analyst minutes remain unknown.
+
+The admission queue includes missing originals and annual-only cases. Missing liabilities also suppress independent sales. An additional parent-income contradiction can survive isolation of the balance check. Test independent line recovery while withholding unsupported ownership and forecasts. The original diagnostic and `test_each_statement_needs_every_required_period_and_field` distinguish these losses from complete statements.
+
+Source and isolated wheel each passed 648 application and 10 diagnostic tests. The planner passed 25 tests, the installed boundary passed 16 and 108 sensitivity controls matched. Both immutable archive checks reproduced 62 passes, three known failures and one warning. No new requests or blind claims. Keep #10 and R16-04 open.

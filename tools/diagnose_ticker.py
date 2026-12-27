@@ -127,17 +127,29 @@ def main():
     p.add_argument("--inventory", type=Path, required=True)
     p.add_argument("--pass-type", choices=["first", "assisted", "refresh"], required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument(
+        "--verify-core",
+        action="store_true",
+        help="Re-extract original documents for private statement checks (filings extra)",
+    )
     a = p.parse_args()
     try:
         config = json.loads(a.config.read_bytes())
         requests = json.loads(a.inventory.read_bytes())
-        report = inventory(Archive(config["store"], config["rights"]), a.run, requests)
-        raw = json.dumps(diagnose(report, a.pass_type), indent=2, sort_keys=True)
+        db = Archive(config["store"], config["rights"])
+        report = inventory(db, a.run, requests)
+        analysis = diagnose(report, a.pass_type)
+        if a.verify_core:
+            from valuation.statement_audit import verify
+
+            analysis["core"] = verify(db, report)
+            analysis["run"] = a.run
+        raw = json.dumps(analysis, indent=2, sort_keys=True)
         with a.output.open("x", encoding="utf-8") as handle:
             handle.write(raw + "\n")
     except FileExistsError:
         p.error("Choose an unused private output path.")
-    except (OSError, KeyError, ArithmeticError, IndexError, ValueError, TypeError):
+    except (ImportError, OSError, KeyError, ArithmeticError, IndexError, ValueError, TypeError):
         p.error(
             "Check the pinned run, inventory, local rights, reader version and output location."
         )
