@@ -1029,3 +1029,7 @@ No automatic inversion was supported. Assistance retained the previous indicativ
 ## R16-04 Independent coverage decision
 
 The [independent reviewer](reviews/fcd0c54/README.md) verified the frozen measurement and the parser repair at `fcd0c5418d56fc0ac082c1fd654753fd2fa38ea5`. Coverage acceptance is withheld. Priority and evaluation miss the dated identity target. All cohorts miss common-claim reconciliation and valuation targets. Keep [#10](https://github.com/prashsub/AccountingForValuation/issues/10) open. Preserve the original denominators and refusals. Resume with verified original evidence and disclosure-level reconciliation, then repeat the benchmark and request independent review. R17 remains a separate assignment.
+
+## R17 planning handoff
+
+The [R16 independent decision](reviews/fcd0c54/README.md) verifies the measurement and withholds coverage acceptance. [Issue #10](https://github.com/prashsub/AccountingForValuation/issues/10) stays open. [Issue #11](https://github.com/prashsub/AccountingForValuation/issues/11) targets reusable financials, a private intake inventory and independent method selection under the [R17 criteria](../ACCEPTANCE.md#r17-financial-platform). First-time assistance is acceptable. Preserve the original approval policy, blind measurement and coverage targets. This handoff records planning only.

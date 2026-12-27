@@ -17,6 +17,19 @@ The [charter](CHARTER.md) requires two separate proofs. The existing [financial 
 | Results | Store financial ID, claim, cutoff, method version, assumption digest, units, scenario, outputs or reasons. Retain prior methods and versions. A missing input withholds only the affected method. |
 | Comparison and report | Bind a compatible price to a frozen result. Expose only applicable inverse calculations. Revocation removes dependent outputs. Consumers select a method without recalculating it. |
 
+### Financial readiness
+
+R17 exposes four kinds of evidence in the [installed workflow](docs/INTAKE.md#installed-workflow). Record readiness by security, cutoff, statement, measure and method as applicable. Mark partial or withheld results with reasons. Keep review state, price availability and source rights separate. Missing earlier evidence cannot become valid through a later approval.
+
+| Level | Available result | Boundary |
+|---|---|---|
+| L1 · Reported | Authorized filing observations, context, units, period and locator | Distinguish downloaded, admitted and extracted evidence. A receipt alone supplies no financial value. |
+| L2 · Standardized | Mapped, versioned measures with adjustments and reconciliation status | Return available income statement, balance sheet and cash flow items independently. Preserve reported values, gaps and non-comparable periods. |
+| L3 · Indicative | Method-specific estimate under explicit eligible inputs and policy | A preapproved standard policy can run only within its independently reviewed scope. Show assumptions, method and limitations. No implicit approval. |
+| L4 · Analyst-reviewed | Result with documented review of that claim, assumptions and applicable evidence | Record revisions, effective dates, revalidation triggers and superseded decisions. An assisted input alone cannot establish L4. |
+
+Preserve historical Penman approvals and labels. The [forecast form](valuation/assistance.py) and [Penman checks](valuation/ledger_penman.py) currently require scoped assistance. R17 separates those requirements from the reader. A new automatic Penman policy requires its own independent financial review. The reference method cannot supply missing Penman inputs or count as a valid inversion.
+
 ## Single-ticker research path
 
 The [reset decision](docs/ADR-011.md) adds a local opt-in research workflow. Start with one issuer and one cutoff. Resolve the ticker to the correct historical issuer, security and class. Reuse current package boundaries and immutable records. Store the setup once so subsequent filings can be evaluated with one command. This diagram describes intended behavior.
