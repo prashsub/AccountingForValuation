@@ -999,3 +999,15 @@ Both cohorts started with fresh stores and authorized source receipts. Verified 
 R17 has a separate assignment. It can use the installed filing, profile and report contracts without waiting for the coverage gate. Keep private inputs outside that work and preserve the current versioned records and control results.
 
 The [interim independent review](reviews/c476253/README.md) supports the bounded repairs and withholds coverage acceptance. The separate reviewer checked the corrected recount, all five passes for each measured cohort and every successful inverse. The planner and 18 focused installed tests passed.
+
+## R16-03 Interrupted acquisition
+
+Live identification succeeded after the frozen checkpoint. The collector exited during an outstanding request. Verified the saved responses against the original grant, journal, timestamps, hashes, indexes and covers. The unanswered attempt remains charged. It provides no evidence. The cumulative ceiling and evaluation reserve remain unchanged.
+
+The installed offline run recovered additional annual observations at both cutoffs. A separate historical check reconciled parent earnings, noncontrolling interests, share movements, equity and financing. Using compensation expense in place of the credit to additional paid-in capital would break the roll. No financial rule changed. The missing documents still block the same dates. No additional complete claims, valuations or valid growth results. Existing approvals were reused and analyst minutes remain unknown.
+
+The [independent recovery review](reviews/b4b523d/README.md) checked the source lineage, earlier cutoff refusals, unchanged refresh, price withdrawal and restoration, and prior repricing within one cent. It identified a possible extra retry on a temporary service error. The revised procedure limits the interrupted document to a single recovery attempt. Offline checks covered temporary errors, access denials, transport failure, cap exhaustion and separate document admission. The retry test does not establish a new live receipt.
+
+Source and clean wheel each passed 623 tests, plus 25 planner and 16 boundary checks. All five development passes matched the corresponding desktop and mobile reports. Both archives retained 62 passes, three inherited failures and one warning.
+
+**Remaining gate.** Resume only through the bounded recovery process with fresh in-memory identification. Preserve the original journal and verify subsequent receipts and admission decisions separately. The blind first run, assisted review and refresh remain outstanding. Keep R16-04 and [#10](https://github.com/prashsub/AccountingForValuation/issues/10) open. The separate holdout and earlier restrictions remain in force.
