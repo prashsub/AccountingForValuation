@@ -136,6 +136,12 @@ def run(db, requests, config, *, filings=False, prices=False):
                 from .period_sensitivity import attach
 
                 attach(db, row, item, s, doc.get("classification"))
+                if item.get("period_check") and config.get("dated_rights"):
+                    from .dated_rights import attach as attach_rights
+
+                    reviewed = attach_rights(db, row, item, s, config["dated_rights"])
+                    if reviewed:
+                        trail["policy"] = save(db, "policies", reviewed)
         estimates.append(item)
     frozen = save(db, "frozen", dict(schema="frozen-1", rows=estimates))
     quotes = {}

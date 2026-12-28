@@ -45,15 +45,25 @@ def view(db, row, quote=None):
         uid = row["estimate"]
         record = db.get(uid, at)
         model = record["data"]["value"]
+        parents = [key]
+        if "judgment" in model:
+            judgment = db.get(model["judgment"], at)
+            require(
+                judgment["kind"] == "decision"
+                and judgment["data"]["value"] == model["assumptions"]["decision"]
+                and judgment["data"]["value"]["scope"]["basis"]["financial"] == key,
+                "rights decision",
+            )
+            parents.append(model["judgment"])
         require(
             record["kind"] == "estimate"
-            and record["parents"] == [key]
+            and record["parents"] == sorted(parents)
             and model["identity"] == identity
             and model["schema"] == "forward-1",
             "estimate mismatch",
         )
         out.update(estimate=uid, status=model["status"], model=model)
-    except (OSError, ValueError, KeyError, TypeError) as e:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
         reason = "rights" if str(e) == "rights" else "integrity"
         out["issues"] = [issue(reason, "financial or model access", [key])]
         return out

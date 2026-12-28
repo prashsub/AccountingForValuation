@@ -35,8 +35,28 @@ def check_member(index, url, body, form=None):
         check(form is not None, "wrong component length")
         # SEC delivery can append a single empty script just before the closing body.
         # Compare without it, preserving the received bytes for hashing and extraction.
+        end = rb"</body>\s*</html>\s*\Z"
+        if form.startswith("EX-") and body.startswith(b"<DOCUMENT>"):
+            filename = re.escape(urlsplit(url).path.rsplit("/", 1)[1].encode("ascii"))
+            header = (
+                rb"<DOCUMENT>\r?\n<TYPE>"
+                + re.escape(form.encode("ascii"))
+                + rb"\r?\n<SEQUENCE>[0-9]+\r?\n<FILENAME>"
+                + filename
+                + rb"\r?\n(?:<DESCRIPTION>[^\r\n]*\r?\n)?<TEXT>\r?\n<html>"
+            )
+            check(
+                re.match(header, body)
+                and body.count(b"<DOCUMENT>") == 1
+                and body.count(b"</DOCUMENT>") == 1
+                and len(re.findall(rb"<script\b", body, re.I)) == 1,
+                "unexpected exhibit envelope",
+            )
+            end = rb"</body></html>\r?\n</TEXT>\r?\n</DOCUMENT>\s*\Z"
         tail = re.search(
-            rb'<script type="text/javascript"\s+src="/[A-Za-z0-9_./-]+"></script>(?=</body>\s*</html>\s*\Z)',
+            rb'<script type="text/javascript"\s+src="/(?!/)[A-Za-z0-9_./-]+"></script>(?='
+            + end
+            + rb")",
             body,
         )
         check(tail is not None and len(body) - len(tail[0]) == size, "member length mismatch")

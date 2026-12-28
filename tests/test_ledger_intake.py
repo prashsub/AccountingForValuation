@@ -131,6 +131,30 @@ def test_primary_cover_equivalent_period_displays(namespace, display):
             validate_primary(bad, doc, cik)
 
 
+def test_indexed_exhibit_delivery_script_inside_sec_envelope():
+    from valuation.ledger_admission import check_member
+
+    path = "/Archives/edgar/data/1/000000000125000001/release.htm"
+    url = "https://www.sec.gov" + path
+    header = b"<DOCUMENT>\n<TYPE>EX-99.1\n<SEQUENCE>2\n<FILENAME>release.htm\n<DESCRIPTION>EX-99.1\n<TEXT>\n"
+    body = header + b"<html><body></body></html>\n</TEXT>\n</DOCUMENT>\n"
+    index = f'<tr><td>2</td><td>release</td><td><a href="{path}">release.htm</a></td><td>EX-99.1</td><td>{len(body)}</td></tr>'.encode()
+    script = b'<script type="text/javascript"  src="/assets/a"></script>'
+    delivered = body.replace(b"</body>", script + b"</body>")
+    check_member(index, url, delivered, "EX-99.1")
+    for bad in (
+        delivered.replace(b"release.htm", b"another.htm"),
+        delivered.replace(b"EX-99.1", b"EX-99.2", 1),
+        delivered.replace(b"</TEXT>", b"</TEST>"),
+        delivered.replace(b"</script>", b"x</script>"),
+        delivered.replace(script, script * 2),
+        delivered.replace(b"/assets", b"//other"),
+        delivered + b"x",
+    ):
+        with pytest.raises(ValueError):
+            check_member(index, url, bad, "EX-99.1")
+
+
 def test_same_day_event_must_match_its_index_row():
     from valuation.ledger_intake import check_member
 

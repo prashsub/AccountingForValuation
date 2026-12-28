@@ -51,7 +51,22 @@ def compatible(model, inst, security, symbol, at):
         "different instrument",
     )
     if inst["entitlement"] == "detached":
-        require(basis.get("ex", "") and basis["ex"] <= at < basis["payment"], "detachment")
+        if basis.get("inference") == "ordinary-post-record":
+            require(
+                model.get("judgment")
+                and model["assumptions"]["decision"]["scope"]["basis"]["facts"]
+                == model["bridge"]["facts"]
+                and basis["record"] == model["bridge"]["facts"]["record"]
+                and basis["payment"] == model["bridge"]["facts"]["payment"]
+                and basis["amount"] == model["bridge"]["facts"]["amount"]
+                and "ex" not in basis
+                and basis["basis"] == "detached"
+                and model["anchors"]["at"] < day(basis["record"]) < at < day(basis["payment"])
+                and inst["distribution_source"] == basis["source"],
+                "record right",
+            )
+        else:
+            require(basis.get("ex", "") and basis["ex"] <= at < basis["payment"], "detachment")
     else:
         require(
             inst["entitlement"] == "unchanged"

@@ -247,9 +247,25 @@ class Archive:
             "versioned inputs required",
         )
         links = sorted(set(parents))
-        for uid in links:
-            parent = self.get(uid, at)
-            require(parent["kind"] in ALLOWED[kind], "incompatible stage")
+        kinds = [self.get(uid, at)["kind"] for uid in links]
+        if kind == "estimate" and "decision" in kinds:
+            require(sorted(kinds) == ["decision", "financial"], "incompatible stage")
+            judgment = links[kinds.index("decision")]
+            value = data.get("value", {})
+            require(
+                value.get("judgment") == judgment
+                and self.get(judgment, at)["data"].get("value")
+                == value.get("assumptions", {}).get("decision")
+                and value.get("assumptions", {})
+                .get("decision", {})
+                .get("scope", {})
+                .get("basis", {})
+                .get("financial")
+                == links[kinds.index("financial")],
+                "unbound decision",
+            )
+        else:
+            require(all(k in ALLOWED[kind] for k in kinds), "incompatible stage")
         r = dict(
             schema="financial-1",
             kind=kind,

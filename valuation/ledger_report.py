@@ -174,6 +174,64 @@ def render(row):
             f"One year to {f['end']} · Conditional common earnings ${f['earnings'] / 1e9:,.3f}bn or ${f['earnings'] / f['shares']:.2f} per share. Retained after distributions ${f['retained'] / 1e9:,.3f}bn."
         )
         note(f["method"])
+        if "bridge" in m:
+            b = m["bridge"]
+            h = b["facts"]
+            note(m["assumptions"]["period"]["reason"])
+            note(
+                f"Trailing income ${f['reported'] / 1e6:,.2f}m · Carry change ${f['carry_change'] / 1e6:+,.2f}m · Tax effect ${f['tax_change'] / 1e6:+,.2f}m · Net replacement ${f['replacement'] / 1e6:+,.2f}m."
+            )
+            buf.append("<h3>Which shares and cash rights remain?</h3>")
+            note(
+                f"From {a['at']} to {a['decision']} · {a['days']} days. Period shares {f['shares']:,} less {h['retired']:,.0f} repurchased through {h['last']} leaves {a['shares']:,} assumed units. A new buyer after {h['record']} is assumed to miss the ${h['amount']} payable {h['payment']}. Exact ex-date unknown."
+            )
+            note(h["url"] + " · " + h["sha256"])
+            note(
+                f"Book ${f['opening'] / 1e6:,.2f}m · Annual payout including this installment ${f['payout'] / 1e6:,.2f}m. Pooled tax {f['tax']:.2%}. Median annual carry ${f['carry'] / 1e6:,.2f}m."
+            )
+            note(
+                f"Unobserved activity can change both the denominator and cash available. The downside reduces operating cash by {m['assumptions']['decision']['stress']['cfo_decline']:.1%} and compares pausing further purchases with continuing them."
+            )
+            table(
+                [
+                    "Hurdle",
+                    "Charge $m",
+                    "Residual $m",
+                    "Carried program / unit",
+                    "Payment PV / unit",
+                ],
+                [
+                    (
+                        f"{v['rate']:.0%}",
+                        f"{v['total']['charge'] / 1e6:,.2f}",
+                        f"{v['total']['residual'] / 1e6:,.2f}",
+                        f"{v['program_per_unit']:.5f}",
+                        f"{v['right']:.5f}",
+                    )
+                    for v in a["rows"]
+                ],
+            )
+            table(
+                ["Conditional $ / unit"] + [f"{v['rate']:.0%}" for v in a["rows"]],
+                [
+                    (label, *[f"{value:.5f}" for value in values])
+                    for label, values in sorted(a["sensitivity"].items())
+                ],
+            )
+            table(
+                ["Funding stress", "USD millions"],
+                [
+                    (label, f"{b['funding'][key] / 1e6:,.2f}")
+                    for key, label in (
+                        ("before", "Trailing cash after productive investment"),
+                        ("annual", "Annual payout and settlement needs"),
+                        ("program", "Separate disclosed repurchase"),
+                        ("after_commitments", "Remaining after principal and commitments"),
+                        ("downside_paused", "Downside with further purchases paused"),
+                        ("downside_program", "Downside with further purchases"),
+                    )
+                ],
+            )
         if "deferred_units" in f:
             table(
                 ["Earnings bridge", "USD millions"],
@@ -243,6 +301,10 @@ def render(row):
                 f"{q['session']} · Same-session raw USD close ${q['close']} · Tier {q['tier']} · {q['entitlement']} · {c['review']['scope']['mode']} · Observed {q['observed']}"
             )
             note(c["caveat"])
+            if "bridge" in m:
+                note(
+                    "The growth test uses retained earnings before the additional repurchase and other commitments. Compare the separate cash stress above before assuming the business can fund that growth."
+                )
             note(
                 "The inverse holds first residual earnings fixed. It measures perpetual growth in residual dollars, not EPS or sales growth. A finite growth phase followed by level residuals is a different path."
             )
