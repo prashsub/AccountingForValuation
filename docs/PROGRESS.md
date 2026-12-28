@@ -1221,3 +1221,23 @@ The local retrieval work does not run the [isolated investigation study](#r16-14
 ## R16-22 Dated dependency audit
 
 The installed baseline reproduced the single and batch control results, rights and price withdrawal, reinstatement and offline refresh. The private original-table check replayed identically. Traced each unmeasured column period to its original endpoints and separate accounting gates. The graph and method addenda distinguish direct dependencies from diagnostic gaps. See `test_price_and_settlement_do_not_change_frozen_anchor` and `test_shared_gaps_and_unknown_endpoints`. Installed read-only checks independently withdrew level inputs and quote evidence on copies and checked restoration. No added financial eligibility or policy approval. Retain the separate independent review and ownership requirements.
+
+## R16-17 Private accounting records
+
+Added the opt-in [accounting repository](ACCOUNTING-KNOWLEDGE.md). Reimported validated profiles, issued decisions, investigation histories and rejected interpretations on a private copy across process restarts. Identical heads and source evidence, earlier versions recoverable. See `test_restart_supersession_and_rights`. Historical labels confer no approval. No change to valuation or profile files.
+
+## R16-18 Accounting context matching
+
+Matched a positive consolidated temporary-interest presentation across different reporting calendars. The same test refused a directly reported zero. Replay on a later observation recomputed the ties, while stale evidence, foreign local authority and overlapping scope withheld selection. See `test_competing_versions_are_not_precedence`. A candidate identifies a line for investigation without approving the original issuer or another class.
+
+## R16-19 Offline proposal checks
+
+Local structured search found relevant and contrary evidence and omitted target answers, unavailable history and withdrawn rights. Recomputed the proposed line from original observations. Withheld on missing citations, changed amount and incompatible scope. See `test_no_authority_from_free_form_or_uncited_answers`. Retrospective checks only. R16-14 remains blocked on isolation and an independent baseline.
+
+## R16-20 Independent rule release gate
+
+The original presentation and a second issuer passed the line checks. A zero temporary balance failed as required. Attempted local promotion failed and suspension, selective dependency checks, amendment refusal and earlier version restoration passed. See `test_no_local_approval_or_quote_invalidation`. Only enforcement is complete. No independent release exists for this exact pattern and policy.
+
+## R16-21 Retrospective transfer benchmark
+
+Froze original exception instances and dated occurrence links before comparing the same accounting ancestors in two clean private stores. Repeated the lookup unchanged and challenged it with changed evidence. See `test_comparative_observation_does_not_duplicate_same_filing` and `test_empty_is_unmeasured_and_missing_attempts_fail`. The candidate remains unreleased. No automatic transfer credit. Amendment and liability evidence and an independent policy disposition remain necessary. No fresh blind test.
