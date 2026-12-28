@@ -25,9 +25,18 @@ Use [issue #8](https://github.com/prashsub/AccountingForValuation/issues/8) for 
 
 **What growth does each price require, and can the business sustain it?** Start with reported facts, show the assumptions behind the no-growth anchor, then compare it with a compatible close. When the evidence runs out, show the exact missing input or judgment and how to correct it.
 
-**Next outcome · [Value a previously blocked ticker](ACCEPTANCE.md#local-valuation-recovery).** Return to [coverage recovery #10](https://github.com/prashsub/AccountingForValuation/issues/10). The [R18 review](docs/reviews/c24819e/README.md) accepted conditional local research on selected inputs. It gave no new coverage credit. Start from a ticker and a date in the ordinary installed workflow. Deliver a newly supported assessment, a defensible refusal and a repeatable refresh.
+**Next outcome · [Repeatable coverage across issuers](ACCEPTANCE.md#portfolio-coverage-recovery).** The [R16-07 demonstration](docs/PROGRESS.md#r16-07-dated-valuation-evidence) reached a new conditional priced result. Missing originals remain the largest loss. Return to [#10](https://github.com/prashsub/AccountingForValuation/issues/10) with the same ticker and date inputs. Prioritize recoveries that benefit several dates. Measure the work needed to repeat a review after a filing changes.
 
-**Work from the first failed step.** Measure each [core statement](ACCEPTANCE.md#statement-completeness-for-coverage-recovery) and trace failed dates back to original disclosures. Repair the largest recoverable cause, carry the fix through common equity and per-share valuation, and prove transfer to a second issuer. Keep first use, assisted onboarding and subsequent refresh separate. Repeat against the same benchmark until the [charter targets](CHARTER.md#product-scorecard) pass independent review or the next specific blocker is documented.
+| Recovery step | Evidence of progress |
+|---|---|
+| R16-08 · Filing acquisition | A persistent manifest identifies each required original and its status. A bounded, separately authorized capture fills gaps and replays offline without duplicate downloads. |
+| R16-09 · Statements and common claims | Reopen originals and reconcile disclosures across periods. Aim for at least 80% completeness for each core statement and 50% common-claim reconciliation. |
+| R16-10 · Reusable decisions | Transfer a reviewed accounting treatment to another issuer, reject a near miss and reopen changed decisions. Measure analyst effort and reuse. |
+| R16-11 · Installed portfolio run | Aim for at least 15 defensible Penman valuations and 10 valid priced inversions across at least five distinct issuers. Require zero repeated intervention for unchanged valid decisions. |
+
+These [intermediate targets](ACCEPTANCE.md#portfolio-coverage-recovery) apply to a fixed priority benchmark after disclosed assistance. Report initial and refresh results separately. A date counts once across hurdles. The [charter](CHARTER.md#product-scorecard) remains the independent acceptance standard. The longer-term goal is repeatable priced reviews across at least ten distinct issuers.
+
+**Where interpretation could help.** A filing may describe the same economic event in different language. Test whether [source-linked suggestions](ACCEPTANCE.md#optional-interpretation-study) reduce the effort of finding and mapping those disclosures. Missing originals still require acquisition. Keep this optional study off the delivery path and retain a fully local workflow without a model.
 
 **R19 and later milestones are on hold.** Keep work local through independent R16-04 acceptance and an explicit owner decision to resume. This includes adapter design. Preserve R10 holds, the [research boundary](docs/ADR-011.md), R6 economics, R9 controls and all financial review and owner gates. Workspace access remains a separate decision.
 
