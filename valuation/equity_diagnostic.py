@@ -7,6 +7,7 @@ from .annual_notes import USD
 from .claim_roll import AWARD
 from .component_bridge import Period, contiguous, precise
 from .financial_store import require
+from .physical_units import physical_units
 from .statement_views import gaap
 
 AXIS = "StatementEquityComponentsAxis"
@@ -232,6 +233,7 @@ def bridge(mapping, inventory):
         end=end,
         opening=previous,
         columns=columns,
+        physical_units=physical_units(inventory, previous, end),
         review=exceptions,
         scope="Reported GAAP columns only. Review extensions, classifications, overlapping concepts and omitted movements. A zero signed difference does not verify ownership, class, settlement or valuation.",
     )
