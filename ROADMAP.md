@@ -25,18 +25,23 @@ Use [issue #8](https://github.com/prashsub/AccountingForValuation/issues/8) for 
 
 **What growth does each price require, and can the business sustain it?** Start with reported facts, show the assumptions behind the no-growth anchor, then compare it with a compatible close. When the evidence runs out, show the exact missing input or judgment and how to correct it.
 
-**Next outcome · [Repeatable coverage across issuers](ACCEPTANCE.md#portfolio-coverage-recovery).** The [R16-07 demonstration](docs/PROGRESS.md#r16-07-dated-valuation-evidence) reached a new conditional priced result. Missing originals remain the largest loss. Return to [#10](https://github.com/prashsub/AccountingForValuation/issues/10) with the same ticker and date inputs. Prioritize recoveries that benefit several dates. Measure the work needed to repeat a review after a filing changes.
+**Next outcome · [Turn reported evidence into defensible common-share valuations](ACCEPTANCE.md#common-share-recovery).** The [installed portfolio run](docs/PROGRESS.md#r16-11-installed-portfolio-gate) improved statement coverage without a new priced result. Normalization was the most frequent first failure. Under [#10](https://github.com/prashsub/AccountingForValuation/issues/10), reconcile common ownership and separately review the dated assumptions for claims that already reconcile. Fetch additional originals only when they can answer a specific unresolved question.
 
-| Recovery step | Evidence of progress |
+| Local work | Evidence of progress |
 |---|---|
-| R16-08 · Filing acquisition | A persistent manifest identifies each required original and its status. A bounded, separately authorized capture fills gaps and replays offline without duplicate downloads. |
-| R16-09 · Statements and common claims | Reopen originals and reconcile disclosures across periods. Aim for at least 80% completeness for each core statement and 50% common-claim reconciliation. |
-| R16-10 · Reusable decisions | Transfer a reviewed accounting treatment to another issuer, reject a near miss and reopen changed decisions. Measure analyst effort and reuse. |
-| R16-11 · Installed portfolio run | Aim for at least 15 defensible Penman valuations and 10 valid priced inversions across at least five distinct issuers. Require zero repeated intervention for unchanged valid decisions. |
+| R16-12 · Case inventory | Every original request has a disposition, independently observable gaps, dependencies and a next test. |
+| R16-13 · Common equity | A reusable bridge reconciles equity, shares, awards, distributions and earnings available to common across issuers. |
+| R16-14 · Accounting investigation | Compare source-linked suggestions from a desktop assistant with unaided review on difficult filings. Measure time, errors and correct recoveries. This experiment stays outside the production path. |
+| R16-15 · Dated eligibility | Independently assess changes between the statement date and the cutoff, quantify supportable uncertainty and preserve justified refusals. |
+| R16-16 · Installed validation | Reproduce the complete request inventory and fixed ordinary-company benchmark separately. Report actual gains and remaining blockers against R16-11 and the charter. |
 
-These [intermediate targets](ACCEPTANCE.md#portfolio-coverage-recovery) apply to a fixed priority benchmark after disclosed assistance. Report initial and refresh results separately. A date counts once across hurdles. The [charter](CHARTER.md#product-scorecard) remains the independent acceptance standard. The longer-term goal is repeatable priced reviews across at least ten distinct issuers.
+The [intermediate coverage test](ACCEPTANCE.md#portfolio-coverage-recovery) still requires at least 80% completeness for each statement, 50% common claims, 15 defensible Penman dates and 10 valid inversions spanning at least five issuers. Require zero needless downloads and zero repeated intervention on unchanged valid decisions. Keep the [charter scorecard](CHARTER.md#product-scorecard) and independent R16-04 review intact.
 
-**Where interpretation could help.** A filing may describe the same economic event in different language. Test whether [source-linked suggestions](ACCEPTANCE.md#optional-interpretation-study) reduce the effort of finding and mapping those disclosures. Missing originals still require acquisition. Keep this optional study off the delivery path and retain a fully local workflow without a model.
+### Coverage expansion
+
+1. **Current portfolio first.** Give every requested security and date an attributable result or precise refusal. Show specialist and excluded cases in the complete inventory. Preserve the frozen ordinary-company denominator separately. Continue toward repeatable priced reviews across at least ten distinct issuers and the full charter targets.
+2. **100 distinct companies.** After independent coverage acceptance and a separate assignment, define a dated, diverse cohort across industries, fiscal calendars, ownership and accounting presentations. Document the selection rule before sampling. Measure transfer on unseen issuers, analyst time, exception rates and refresh effort. Keep established cases separate.
+3. **S&P 500 stretch goal.** After demonstrating transfer, use a permitted point-in-time constituent history. Track companies, listings and share classes separately, including changes in membership. Evaluate bulk ingestion, targeted original retrieval, incremental refresh and exception handling. Report coverage of all constituents alongside model-specific eligibility. No expansion, acquisition or workspace use is authorized by this roadmap.
 
 **R19 and later milestones are on hold.** Keep work local through independent R16-04 acceptance and an explicit owner decision to resume. This includes adapter design. Preserve R10 holds, the [research boundary](docs/ADR-011.md), R6 economics, R9 controls and all financial review and owner gates. Workspace access remains a separate decision.
 
