@@ -131,21 +131,25 @@ def test_primary_cover_equivalent_period_displays(namespace, display):
             validate_primary(bad, doc, cik)
 
 
-def test_indexed_exhibit_delivery_script_inside_sec_envelope():
+@pytest.mark.parametrize("uppercase", [False, True])
+def test_indexed_exhibit_delivery_script_inside_sec_envelope(uppercase):
     from valuation.ledger_admission import check_member
 
     path = "/Archives/edgar/data/1/000000000125000001/release.htm"
     url = "https://www.sec.gov" + path
     header = b"<DOCUMENT>\n<TYPE>EX-99.1\n<SEQUENCE>2\n<FILENAME>release.htm\n<DESCRIPTION>EX-99.1\n<TEXT>\n"
-    body = header + b"<html><body></body></html>\n</TEXT>\n</DOCUMENT>\n"
+    html = b"<HTML><BODY></BODY>\n</HTML>" if uppercase else b"<html><body></body></html>"
+    body = header + html + b"\n</TEXT>\n</DOCUMENT>\n"
     index = f'<tr><td>2</td><td>release</td><td><a href="{path}">release.htm</a></td><td>EX-99.1</td><td>{len(body)}</td></tr>'.encode()
     script = b'<script type="text/javascript"  src="/assets/a"></script>'
-    delivered = body.replace(b"</body>", script + b"</body>")
+    end = b"</BODY>" if uppercase else b"</body>"
+    delivered = body.replace(end, script + end)
     check_member(index, url, delivered, "EX-99.1")
     for bad in (
         delivered.replace(b"release.htm", b"another.htm"),
         delivered.replace(b"EX-99.1", b"EX-99.2", 1),
         delivered.replace(b"</TEXT>", b"</TEST>"),
+        delivered.replace(end, end.swapcase()),
         delivered.replace(b"</script>", b"x</script>"),
         delivered.replace(script, script * 2),
         delivered.replace(b"/assets", b"//other"),

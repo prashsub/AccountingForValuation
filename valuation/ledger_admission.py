@@ -53,16 +53,20 @@ def check_member(index, url, body, form=None):
                 + re.escape(form.encode("ascii"))
                 + rb"\r?\n<SEQUENCE>[0-9]+\r?\n<FILENAME>"
                 + filename
-                + rb"\r?\n(?:<DESCRIPTION>[^\r\n]*\r?\n)?<TEXT>\r?\n<html>"
+                + rb"\r?\n(?:<DESCRIPTION>[^\r\n]*\r?\n)?<TEXT>\r?\n(?P<html><html>|<HTML>)"
             )
+            envelope = re.match(header, body)
             check(
-                re.match(header, body)
+                envelope
                 and body.count(b"<DOCUMENT>") == 1
                 and body.count(b"</DOCUMENT>") == 1
                 and len(re.findall(rb"<script\b", body, re.I)) == 1,
                 "unexpected exhibit envelope",
             )
-            end = rb"</body></html>\r?\n</TEXT>\r?\n</DOCUMENT>\s*\Z"
+            closing = (
+                rb"</BODY>\r?\n</HTML>" if envelope["html"] == b"<HTML>" else rb"</body></html>"
+            )
+            end = closing + rb"\r?\n</TEXT>\r?\n</DOCUMENT>\s*\Z"
         tail = re.search(
             rb'<script type="text/javascript"\s+src="/(?!/)[A-Za-z0-9_./-]+"></script>(?='
             + end

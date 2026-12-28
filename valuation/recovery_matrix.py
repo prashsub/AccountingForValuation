@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 
+from .equity_diagnostic import investigate
 from .financial_inventory import index
 from .financial_store import require
 from .statement_audit import PERIODS
@@ -262,6 +263,7 @@ def matrix(db, report, core):
                 events=[d for d in docs if d["report"]["form"] in ("8-K", "8-K/A")],
                 statements=audit,
                 equations=checks,
+                equity=investigate(db, view, audit) if view and audit else {},
                 decisions=row.get("reused"),
                 revalidation=row.get("refresh"),
                 locators={
