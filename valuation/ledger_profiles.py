@@ -275,6 +275,18 @@ def checks(db, prepared, rules):
     gaps = []
     financial = []
     for rule in rules:
+        if rule.get("treatment") == "statement-lines-1":
+            from .statement_election import confirm as confirm_lines
+
+            if rule.get("active"):
+                try:
+                    uid, info = confirm_lines(db, rule, prepared)
+                    evidence.append(uid)
+                    confirmed.append(info)
+                    gaps.append(issue("judgment", "historical lines only", [uid]))
+                except (ValueError, KeyError, TypeError, IndexError, OSError, ArithmeticError):
+                    gaps.append(issue("judgment", "reopen statement lines", [rule.get("id")]))
+            continue
         if rule.get("treatment") == PRECISION:
             if rule.get("active"):
                 try:

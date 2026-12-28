@@ -15,7 +15,7 @@ CORE = {
 }
 GROUPS = {
     "income": "sales operating pretax tax income profit outside allocated participation basic diluted eps diluted_eps equity_method comprehensive",
-    "balance": "assets liabilities balance_total total book cash shares common preferred preferred_outstanding capital combined_capital retained treasury treasury_shares issued issued_less_treasury minority parent oci payable",
+    "balance": "assets liabilities redeemable balance_total total book cash shares common preferred preferred_outstanding capital combined_capital retained treasury treasury_shares issued issued_less_treasury minority parent oci payable",
     "cash": "cash_flow investing financing cash_capex paid purchases withheld_cash issuance_cash",
 }
 COUNTS = "shares basic diluted issued treasury_shares issued_less_treasury issued_new count vested retired_shares repurchased preferred_outstanding".split()

@@ -96,6 +96,7 @@ def validate(doc, cik):
                 "events",
                 "field",
                 "award_credits",
+                "face_review",
             }
             and rule["id"] == digest({k: v for k, v in rule.items() if k != "id"})
             and rule["review"] == "assisted"
@@ -104,6 +105,7 @@ def validate(doc, cik):
             in {
                 "retained-income-1",
                 "reported-precision-1",
+                "statement-lines-1",
                 "separate-retirement-1",
                 "quarter-columns",
                 "employee-plan",
@@ -129,6 +131,13 @@ def validate(doc, cik):
             ),
             "stale or foreign rule",
         )
+        if rule["treatment"] == "statement-lines-1":
+            from .statement_election import election
+
+            require(rule.get("face_review") is True, "missing face review")
+            election(rule["field"], rule["evidence"], rule["evidence"])
+        else:
+            require("face_review" not in rule, "unexpected face election")
         for other in accepted:
             require(
                 other["security"] != rule["security"]

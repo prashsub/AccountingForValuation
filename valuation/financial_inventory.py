@@ -277,7 +277,11 @@ def inventory(db, run_id, original=None, *, ticker=None, cutoff=None, evaluate=N
                     row["refresh"] = "revalidated on a different filing"
                 if any(
                     g["scope"]
-                    in ("reopen retained earnings confirmation", "reopen reported precision")
+                    in (
+                        "reopen retained earnings confirmation",
+                        "reopen reported precision",
+                        "reopen statement lines",
+                    )
                     for g in view["issues"]
                 ):
                     row["refresh"] = "reopened for review"

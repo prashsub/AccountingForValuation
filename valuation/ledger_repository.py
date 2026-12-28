@@ -70,6 +70,10 @@ def snapshot(db, row, rules=(), versions=None):
             accounts["confirmations"] = confirmed
             # A verified point is usable in the reader. It cannot clear a statement or claim gap.
             for info in confirmed:
+                for line in info.get("lines", []):
+                    from .statement_election import restore
+
+                    restore(accounts["periods"][line["slot"]], line)
                 for point in info.get("points", []):
                     period = accounts["periods"][point["slot"]]
                     field = point["field"]

@@ -35,7 +35,9 @@ def review_end(mode, at, form):
     require(
         isinstance(end, str)
         and day(end) >= day(at)
-        and (end == at or mode in ("retained-income-1", "reported-precision-1")),
+        and (
+            end == at or mode in ("retained-income-1", "reported-precision-1", "statement-lines-1")
+        ),
         "dated confirmation only",
     )
     return end
@@ -81,6 +83,7 @@ def accounting(db, row, statement, doc):
             "combined-capital",
             "retained-income-1",
             "reported-precision-1",
+            "statement-lines-1",
         ),
         "named accounting review",
     )
@@ -109,6 +112,13 @@ def accounting(db, row, statement, doc):
             "read every selected event",
         )
         rule["events"] = {key: d["events"][acc] for acc, key in events.items()}
+    elif mode == "statement-lines-1":
+        from .statement_election import election
+
+        election(d["field"], evidence, evidence)
+        require(d.get("face_review") is True, "review face captions and competing claims")
+        rule["face_review"] = True
+        rule["field"] = d["field"]
     elif mode != "reported-precision-1":
         rule["evidence"] = [m["annual"]] if mode == "retained-income-1" else evidence[1:]
     if mode == "separate-retirement-1":

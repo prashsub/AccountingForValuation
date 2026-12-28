@@ -1153,3 +1153,11 @@ Replayed the installed priority and development lists separately. Ran `tools/dia
 Keep the private first-stop traces, activity and pilot comparisons separate from the eventual R16-11 scorecard. No annual-only policy, classification default or account eligibility changed.
 
 Final source and clean installed suites 683 each. Planner 25, boundaries 16, diagnostics 14, examples and 108 sensitivity values passed. Separate archives 62 passed, one warning and the same three inherited failures in each environment. Rechecked both private pilots and the corrected estimate link against that wheel.
+
+## R16-10 Reversible statement review
+
+Independent financial review examined the original face presentations before adoption. Approved narrow historical identities only. [Statement elections](INTAKE.md#reviewed-historical-lines) reuse existing observations, approvals, immutable profiles and rollback. The election ID binds scope, basis, rationale, exception and invalidation conditions. The attached confirmation retains exact point keys, mapping and impact. No industry override, materiality tolerance, automatic allocation or forecast election.
+
+The installed trial transferred the exact temporary-interest equation to a second issuer while withholding an unreported parent. Applied and replayed two eligible decisions with zero repeat interventions. Rejected unsupported near misses. A different venue prevented transfer. Changed mappings for the same security reopened review. Reversing both form and profile reproduced the original run and restoring them reproduced the assisted run. No live requests. Human review minutes were not instrumented and remain unknown. The private trial records processing time separately. Wider dated applications and refusals are scored at R16-11.
+
+Source and clean wheel 685 each, planner 25, boundaries 16, diagnostics 14. Examples and 108 sensitivity values matched. Separate archives 62 passes, three unchanged inherited failures and one warning in each environment. Original data, independent policy notes and case results remain private.
