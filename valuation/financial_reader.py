@@ -98,3 +98,18 @@ def trace(db, key, cutoff, slot, measure):
             )
         )
     return details
+
+
+def estimate_parents(db, key, at, model):
+    """Verify the exact decision attached to a dated financial estimate."""
+    parents = [key]
+    if "judgment" in model:
+        judgment = db.get(model["judgment"], at)
+        require(
+            judgment["kind"] == "decision"
+            and judgment["data"]["value"] == model["assumptions"]["decision"]
+            and judgment["data"]["value"]["scope"]["basis"]["financial"] == key,
+            "rights decision",
+        )
+        parents.append(model["judgment"])
+    return sorted(parents)

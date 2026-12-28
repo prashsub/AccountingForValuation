@@ -179,6 +179,7 @@ def verify(db, report):
                 periods=refs,
                 fields=statuses,
                 summary=summary,
+                support=supporting_checks(db, view, statuses),
             )
         )
     return dict(
@@ -187,4 +188,96 @@ def verify(db, report):
         complete={k: totals[k] for k in CORE},
         rows=items,
         scope="Original US GAAP primary facts across three annual and two matched interim slots. All core fields required. Unknown periods receive no credit. No claim approval.",
+    )
+
+
+def obstacles(status, mapping):
+    """Explain every unsupported core line with pointers into its original observation."""
+    result = {}
+    for fields in status.values():
+        for name, reason in fields.items():
+            if reason == "verified":
+                continue
+            rejected = {}
+            for cause, entries in mapping["rejected"].items():
+                keys = [key for field, key in entries if field == name]
+                if keys:
+                    rejected[cause] = keys
+            result[name] = dict(
+                reason=reason,
+                candidates=[r["key"] for r in mapping["alternatives"].get(name, [])],
+                rejected=rejected,
+                need="Verify the exact fiscal period, consolidated scope, unit and economic role in the original.",
+            )
+    return result
+
+
+def claim_checks(periods):
+    """Signed tests of stated components. A difference is never an inferred missing input."""
+    result = {}
+    for previous, slot in (("previous", "annual"), ("previous", "prior"), ("annual", "current")):
+        inputs = {
+            f"{s}.{name}": value
+            for s in (previous, slot)
+            for name, value in periods.get(s, {}).get("values", {}).items()
+        }
+
+        def compare(*terms):
+            factors = {}
+            for term in terms:
+                field = term.lstrip("-")
+                name = (
+                    field.replace("@", previous + ".")
+                    if field.startswith("@")
+                    else slot + "." + field
+                )
+                factors[name] = -1 if term.startswith("-") else 1
+            missing = [key for key in factors if inputs.get(key) is None]
+            difference = (
+                None if missing else sum(sign * inputs[key] for key, sign in factors.items())
+            )
+            return dict(coefficients=factors, missing=missing, difference=difference)
+
+        result[slot] = dict(
+            book_change=compare("book", "-@book"),
+            ownership=compare("total", "-book", "-minority"),
+            parent_income=compare("profit", "-outside", "-income"),
+            allocation=compare("income", "-allocated"),
+            share_change=compare("shares", "-@shares"),
+            outstanding=compare("shares", "-issued", "treasury_shares"),
+            basic_to_diluted=compare("diluted", "-basic"),
+            issuance_less_retirement=compare("issued_new", "-retired_shares"),
+            award_settlement=compare("credit", "-compensation", "-issuance_cash", "withheld_cash"),
+            cash_settlement=compare("purchases", "-retired"),
+            dividend_payable=compare("payable", "-@payable", "-declared", "paid"),
+            direct_equity=compare(
+                "book", "-@book", "-comprehensive", "-credit", "retired", "declared"
+            ),
+            financing_after_identified_flows=compare(
+                "financing", "paid", "purchases", "withheld_cash", "-issuance_cash"
+            ),
+        )
+    return result
+
+
+def supporting_checks(db, view, statuses):
+    import json
+
+    if not view:
+        return None
+    # statements() has already reopened this graph at the cutoff and checked every parent.
+    periods = {}
+    for slot, p in view["periods"].items():
+        mapping = json.loads(db._read("record", p["mapping"]))["data"]["value"]
+        lines = {x["measure"]: x for section in p["statements"].values() for x in section}
+        periods[slot] = dict(
+            mapping=p["mapping"],
+            obstacles=obstacles(statuses[slot], mapping),
+            values={k: x["standardized"] for k, x in lines.items() if not x["gap"]},
+            facts={k: x["facts"] for k, x in lines.items()},
+        )
+    return dict(
+        periods=periods,
+        comparisons=claim_checks(periods),
+        basis="Closing shares differ from weighted EPS denominators. Compare opening and closing only after checking class, splits and vintage. Cash and accrual differences, other financing and awards need their own explanation. Missing inputs stay unknown. No claim or score is granted by these tests.",
     )

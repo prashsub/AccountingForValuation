@@ -1140,3 +1140,16 @@ Started from `1b59d7d`. Preserved the prior inputs, decisions, queue, exclusions
 - The installed offline path linked new originals to persisted observations. A second pass reproduced the run, inventory digest and observation IDs with reads and hits only. The earlier store and debit histories remain intact. Private proof retains the exact usage, document IDs, original bytes and dated outcomes. No inference of accounting or model coverage from a download.
 
 Baseline 671 source and installed tests each. Final 682 each, planner 25, boundaries 16, diagnostics 11, installed examples and 108 sensitivity values passed. Archived checks separately returned 62 passes, one warning and the same three inherited failures per environment (two page partitions and one spaced amendment). No change to financial assumptions, authorization for future batches or independent gates. Continue with R16-09 using the same dates and core definition.
+
+## R16-09 Dated statements and claims
+
+Replayed the installed priority and development lists separately. Ran `tools/diagnose_ticker.py --verify-core` across the original passes with unchanged statement definitions, periods and denominators. Kept excluded requests visible. No use of the sealed or historical blind cases for rule discovery.
+
+* Repaired an irregular oldest period after inspecting the original transition disclosure. A full annual span in three independent statement roles supports separate reported lines. The transition remains a judgment issue. Removal of any one of the three concepts refuses the reconstruction. A second installed pass no longer retries a known invalid span.
+* Added private checks of parent and minority amounts, income allocation, capital and share movements, awards, cash versus accruals and financing. See [interpretation and limitations](INTAKE.md#investigating-a-failed-claim). Missing inputs stay visible with the mapping and source keys. An original with an unexplained balance difference still fails. A redeemable claim is not a liability plug.
+* Reused the scoped precision review on additional dated originals. Rechecked conflicting points at their reported precision against the same concepts, units, fiscal spans and consolidated contexts. Recovered complete statements without granting new ownership, timing or forecast clearance.
+* Found a reader discrepancy during full replay. A model with a separately bound judgment was accepted by the report but rejected by the diagnostic reader. Both now require the same exact parent set, original decision and statement binding. The independent inventory still checks policy and date. No price or estimate changed.
+
+Keep the private first-stop traces, activity and pilot comparisons separate from the eventual R16-11 scorecard. No annual-only policy, classification default or account eligibility changed.
+
+Final source and clean installed suites 683 each. Planner 25, boundaries 16, diagnostics 14, examples and 108 sensitivity values passed. Separate archives 62 passed, one warning and the same three inherited failures in each environment. Rechecked both private pilots and the corrected estimate link against that wheel.

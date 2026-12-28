@@ -48,6 +48,47 @@ def choose(docs):
     return slots
 
 
+def transition_start(inv, issuer, expected, end):
+    """Corroborate an actual full year after a separate transition quarter."""
+    from .annual_notes import SHARES, USD, X
+    from .edgar import duration
+    from .statement_views import gaap, same_units
+
+    roles = {
+        "ProfitLoss": USD,
+        "NetCashProvidedByUsedInOperatingActivities": USD,
+        "WeightedAverageNumberOfSharesOutstandingBasic": SHARES,
+    }
+    starts = {}
+    for r in inv["rows"]:
+        tag = gaap(r["concept"])
+        if tag not in roles:
+            continue
+        ctx = inv["contexts"].get(r["context"], {})
+        start = ctx.get("start")
+        if (
+            ctx.get("scope") != "undimensioned"
+            or ctx.get("end") != end
+            or duration(start, end) != "annual"
+        ):
+            continue
+        if (
+            ctx.get("entity") != issuer
+            or r["reason"]
+            or r["nil"]
+            or not same_units(inv["units"].get(r["unit"]), [[X + "unit", roles[tag]]])
+        ):
+            return None
+        starts.setdefault(start, set()).add(tag)
+    if len(starts) != 1:
+        return None
+    start, fields = next(iter(starts.items()))
+    prior_end = (date.fromisoformat(start) - timedelta(days=1)).isoformat()
+    if fields == set(roles) and duration(expected, prior_end) == "quarter":
+        return start
+    return None
+
+
 def event_gaps(documents, required, *, scoped):
     """A primary body without a scoped event decision is not economic review."""
     issues = []
@@ -104,7 +145,7 @@ def prepare(db, row, versions):
             return extract(db.raw(key, when), source, standard=standard)
 
         try:
-            uid, _ = db.derive(
+            uid, inventory = db.derive(
                 "observation",
                 when,
                 [
@@ -131,6 +172,15 @@ def prepare(db, row, versions):
         for label in [slot, "comparative"] if slot == "current" and "prior" in slots else [slot]:
             target, begin = slots["prior" if label == "comparative" else label]
             try:
+                if label == "oldest" and standard:
+                    from .edgar import duration
+
+                    if duration(begin, target["end"]) != "annual":
+                        gaps.append(issue("judgment", "review fiscal transition", [uid]))
+                        begin = transition_start(
+                            inventory, identity["issuer"], begin, target["end"]
+                        )
+                        require(begin is not None, "unsupported transition")
                 outputs[label] = db.derive(
                     "mapping",
                     when,

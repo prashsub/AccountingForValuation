@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 from .financial_platform import statements
+from .financial_reader import estimate_parents
 from .financial_store import day, require
 from .history import digest
 from .intake_coverage import stop
@@ -158,7 +159,7 @@ def baseline(db, run, i, account, view, trail):
         model = rec["data"]["value"]
         require(
             rec["kind"] == "estimate"
-            and rec["parents"] == [view["financial"]]
+            and rec["parents"] == estimate_parents(db, view["financial"], item["cutoff"], model)
             and model["schema"] == "forward-1"
             and model["identity"] == view["identity"]
             and digest(model["assumptions"]) == trail["policy"],

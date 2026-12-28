@@ -44,3 +44,37 @@ def test_original_and_stored_axes_are_compared_in_their_persisted_form():
     assert not same_context(extracted, dict(axes=[["segment", "axis", "other"]]))
     assert not same_context(extracted, dict(axes=[]))
     assert not same_context(extracted, dict(stored, extra="unreviewed"))
+
+
+def test_claim_trace_preserves_missing_evidence_and_comparison_direction():
+    from valuation.statement_audit import claim_checks
+
+    trace = claim_checks({})
+    assert trace["current"]["share_change"]["missing"] == ["current.shares", "annual.shares"]
+    assert trace["current"]["book_change"]["difference"] is None
+    assert trace["prior"]["book_change"]["missing"] == ["prior.book", "previous.book"]
+    assert trace["annual"]["allocation"]["missing"] == ["annual.income", "annual.allocated"]
+    assert trace["annual"]["cash_settlement"]["missing"] == ["annual.purchases", "annual.retired"]
+    assert "current.paid" in trace["current"]["dividend_payable"]["missing"]
+    assert "current.issued" in trace["current"]["outstanding"]["missing"]
+    assert "current.minority" in trace["current"]["ownership"]["missing"]
+
+
+def test_missing_core_field_retains_rejection_locators():
+    from valuation.statement_audit import obstacles
+
+    status = {"income": {"tax": "competing contexts", "eps": "verified", "sales": "absent"}}
+    mapping = {
+        "alternatives": {"tax": [{"key": "a"}, {"key": "b"}]},
+        "rejected": {"period": [["sales", "c"]], "units": [["sales", "d"], ["eps", "e"]]},
+    }
+    result = obstacles(status, mapping)
+    assert result["sales"]["rejected"] == {"period": ["c"], "units": ["d"]}
+    assert result["tax"]["candidates"] == ["a", "b"]
+    assert "eps" not in result
+
+
+def test_transition_requires_original_year_evidence():
+    from valuation.ledger_transform import transition_start
+
+    assert transition_start({"rows": []}, "issuer", "2022-01-01", "2023-03-31") is None

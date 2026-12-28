@@ -11,7 +11,7 @@ def view(db, row, quote=None):
     if not key:
         return out
     try:
-        from .financial_reader import reopen
+        from .financial_reader import estimate_parents, reopen
 
         data = reopen(db, key, at)
         identity = data["identity"]
@@ -45,19 +45,9 @@ def view(db, row, quote=None):
         uid = row["estimate"]
         record = db.get(uid, at)
         model = record["data"]["value"]
-        parents = [key]
-        if "judgment" in model:
-            judgment = db.get(model["judgment"], at)
-            require(
-                judgment["kind"] == "decision"
-                and judgment["data"]["value"] == model["assumptions"]["decision"]
-                and judgment["data"]["value"]["scope"]["basis"]["financial"] == key,
-                "rights decision",
-            )
-            parents.append(model["judgment"])
         require(
             record["kind"] == "estimate"
-            and record["parents"] == sorted(parents)
+            and record["parents"] == estimate_parents(db, key, at, model)
             and model["identity"] == identity
             and model["schema"] == "forward-1",
             "estimate mismatch",
