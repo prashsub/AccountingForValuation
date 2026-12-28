@@ -7,6 +7,7 @@ No changed evidence, inferred financial amounts or new valuation approvals.
 
 import argparse
 import json
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -132,7 +133,15 @@ def main():
         action="store_true",
         help="Re-extract original documents for private statement checks (filings extra)",
     )
+    p.add_argument(
+        "--matrix",
+        action="store_true",
+        help="Include all requested rows, source locators and independent checks in the private audit",
+    )
     a = p.parse_args()
+    if a.matrix and not a.verify_core:
+        p.error("--matrix requires --verify-core")
+    start = time.monotonic()
     try:
         config = json.loads(a.config.read_bytes())
         requests = json.loads(a.inventory.read_bytes())
@@ -144,6 +153,11 @@ def main():
 
             analysis["core"] = verify(db, report)
             analysis["run"] = a.run
+            if a.matrix:
+                from valuation.recovery_matrix import matrix
+
+                analysis["matrix"] = matrix(db, report, analysis["core"])
+                analysis["audit_seconds"] = time.monotonic() - start
         raw = json.dumps(analysis, indent=2, sort_keys=True)
         with a.output.open("x", encoding="utf-8") as handle:
             handle.write(raw + "\n")

@@ -209,3 +209,9 @@ Set `face_review` to true to attest to that inspection. Supply `field` as an obj
 | `outstanding` | Prior or current interim only. Unchanged single-class issued basis and exact common treasury units with a direct opening annual issued less treasury tie. Derive units only where the interim subtotal is absent. Never substitute later cover or weighted shares. |
 
 The parser records evidence. Shared accounting checks exact identities without materiality bounds. Industry eligibility remains separate. Each issuer needs an independent review of presentation and competing interests. The analyst owns the election and exceptions. Reuse the arithmetic only. A form, class or filing from another issuer is never transferable. The private issuer history retains before and after IDs, observations, decision version, impact and exact locators. Measure changes against the old financial ID before exposing any price.
+
+### Private recovery matrix
+
+Add `--matrix` alongside `--verify-core` on the diagnostic command above. Keep the JSON local. Match `matrix.cases` to the original request order using the one-based position, including excluded securities. The first stop is counted once. Other gaps and signed comparisons may overlap. Use the period mapping, fact IDs and locators to inspect the dated originals. A missing operand gives a null residual. A computed difference may reflect timing or different economic scopes. An untested stage earns no credit.
+
+Read `matrix.ranking` for distinct dates affected by a task and `matrix.statement_opportunities` for exact sets of missing fields on five-period histories. Inspect other tasks and unique known URL counts before committing analyst time. These counts are upper bounds on possible repairs. They confer no authority to fetch, approve, price or forecast. Record actual elapsed time, active review time, interventions and reused decisions separately. Leave unavailable measures unknown.
