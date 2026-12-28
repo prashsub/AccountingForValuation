@@ -1241,3 +1241,11 @@ The original presentation and a second issuer passed the line checks. A zero tem
 ## R16-21 Retrospective transfer benchmark
 
 Froze original exception instances and dated occurrence links before comparing the same accounting ancestors in two clean private stores. Repeated the lookup unchanged and challenged it with changed evidence. See `test_comparative_observation_does_not_duplicate_same_filing` and `test_empty_is_unmeasured_and_missing_attempts_fail`. The candidate remains unreleased. No automatic transfer credit. Amendment and liability evidence and an independent policy disposition remain necessary. No fresh blind test.
+
+## R16-23 Retained evidence reassessment
+
+Replayed the installed single and batch paths under #10 at the unchanged ticker implementation. The final wheel at `8bc7e6d` reproduced the frozen off/on receipts after separating the independent release list from its code fingerprint. The opt-in rule check runs separately over the same accounting snapshots. No approved automatic treatment, added or lost result, or changed economics. Fresh stores reproduced first, previously assisted and refresh reports. Rechecked all dated exclusions and the separate development comparison. Unchanged refresh required no downloads or renewed decisions. Analyst minutes remain unknown. No new blind or model study credit.
+
+Private evidence includes the per-date charter comparison, original citations, counterexamples and next tests. Existing conditional inversions repriced at all three hurdles to within one cent. Funding, persistence, withdrawal and restoration checks passed. Offline desktop and narrow browser checks matched HTML and JSON. The leading accounting issues still require original liabilities, event review and evidence for allocation and gross settlement. The owner and independent reviewer retain their decision rights.
+
+Source and clean installed suites passed 704 each, planner 25, boundary 16 and diagnostics 14. All 108 sensitivities matched. Source and wheel review archives had 62 passes, three inherited `a3d1fcf` failures and one warning each. Earlier Windows temporary-path and stale build errors were isolated by rebuilding from a clean file set. No changes to financial policy, coverage thresholds, previous holds or review status. R16-13, R16-14, R16-16, R16-11 and R16-04 remain separate.
