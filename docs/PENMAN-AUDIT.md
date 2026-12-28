@@ -143,3 +143,20 @@ Rank and exposure | Smallest correction for review | Check before accepting
 ### Verification record
 
 Checked all ten chapters and 26 unique dictionary IDs including the missing FV control. Traced N from the recorded operating controls through the independent CF and RI formulas and both rendered method columns. The material differences found were scope, timing and display coverage. No reset of results or thresholds. See [public checks](../ACCEPTANCE.md#public-commands) and [checkpoint evidence](PROGRESS.md#m10-04-attempt-1). All 45 packaged files under `valuation/` in the clean rebuild matched the pinned wheel byte for byte. The original historical replays used their own archived runtime separately.
+
+## R16-22 Dated output dependency audit
+
+This addendum covers the installed ticker path. The original dictionary and its chapter dispositions remain scoped to M10. The chapter references use the existing verified topic index above. No new textual interpretation or policy approval is claimed.
+
+[Executable graph](../valuation/output_dependencies.py) · [Equations](METHODOLOGY.md#dated-output-dependencies) · [Method boundaries](METHOD-AUDIT.md#evidence-withdrawal)
+
+| Stage | Requirement and reason | Installed check |
+|---|---|---|
+| Common book and income | Accounting integrity. Establish the issuer, class, ownership, outside interests and income attribution independently of price. Temporary capital sits outside permanent equity. Shares are units, never the common stock dollar column. | `ledger_repository.snapshot`, `ledger_transform.reconcile_periods` and `share_checks`. `statement_election` requires a positive temporary amount and exact balance ties for its mezzanine election. |
+| Capital charge, residual, level | Chapters 2 and 3, accrual timing and price decomposition. Opening common book, explicit hurdle and sustainable forward common earnings are operands. | `anchor.level` checks the kernel and capitalization identity. Positive earnings, explicit payout and supported days are implementation limits. |
+| Dated per-share claim | Chapters 5 and 9, reinvestment and shareholder reporting. Establish outstanding units after financing, rights, carry and distribution timing. | `ledger_penman.forward` checks basis and reconciled share counts. `ticker_review.run` separately routes the opt-in retirement period through `period_sensitivity` and `dated_rights`. A statement-date scenario alone gives no dated authority. |
+| Close and inverse | Evidence and rights, then chapter 3 conditional expectations. | `financial_store.Archive.get` rechecks lineage and permissions. `ledger_market.verify` and `compare` bind the frozen claim. `required_growth.solve` rejects unstable opening prices, nonpositive residuals, inadmissible roots and failed repricing. |
+| Challenge | Chapters 5–7. Incremental returns, funding and finite duration are downstream scenarios. Comparable history is independently necessary for sustainability. | `funding.challenge` only adds grids after inversion. The ticker output does not establish sustainable growth by computing those grids. |
+| Special cases and controls | `operating_gap` and `ledger_penman.freeze` restrict scope. A specialist route requires a supported method. Movement and settlement checks can corroborate a claim without being operands. | `equity_diagnostic.column` and `output_dependencies.quarter` preserve unknowns. An unexplained settlement affecting allocation or net delivery reopens ownership or forecast inputs. |
+
+The graph traces necessary conditions, including the stricter installed release gates. An empty missing set is never approval. The separate private matrix binds original periods, columns, equations, direct corroboration and outstanding decisions. Reopen on amendments, unit or class changes, rights withdrawal or conflicting sources. Independent review of any new corroboration or recognition rule must precede use.

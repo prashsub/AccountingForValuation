@@ -33,3 +33,9 @@ For each matched numerator, compare `[B + (E − rB)/r]/S` with `E/(rS)` and car
 - Recheck profile, claims, source permissions, mapping, period, events, award basis, cash capacity and payout at every new cutoff. Reopen affected judgments on change. Removing scoped approval leaves the reference independent. Any new standard forecast policy needs its own independent review.
 
 No changes to default valuation, acquisition, approved assumptions, eligibility or benchmark credit follow from this audit.
+
+## Evidence withdrawal
+
+For the dated ticker path, `output_dependencies.evaluate` reports missing upstream conditions and `experiment` compares isolated and joint withdrawals without changing a financial decision. See `test_price_and_settlement_do_not_change_frozen_anchor` and `test_shared_gaps_and_unknown_endpoints`. Distinguish algebraic level value from permission to report the anchor. Equality with E/r in one constrained case gives no exemption from the common-claim proof or permission to select another engine.
+
+A revoked close removes comparison and downstream challenges. A withdrawn entitlement can suppress the dated estimate with the statement snapshot intact. A missing historical column endpoint leaves that diagnostic unmeasured. Independent proof of closing book does not certify gross movements. If the missing detail instead affects income allocation, share compensation or funding, reopen the corresponding upstream conditions as well. Unknown effects remain unbounded. Treat exact reported zero, missing observation and rounded dash separately. See [code and chapter crosswalk](PENMAN-AUDIT.md#r16-22-dated-output-dependency-audit).
