@@ -25,15 +25,19 @@ Use [issue #8](https://github.com/prashsub/AccountingForValuation/issues/8) for 
 
 **What growth does each price require, and can the business sustain it?** Start with reported facts, show the assumptions behind the no-growth anchor, then compare it with a compatible close. When the evidence runs out, show the exact missing input or judgment and how to correct it.
 
-**Next outcome · [Turn reported evidence into defensible common-share valuations](ACCEPTANCE.md#common-share-recovery).** The [installed portfolio run](docs/PROGRESS.md#r16-11-installed-portfolio-gate) improved statement coverage without a new priced result. Normalization was the most frequent first failure. Under [#10](https://github.com/prashsub/AccountingForValuation/issues/10), reconcile common ownership and separately review the dated assumptions for claims that already reconcile. Fetch additional originals only when they can answer a specific unresolved question.
+**First priorities · [Penman dependency audit and reusable accounting knowledge](ACCEPTANCE.md#valuation-dependencies-and-accounting-knowledge).** The [class-level review](docs/PROGRESS.md#r16-13-class-level-checks) verified more movements without establishing a new claim. Determine which missing items actually prevent a stated calculation, then use the best supported cases to test transfer. Under [#10](https://github.com/prashsub/AccountingForValuation/issues/10), start the audit first and make the repository independently actionable. Keep one writer and one active automatic task.
 
-| Local work | Evidence of progress |
+| Task | Deliverable |
 |---|---|
-| R16-12 · Case inventory | Every original request has a disposition, independently observable gaps, dependencies and a next test. |
-| R16-13 · Common equity | A reusable bridge reconciles equity, shares, awards, distributions and earnings available to common across issuers. |
-| R16-14 · Accounting investigation | Compare source-linked suggestions from a desktop assistant with unaided review on difficult filings. Measure time, errors and correct recoveries. This experiment stays outside the production path. |
-| R16-15 · Dated eligibility | Independently assess changes between the statement date and the cutoff, quantify supportable uncertainty and preserve justified refusals. |
-| R16-16 · Installed validation | Reproduce the complete request inventory and fixed ordinary-company benchmark separately. Report actual gains and remaining blockers against R16-11 and the charter. |
+| R16-22 · Penman methodology audit | Trace each refusal to the affected output, source, accounting requirement or implementation choice. Quantify which outcomes could change with specific evidence. |
+| R16-17 · Knowledge repository | Preserve investigations, generic rules, exceptions, rejected interpretations and their evidence as separate versioned records. |
+| R16-18 · Pattern matching | Identify eligible patterns from financial structure, resolve conflicts and abstain safely when scope or evidence differs. |
+| R16-19 · Investigation retrieval | Retrieve comparable precedents and counterexamples offline. Prepare source-linked proposals and an evaluation harness without enabling model access. |
+| R16-20 · Rule promotion | Require independent approval, transfer evidence, near-miss rejection, revocation and rollback before automatic application. |
+| R16-21 · Transfer benchmark | Compare gains from shared rules against both fresh processing and same-issuer replay. Measure correct transfers, false applications and human effort. |
+| R16-23 · Portfolio reassessment | Compare the installed workflow on frozen inputs with the rules disabled and enabled. Report gains, remaining dependencies and next decisive tests for each output. |
+
+Start from retained, permitted evidence. Prioritize one pattern that resolves a real accounting problem for a different issuer. A rule library alone cannot establish transfer. The [R16-23 comparison](ACCEPTANCE.md#valuation-dependencies-and-accounting-knowledge) informs the [common-share recovery work](ACCEPTANCE.md#common-share-recovery). It cannot certify the outstanding ownership proof, substitute for R16-16 or release the [isolated study](docs/PROGRESS.md#r16-14-interpretation-study-boundary).
 
 The [intermediate coverage test](ACCEPTANCE.md#portfolio-coverage-recovery) still requires at least 80% completeness for each statement, 50% common claims, 15 defensible Penman dates and 10 valid inversions spanning at least five issuers. Require zero needless downloads and zero repeated intervention on unchanged valid decisions. Keep the [charter scorecard](CHARTER.md#product-scorecard) and independent R16-04 review intact.
 
