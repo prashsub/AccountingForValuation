@@ -269,3 +269,49 @@ def test_partial_http_body_is_a_failed_attempt_without_logging_bytes(tmp_path):
     raw = (tmp_path / "requests.jsonl").read_bytes()
     assert b"failed" in raw and b"payload" not in raw
     assert Budget(tmp_path, 2).calls == 1
+
+
+def test_numeric_cover_date_needs_matching_transform_and_period():
+    from valuation.ledger_admission import validate_primary
+
+    doc = dict(form="10-K", end="2025-12-03")
+    original = cover("10-K", end=doc["end"])
+    date_field = b'<ix:nonNumeric name="dei:DocumentPeriodEndDate"'
+    numeric = original.replace(
+        date_field,
+        date_field
+        + b' xmlns:t="http://www.xbrl.org/inlineXBRL/transformation/2020-02-12" format="t:date-month-day-year"',
+    ).replace(b"2025-12-03</ix:", b"12/3/2025</ix:")
+    validate_primary(numeric, doc, "0000000001")
+    for bad in (
+        numeric.replace(b"12/3/", b"3/12/"),
+        numeric.replace(b"2020-02-12", b"2020-02-11"),
+        numeric.replace(b"date-month-day", b"date-day-month"),
+        numeric.replace(b"12/3/", b"12/003/"),
+        original.replace(b"2025-12-03</ix:", b"12/3/2025</ix:"),
+    ):
+        with pytest.raises(ValueError):
+            validate_primary(bad, doc, "0000000001")
+
+
+def test_trailing_xdx_comments_must_be_intact_and_counted():
+    from valuation.ledger_admission import check_member, validate_primary
+
+    end = b"\n<!-- Field: Set; Name: xdx; ID: xdx_08B_extensions -->\n<!-- eJxFjd0K -->\n"
+    original = cover("8-K/A") + end
+    url = "https://www.sec.gov/Archives/edgar/data/1/000000000125000001/event.htm"
+    link = url.removeprefix("https://www.sec.gov")
+    page = f'<tr><td>1</td><td>event</td><td><a href="{link}">event.htm</a></td><td>8-K/A</td><td>{len(original)}</td></tr>'.encode()
+    script = b'<script type="text/javascript"  src="/assets/a"></script>'
+    delivered = original.replace(b"</body>", script + b"</body>")
+    check_member(page, url, delivered, "8-K/A")
+    validate_primary(delivered, dict(form="8-K/A", end="2025-12-19"), "0000000001")
+    for bad in (
+        delivered[:-6],
+        delivered.replace(b"xdx_08B", b"other__"),
+        delivered.replace(b"eJxF", b"<x/>"),
+        delivered.replace(b"eJxF", b"eJxFX"),
+        delivered + end,
+    ):
+        with pytest.raises(ValueError):
+            check_member(page, url, bad, "8-K/A")

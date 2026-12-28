@@ -5,6 +5,13 @@ from datetime import datetime
 
 from .bundles import check
 
+# A filing can end with two inert XML comments outside the HTML root. They
+# remain part of the indexed length. Never decode, execute or discard them.
+XDX = (
+    rb"\r?\n<!-- Field: Set; Name: xdx; ID: xdx_08B_extensions -->"
+    rb"\r?\n<!-- [A-Za-z0-9+/]+=* -->\s*\Z"
+)
+
 
 def check_member(index, url, body, form=None):
     """Bind each response to its unique accession path, document type and listed length."""
@@ -36,6 +43,9 @@ def check_member(index, url, body, form=None):
         # SEC delivery can append a single empty script just before the closing body.
         # Compare without it, preserving the received bytes for hashing and extraction.
         end = rb"</body>\s*</html>\s*\Z"
+        if form in ("8-K", "8-K/A") and re.search(rb"</html>" + XDX, body):
+            check(len(re.findall(rb"<script\b", body, re.I)) == 1, "unexpected delivery script")
+            end = rb"</body>\s*</html>" + XDX
         if form.startswith("EX-") and body.startswith(b"<DOCUMENT>"):
             filename = re.escape(urlsplit(url).path.rsplit("/", 1)[1].encode("ascii"))
             header = (
@@ -72,16 +82,33 @@ def validate_primary(raw, report, cik):
         report["form"] in {"10-K", "10-Q", "8-K", "10-K/A", "10-Q/A", "8-K/A"}
         and b"\x00" not in raw
         and b"<!ENTITY" not in raw
-        and raw.rstrip().lower().endswith(b"</html>"),
+        and (
+            raw.rstrip().lower().endswith(b"</html>")
+            or (report["form"] in ("8-K", "8-K/A") and re.search(rb"</html>" + XDX, raw))
+        ),
         "incomplete or unsupported primary",
     )
     try:
-        parser = ET.iterparse(BytesIO(raw), events=("start-ns", "end"))
+        parser = ET.iterparse(BytesIO(raw), events=("start-ns", "end-ns", "end"))
         namespaces = {}
+        bindings = []
+        numeric_dates = set()
         for kind, value in parser:
             if kind == "start-ns":
                 prefix, uri = value
                 namespaces.setdefault(prefix, set()).add(uri)
+                bindings.append(value)
+            elif kind == "end-ns":
+                bindings.pop()
+            elif value.get("format", "").endswith(":date-month-day-year"):
+                transform, _, local = value.get("format").partition(":")
+                if (
+                    transform
+                    and local == "date-month-day-year"
+                    and dict(bindings).get(transform)
+                    == "http://www.xbrl.org/inlineXBRL/transformation/2020-02-12"
+                ):
+                    numeric_dates.add(value)
         root = parser.root
     except (ET.ParseError, LookupError) as exc:
         raise ValueError("invalid primary XML") from exc
@@ -125,6 +152,14 @@ def validate_primary(raw, report, cik):
         field = " ".join(unescape("".join(node.itertext())).split())
         if name == "DocumentPeriodEndDate" and field.isascii():
             field = field.lower()
+            if "/" in field:
+                check(
+                    node in numeric_dates
+                    and re.fullmatch(r"[0-9]{1,2}/[0-9]{1,2}/[0-9]{4}", field)
+                    and not node.get("continuedAt"),
+                    "wrong primary",
+                )
+                field = datetime.strptime(field, "%m/%d/%Y").date().isoformat()
         check(field in expected[name], "wrong primary")
         found.add(name)
     check(found == expected.keys(), "missing cover")
