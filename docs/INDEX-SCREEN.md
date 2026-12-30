@@ -36,6 +36,8 @@ All rates are decimals. Ratios with undefined or nonpositive denominators remain
 
 ## Optional price input
 
+For a single-session comparison with explicit grants and an earnings-only ranking, use the [private comparison reader](INDEX-MARKET.md).
+
 Use `--prices ../quotes.json` only with authorized same-claim raw closes. Supply a JSON array with one record per symbol, fields `symbol`, zero-padded string `cik`, `accession`, ISO `session`, positive numeric `close`, `basis` equal to `raw USD`, `source`, and explicit booleans `permitted`, `same_claim`, `split_checked` and `events_checked`. These are caller attestations. Independently check the exchange calendar and intervening distributions, financing and corporate actions. The session must follow the filing and precede or equal the review date. Supply nonnegative absolute per-share uncertainty bounds `book_error` and `eps_error` for inversion.
 
 The premium fraction is (price minus anchor) divided by price. The implied growth of perpetual residual earnings is r minus residual divided by (price minus B). Use rational arithmetic on the supplied decimal amounts, including original equity and shares. Suppress inversion when the absolute price-to-book dollar gap is at most book_error plus half a cent or the absolute residual is at most eps_error plus r times book_error, on incompatible signs, outside the existing solver policy or if the result fails to reprice within one cent. Report the age of the book. Growth is conditional on the annual proxy and hurdle. It is not expected EPS growth. An absent quote leaves the standalone calculation in place.
