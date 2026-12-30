@@ -1350,3 +1350,19 @@ test_specialist_scope and test_immutable_input passed. Verified the frozen 503-l
 ## R16-42 Price gap and research ranking
 
 Six offline index comparison tests passed, including test_research_receipts_and_withdrawal, test_receipt_conflict_review_timing_and_boundaries and test_one_session_ranking_and_replay. The 23 focused checks covered the existing annual and market controls. Receipt tests use invented amounts and confer no price permissions. Await independent method review and separate source selection.
+
+## R16-38 Private SEC selection
+
+The owner selected dated unadjusted USD closes explicitly reported in public SEC filings for private screening only on December 30. Match the common claim and verify split and event history. No other provider, publication of prices, automated job or commercial use was approved. The source choice is separate from receipt verification and the resulting coverage.
+
+## R16-43 Independent comparison review
+
+The independent read-only reviewer accepted local 5c6707d8c93dd7b70413566b7f4ec65265d3cd0d, tree d8a800ae55c59ca116df5440391b07eb16cf3257 for the opt-in method. An earlier challenge found unequal floating point rounding for identical price gaps at 09c6d93. test_exact_price_gap_agrees_across_earnings_and_book reproduced it. The reviewer confirmed 24 focused passes, 120 decimal calculations, four alphabetical tie groups, six independent refusals and zero ranks without receipts. The reviewer verified all 104 specialist cases, 64 returns, 192 parent residuals, 27 cash flows and 12 ratios. No price permissions, issuer events, specific quotes, deployment or investment decisions were verified by that review.
+
+## R16-44 Private market trial
+
+The installed package matching GitHub 95d865d61aaa6f8a67cc149533c60841399e8ae6 reproduced the [first session](INDEX-MARKET.md#first-session) on the workstation. Of 13 dated closing statements in SEC public filings, ten tier B price comparisons passed, three distribution cases were withheld and two companies supported growth at 8%, 10% and 12%. The selected group cannot represent the index. Source and wheel outputs matched byte for byte. Removing all grants in a separate replay removed all prices. Restoring them returned the same ID. The original annual files remained unchanged. Decimal recomputation checked all 30 gaps, their fractions, ordering and six repricings.
+
+Each suite passed 741 tests, 16 boundary, 25 planner, 16 diagnostics, two sensitivity, 53 and 65 archived checks, and ten knowledge checks. The existing archived pytest parameterization warning remains. Wheel contents and install paths checked. Demo, dated scan, reversals, price isolation and replay passed. No market data, local grants, generated results or credentials were staged. The scorecard remains 500 attempted, 349 usable histories, 117 book cases and two growth comparisons versus 500, 450, 400 and 375 targets. Keep #10 open. Forecasting and interface expansion remain on hold.
+
+The independent reviewer also checked the local extracts and all 13 amounts and locators against the private receipts. Ten ranks, 30 gaps and fractions, six implied growth results and all hold counts agreed. This separate check did not reverify public pages, source rights or corporate actions.

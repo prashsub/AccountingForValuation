@@ -33,3 +33,23 @@ The report directory has a complete `comparisons.csv`, ranked `research.csv`, se
 Flat earnings value is reported annual basic EPS divided by the required return. The dollar gap is raw close minus benchmark and its signed fraction divides that gap by price. A negative gap means price is below the benchmark. Rank ascending by fraction at 10% and then by symbol. Show all three hurdles even when inversion is withheld. Only compatible book cases use the [existing conditional residual growth solver](INDEX-SCREEN.md#optional-price-input). Historical book and repeated annual earnings remain fixed proxies. No interim roll-forward, dividend carry, investment decision or estimated future return is implied.
 
 For financials, show parent net income divided by opening parent equity and parent income less the 8%, 10% or 12% charge on that equity. This includes preferred capital where applicable. It cannot establish a return to common holders. REITs show consolidated cash flow from operations and, when positive common cash payments are directly reported, the ratio to those payments. This omits important cash demands including capital expenditure, financing and other claims. It cannot substitute for [Nareit FFO](https://www.reit.com/glossary/funds-operation-ffo), AFFO or a distribution safety assessment. Neither group enters the common-share ranking.
+
+## First session
+
+The December 30, 2026 local trial applied the December 18 session to the frozen December 27 roster. The owner authorized private use of explicitly stated closes in public SEC filings. The selected filings are a convenience sample with limited coverage. No broad daily feed, index backtest, manual scenario or price redistribution is implied.
+
+| Stage | Distinct companies |
+|---|---:|
+| Processed across 503 listings | 500 |
+| Positive flat earnings benchmarks | 348 |
+| No reviewed session observation among those | 335 |
+| Dated SEC closing observations reviewed | 13 |
+| Withheld for detached, unpaid distributions | 3 |
+| Ranked comparisons, all indicative tier B | 10 |
+| Ranked with no common book proxy | 7 |
+| Ranked with book but no convergent inverse | 1 |
+| Implied growth supported at all three rates | 2 |
+
+The investor should interpret a missing comparison as a data gap. Ranking covered 2% of issuers. Financial reach remains below the charter targets. The 104 specialist cases were reported separately. Of 77 financial companies, 64 supported parent equity returns. All 27 REITs reported operating cash flow and 12 permitted the common cash payment ratio. No specialist is included in the ranking.
+
+The run tested revocation and restoration, exact replay, ranking and all 30 signed gaps. Six growth results repriced within a cent. The filings, split and distribution references, local review settings, ranks and numeric results stay private. See the [SEC reuse statement](https://www.sec.gov/files/about/webmaster-faq.htm). Review applicable permissions before using any additional source.
