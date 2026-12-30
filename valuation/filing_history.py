@@ -73,6 +73,15 @@ def read_rows(table):
 
 def window(sub, issuer, start, cutoff, source):
     """Validate one inclusive filing interval. Release is strictly before cutoff day."""
+    return _search(sub, issuer, start, cutoff, source, None)
+
+
+def incorporated_rows(sub, issuer, cutoff, accessions):
+    """Positive leads only. Never supply a negative search proof for partial history."""
+    return _search(sub, issuer, date.min.isoformat(), cutoff, sub.sha, set(accessions))
+
+
+def _search(sub, issuer, start, cutoff, source, wanted):
     try:
         require(isinstance(sub, Submissions) and sub.body == digest(sub) and sub.sha == source)
         require(str(int(sub["cik"])).zfill(10) == issuer and day(start) <= day(cutoff))
@@ -101,16 +110,27 @@ def window(sub, issuer, start, cutoff, source):
             )
             observed = instant(receipt["observed"])
             receipts = receipt["pages"]
+        unavailable = []
         used = {}
         for name, (left, right, count) in ranges.items():
             if right < start or left >= cutoff:
                 continue
             reason = f"Verify the submissions history page covering {left} through {right}."
+            if wanted is not None and name not in receipts:
+                unavailable.append((left, right))
+                continue
             require(name in receipts, reason)
             receipt = receipts[name]
             require(receipt["url"] == BASE + name, reason)
             stamp = instant(receipt["observed"])
-            page = read_rows(json.loads(member(sub.catalog.parent, receipt)))
+            try:
+                raw = member(sub.catalog.parent, receipt)
+            except FileNotFoundError:
+                if wanted is None:
+                    raise
+                unavailable.append((left, right))
+                continue
+            page = read_rows(json.loads(raw))
             dates = [r["filingDate"] for r in page.values()]
             require(len(page) == count and min(dates) == left and max(dates) == right, reason)
             for acc, row in page.items():
@@ -128,8 +148,14 @@ def window(sub, issuer, start, cutoff, source):
         selected = {}
         for acc, row in rows.items():
             filed = row["filingDate"]
+            if wanted is not None and (
+                acc not in wanted or any(left <= filed <= right for left, right in unavailable)
+            ):
+                continue
             if start <= filed < cutoff and available(filed, row["acceptanceDateTime"]) <= cutoff:
                 selected[acc] = row
+        if wanted is not None:
+            return selected
         proof = dict(
             catalog=sub.catalog.stem if sub.catalog else None,
             version="filing-window-1",

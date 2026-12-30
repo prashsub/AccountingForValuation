@@ -9,7 +9,7 @@ from .annual_anchor import inspect as anchor
 from .annual_feed import release
 from .annual_notes import primary_xml, text
 from .bundles import check
-from .filing_history import Submissions, window
+from .filing_history import Submissions, incorporated_rows
 from .history import digest
 from .inline_inventory import member
 
@@ -69,33 +69,44 @@ def cover(tree, doc):
 
 def leads(incorporated, submissions, issuer, cutoff):
     """Resolve only observed accession identities. A filing date is not an effective date."""
-    records = {}
-    if submissions:
-        try:
-            earliest = min(submissions["filings"]["recent"]["filingDate"])
-            records = window(submissions, issuer, earliest, cutoff, submissions.sha).rows
-        except common_book.ERRORS:
-            pass
     found = {}
     for role, urls in incorporated.items():
         for url in urls:
             common_book.link_for(url, issuer, url)
             raw = url.split("/")[-2]
             accession = f"{raw[:10]}-{raw[10:12]}-{raw[12:]}"
-            row = records.get(accession)
             item = dict(
                 accession=accession,
                 url=url,
                 role=role,
-                filed=row["filingDate"] if row else None,
-                submissions=submissions.sha if row else None,
+                filed=None,
+                submissions=None,
             )
             previous = found.setdefault((role, accession), item)
             check(item == previous, "Conflicting instruments in the same accession.")
+    if submissions and found:
+        try:
+            rows = incorporated_rows(submissions, issuer, cutoff, (acc for _, acc in found))
+        except common_book.ERRORS:
+            rows = {}
+        for (_, acc), item in found.items():
+            if acc in rows:
+                item.update(filed=rows[acc]["filingDate"], submissions=submissions.sha)
     return list(found.values())
 
 
-def portable_snapshot(doc, raw, report, annual, folder, entry):
+def portable_submissions(folder, entry, issuer, exports):
+    """Attach a history catalog only to the exact annual submissions capture."""
+    raw = member(folder, entry["submissions"])
+    export = (exports or {}).get(issuer)
+    if export and export[1].catalog is not None:
+        _, bound, ids = export
+        check(bound.sha == ids[1] == entry["submissions"]["sha256"], "Stale filing history.")
+        return Submissions(raw, bound.catalog)
+    return Submissions(raw)
+
+
+def portable_snapshot(doc, raw, report, annual, folder, entry, exports=None):
     review = doc["normalization"]["review"] or {}
     key = dict(
         issuer=annual.issuer,
@@ -115,7 +126,7 @@ def portable_snapshot(doc, raw, report, annual, folder, entry):
     result = dict(identity=key, annual=digest(asdict(annual)))
     try:
         try:
-            sub = Submissions(member(folder, entry["submissions"]))
+            sub = portable_submissions(folder, entry, annual.issuer, exports)
         except common_book.ERRORS:
             sub = None
         refs = leads(report["incorporated"], sub, annual.issuer, annual.available)
@@ -209,7 +220,7 @@ def allocate(row, doc, ledger, raw, claims, exports, folder, entry, show):
             economics["id"] if roll else None,
             extra["id"],
         )
-        snapshot = portable_snapshot(doc, raw, economics, annual, folder, entry)
+        snapshot = portable_snapshot(doc, raw, economics, annual, folder, entry, exports)
     claim = common_book.allocate(snapshot, parent, claims, exports)
     row["claim"] = claim
     summary = dict(

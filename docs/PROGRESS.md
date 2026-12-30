@@ -1253,3 +1253,7 @@ Source and clean installed suites passed 704 each, planner 25, boundary 16 and d
 ## R16-24 Class amendment item matching
 
 Under #10, whitespace around a comma-separated item could hide an unreviewed class event. Match the three complete item codes after trimming and keep raw review equality. The three padded variants in test_preopening_amendment_cannot_be_dropped_or_moved_to_another_accession failed before repair and passed afterwards. The original compact case, stale reviews and test_padded_unrelated_items_leave_window_unchanged passed. The two partition failures remain for R16-25.
+
+## R16-25 Incorporated filing history
+
+Under #10, test_mixed_leads_preserve_recent_when_unrelated_page_is_missing and test_empty_recent_and_acceptance_boundaries now pass. Portable evidence binds the catalog to the same submissions bytes. Exact positive lookups inspect available historical partitions and withhold a filing if a missing page overlaps it. An incomplete search cannot produce an amendment proof. The two formerly failing archived cutoffs now resolve the original accession and lose it on page withdrawal. All 65 expanded archive cases passed locally with one existing pytest warning.

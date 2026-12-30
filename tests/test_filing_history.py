@@ -5,7 +5,8 @@ import json
 
 import pytest
 
-from valuation.filing_history import FilingGap, Submissions, window
+from valuation.annual_evidence import leads, portable_submissions
+from valuation.filing_history import BASE, FilingGap, Submissions, window
 from valuation.forecast_bridge import events
 from valuation.history import digest
 
@@ -160,3 +161,69 @@ def test_padded_unrelated_items_leave_window_unchanged(tmp_path):
     record = dict(terms_from=FIRST, amendments=review)
     proof = amendments(snap, record, {ISSUER: (None, sub, [None, sub.sha])}, LAST)
     assert proof == window(sub, ISSUER, FIRST, LAST, sub.sha).proof
+
+
+def instrument_dates(sub, cutoff="2026-11-06"):
+    urls = []
+    for i in (0, 1):
+        raw = columns(i)["accessionNumber"][0].replace("-", "")
+        urls.append(f"https://www.sec.gov/Archives/edgar/data/789019/{raw}/instrument.htm")
+    items = leads({"description": urls}, sub, ISSUER, cutoff)
+    assert all(x["submissions"] == (sub.sha if x["filed"] else None) for x in items)
+    return [x["filed"] for x in items]
+
+
+def test_mixed_leads_preserve_recent_when_unrelated_page_is_missing(tmp_path):
+    sub, path = split(tmp_path)
+    assert instrument_dates(sub) == [FIRST, LAST]
+    raw = path.read_bytes()
+    path.unlink()
+    assert instrument_dates(sub) == [None, LAST]
+    path.write_bytes(raw)
+    assert instrument_dates(sub) == [FIRST, LAST]
+    path.write_bytes(raw + b" ")
+    assert instrument_dates(sub)[0] is None
+
+
+def test_empty_recent_and_acceptance_boundaries(tmp_path):
+    empty = {k: [] for k in columns(1)}
+    sub, _ = split(tmp_path, recent=empty)
+    assert instrument_dates(sub, LAST) == [FIRST, None]
+    assert instrument_dates(sub, FIRST) == [None, None]
+    late = dict(columns(0), acceptanceDateTime=columns(1)["acceptanceDateTime"])
+    sub, _ = split(tmp_path, recent=empty, page=late)
+    assert instrument_dates(sub, LAST) == [None, None]
+    assert instrument_dates(sub) == [FIRST, None]
+    assert instrument_dates(sub, "2026-11-08") == [None, None]
+
+
+def test_conflicting_or_unbound_incorporation_stays_unresolved(tmp_path):
+    conflict = dict(columns(0), filingDate=[LAST], items=["5.02"])
+    sub, _ = split(tmp_path, recent=conflict)
+    assert instrument_dates(sub)[0] is None
+    sub, _ = split(tmp_path, filingCount=2)
+    assert instrument_dates(sub, LAST)[0] is None
+    sub, path = split(tmp_path, recent=columns(0))
+    path.unlink()
+    assert instrument_dates(sub)[0] is None
+
+
+def test_portable_lead_uses_only_the_matching_bound_export(tmp_path):
+    sub, path = split(tmp_path)
+    url = BASE + "CIK" + ISSUER + ".json"
+    original = tmp_path / "objects" / digest(url) / "raw"
+    original.parent.mkdir(parents=True)
+    original.write_bytes(json.dumps(sub).encode())
+    entry = dict(submissions=dict(url=url, sha256=sub.sha))
+    exports = {ISSUER: (None, sub, [None, sub.sha])}
+
+    def dates():
+        return instrument_dates(portable_submissions(tmp_path, entry, ISSUER, exports))
+
+    assert dates() == [FIRST, LAST]
+    exports[ISSUER][2][1] = "stale"
+    with pytest.raises(ValueError):
+        dates()
+    exports[ISSUER][2][1] = sub.sha
+    path.unlink()
+    assert dates() == [None, LAST]
