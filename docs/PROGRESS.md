@@ -1263,3 +1263,26 @@ Under #10, test_mixed_leads_preserve_recent_when_unrelated_page_is_missing and t
 Under #10, test_precision_diagnostic_keeps_all_bounds_without_choosing_a_value and test_conflict_diagnostic_refuses_mixed_bases_and_missing_precision guard the comparison. With the package installed, run `python -I tools/check_statement_recovery.py STORE RIGHTS FINANCIAL_ID CUTOFF` offline and keep its JSON private. It reopens the snapshot, rebuilds each primary period and reports alternatives, cash and income captions and closing share checks separately.
 
 All 46 conflict groups across 11 dates had overlapping ranges. No amount was elected. A broader productive asset caption appeared in all 26 missing capital expenditure slots, but the two captions also coexist and can differ. Of 20 missing sales slots, 10 had general revenues and 10 had a tax-inclusive caption. The 10 alternate pretax slots also need scope review. test_cash_caption_overlap_never_supplies_a_capex_value and test_treasury_diagnostic_requires_all_three_points guard against substitution. No changes to claim treatment or coverage rules.
+
+## R16-27 Filing impact and portfolio replay
+
+Under #10, the source and fresh installation each passed 715 application, 25 planner, 16 boundary, 16 diagnostic and 10 knowledge tests. Both passed 108 sensitivity cases and all 65 unchanged archived tests, including the three previously failing cases. One pre-existing pytest deprecation warning remains in the archived geometric grid. Offline CLI values, earlier cutoff, decision reversal, replay and report comparisons passed.
+
+Historical replay only. Reconstructed 50 histories with 3,550 dated filing occurrences including 2,542 current reports and amendments. Event selection was unchanged. Across 24 dates, both builds returned identical diagnostics for 120 period slots. All 72 previously captured equity comparisons matched. Of 120 closing share checks, 85 lacked inputs, 19 balanced, 15 showed outstanding equal to issued despite treasury shares and one had a different discrepancy. The private control withheld on revoked rights, early cutoff, issuer mismatch, altered observations and changed mapping. Restoration reproduced the original.
+
+| Retained evidence | Priority | Development |
+|---|---:|---:|
+| Valid implied growth, first pass | 0/44 | 0/12 |
+| Valid implied growth, assisted | 2/44 | 1/12 |
+| Valid implied growth, refresh | 2/44 | 1/12 |
+| Verified identity | 40/44 | 12/12 |
+| Valid profiles per verified issuer | 20/20 | 6/6 |
+| Eligible filing histories | 38/44 | 12/12 |
+| Reconciled after assistance | 5/44 | 1/12 |
+| Conditional or indicative estimates | 2/44 | 1/12 |
+| Compatible tier B closes | 2/2 | 1/1 |
+| Traceable results | 2/2 | 1/1 |
+
+No additional exclusions or approvals. The installed replay used fresh local copies and the same 23 and 5 historical assistance records respectively. Analyst time is unknown. The unassisted run produced no reconciliations or estimates. All six runs matched the retained plans, accounts, reports, quotes, outcomes and run identifiers. Both refreshes used reads and cache hits only, with zero repeated decisions, downloads, invalidations or unexplained failures.
+
+Statement normalization remains the first obstacle at 15 priority and 9 development dates. For R16-28, independently verify the filing changes and compare conflicting amounts to the statement face and notes, including a disjoint or changed-vintage control, before deciding on any accounting rule. Common ownership evidence and coverage thresholds remain open. No live acquisition, blind evaluation, forecasting or UI work.
