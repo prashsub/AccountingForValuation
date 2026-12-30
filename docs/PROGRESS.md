@@ -1298,3 +1298,17 @@ The [independent reviewer](reviews/c7dec6b/README.md) accepted c7dec6be19ebb2454
 ## R16-30 Provisional statement amounts
 
 Under #10, the [optional statement view](INTAKE.md#inspecting-alternate-statement-captions) isolates source-linked cash and revenue proposals from approved amounts. test_investing_candidate_rejects_overlap_unexplained_difference_and_wrong_sign, test_detail_before_cost_requires_full_signed_tie and test_precision_center_does_not_elect_a_rounding_tie passed with the 28 targeted checks. The seen development cases produced 26 cash and ten general revenue candidates. Ten tax-inclusive revenue slots and ten pretax slots preceding equity-method results stayed withheld. No changes to reported amounts, mappings, decisions, forecasts or prices.
+
+## R16-31 Normalization replay
+
+Under #10, source and fresh wheel at [f4456c1](https://github.com/prashsub/AccountingForValuation/commit/f4456c129935a7dd153214507cb71225475e268d) each passed 722 application, 16 boundary, 25 planner, 16 diagnostic and 10 knowledge tests, 108 sensitivities and 65 unchanged archive cases. The geometric grid retains its pytest deprecation warning. Package contents matched all 184 tracked application files. Installed CLI demo, earlier cutoff, HTML and JSON, decision reversal and replay passed.
+
+Run the [private command](INTAKE.md#inspecting-alternate-statement-captions) with and without the flag against the same dated financial IDs. Across 24 seen dates and 120 period slots, the two builds produced byte-identical evidence. Removing the additional view matched the earlier results in every slot. Three direct on/off replays, modified captions, changed subtotals, revoked local access, premature cutoff, wrong issuer and changed source bytes exercised withdrawal and restoration on copies. Both share-count boundary cases and all other conflicting amounts remain unelected.
+
+The 26 equipment proposals represent 18 distinct document contexts across six development dates. All three coexisting purchase presentations were withheld. Ten general revenue proposals represent seven distinct document contexts across two development dates. These eight statement dates are opportunities pending review. Ten tax-inclusive slots need a tax bridge. Ten alternate pretax presentations tied through tax and equity-method results but do not establish the requested pretax definition. No approved statement or valuation gains.
+
+The retained unassisted and assisted results remain the [R16-27 baseline](#r16-27-filing-impact-and-portfolio-replay). This revision reran installed refreshes on disposable copies. All results, reports and run identifiers matched. Valid inversions remained 2/44 priority and 1/12 development, with 420 and 146 cache hits respectively, zero new financial calculations, repeated interventions or downloads. The workflow still republishes local plan and request metadata. The historical timing field exists only in the reference wrapper. No new analyst time measurement, live acquisition or unseen evaluation. Normalization remains the first stop on 15 priority and nine development dates.
+
+## R16-32 Independent normalization review
+
+The [separate reviewer](reviews/f4456c1/README.md) independently reproduced all 36 calculations on f4456c129935a7dd153214507cb71225475e268d and accepted the optional diagnostic report. No default mapping, claim, valuation or coverage change was approved.
