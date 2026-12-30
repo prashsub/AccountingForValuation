@@ -1,5 +1,7 @@
 # AccountingForValuation
 
+**Current priority** · [Screen the S&P 500](CHARTER.md) and [reproduce the annual earnings control](docs/INDEX-CONTROL.md). Report earnings-only results separately from book-based screens and detailed research.
+
 [Product charter](CHARTER.md) · [Milestones](ROADMAP.md#v1-shipping-plan) · [Implementation queue](BACKLOG.md)
 
 The local workflow supports assisted research on eligible operating companies. [Read financial statements and compare methods](docs/ADR-014.md#use-the-installed-reader) from a private ticker run. Review gaps before relying on any result. Issuer profiles preserve prior decisions for revalidation. Unfamiliar tickers can still require assistance. Governed Databricks review remains planned.

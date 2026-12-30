@@ -1,10 +1,34 @@
-# From ticker to investment review
+# Screen the S&P 500 from public filings
 
-**Product charter · December 26, 2026** · [Vision](VISION.md#v1-definition-of-done) · [Roadmap](ROADMAP.md#v1-shipping-plan) · [Work queue](BACKLOG.md) · [Product issue](https://github.com/prashsub/AccountingForValuation/issues/8)
+**Product charter · December 30, 2026** · [Implementation queue](BACKLOG.md) · [Screening method](docs/INDEX-SCREEN.md)
 
-An investor enters a ticker and a review date. The system explains what existing earnings support, how much of the dated price depends on growth, what that growth demands of the business and what changed since the last review. Every material number leads back to the evidence available at the time. Review periodically and after material filings. Keep forecasts small, explicit and independent of market prices.
+The first deliverable is a repeatable table covering the entire dated S&P 500 roster. An investor can see five annual observations, a no-growth earnings benchmark at three required returns, the assumptions behind it and any reason to investigate further. Keep companies with missing data in the table. Measure progress in distinct companies served.
 
-## What we can prove today
+## Product scorecard
+
+| Outcome | Target per 500 companies |
+|---|---:|
+| Attempted with identity and reason for missing data | 500 |
+| Usable five-year financial history | 450 |
+| Preliminary no-growth benchmarks | 400 |
+| Valid market comparisons with implied growth, after price integration | 375 |
+
+Count each CIK once and report listing counts separately. Publish the basic EPS capitalization count separately from the count with a valid common book and residual earnings calculation. Report the number of missing and specialist cases and the three most frequent barriers. Record additions and losses between snapshots. Never count repeated dates, rates, classes or limited EPS-only indications as additional book-based screens. Preserve the roster vintage. Current membership cannot establish historical index membership.
+
+## Delivery plan
+
+1. **Public statements.** Start with bulk SEC Company Facts and dated filing metadata. Persist the originals and standardized annual observations locally. Refresh changed evidence, preserve prior snapshots and trace each selected field back to its filing.
+2. **Preliminary screening.** Calculate only what the inputs support. Show the flat earnings assumption and the 8%, 10% and 12% sensitivities. A missing cash flow line cannot prevent an otherwise supported earnings calculation. Uncertain ownership, units, splits or periods limit dependent outputs.
+3. **Price comparison.** Freeze price-independent results before matching a permitted close to a specific security and review date. Explain the premium and implied perpetual growth in residual earnings. Preserve standalone outputs without prices.
+4. **Deeper research.** Use the existing assisted workflow for selected companies, complex claims and accounting judgments. Keep its original ledger and acceptance targets. The index screen grants no rights to a purchase recommendation or promotion to an approved valuation.
+
+Use local Python and existing dependencies first. Keep the screening path optional. Require independent method review before adopting a financial policy. Record uncertainty, avoid invented zeroes, and retain evidence for failures. No expanded forecasting, UI, deployment, scheduled collection or paid service in the bulk sprint. The 400-company target measures book-based benchmarks. The older roadmap's platform and release conditions continue to govern those later activities.
+
+## Detailed research commitments
+
+The following December 26 baseline and acceptance criteria continue to apply to the detailed research workflow. They do not determine which financial fields the index screen may display.
+
+### What we can prove today
 
 [R14](docs/reviews/890c1fb/README.md) established a reviewed, assisted local workflow for eligible domestic operating-company common shares. A later filing supported business analysis but lacked the evidence for a second valuation. [R13](docs/MODULE-RELIABILITY.md) preserved independent financial reads and local metric lineage. Identification, reconciliation and valuation fell short of the R12 targets. Tests establish correctness for the cases exercised. Measure breadth separately.
 
@@ -17,7 +41,7 @@ An investor enters a ticker and a review date. The system explains what existing
 | An earlier estimate replayed successfully | Reproduce two independently supported estimates and closes for the same claim. Explain the difference and demonstrate a separate justified refusal. |
 | Local metric projections exist | Run the governed Databricks pipeline on real authorized evidence. Trace a metric through the dimensional model to a filing and test restricted access. |
 
-## Commitments
+### Commitments
 
 1. **Accept any symbol as a request.** Resolve issuer, security, class, venue and validity at the cutoff. Limit the initial valuation promise to [supported claims](docs/SUPPORT.md). Keep partial financials and explain missing inputs, conflicts and recovery steps. Treat specialist cases separately.
 2. **Remember the business.** Automatically provision one private profile per verified issuer. Scope alias histories and judgments to the right claim, dates and evidence. Expect assistance for roughly the first hundred companies. Record why a decision was needed, test general and industry patterns, and keep genuine exceptions local. No ticker-specific valuation code.
@@ -25,7 +49,7 @@ An investor enters a ticker and a review date. The system explains what existing
 4. **Keep accounting separate from price.** Freeze a conditional estimate and its assumptions before joining a compatible permitted raw close. Label the no-growth benchmark, valuation, premium, implied residual earnings growth and evidence for sustainability separately. A missing or revoked quote removes dependent conclusions. Never force an investment verdict.
 5. **Use one financial implementation.** The local package remains independently usable without cloud or brokerage access. The full review uses the same calculations over governed data, dimensions, metric views and dated relationships. Prove an investor can trace and challenge an answer before packaging.
 
-## Product scorecard
+### Detailed assisted scorecard
 
 Lead with **valid implied growth results divided by all in-scope security dates**. Report this fraction first without assistance and again after adjudication. A priced row with an invalid inverse stays in the denominator. Also report unique issuers and the counts below.
 
@@ -44,7 +68,7 @@ Freeze the existing benchmark and reserve separate unseen development and evalua
 
 Record first-pass, assisted and refresh runs separately, including actual analyst minutes, interventions, reused decisions, downloads, invalidations and the first unresolved reason. Use unknown for unmeasured effort. At each handoff record the largest remaining gap, its impact, the next test and who decides. Compare a fixed benchmark over time. Once a new issuer informs a fix, mark it as seen and use a fresh blind sample for future generalization claims.
 
-## Decision rights and delivery
+### Decision rights and delivery
 
 [Acceptance](ACCEPTANCE.md#v1-release-evidence) defines proof. [BACKLOG.md](BACKLOG.md) alone sets order, mode and status. A local module ships to the next module with versioned inputs and outputs, a positive case, a failure, recovery and independently reproducible evidence. Retain review gates for financial policy and exact revisions. A coverage miss keeps R16-04 open. Continue local correctness and coverage work. R19 and later milestones require independent coverage acceptance and an explicit owner decision to resume.
 

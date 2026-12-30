@@ -1312,3 +1312,7 @@ The retained unassisted and assisted results remain the [R16-27 baseline](#r16-2
 ## R16-32 Independent normalization review
 
 The [separate reviewer](reviews/f4456c1/README.md) independently reproduced all 36 calculations on f4456c129935a7dd153214507cb71225475e268d and accepted the optional diagnostic report. No default mapping, claim, valuation or coverage change was approved.
+
+## R16-33 Index control
+
+Under #10, the owner prioritized broad screening. The [control](INDEX-CONTROL.md) processed 503 listings for 500 CIKs from two pinned public inputs. The separate read-only method reviewer accepted positive reported EPS as an illustrative flat next-year proxy, subject to dated evidence and claim checks. The reviewer independently reproduced 354 positive diluted EPS cases with a 550-day limit and flagged a superseded filing. With the stricter 500-day limit the control retained 352. All 1,056 hurdle calculations reproduced the earnings inputs. No ending-share, market or detailed-ledger conclusions follow. This run exercised the control functions in V8. The workstation disconnected during the primary SEC download. The Node file wrapper, Python archive workflow and five-year coverage require separate execution.
