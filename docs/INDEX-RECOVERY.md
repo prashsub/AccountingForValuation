@@ -22,3 +22,19 @@ python -m valuation.index_recovery --run RUN --facts companyfacts.zip --archives
 ```
 
 Use a dedicated output directory. Omit grant, consent or approval to withdraw market results. A changed pin aborts publication. Check latest before using any copy. Retire superseded results. Five files identify coverage, run inputs, all listings (companies.csv), points (growth.csv) and conditional ranges (bounds.csv). Read before and after at 10%. The route identifies earlier filings. Read equity, denominator and proof together to understand each proxy. Growth and endpoints are annual fractions. A blank field indicates a hold or an inapplicable calculation.
+
+## November 12 recovery
+
+The December 27 roster contains 500 issuers and 503 listings. The earlier [November 12 screen](INDEX-IMPLIED.md#november-12-2026-results) is preserved. The new run keeps the same price session. Matching earlier annuals increased dated price comparisons from 301 to 322. Of 24 previously late filings, one retained a spin-off exclusion. The reader reselected the other 23, withheld two with nonpositive earnings and rematched 21. Ten yielded points and one yielded a range at 10%.
+
+| Hurdle | Points | Ranges only | Distinct companies with either | Held |
+|---|---:|---:|---:|---:|
+| 8% | 176 | 54 | 230 | 270 |
+| 10% | 157 | 48 | 205 | 295 |
+| 12% | 143 | 38 | 181 | 319 |
+
+At 10%, 107 prior points remained points. Twenty-nine prior ranges became points. Of 331 previously withheld issuers, 21 gained a point and 19 gained a range. Four previous ranges were withheld for divergent share counts. The remaining 29 prior ranges stayed ranges. There were 143 companies with points at all three rates.
+
+Of 157 points, 120 use reported fiscal shares, 29 use corroborated issued less treasury shares and eight use cover counts. Twenty of the original 107 estimates changed when a cover proxy was replaced by fiscal arithmetic. The other 87 were unchanged. By equity evidence, 38 points use exact common component ties, including four against consolidated equity. These counts overlap the denominator groups. Thirteen of 48 ranges include senior exposure and corroborated common EPS. Excluding those leaves 192 points or ranges. This distinction matters when comparing with the prior experiment.
+
+The largest remaining holds are specialists (104), no convergent solution (41) and nonpositive annual EPS (25). Additional quotes cannot resolve those cases. The annual book and reviewed growth scorecards are unchanged.
