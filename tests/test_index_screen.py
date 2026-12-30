@@ -155,3 +155,34 @@ def test_exact_uncertainty_boundaries(eps, price, b, e):
              permitted=True, events_checked=True, same_claim=True, split_checked=True,
              close=price, session="2026-03-16", source="test", book_error=b, eps_error=e)
     assert compare(s, q, AT)["points"][1]["reason"] == "indeterminate at supplied precision"
+
+def test_preferred_issued_zero_requires_direct_uncontested_report():
+    facts = sample()
+    gaap = facts["facts"]["us-gaap"]
+    original = gaap.pop("PreferredStockSharesOutstanding")
+    point = original["units"]["shares"][-1]
+
+    def check():
+        return screen(ITEM, annual(facts, AT))
+
+    for tag in ("PreferredStockSharesAuthorized", "PreferredStockParOrStatedValuePerShare"):
+        gaap[tag] = original
+        assert check()["confidence"] == "limited"
+    issued = gaap["PreferredStockSharesIssued"] = {"units": {}}
+    for edits in [dict(val=1), dict(end="2024-12-31"), dict(form="10-Q")]:
+        issued["units"] = {"shares": [dict(point, **edits)]}
+        assert check()["confidence"] == "limited"
+    issued["units"] = {"USD": [point]}
+    assert check()["confidence"] == "limited"
+    issued["units"] = {"shares": [point]}
+    assert check()["book_proxy"] == 50
+    assert check()["preferred_source"] == "preferred_issued_shares"
+    for tag in ("PreferredStockSharesOutstanding", "RedeemablePreferredStockSharesOutstanding"):
+        gaap[tag] = {"units": {"shares": [dict(point, val=1)]}}
+        assert check()["confidence"] == "limited"
+        del gaap[tag]
+    gaap["PreferredStockValue"] = {"units": {"USD": [dict(point, val=100)]}}
+    assert check()["confidence"] == "limited"
+    del gaap["PreferredStockValue"]
+    del gaap["CommonStockSharesOutstanding"]
+    assert check()["confidence"] == "limited"

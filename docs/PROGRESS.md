@@ -1328,3 +1328,11 @@ test_conflict_amendment_and_cutoff and test_known_late_or_transition_blocks_fall
 ## R16-35 Preliminary index screen
 
 Eleven focused tests passed including test_price_cannot_change_annual_screen, test_missing_equity_evidence_preserves_eps_only and test_exact_uncertainty_boundaries. Independent advance review of 18cc271 found two precision leaks and four filing or share issues. Six newly failing examples now pass. The opt-in implementation awaits formal independent review. Existing financial defaults are unchanged.
+
+## R16-36 Index cohort replay
+
+The installed wheel repeated the source batch on the December 27 roster at the December 30 cutoff. All 500 Company Facts members were reused. The immutable output check passed on e6d1f571672c6e06ea4f2f8772b633705b2572c0b16b7465a2035dca6e1d6a29. 503 listings, 500 issuers, 497 filing candidates, 495 current annual durations, 477 with five observed durations, 349 usable histories, 348 EPS screens including 109 with book and no actual prices. At 10%, Amazon produced $72.90 including $3.45937 residual on $38.30631 book. Microsoft produced $180.00 on basic EPS only. These are unnormalized annual illustrations. See the [method and interruptions](INDEX-SCREEN.md).
+
+## R16-37 Independent annual screening review
+
+December 30, 2026. The separate read-only reviewer accepted 22d3390a4d0947f8a5e71c060b6a79e174d5a647, tree dd528680e65ca253dfe2e1dc6aa8de1a86f54597 (same tree as GitHub 24b875184dd3b3f36998aaad6164684ee1945f06) for opt-in experimental use. Planner confirmed eligibility. Eleven focused tests passed. Independent mutations confirmed late amendments, newer late or transition filings, competing accessions and disputed shares no longer promote unsupported results. Four precision ties withheld inversion. Three positive controls repriced within a cent. Static review only for downloading. No live prices, adoption or assisted-review gates were authorized.

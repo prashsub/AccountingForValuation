@@ -9,7 +9,7 @@ from .anchor import RATES
 from .index_sources import day
 from .model import implied, project
 
-POLICY = "annual-screen-1"
+POLICY = "annual-screen-2"
 
 
 def specialist(item):
@@ -51,17 +51,20 @@ def screen(item, years):
         return dict(base, reason="nonpositive or uncertain parent equity")
     if current["senior_evidence"] or any(
         (k in v and v[k] != 0) or (k not in v and current["missing"].get(k) != "absent")
-        for k in ("preferred", "preferred_shares", "preferred_dividends")
+        for k in ("preferred", "preferred_shares", "preferred_issued_shares", "preferred_dividends")
     ):
         return dict(base, reason="senior claims need review")
-    if v.get("preferred") != 0 and v.get("preferred_shares") != 0:
+    proof = next((k for k in ("preferred_shares", "preferred", "preferred_issued_shares")
+                  if v.get(k) == 0), None)
+    if proof is None:
         return dict(base, reason="no affirmative preferred-equity evidence")
     if current["missing"].get("basic_shares") not in (None, "absent"):
         return dict(base, reason="conflicting share basis")
     if "basic_shares" in v and not 0.5 < v["basic_shares"] / shares < 2:
         return dict(base, reason="possible change of share basis")
     book = equity / shares
-    base.update(book_proxy=book, parent_equity=equity, confidence="moderate", shares=shares)
+    base.update(book_proxy=book, parent_equity=equity, confidence="moderate",
+                shares=shares, preferred_source=proof)
     for point in base["benchmarks"]:
         rate = point["rate"]
         # The distribution convention does not change a one-period level residual stream.
@@ -148,6 +151,8 @@ def score(rows, records):
     return dict(
         listings=len(rows), companies=len(unique),
         with_filing=sum(bool(x["years"]) for x in records.values()),
+        current_annual=sum(bool(x["years"] and x["years"][0]["start"]) for x in records.values()),
+        five_periods=sum(sum(bool(y["start"]) for y in x["years"]) == 5 for x in records.values()),
         five_years=sum(usable(x["years"]) for x in records.values()),
         earnings_screens=sum(bool(x["benchmarks"]) for x in unique.values()),
         book_screens=sum("book_proxy" in x for x in unique.values()),

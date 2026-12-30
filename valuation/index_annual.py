@@ -35,6 +35,7 @@ INSTANT = {
     "parent_equity": ("StockholdersEquity",),
     "preferred": ("PreferredStockValue",),
     "preferred_shares": ("PreferredStockSharesOutstanding",),
+    "preferred_issued_shares": ("PreferredStockSharesIssued",),
     "minority": ("MinorityInterest",),
     "closing_shares": ("CommonStockSharesOutstanding",),
     "treasury_stock": ("TreasuryStockValue",),

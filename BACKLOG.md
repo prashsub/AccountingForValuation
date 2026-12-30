@@ -230,10 +230,10 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R16-40 | R16-33 | auto | done | Build offline SEC ZIP intake with a reusable local cache. Validate members against the roster. | [proof](docs/PROGRESS.md#r16-40-offline-index-intake) |
 | R16-34 | R16-40 | auto | done | Persist five fiscal years, field evidence, metrics and missing reasons. Keep dates, accessions, periods, units and claims distinct. | [proof](docs/PROGRESS.md#r16-34-annual-index-observations) |
 | R16-35 | R16-34 | auto | done | Implement the [screening contract](CHARTER.md#delivery-plan), separate flat-EPS and book-based results and test conditional inversion. | [proof](docs/PROGRESS.md#r16-35-preliminary-index-screen) |
-| R16-36 | R16-35 | auto | active | Run the installed screen on all constituents, compare unchanged refresh and record company-level coverage, examples and missing reasons. | - |
-| R16-37 | R16-35 | review | todo | Independently recheck annual selection, guardrails, arithmetic and disqualifying cases on the exact screening revision. | - |
+| R16-36 | R16-35 | auto | done | Run the installed screen on all constituents, compare unchanged refresh and record company-level coverage, examples and missing reasons. | [proof](docs/PROGRESS.md#r16-36-index-cohort-replay) |
+| R16-37 | R16-35 | review | done | Independently recheck annual selection, guardrails, arithmetic and disqualifying cases on the exact screening revision. | [proof](docs/PROGRESS.md#r16-37-independent-annual-screening-review) |
 | R16-38 | R16-36, R16-37 | owner | todo | Select a permitted dated raw close source and class, split and event evidence for large-scale price comparisons. | - |
-| R16-39 | R16-36, R16-37 | auto | todo | Rank the most frequent missing inputs by companies affected and recover a verified additional group without reducing confidence controls. | - |
+| R16-39 | R16-36, R16-37 | auto | active | Rank the most frequent missing inputs by companies affected and recover a verified additional group without reducing confidence controls. | - |
 | R19-01 | R16-04, R17-03, R18-03 | auto | paused | [Batch adapter](ACCEPTANCE.md#r19-databricks-ingestion). Specify optional storage, rights, parity, cost limits and local recovery checks. | [hold](docs/PROGRESS.md#local-foundation-hold) |
 | R19-02 | R19-01 | owner | todo | [Workspace scope](ACCEPTANCE.md#r19-databricks-ingestion). Obtain explicit authorization for the workspace, inputs, operations, principals, retention, costs and cleanup. | - |
 | R19-03 | R19-02 | auto | todo | [Live persistence](ACCEPTANCE.md#r19-databricks-ingestion). Verify authorized incremental Bronze and Silver ingestion with parity, rollback, late evidence and real workspace records. | - |

@@ -14,7 +14,7 @@ from .index_annual import FIELDS, annual, metrics
 from .index_model import POLICY, compare, score, screen
 from .index_sources import atomic, day, download, encoded, load_member, members, roster, sha
 
-CACHE = "index-facts-3"
+CACHE = "index-facts-4"
 
 
 def digest(data):
@@ -94,7 +94,7 @@ def export(out, manifest, records, results, report):
     run = digest(encoded(dict(manifest=manifest, results=results, records=records)))
     root = out / "runs" / run
     columns = ["symbol", "cik", "company", "sector", "industry", "filed", "end", "accession",
-               "confidence", "reason", "eps", "book_proxy", "shares"]
+               "confidence", "reason", "eps", "book_proxy", "shares", "preferred_source"]
     columns += [f"{k}_{r}" for k in ("capitalization", "residual", "anchor") for r in (8, 10, 12)]
     columns += ["close", "session", "premium_10", "premium_fraction_10", "growth_10", "price_reason"]
     fields = ["cik", "start", "end", "filed", "accession", *FIELDS, "flags",
