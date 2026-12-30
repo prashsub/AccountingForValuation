@@ -2,6 +2,21 @@
 
 Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTANCE.md) for proof. The [research vision](VISION.md) sets the investment question and the limits of forecasting. Milestones express outcomes. Independent tasks may proceed while a decision is pending. A milestone remains open until all its rows have evidence.
 
+## S&P 500 coverage roadmap
+
+Use a single frozen roster and historical close for like-for-like comparisons. The [private issuer ledger](docs/INDEX-FINANCIAL.md) assigns a result and next step to every CIK. Count a point first, a range only when no point exists, and otherwise a specific hold. Keep the 503 listing records linked to 500 issuers. Distinguish a conditional screen from the charter's independently reviewed comparisons.
+
+| Order | Population at 10% | Next evidence and exit condition |
+|---|---|---|
+| Maintain | 200 points | Retain the receipt, check class and event history, reprice and report every change on refresh. Promote to reviewed status only with separate evidence. |
+| 1 | 51 ranges and 6 unresolved senior allocations | Identify carrying claims and exact class rights in annual equity notes. Track promotions and withdrawals separately. |
+| 2 | 48 share or event holds and 12 price identities | Reconcile dated outstanding shares, splits, spin-offs and class economics. Match only supported closes for that date. Preserve uncovered prices. |
+| 3 | 32 annual evidence holds | Recover missing annual EPS, comparable periods, amendments and earlier accessions. Record specific unresolved disclosures. |
+| 4 | 49 nonpositive or uncertain equity or earnings cases and 75 model limitations | Show the reported input, available price and reason the inverse fails. Recheck after new filings. A nonconvergent growth rate remains blank. |
+| Paused | 27 REITs | Require a separate owner decision and reviewed sector method before modeling. Keep every row visible. |
+
+The outcome is 500 explained companies. The next measurable opportunity is converting existing ranges to points and recovering cases from the 98 class, pricing, annual and senior holds. Each cycle should report distinct priced issuers, point and range counts, new holds, changes versus the prior snapshot and uncertainty by hurdle rate. Reconcile additions, removals and class changes at each roster refresh before comparing snapshots. Keep unresolved cases in the denominator. No numerical coverage target overrides a model refusal. Forecasting and UI expansion remain on hold.
+
 ## V1 shipping plan
 
 **Advance on demonstrated capability.** The [charter](CHARTER.md) replaces the calendar plan on December 26, 2026. The February 19 freeze, March 5 candidate, March 19 shipment and April 2 contingency in 2027 are historical targets. No replacement date is set. The [R14 review](docs/reviews/890c1fb/README.md) protects the accepted local baseline. It leaves the new development scope open.
