@@ -1316,3 +1316,15 @@ The [separate reviewer](reviews/f4456c1/README.md) independently reproduced all 
 ## R16-33 Index control
 
 Under #10, the owner prioritized broad screening. The [control](INDEX-CONTROL.md) processed 503 listings for 500 CIKs from two pinned public inputs. The separate read-only method reviewer accepted positive reported EPS as an illustrative flat next-year proxy, subject to dated evidence and claim checks. The reviewer independently reproduced 354 positive diluted EPS cases with a 550-day limit and flagged a superseded filing. With the stricter 500-day limit the control retained 352. All 1,056 hurdle calculations reproduced the earnings inputs. No ending-share, market or detailed-ledger conclusions follow. This run exercised the control functions in V8. The workstation disconnected during the primary SEC download. The Node file wrapper, Python archive workflow and five-year coverage require separate execution.
+
+## R16-40 Offline index intake
+
+test_full_denominator_immutable_replay_and_changed_member passed with 500 identifiers, a missing archive member, a changed member, a mismatched issuer and an unchanged replay. Pinned roster and control file matched their expected Git blob IDs. Network acquisition remains optional.
+
+## R16-34 Annual index observations
+
+test_conflict_amendment_and_cutoff and test_known_late_or_transition_blocks_fallback exercise dates, original filings, amendments and transitions. test_competing_filings_and_shares rejects disputed five-year histories. The local format and rollback are in ADR-015.
+
+## R16-35 Preliminary index screen
+
+Eleven focused tests passed including test_price_cannot_change_annual_screen, test_missing_equity_evidence_preserves_eps_only and test_exact_uncertainty_boundaries. Independent advance review of 18cc271 found two precision leaks and four filing or share issues. Six newly failing examples now pass. The opt-in implementation awaits formal independent review. Existing financial defaults are unchanged.

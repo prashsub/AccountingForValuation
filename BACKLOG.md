@@ -227,10 +227,10 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R16-31 | R16-30 | auto | done | Rebuild the seen cases on source and installed builds. Measure proposals separately from actual approved coverage and check rollback. | [proof](docs/PROGRESS.md#r16-31-normalization-replay) |
 | R16-32 | R16-31 | review | done | Independently assess exact normalization revision and case evidence before considering any adoption. | [proof](docs/PROGRESS.md#r16-32-independent-normalization-review) |
 | R16-33 | R16-32 | auto | done | Freeze the roster, review methodology and measure the independent [annual control](docs/INDEX-CONTROL.md). | [proof](docs/PROGRESS.md#r16-33-index-control) |
-| R16-40 | R16-33 | auto | todo | Build offline SEC ZIP intake with a reusable local cache. Validate members against the roster. | - |
-| R16-34 | R16-40 | auto | todo | Persist five fiscal years, field evidence, metrics and missing reasons. Keep dates, accessions, periods, units and claims distinct. | - |
-| R16-35 | R16-34 | auto | todo | Implement the [screening contract](CHARTER.md#delivery-plan), separate flat-EPS and book-based results and test conditional inversion. | - |
-| R16-36 | R16-35 | auto | todo | Run the installed screen on all constituents, compare unchanged refresh and record company-level coverage, examples and missing reasons. | - |
+| R16-40 | R16-33 | auto | done | Build offline SEC ZIP intake with a reusable local cache. Validate members against the roster. | [proof](docs/PROGRESS.md#r16-40-offline-index-intake) |
+| R16-34 | R16-40 | auto | done | Persist five fiscal years, field evidence, metrics and missing reasons. Keep dates, accessions, periods, units and claims distinct. | [proof](docs/PROGRESS.md#r16-34-annual-index-observations) |
+| R16-35 | R16-34 | auto | done | Implement the [screening contract](CHARTER.md#delivery-plan), separate flat-EPS and book-based results and test conditional inversion. | [proof](docs/PROGRESS.md#r16-35-preliminary-index-screen) |
+| R16-36 | R16-35 | auto | active | Run the installed screen on all constituents, compare unchanged refresh and record company-level coverage, examples and missing reasons. | - |
 | R16-37 | R16-35 | review | todo | Independently recheck annual selection, guardrails, arithmetic and disqualifying cases on the exact screening revision. | - |
 | R16-38 | R16-36, R16-37 | owner | todo | Select a permitted dated raw close source and class, split and event evidence for large-scale price comparisons. | - |
 | R16-39 | R16-36, R16-37 | auto | todo | Rank the most frequent missing inputs by companies affected and recover a verified additional group without reducing confidence controls. | - |
