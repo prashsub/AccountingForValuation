@@ -27,3 +27,17 @@ The sector review records run (annual directory ID), session and entries keyed b
 Optional note fields include end, eps, sources (issuer SEC archive URLs), available_by (a documented pre-session upper bound on availability) and reason. Use preferred in whole USD for a carrying supplement, eps_reviewed for a documented allocation, classes and rights (equal common or equal participation) for equivalent units, issued_label for the issued-share correction, and amendment plus correction (format or control date) for a reviewed amendment. Use only literal true for affirmative flags. The availability bound must cover the original filing and any amendment. Verify the notes manually against filings. A URL check cannot authenticate their content.
 
 The sector grant pins scope financial-screen-1, session, review_sha256 of the sector review and approval_sha256 of the recovery approval. Hash canonical index_sources.encoded bytes. Preserve every upstream permission and file check. Missing authorization suppresses the combined screen. Mismatched pins fail closed. Never continue using an earlier export after withdrawal. The manifest, coverage and five CSVs are content-addressed. Compare the ID after an authorized replay.
+
+## November 12 financial results
+
+The private installed run matched 386 prices on a roster of 500 companies and 503 listings. Financials supplied 64 prices among 77 issuers. At 10%, 43 gained points, three gained ranges and 31 remained held. Of the added points, 19 use a preferred deduction, five use a cover count and 15 rely on supplemental filing notes. These groups overlap. Without those 15 notes the remaining screen would have 185 points and 51 ranges if those issuers were withheld entirely.
+
+| Equity hurdle | Points | Ranges only | Companies with either | Held |
+|---|---:|---:|---:|---:|
+| 8% | 225 | 60 | 285 | 215 |
+| 10% | 200 | 51 | 251 | 249 |
+| 12% | 180 | 40 | 220 | 280 |
+
+All 157 prior points, 48 prior ranges and other prior-sector calculations were preserved. Of the 200 points, 180 have a point at all three rates. At 10%, 13 inherited ranges still assume a ceiling despite senior exposure. Excluding just those leaves 238 companies with a point or range. No adjudication of the economic rights of every class or completeness of corporate action history is implied.
+
+Use the [coverage roadmap](../ROADMAP.md#sp-500-coverage-roadmap) to distinguish recoverable evidence from failures of the model itself. The 27 REITs remain held. This experiment does not advance the reviewed growth count.

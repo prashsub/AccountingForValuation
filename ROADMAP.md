@@ -17,6 +17,14 @@ Use a single frozen roster and historical close for like-for-like comparisons. T
 
 The outcome is 500 explained companies. The next measurable opportunity is converting existing ranges to points and recovering cases from the 98 class, pricing, annual and senior holds. Each cycle should report distinct priced issuers, point and range counts, new holds, changes versus the prior snapshot and uncertainty by hurdle rate. Reconcile additions, removals and class changes at each roster refresh before comparing snapshots. Keep unresolved cases in the denominator. No numerical coverage target overrides a model refusal. Forecasting and UI expansion remain on hold.
 
+### Where the next sprint can add coverage
+
+Of the 98 holds to investigate, **36 already have a dated close**. Start with the 21 missing closing share counts, nine conflicting counts and six unresolved senior allocations. Obtain fiscal share reconciliations and common-income allocation notes. Reapply the existing share, event and convergence tests. Count only genuine held-to-result changes toward broader coverage. Resolving a range into a point improves precision but adds no company to the combined total.
+
+The other 62 need earlier steps before comparison. Work through the 26 remaining class or event cases, 24 annual evidence cases and 12 price identities. A price search alone cannot fix all 62. Use the same date and permission chain for comparison. Report each group's new points, ranges and remaining holds. Reconcile losses as well as gains.
+
+At 10%, 52 inversions have no convergent solution and 23 cannot establish a stable residual sign. Of these 75, 34 have a result at 8%. Keep the 10% refusal and show the sensitivity separately. Renew the input when the next annual is available. Do not select a hurdle to fill gaps.
+
 ## V1 shipping plan
 
 **Advance on demonstrated capability.** The [charter](CHARTER.md) replaces the calendar plan on December 26, 2026. The February 19 freeze, March 5 candidate, March 19 shipment and April 2 contingency in 2027 are historical targets. No replacement date is set. The [R14 review](docs/reviews/890c1fb/README.md) protects the accepted local baseline. It leaves the new development scope open.
