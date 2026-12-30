@@ -157,6 +157,11 @@ def window(sub, issuer, start, cutoff, source):
         raise FilingGap("Verify issuer, submission dates, local pages and source binding.") from exc
 
 
+def class_item(items):
+    """Match complete item numbers. Keep the original text for the review."""
+    return any(item.strip() in {"3.02", "3.03", "5.03"} for item in items.split(","))
+
+
 def amendments(snapshot, record, exports, cutoff):
     ident = snapshot["identity"]
     issuer = ident["issuer"]
@@ -177,8 +182,7 @@ def amendments(snapshot, record, exports, cutoff):
     events = [
         [r["filingDate"], acc, r["items"]]
         for acc, r in covered.rows.items()
-        if r["form"] in ("8-K", "8-K/A")
-        and {"3.02", "3.03", "5.03"}.intersection(r["items"].split(","))
+        if r["form"] in ("8-K", "8-K/A") and class_item(r["items"])
     ]
     reviewed = [entry for entry in review["events"] if entry[0] < cutoff]
     require(

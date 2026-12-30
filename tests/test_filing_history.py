@@ -95,7 +95,16 @@ def test_filing_window_rejects_conflicts_stale_time_and_wrong_identity(tmp_path)
         events(docs, FIRST, LAST)
 
 
-def test_preopening_amendment_cannot_be_dropped_or_moved_to_another_accession():
+@pytest.mark.parametrize(
+    "form,items",
+    [
+        ("8-K", "5.03,9.01"),
+        ("8-K/A", "9.01,\t3.03 , 3.03"),
+        ("8-K", " 3.02\t,9.01"),
+        ("8-K/A", "9.01, 5.03 "),
+    ],
+)
+def test_preopening_amendment_cannot_be_dropped_or_moved_to_another_accession(form, items):
     from valuation.filing_history import amendments
 
     recent = dict(
@@ -103,9 +112,9 @@ def test_preopening_amendment_cannot_be_dropped_or_moved_to_another_accession():
         filingDate=["2024-07-30", "2023-07-03"],
         acceptanceDateTime=["2024-07-30T20:06:22.000Z", "2023-07-03T20:05:34.000Z"],
         reportDate=["2024-06-30", "2023-07-01"],
-        form=["10-K", "8-K"],
+        form=["10-K", form],
         primaryDocument=["msft-20240630.htm", "d288670d8k.htm"],
-        items=["", "5.03,9.01"],
+        items=["", items],
     )
     for key, values in columns(1).items():
         recent[key].extend(values)
@@ -128,8 +137,26 @@ def test_preopening_amendment_cannot_be_dropped_or_moved_to_another_accession():
     )
     with pytest.raises(FilingGap, match="pre-opening"):
         amendments(snap, record, exports, "2025-06-30")
-    record["amendments"]["events"] = [["2023-07-03", "0001193125-23-181341", "5.03,9.01"]]
+    event = ["2023-07-03", "0001193125-23-181341", items]
+    record["amendments"]["events"] = [event]
+    if items != "5.03,9.01":
+        event[2] = ",".join(x.strip() for x in items.split(","))
+        with pytest.raises(FilingGap, match="pre-opening"):
+            amendments(snap, record, exports, "2025-06-30")
+        event[2] = items
     assert amendments(snap, record, exports, "2025-06-30")["start"] == "2016-12-01"
     record["amendments"]["events"][0][1] = recent["accessionNumber"][0]
     with pytest.raises(FilingGap, match="pre-opening"):
         amendments(snap, record, exports, "2025-06-30")
+
+
+def test_padded_unrelated_items_leave_window_unchanged(tmp_path):
+    from valuation.filing_history import amendments
+
+    page = dict(columns(0), items=[" 8.01, 9.01 "])
+    sub, _ = split(tmp_path, page=page)
+    snap = dict(identity=dict(issuer=ISSUER, opening=FIRST, closing=LAST, cutoff=LAST), links={})
+    review = dict(source=sub.sha, events=[], assessment="control")
+    record = dict(terms_from=FIRST, amendments=review)
+    proof = amendments(snap, record, {ISSUER: (None, sub, [None, sub.sha])}, LAST)
+    assert proof == window(sub, ISSUER, FIRST, LAST, sub.sha).proof
