@@ -31,3 +31,26 @@ The importer checks ZIP member, dates, trailer totals, symbol uniqueness and con
 - comparisons.csv covers every listing on the chosen day. Blank values come with a hold reason. File and line identify the source record.
 - shortlist.csv ranks only that day's comparisons by ascending signed fraction at 10%, with alphabetical ties. Flat equals reported annual basic EPS divided by the hurdle rate. Premium equals close minus flat in USD per share. Fraction equals premium divided by close. A negative value means the close was below the flat earnings benchmark. The 8% and 12% columns show sensitivity.
 - history.csv contains accepted observations by date. coverage.json separates distinct issuers in the whole window from each session. manifest.json pins inputs and permissions. No rank combines different dates.
+
+## November 2026 workstation run
+
+The December 27 roster contained 503 listings for 500 companies. This retrospective exercise used the December 30 [annual run](INDEX-SCREEN.md#december-30-2026-workstation-run). It cannot reconstruct membership or all information known on the price date. Both SEC files passed row and share totals for 112,832 records. Of 503 listings, 501 had stable exact-symbol identities somewhere in the archives. No class suffixes were guessed.
+
+November 12 was selected for breadth before ranking on price. The November 13 settlement file supplied the previous close. Five spot checks against separate SEC pricing supplements agreed to the cent. The controls do not establish a second source for all securities.
+
+| November 12 selection | Distinct companies |
+|---|---:|
+| Frozen roster | 500 |
+| Positive annual earnings screens | 348 |
+| Filing available before the session | 324 |
+| With a matching close | 317 |
+| Held for share evidence | 8 |
+| Held for spin-offs | 4 |
+| Held for uncertain identity | 3 |
+| Held for a superseded annual filing | 1 |
+| Eligible indicative comparisons | 301 |
+| Of those, also in the annual common-book subset | 99 |
+
+The trial found one annual record over 400 days old on the price date. A [newer annual report](https://www.sec.gov/Archives/edgar/data/21076/000002107626000034/0000021076-26-000034-index.htm) had been filed. The private review now explicitly excludes that case. The frozen inputs and existing annual results remain unchanged. This was a manual exception. An export cannot establish completeness of the filing history.
+
+Across 18 observed November sessions, 312 companies supplied 2,617 eligible issuer-date pairs. Counts varied from 77 to 301 per day. No other date reached 300. The single-day shortlist covers 60.2% of the roster. Among the 199 companies withheld, the largest categories were specialists (104), annual filings unavailable before the session (24) and nonpositive EPS (23). The separate December sample of ten reviewed comparisons and two growth results is unchanged. Do not add the two samples together.

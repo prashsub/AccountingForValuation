@@ -1378,3 +1378,13 @@ The owner authorized free November SEC settlement files for private indicative c
 ## R16-46 Private settlement comparisons
 
 test_pinned_approval_and_gap and test_separate_settlement_run_revoke_and_replay passed alongside the three intake tests. The [opt-in command](INDEX-SETTLEMENT.md) binds the private export to the annual snapshot and current approval. A missing grant suppresses prices, ranks and history. Changed pins fail. The local source trial withheld 15 of 317 candidate comparisons. No reviewed market output changed. See [ADR 017](ADR-017.md).
+
+## R16-47 Settlement reader review
+
+The independent read-only reviewer accepted be7e3e62167b60a60fcae8de590251557642a585, tree 00088534d6c122c9fb4ef98f78b435d6e8d4db30, with private review and grant revision 2 only. A superseded filing withheld on all dates reduced the first trial by one company. The reviewer checked 112,832 source rows, previous sessions, 501 stable listing identities, 347 crosswalks, five supplied controls and 7,851 signed calculations. All 301 ranks and 199 issuer holds reconciled. No accepted case relied solely on same-day share evidence. All five files and pointer matched the in-memory replay. Withdrawal suppressed results, restoration reproduced the ID and substitution, isolation and session challenges failed closed. This review did not reopen external control pages or establish complete corporate-action histories.
+
+## R16-49 November installed run
+
+GitHub d8d56e52481f70f84377de9ddacebeba9c0a24c8 matches the independently reviewed tree. The workstation [installed run](INDEX-SETTLEMENT.md#november-2026-workstation-run) reached 301 distinct companies on November 12 and 312 across 18 sessions. All 2,617 prices traced to their source lines. Decimal checks reproduced 7,851 rate cases. Five prices agreed with separate filing controls. Installed and source files matched byte for byte. Withdrawal left zero prices and ranks. Reinstatement reproduced the same outputs. No private records, grants or reports were published.
+
+Both source and installed environments passed 746 tests each, plus 16 boundary, 25 planner, 16 diagnostics, two sensitivity, 53 and 65 archive and ten knowledge checks. The inherited archived pytest warning remains. Wheel inventory, installation, demo, dated scan, reversal, price isolation and replay passed. The charter counts are unchanged at 500/500 attempted, 349/450 usable histories, 117/400 book screens and 2/375 reviewed growth comparisons. There are 348 positive EPS screens. Keep #10 open for those gaps. No new forecast or UI work.
