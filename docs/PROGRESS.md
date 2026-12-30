@@ -1388,3 +1388,11 @@ The independent read-only reviewer accepted be7e3e62167b60a60fcae8de590251557642
 GitHub d8d56e52481f70f84377de9ddacebeba9c0a24c8 matches the independently reviewed tree. The workstation [installed run](INDEX-SETTLEMENT.md#november-2026-workstation-run) reached 301 distinct companies on November 12 and 312 across 18 sessions. All 2,617 prices traced to their source lines. Decimal checks reproduced 7,851 rate cases. Five prices agreed with separate filing controls. Installed and source files matched byte for byte. Withdrawal left zero prices and ranks. Reinstatement reproduced the same outputs. No private records, grants or reports were published.
 
 Both source and installed environments passed 746 tests each, plus 16 boundary, 25 planner, 16 diagnostics, two sensitivity, 53 and 65 archive and ten knowledge checks. The inherited archived pytest warning remains. Wheel inventory, installation, demo, dated scan, reversal, price isolation and replay passed. The charter counts are unchanged at 500/500 attempted, 349/450 usable histories, 117/400 book screens and 2/375 reviewed growth comparisons. There are 348 positive EPS screens. Keep #10 open for those gaps. No new forecast or UI work.
+
+## R16-50 Annual cover evidence
+
+The frozen settlement run reproduced 301 comparisons with 99 annual book proxies. test_cover_requires_same_annual_and_unique_nearby_shares checks the separate share evidence against the same accession, issuer, filing and period. Of 107 companies lacking annual closing counts, 75 had one eligible same-filing cover observation, including 69 of 92 with November 12 prices. This is a candidate count only.
+
+## R16-51 Private residual sensitivities
+
+The owner requested indicative growth on the November sample. The new reader requires distinct derived-use consent. See [ADR 018](ADR-018.md) and the [guide](INDEX-IMPLIED.md). All 29 index tests passed, including test_residual_sensitivity_reprices_and_keeps_intervals_separate, test_growth_permission_is_separate_and_withdrawable, test_no_assumed_zero_claim_or_weighted_share_substitution and test_prior_candidate_does_not_reuse_later_filing. The source trial exercised all 503 listings and 2,617 accepted historical observations without changing older results.
