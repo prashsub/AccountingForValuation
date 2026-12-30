@@ -51,3 +51,24 @@ def test_selected_event_never_drops_without_review(form, verified, review):
         assert not event_gaps([row], {"notice"}, scoped=True)
     row["requested"] = False
     assert event_gaps([row], {"notice"}, scoped=True)
+
+
+def test_precision_diagnostic_keeps_all_bounds_without_choosing_a_value():
+    from valuation.statement_audit import precision_bounds
+
+    # Same observations as the component control above, tested without adjudication.
+    fine = dict(value="1254", decimals="0")
+    coarse = dict(value="1300", decimals="-2")
+    expected = dict(relation="overlap", lower="1253.5", upper="1254.5")
+    assert precision_bounds([fine, coarse]) == expected
+    assert precision_bounds([coarse, fine]) == expected
+    assert precision_bounds([fine, fine])["relation"] == "identical"
+    for amount, relation in [("1255", "boundary"), ("1100", "disjoint")]:
+        assert precision_bounds([fine, dict(fine, value=amount)])["relation"] == relation
+    assert precision_bounds([dict(fine, decimals="INF"), coarse])["relation"] == "exact point"
+    for bad in [dict(fine, decimals=None), dict(fine, value="NaN")]:
+        with pytest.raises(ValueError):
+            precision_bounds([fine, bad])
+    with pytest.raises(ValueError):
+        precision_bounds([fine])
+    assert precision_bounds([fine, coarse]) == expected

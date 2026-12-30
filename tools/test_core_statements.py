@@ -1,5 +1,8 @@
 """Structural tests. Full origin checks require the private retained originals."""
 
+from pathlib import Path
+from runpy import run_path
+
 import pytest
 
 from valuation.financial_platform import CORE
@@ -78,3 +81,25 @@ def test_transition_requires_original_year_evidence():
     from valuation.ledger_transform import transition_start
 
     assert transition_start({"rows": []}, "issuer", "2022-01-01", "2023-03-31") is None
+
+
+def test_cash_caption_overlap_never_supplies_a_capex_value():
+    check = run_path(str(Path(__file__).with_name("check_statement_recovery.py")))
+    cash_scope = check["cash_scope"]
+    broad = "PaymentsToAcquireProductiveAssets"
+    narrow = "PaymentsToAcquirePropertyPlantAndEquipment"
+    point = {"amount": object()}
+    assert cash_scope({}) == "absent"
+    assert cash_scope({broad: point}) == "broader caption only"
+    assert cash_scope({narrow: point}) == "property and equipment only"
+    assert cash_scope({broad: point, narrow: point}) == "coexisting captions"
+    assert cash_scope({broad: point, narrow: {"reason": "ambiguous"}}) == "unresolved"
+
+
+def test_treasury_diagnostic_requires_all_three_points():
+    check = run_path(str(Path(__file__).with_name("check_statement_recovery.py")))
+    state = check["share_state"]
+    for missing in ("issued", "treasury", "outstanding"):
+        points = dict(issued=0, treasury=0, outstanding=0)
+        del points[missing]
+        assert state(points) == "incomplete"

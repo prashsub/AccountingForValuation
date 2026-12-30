@@ -281,3 +281,121 @@ def supporting_checks(db, view, statuses):
         comparisons=claim_checks(periods),
         basis="Closing shares differ from weighted EPS denominators. Compare opening and closing only after checking class, splits and vintage. Cash and accrual differences, other financing and awards need their own explanation. Missing inputs stay unknown. No claim or score is granted by these tests.",
     )
+
+
+def precision_bounds(rows):
+    """Intersect rounding ranges for like observations. No selection or tie policy."""
+    from .claim_roll import radius
+    from .observations import exact_amounts
+
+    require(len(rows) >= 2, "need multiple observations")
+    with exact_amounts():
+        points = [(Decimal(str(r["value"])), radius([r])) for r in rows]
+        require(all(v.is_finite() for v, _ in points), "nonfinite amount")
+        lower = max(v - half for v, half in points)
+        upper = min(v + half for v, half in points)
+        if len({v for v, _ in points}) == 1:
+            relation = "identical"
+        elif lower > upper:
+            relation = "disjoint"
+        elif lower < upper:
+            relation = "overlap"
+        elif any(not half for _, half in points) and all(
+            not half or abs(v - lower) < half for v, half in points
+        ):
+            relation = "exact point"
+        else:
+            relation = "boundary"
+    return dict(relation=relation, lower=str(lower), upper=str(upper))
+
+
+def conflict_ranges(inv, mapped):
+    """Compare only duplicates with the same full concept, context and unit."""
+    result = {}
+    for field in mapped["conflicts"]:
+        rows = [inv["rows"][r["ordinal"]] for r in mapped["alternatives"][field]]
+        keys = [r["key"] for r in rows]
+        require(len(set(keys)) == len(rows) >= 2, "duplicate or missing evidence")
+        bases = {
+            encode([r["concept"], inv["contexts"][r["context"]], inv["units"][r["unit"]]])
+            for r in rows
+        }
+        bounds = dict(relation="different basis")
+        if len(bases) == 1:
+            try:
+                bounds = precision_bounds(rows)
+            except (ValueError, ArithmeticError):
+                bounds = dict(relation="unknown precision")
+        result[field] = dict(keys=keys, **bounds)
+    return result
+
+
+def presentation_checks(inv, issuer, mapped):
+    """Keep alternative cash and income captions separate. Never fill a missing line."""
+    from .operating_history import FLOW, PRETAX
+    from .statement_election import SHARE_TAGS, collect, exact
+
+    tags = (
+        "PaymentsToAcquireProductiveAssets",
+        FLOW["cash_capex"],
+        "Revenues",
+        "RevenueFromContractWithCustomerIncludingAssessedTax",
+        FLOW["sales"],
+        *PRETAX,
+        *SHARE_TAGS,
+    )
+    captions = {}
+    for tag in tags:
+        try:
+            matches = collect(inv, issuer, mapped, [tag], tag in SHARE_TAGS).get(tag)
+            if matches:
+                captions[tag] = dict(keys=[r["key"] for r in matches], amount=exact(matches, tag))
+        except (ValueError, ArithmeticError):
+            captions[tag] = dict(reason="check scope, unit, precision or competing amounts")
+    difference = None
+    if all("amount" in captions.get(tag, {}) for tag in SHARE_TAGS):
+        issued, treasury, outstanding = (captions[tag]["amount"] for tag in SHARE_TAGS)
+        difference = issued - treasury - outstanding
+    return dict(captions=captions, outstanding_difference=difference)
+
+
+def review_period(db, key, issuer, cutoff):
+    """Rebuild a primary period for review only. No writes, approvals or claim changes."""
+    from .ledger_facts import mapping
+
+    record = db.get(key, cutoff)
+    require(record["kind"] == "mapping" and record["version"] == "gaap-primary-4", "mapping")
+    mapped = record["data"]["value"]
+    doc = mapped["source"]
+    (oid,) = record["parents"]
+    observation = db.get(oid, cutoff)
+    require(
+        observation["kind"] == "observation" and observation["version"] == "primary-2",
+        "observation",
+    )
+    sources = [(uid, db.get(uid, cutoff)["data"]) for uid in observation["parents"]]
+    ((uid, source),) = [(k, s) for k, s in sources if s["identity"]["role"] == "primary"]
+    meta = source["identity"]
+    signature = ["mapping", record["available"], [oid], record["version"], [doc, mapped["start"]]]
+    require(
+        meta["issuer"] == issuer
+        and meta["accession"] == doc["acc"]
+        and meta["name"] == doc["primary"]
+        and all(meta[k] == doc[k] for k in ("form", "end", "filed", "accepted", "available"))
+        and source["available"] == record["available"] == observation["available"]
+        and source["available"] == doc["available"] <= cutoff
+        and record["data"]["signature"] == digest(signature),
+        "primary filing scope",
+    )
+    inv = extract(db.raw(uid, cutoff), source, standard=True)
+    require(digest(inv) == digest(observation["data"]["value"]), "changed observation")
+    rebuilt = mapping(inv, doc, mapped["start"], standard=True)
+    require(digest(rebuilt) == digest(mapped), "changed mapping")
+    return dict(
+        mapping=key,
+        observation=oid,
+        primary=uid,
+        cutoff=cutoff,
+        conflicts=conflict_ranges(inv, rebuilt),
+        presentation=presentation_checks(inv, issuer, rebuilt),
+    )

@@ -98,3 +98,32 @@ def test_multiple_venues_never_select_a_listing_by_order():
     matches = [(venue, dict(SecurityExchangeName=venue)) for venue in ("A", "B")]
     with pytest.raises(ValueError, match="unconfirmed symbol"):
         common_among_notes(None, {}, matches, "", "")
+
+
+def test_conflict_diagnostic_refuses_mixed_bases_and_missing_precision():
+    from valuation.statement_audit import conflict_ranges
+
+    row = dict(concept="reported", unit="u", context="a", key="first", decimals=None, value="1254")
+    other = dict(row, key="second", context="b")
+    inv = dict(rows=[row, other], contexts={"a": {}, "b": {}}, units={"u": ["USD"]})
+    mapped = dict(conflicts=["line"], alternatives={"line": [{"ordinal": 0}, {"ordinal": 1}]})
+
+    def inspect():
+        return conflict_ranges(inv, mapped)["line"]
+
+    original = dict(keys=["first", "second"], relation="unknown precision")
+    assert inspect() == original
+    inv["contexts"]["b"] = {"axes": ["other class"]}
+    assert inspect()["relation"] == "different basis"
+    inv["contexts"]["b"] = {}
+    assert inspect() == original
+    other["key"] = row["key"]
+    with pytest.raises(ValueError, match="duplicate"):
+        inspect()
+
+
+def test_presentation_does_not_plug_absent_share_counts():
+    from valuation.statement_audit import presentation_checks
+
+    result = presentation_checks({"rows": []}, "issuer", {})
+    assert result == {"captions": {}, "outstanding_difference": None}

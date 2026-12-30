@@ -1257,3 +1257,9 @@ Under #10, whitespace around a comma-separated item could hide an unreviewed cla
 ## R16-25 Incorporated filing history
 
 Under #10, test_mixed_leads_preserve_recent_when_unrelated_page_is_missing and test_empty_recent_and_acceptance_boundaries now pass. Portable evidence binds the catalog to the same submissions bytes. Exact positive lookups inspect available historical partitions and withhold a filing if a missing page overlaps it. An incomplete search cannot produce an amendment proof. The two formerly failing archived cutoffs now resolve the original accession and lose it on page withdrawal. All 65 expanded archive cases passed locally with one existing pytest warning.
+
+## R16-26 Statement recovery diagnostics
+
+Under #10, test_precision_diagnostic_keeps_all_bounds_without_choosing_a_value and test_conflict_diagnostic_refuses_mixed_bases_and_missing_precision guard the comparison. With the package installed, run `python -I tools/check_statement_recovery.py STORE RIGHTS FINANCIAL_ID CUTOFF` offline and keep its JSON private. It reopens the snapshot, rebuilds each primary period and reports alternatives, cash and income captions and closing share checks separately.
+
+All 46 conflict groups across 11 dates had overlapping ranges. No amount was elected. A broader productive asset caption appeared in all 26 missing capital expenditure slots, but the two captions also coexist and can differ. Of 20 missing sales slots, 10 had general revenues and 10 had a tax-inclusive caption. The 10 alternate pretax slots also need scope review. test_cash_caption_overlap_never_supplies_a_capex_value and test_treasury_diagnostic_requires_all_three_points guard against substitution. No changes to claim treatment or coverage rules.
