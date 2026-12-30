@@ -1396,3 +1396,13 @@ The frozen settlement run reproduced 301 comparisons with 99 annual book proxies
 ## R16-51 Private residual sensitivities
 
 The owner requested indicative growth on the November sample. The new reader requires distinct derived-use consent. See [ADR 018](ADR-018.md) and the [guide](INDEX-IMPLIED.md). All 29 index tests passed, including test_residual_sensitivity_reprices_and_keeps_intervals_separate, test_growth_permission_is_separate_and_withdrawable, test_no_assumed_zero_claim_or_weighted_share_substitution and test_prior_candidate_does_not_reuse_later_filing. The source trial exercised all 503 listings and 2,617 accepted historical observations without changing older results.
+
+## R16-52 Independent sensitivity review
+
+The independent read-only reviewer accepted cfe0e4fa464ddd345bd7d790f63bbc738d10a3de, tree c0db5387f992e6aa604fdc76960f1de94688662d, only for opt-in indicative sensitivities. The reviewer reconciled 503 listings, 500 issuers and all three rates. Decimal checks covered successes, refusals, all valid corners and negative residual controls. The 2,603 historical point-rate cases repriced within a cent. None of the 1,706 range-only cases exposed a point. All six files replayed byte for byte. Either withdrawal suppressed dependent results. Changed scope, month, grants and output overlap failed closed. Issuer precision, ownership, event history and investment suitability remain unverified.
+
+## R16-53 Installed historical sensitivities
+
+The installed [November 12 run](INDEX-IMPLIED.md#november-12-2026-results) reproduced all six files at the independently accepted tree. Both withdrawal paths removed all prices, points and ranges. Restoration reproduced the same ID. Of 301 price matches, 107 had a point at 10%, 62 only a conditional range and 132 neither. Of 24 filings selected after the session, 12 earlier annuals supplied candidates only. The [recovery priorities](INDEX-IMPLIED.md#where-coverage-can-improve) retain all 500 issuers. Forecasting and UI remain paused. No private data in the distribution.
+
+Each of source and wheel passed 751 tests, 16 boundary, 25 planner, 16 diagnostic, two sensitivity, 53 and 65 archive and ten knowledge checks. The inherited archived parameterization warning remains. Wheel inspection, install isolation, demo, historical replay and reversal passed. Unchanged scorecard under #10 at 500/500 attempted, 349/450 histories, 117/400 annual book proxies, 348 positive basic EPS screens and 2/375 reviewed growth comparisons. No promotions or losses.
