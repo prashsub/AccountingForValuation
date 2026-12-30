@@ -176,3 +176,39 @@ def test_face_trace_refuses_changed_source_and_ordinal():
         with pytest.raises(ValueError, match="changed inline location"):
             trace(raw, {"rows": [dict(point, **{name: None})]}, {}, review)
     assert trace(raw, inv, {}, review) == expected
+
+def test_precision_center_does_not_elect_a_rounding_tie():
+    from valuation.statement_face import center_check
+
+    coarse = dict(value="100", decimals="-2")
+    fine = dict(value="150", decimals="-1")
+    assert center_check([coarse, fine]) == "rounding boundary"
+    assert center_check([coarse, dict(fine, value="140")]) == "interior"
+    assert center_check([coarse, dict(fine, value="160")]) == "outside"
+    assert center_check([coarse, dict(coarse, value="101")]) == "competing centers"
+
+
+def test_investing_candidate_rejects_overlap_unexplained_difference_and_wrong_sign():
+    from valuation.statement_face import investing_tie
+
+    row = dict(label="purchases of property and equipment", signed=-1)
+    assert investing_tie(row, 1, [-1], -1, False) == 1
+    for values in (
+        (row, 1, [-1], -1, True),
+        (row, 1, [-1], 0, False),
+        (row, 1, [None], -1, False),
+        (dict(row, signed=1), 1, [1], 1, False),
+        (dict(row, label="productive assets"), 1, [-1], -1, False),
+    ):
+        with pytest.raises(ValueError):
+            investing_tie(*values)
+
+def test_detail_before_cost_requires_full_signed_tie():
+    from valuation.statement_face import cost_detail
+
+    cost_detail([], 1)
+    point = dict(signed=1, tag=None, concept="{extension}CostOfProductRevenue")
+    cost_detail([point], 1)
+    for rows in ([point, point], [dict(point, signed=-1)], [dict(point, concept="other")]):
+        with pytest.raises(ValueError):
+            cost_detail(rows, 1)

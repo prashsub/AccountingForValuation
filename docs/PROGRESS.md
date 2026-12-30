@@ -1294,3 +1294,7 @@ Under #10, test_face_trace_refuses_changed_source_and_ordinal checks the byte di
 ## R16-28 Independent filing review
 
 The [independent reviewer](reviews/c7dec6b/README.md) accepted c7dec6be19ebb24541be1070194a3eed425cd629 for filing integrity and diagnostics only. Two weighted-share observations lie on a rounding boundary. No accounting election, ownership, coverage or release approval.
+
+## R16-30 Provisional statement amounts
+
+Under #10, the [optional statement view](INTAKE.md#inspecting-alternate-statement-captions) isolates source-linked cash and revenue proposals from approved amounts. test_investing_candidate_rejects_overlap_unexplained_difference_and_wrong_sign, test_detail_before_cost_requires_full_signed_tie and test_precision_center_does_not_elect_a_rounding_tie passed with the 28 targeted checks. The seen development cases produced 26 cash and ten general revenue candidates. Ten tax-inclusive revenue slots and ten pretax slots preceding equity-method results stayed withheld. No changes to reported amounts, mappings, decisions, forecasts or prices.

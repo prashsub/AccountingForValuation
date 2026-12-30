@@ -68,7 +68,10 @@ if __name__ == "__main__":
     parser.add_argument("rights", type=Path)
     parser.add_argument("financial")
     parser.add_argument("cutoff")
-    parser.add_argument("--face", action="store_true", help="Trace original statement rows privately")
+    parser.add_argument(
+        "--face", action="store_true",
+        help="Trace statement rows and test provisional cash and income amounts",
+    )
     args = parser.parse_args()
     result = inspect(Archive(args.store, args.rights), args.financial, args.cutoff, face=args.face)
     print(json.dumps(result, indent=2, allow_nan=False))

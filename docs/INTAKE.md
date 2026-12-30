@@ -227,3 +227,17 @@ Reconcile class conversions, employee settlement, temporary claims, financing an
 For a dated equity period, inspect `physical_units.opening` and `physical_units.closing`. The original row keys, contexts, units, precision and rejected observations accompany each amount. Class counts, consolidated totals and the common equity column are separate. Compare issued less treasury against outstanding only where the operands exist. The class sums use the union of classes at both instants. A missing or contested point leaves the affected calculation unknown. The `differences` signs are class sum less reported total. `column_less_aggregate` compares the common column labelled outstanding with each independent total. An apparent tie to issued units can expose a misclassified denominator.
 
 A custom class member retains its qualified name. Any arithmetic including it appears separately in `provisional_with_extensions` and requires original-note review. An unclassified class axis suppresses aggregation for that instant. Inspect authorization, voting and distribution rights, conversions, splits and renamings before linking periods. `change` means closing less opening on the same filing basis. Reconcile gross deliveries, retirements and settlements separately. These results do not modify an accounting election.
+
+## Inspecting alternate statement captions
+
+With the package and filing extra installed, run this read-only command from the checkout. Keep the inputs and output private.
+
+```text
+python -I tools/check_statement_recovery.py STORE RIGHTS FINANCIAL_ID CUTOFF --face
+```
+
+Each period's `review.face` links original occurrences to the primary digest. Table indexes and inline ordinals start at zero. A missing table indicates text outside a table. The displayed sign uses the cell's parentheses while the tagged value keeps the filing's convention. A missing sign indicates that the display could not be verified. The precision check identifies boundary cases without ranking observations.
+
+`proposals` lists candidates separately from reported values. For equipment purchases, compare the exact caption and signed investing components to the total. Review inclusions and any other purchase disclosures. General revenue requires agreement with cost, gross profit and operating expenses. Check the dated net-tax policy before considering a mapping. Tax-inclusive and pre-equity-method lines stay separate. Inspect the refusal reason if a check fails.
+
+A candidate applies only to that filing and context. Rerun on any changed source. Omitting `--face` removes the proposed view. Nothing is written, and no candidate becomes a normalized ledger entry, approved claim or valuation.
