@@ -1290,3 +1290,7 @@ Statement normalization remains the first obstacle at 15 priority and 9 developm
 ## R16-29 Original statement locations
 
 Under #10, test_face_trace_refuses_changed_source_and_ordinal checks the byte digest, cell locator, context, units and split closing parenthesis. test_displayed_sign_must_match_the_entire_cell guards against a double reversal. All 25 targeted cases passed. Adding `--face` to the private statement recovery command retains table indexes, original observation keys, captions, tagged values and visible signs where available. The 46 competing groups included 19 with two table occurrences, 21 with a table and text outside tables, and six with three table occurrences and text outside tables. A location is evidence for review, never precedence.
+
+## R16-28 Independent filing review
+
+The [independent reviewer](reviews/c7dec6b/README.md) accepted c7dec6be19ebb24541be1070194a3eed425cd629 for filing integrity and diagnostics only. Two weighted-share observations lie on a rounding boundary. No accounting election, ownership, coverage or release approval.
