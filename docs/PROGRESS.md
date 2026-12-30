@@ -1366,3 +1366,15 @@ The installed package matching GitHub 95d865d61aaa6f8a67cc149533c60841399e8ae6 r
 Each suite passed 741 tests, 16 boundary, 25 planner, 16 diagnostics, two sensitivity, 53 and 65 archived checks, and ten knowledge checks. The existing archived pytest parameterization warning remains. Wheel contents and install paths checked. Demo, dated scan, reversals, price isolation and replay passed. No market data, local grants, generated results or credentials were staged. The scorecard remains 500 attempted, 349 usable histories, 117 book cases and two growth comparisons versus 500, 450, 400 and 375 targets. Keep #10 open. Forecasting and interface expansion remain on hold.
 
 The independent reviewer also checked the local extracts and all 13 amounts and locators against the private receipts. Ten ranks, 30 gaps and fractions, six implied growth results and all hold counts agreed. This separate check did not reverify public pages, source rights or corporate actions.
+
+## R16-45 Historical export intake
+
+test_settlement_previous_session_and_missing_marker, test_settlement_rejects_changed_identity and test_settlement_share_change_is_not_an_adjustment passed. Both November archives reconciled to 112,832 data rows and their share totals. The same 501 listings retained distinct, stable clearing IDs. The files contained both missing markers and one-cent entries. Both are excluded. The pinned Company Facts archive supplied later share observations for the review template.
+
+## R16-48 Settlement source selection
+
+The owner authorized free November SEC settlement files for private indicative comparisons with the previous close convention. This decision covers no other provider, publication of the private data, automation grant or promotion into the reviewed dividend and growth workflow.
+
+## R16-46 Private settlement comparisons
+
+test_pinned_approval_and_gap and test_separate_settlement_run_revoke_and_replay passed alongside the three intake tests. The [opt-in command](INDEX-SETTLEMENT.md) binds the private export to the annual snapshot and current approval. A missing grant suppresses prices, ranks and history. Changed pins fail. The local source trial withheld 15 of 317 candidate comparisons. No reviewed market output changed. See [ADR 017](ADR-017.md).
