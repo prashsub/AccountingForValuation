@@ -33,7 +33,7 @@ def share_state(values):
     return "disagreement"
 
 
-def inspect(db, financial, cutoff):
+def inspect(db, financial, cutoff, *, face=False):
     """Join independently rebuilt periods to class-level checks, without changing the ledger."""
     snapshot = reopen(db, financial, cutoff)
     require(snapshot["identity"]["cutoff"] == cutoff, "different snapshot date")
@@ -41,7 +41,7 @@ def inspect(db, financial, cutoff):
     periods = {}
     for slot, period in snapshot["accounts"]["periods"].items():
         key = period["mapping"]
-        result = review_period(db, key, issuer, cutoff)
+        result = review_period(db, key, issuer, cutoff, face=face)
         oid = result["observation"]
         require(snapshot["observations"][slot] == oid, "different observation")
         mapped = db.get(key, cutoff)["data"]["value"]
@@ -68,6 +68,7 @@ if __name__ == "__main__":
     parser.add_argument("rights", type=Path)
     parser.add_argument("financial")
     parser.add_argument("cutoff")
+    parser.add_argument("--face", action="store_true", help="Trace original statement rows privately")
     args = parser.parse_args()
-    result = inspect(Archive(args.store, args.rights), args.financial, args.cutoff)
+    result = inspect(Archive(args.store, args.rights), args.financial, args.cutoff, face=args.face)
     print(json.dumps(result, indent=2, allow_nan=False))

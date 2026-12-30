@@ -359,7 +359,7 @@ def presentation_checks(inv, issuer, mapped):
     return dict(captions=captions, outstanding_difference=difference)
 
 
-def review_period(db, key, issuer, cutoff):
+def review_period(db, key, issuer, cutoff, *, face=False):
     """Rebuild a primary period for review only. No writes, approvals or claim changes."""
     from .ledger_facts import mapping
 
@@ -387,11 +387,12 @@ def review_period(db, key, issuer, cutoff):
         and record["data"]["signature"] == digest(signature),
         "primary filing scope",
     )
-    inv = extract(db.raw(uid, cutoff), source, standard=True)
+    raw = db.raw(uid, cutoff)
+    inv = extract(raw, source, standard=True)
     require(digest(inv) == digest(observation["data"]["value"]), "changed observation")
     rebuilt = mapping(inv, doc, mapped["start"], standard=True)
     require(digest(rebuilt) == digest(mapped), "changed mapping")
-    return dict(
+    result = dict(
         mapping=key,
         observation=oid,
         primary=uid,
@@ -399,3 +400,9 @@ def review_period(db, key, issuer, cutoff):
         conflicts=conflict_ranges(inv, rebuilt),
         presentation=presentation_checks(inv, issuer, rebuilt),
     )
+
+    if face:
+        from .statement_face import trace
+
+        result["face"] = trace(raw, inv, rebuilt, result)
+    return result

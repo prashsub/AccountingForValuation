@@ -127,3 +127,52 @@ def test_presentation_does_not_plug_absent_share_counts():
 
     result = presentation_checks({"rows": []}, "issuer", {})
     assert result == {"captions": {}, "outstanding_difference": None}
+
+@pytest.mark.parametrize("label", [
+    "purchase of property and equipment",
+    "purchases of property, plant, and equipment",
+])
+def test_equipment_caption_requires_a_whole_label(label):
+    from valuation.statement_face import equipment_label
+
+    assert equipment_label(label)
+    for extra in (" and intangibles", " net of proceeds", " including leases"):
+        assert not equipment_label(label + extra)
+
+
+def test_displayed_sign_must_match_the_entire_cell():
+    from valuation.statement_face import displayed
+
+    assert displayed("( 1,234 )", "1,234", 1234000) == -1234000
+    assert displayed("( 1,234 )", "1,234", -1234000) == -1234000
+    assert displayed("1,234", "1,234", -1234000) == 1234000
+    for cell in ("(1,234", "1,234 5", "12,345", ""):
+        with pytest.raises(ValueError):
+            displayed(cell, "1,234", 1234000)
+
+def test_face_trace_refuses_changed_source_and_ordinal():
+    import hashlib
+
+    from valuation.inline_inventory import IX
+    from valuation.statement_face import trace
+
+    raw = (
+        f'<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ix="{IX[1:-1]}">'
+        '<table><tr><td>Equipment</td><td>(<ix:nonFraction id="item" contextRef="c" '
+        'unitRef="u">1</ix:nonFraction></td><td>)</td></tr></table></html>'
+    ).encode()
+    point = dict(
+        ordinal=0, locator="item", context="c", unit="u", concept="tag", reason=None,
+        decimals="0", key="key", raw="1", value="1", sha256=hashlib.sha256(raw).hexdigest(),
+    )
+    inv = dict(rows=[point])
+    review = dict(conflicts=dict(field=dict(keys=["key"])), presentation=dict(captions={}))
+    expected = trace(raw, inv, {}, review)
+    (location,) = expected["occurrences"]["field"]
+    assert (location["label"], location["signed"], location["table"]) == ("equipment", -1, 0)
+    with pytest.raises(ValueError, match="changed primary"):
+        trace(raw + b" ", inv, {}, review)
+    for name in ("ordinal", "context", "locator", "unit"):
+        with pytest.raises(ValueError, match="changed inline location"):
+            trace(raw, {"rows": [dict(point, **{name: None})]}, {}, review)
+    assert trace(raw, inv, {}, review) == expected
