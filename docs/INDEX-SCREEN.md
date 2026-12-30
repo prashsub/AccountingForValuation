@@ -43,3 +43,56 @@ The premium fraction is (price minus anchor) divided by price. The implied growt
 ## Verification
 
 Run `python -m pytest -q tests/test_index_screen.py`, then the full offline suite and planner. Reproduce from a clean wheel and repeat the same batch. Check identical run IDs, actual cache reuse and issuer counts. Compare selected outputs to filed 10-Ks before claiming broad financial coverage. Keep generated reports private. Credit Wikipedia's [List of S&P 500 companies](https://en.wikipedia.org/wiki/List_of_S%26P_500_companies), the [datasets maintainers](https://github.com/datasets/s-and-p-500-companies) and SEC EDGAR, and observe the source's [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) terms for derived tables.
+
+## December 30, 2026 workstation run
+
+The December 27 roster contained 503 listings. All 500 CIKs matched Company Facts members. The local run used the full Company Facts archive without a submissions ZIP or quotes. This limits visibility into filing amendments and corporate events. No price-based result is claimed.
+
+| Outcome | Companies | Charter target |
+|---|---:|---:|
+| Attempted | 500 | 500 |
+| Latest filing candidate with an annual duration | 495 | — |
+| Five observed annual durations | 477 | — |
+| Five usable consecutive years | 349 | 450 |
+| Basic earnings capitalization, including the book group | 348 | — |
+| With common book proxy and residual earnings | 117 | 400 |
+| Growth inversion with an actual close | 0 | 375 after price integration |
+
+Of 2,438 issuer-period records, 2,433 have a selected annual duration and five retain filing exceptions. Three issuers had no annual candidate and two lacked an eligible current duration. For the 480 companies with five candidate slots, missing or disputed inputs affected 65 for net income, 51 for parent equity, 28 for basic EPS and four for assets. These counts overlap. A usable series must also pass continuity and filing checks.
+
+### Why a company stopped
+
+Each row below uses the first applicable reason. All counts are at issuer level.
+
+| Outcome | Companies |
+|---|---:|
+| Book and earnings | 117 |
+| Earnings only, unresolved closing shares | 107 |
+| Earnings only, no affirmative preferred evidence | 70 |
+| Earnings only, nonpositive or uncertain equity | 31 |
+| Earnings only, senior claims | 23 |
+| Specialist treatment required | 104 |
+| Nonpositive earnings | 23 |
+| Missing basic EPS | 9 |
+| Subsequent split | 7 |
+| Multiple indexed classes | 3 |
+| Missing or unsuitable current annual | 5 |
+| Amendment | 1 |
+
+The 104 specialists and three multi-listing issuers leave at most 393 companies under the present rule, even before data gaps and losses. The 400 target requires expanding method coverage. Keep the original denominator and track this constraint in product planning.
+
+### What changed with the second screen
+
+The first screen produced 109 book calculations. Eight additional companies reported zero preferred shares **issued** and passed the other checks. The 348 earnings indications did not change. No company lost a result. All eight newly supported cases were traced back to the same filing's EPS, parent equity, direct closing common shares and preferred evidence. Zero authorization, silence and conflicting senior evidence remain insufficient.
+
+A separate check of the latest direct common share counts against common shares issued less common treasury shares yielded 104 exact matches and 42 disagreements among 146 comparable issuers. Possible rounding and reporting differences were not resolved. This subtraction was not used to fill the missing counts.
+
+At 10%, NVIDIA's annual basic EPS of $4.93 produces $49.30 under the repeat-earnings assumption. A book proxy of $6.47190 implies $4.28281 of residual earnings per share. Microsoft has $18.00 of basic EPS and a $180.00 capitalization. The preferred proof is missing so no common book is shown. Neither number includes normalization or growth. These illustrations are specific to this screen.
+
+Reproduction identifiers for the local run
+
+- Company Facts SHA-256 `47a5f76ac717df1f7d3882ceff96d19a210fd8ca34a115e6db3e7a56dc699676`
+- Roster SHA-256 `2d77a78a569d00c0ecc915d982c023d3a91598f21045877dd975c364eb276c0f`
+- Run `fda052cf09b03416c9a3b05602393b0b47474b7340dfd6c51322e5560d2ecce9`
+
+Use the retained archive to reproduce these numbers. Fetching new SEC data changes the input even if the cutoff is held constant.

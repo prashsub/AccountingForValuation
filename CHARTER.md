@@ -15,6 +15,8 @@ The first deliverable is a repeatable table covering the entire dated S&P 500 ro
 
 Count each CIK once and report listing counts separately. Publish the basic EPS capitalization count separately from the count with a valid common book and residual earnings calculation. Report the number of missing and specialist cases and the three most frequent barriers. Record additions and losses between snapshots. Never count repeated dates, rates, classes or limited EPS-only indications as additional book-based screens. Preserve the roster vintage. Current membership cannot establish historical index membership.
 
+The [first full run](docs/INDEX-SCREEN.md#december-30-2026-workstation-run) identified a ceiling of 393 issuers under the current specialist and class exclusions. Retain the 400 target. Expand coverage through separately assessed specialist or share-class methods. A target cannot justify promoting earnings-only estimates.
+
 ## Delivery plan
 
 1. **Public statements.** Start with bulk SEC Company Facts and dated filing metadata. Persist the originals and standardized annual observations locally. Refresh changed evidence, preserve prior snapshots and trace each selected field back to its filing.

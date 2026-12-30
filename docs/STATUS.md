@@ -1,5 +1,7 @@
 # Implementation status
 
+**December 30 index screen · experimental.** The [local SEC batch](INDEX-SCREEN.md#december-30-2026-workstation-run) processed 500 issuers. Of 348 positive basic earnings screens, 117 also supported a common book proxy. There were 349 usable five-year histories. No prices were joined. The assisted results below use separate evidence and criteria.
+
 This branch contains the 0.1.1.dev1 Python implementation. See the [local release candidate](RELEASE-CANDIDATE.md) for the exact build, checks and release limits. **Implemented** means a callable path exists. **Partial** identifies a narrower contract than the long-term objective. **Tested** refers to automated synthetic cases. **Experimental** marks an observed result with separately supplied inputs or a limited trial. **Planned** and **blocked** are outside the current runtime.
 
 R1 and R2 add [local ticker research](TICKER.md). One assisted issuer produced two indicative ranges and two compatible historical comparisons. Zero new verified allocations or purchase decisions. The [review handoff](ROADMAP-HANDOFF.md) records 422 application and 25 planner passes, with 50 independent passes and three inherited failures. The original ledger below describes the M0 baseline. The [implementation notes](IMPLEMENTATION.md#incremental-roadmap-interfaces) and [progress entries](PROGRESS.md) track subsequent changes, including local staging and the installed demo.
