@@ -310,6 +310,8 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R24-03 | R24-02, M7-04 | owner | todo | [Ship V1](ACCEPTANCE.md#r24-03-ship-v1). Require explicit authorization and verify distribution plus clean installation from the approved channel for #8. | - |
 | R17-04 | R16-99, R17-03 | auto | done | Validate dated price intake, refresh financials and examine every original research candidate with private evidence for #10. | [proof](docs/PROGRESS.md#r17-04-dated-cohort-followup) |
 | R17-05 | R17-04 | review | done | Verify price scope, unchanged cohort, calculation checks and installed replay. | [proof](docs/PROGRESS.md#r17-05-independent-cohort-review) |
+| R17-06 | R17-05 | auto | active | Test a common closing date and separate per-issuer earnings adjustments from reported valuation for the original research cohort. | - |
+| R17-07 | R17-06 | review | todo | Independently check common prices, holds, adjustment amounts, no double counting, replay and private boundaries. | - |
 <!-- plan:end -->
 
 The original M0 repair rows reflect the [verified repairs](docs/PROGRESS.md#m0-repair-review) following the [independent review](docs/reviews/e38018f/AFV-Independent-Review.md). Reconcile any newer Windows work before editing. A live deployment is independent of local release readiness. A public fixture cannot substitute for a claimed real-filing trial.
