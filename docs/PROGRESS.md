@@ -1710,3 +1710,11 @@ All 17 targeted tests passed. Ten runner tests including `test_trial_evidence` a
 ## M6-02 Free Edition authentication
 
 The owner authorized a bounded Free Edition wheel trial. The managed shell could not open the workspace network connection (Windows 10013), and workstation CLI OAuth was unavailable. Resume with an interactive OAuth login to the personal Free Edition workspace and the one-shot runner. Collect the job and run IDs, full comparison, quota observations and cleanup evidence. No live deployment, parity, usage or cleanup verified. R19 remains paused.
+
+## M6-02 Free Edition parity
+
+On December 31, 2026 the owner ran the [one-shot trial](../examples/serverless/README.md#one-shot-wheel-parity-trial) for #8 with the runner from `2164bcce49380dd3a15c0179af4fdfb884308eb9`. Interactive CLI OAuth on the workstation succeeded. Bundle validation, schema and managed volume creation, round-trip wheel and public fixture hashes, and deployment succeeded. One unscheduled serverless job on environment 4 completed in 29.68 seconds. The installed wheel and its dependencies worked for this task. No quota interruption occurred. Remaining quota and metered usage were not measured.
+
+A fresh local CLI calculation from the returned fixture, the original local reference and the downloaded Databricks result matched across both dates, all eight synthetic issuers, warnings, changes and withheld rows. Six values and two withholds on the first date became three values and five withholds on the second. The completion marker and content ID validated. Both result files had SHA-256 `c3e4f23c62d62b37838cfdfe9cbb8af9f0659a1721cafc6b380a14147a174961` and matched byte for byte.
+
+The runner confirmed bundle destruction and volume and schema deletion. Job and run identifiers and outputs remain in the local trial evidence. This closes the bounded wheel trial only. Direct SEC access, production-scale ingestion, Delta writes, semantic views and Genie remain untested by this run. R19 remains paused.

@@ -1,6 +1,6 @@
 # Optional serverless packaging trial
 
-**Local by default.** The [bundle](databricks.yml) describes a single unscheduled wheel task using JSON-compatible YAML. Its location is separate from the checkout root. This configuration was checked structurally against the [bundle resource reference](https://docs.databricks.com/aws/en/dev-tools/bundles/resources) and [wheel task documentation](https://docs.databricks.com/aws/en/jobs/tasks/python-wheel). No workspace validation, upload, remote execution, entitlement, cost or parity claim is implied.
+**Local by default.** The [bundle](databricks.yml) describes a single unscheduled wheel task using JSON-compatible YAML. Its location is separate from the checkout root. This configuration was checked structurally against the [bundle resource reference](https://docs.databricks.com/aws/en/dev-tools/bundles/resources) and [wheel task documentation](https://docs.databricks.com/aws/en/jobs/tasks/python-wheel). The [verified Free Edition run](../../docs/PROGRESS.md#m6-02-free-edition-parity) covers only the public two-date fixture.
 
 ## Offline parity
 
@@ -41,9 +41,9 @@ On failure the runner stops and retains evidence. Review the last event, the uni
 
 References include [bundle commands](https://docs.databricks.com/aws/en/dev-tools/cli/bundle-commands), [volume transfers](https://docs.databricks.com/aws/en/dev-tools/cli/reference/fs-commands) and [environment 4](https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/four).
 
-## Outstanding owner gate
+## Scope and authorization for future runs
 
-M6-02 requires explicit authorization and a separate recorded run. Parameters are catalog, schema, volume, relative input file and output directory, full staged wheel path and environment version. Stage only the original public fixture and inspected project wheel. Verify CLI schema validation, environment compatibility with Python and wheel dependencies, volume access, path behavior, quota, isolation and cleanup separately. Confirm whether file replacement and the completion marker are reliable on the target runtime. The demonstration does not use a shared mutable DuckDB file. Delta storage, cloud identity and job orchestration remain outside the core.
+Each new trial requires explicit authorization and separate evidence. Parameters are catalog, schema, volume, relative input file and output directory, full staged wheel path and environment version. Stage only the original public fixture and inspected project wheel. Verify CLI schema validation, environment compatibility with Python and wheel dependencies, volume access, path behavior, quota, isolation and cleanup separately. Confirm whether file replacement and the completion marker are reliable on the target runtime. The demonstration does not use a shared mutable DuckDB file. Delta storage, cloud identity and job orchestration remain outside the core.
 
 ## Free Edition feasibility check
 

@@ -129,7 +129,7 @@ The grid and review cushion are configurable through `[policy]`. Source tags, an
 
 **M5-02** · `valuation compare --offline` reads a synthetic two-date JSON input. `periodic.compare_dates` retains both batches. `periodic.render` verifies the comparison digest and presents stored outputs with incomplete current cases last. HTML and JSON replace separately, so verify the shared ID. Cross-date differences are unallocated. No live feed.
 
-**M6-01** · `afv_stage` runs a single explicitly staged comparison, writing a result and completion marker keyed by ID. [Optional bundle and trial](../examples/serverless/README.md) require parameters and presume one writer. No cloud SDK, schedule or default workspace. Remote parity remains unverified.
+**M6-01** · `afv_stage` runs a single explicitly staged comparison, writing a result and completion marker keyed by ID. [Optional bundle and trial](../examples/serverless/README.md) require parameters and presume one writer. No cloud SDK, schedule or default workspace. [M6-02](PROGRESS.md#m6-02-free-edition-parity) verified identical output from a serverless Free Edition job on the public fixture.
 
 **M7-01** · `demo` uses `importlib.resources` for two exact public CSV paths, with independent explicit overrides. `scan` retains checkout-relative defaults. No private or third-party data is packaged. Packaging changes require a fresh wheel for strict replay.
 
