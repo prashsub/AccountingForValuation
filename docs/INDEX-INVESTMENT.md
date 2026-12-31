@@ -65,3 +65,38 @@ Use the dated export contract above and the exact original shortlist. Keep a raw
 Add sensitivity set to investment-sustainability-1 and adjustments_sha256 for the exact bytes of adjustments.json beside the private grant. Key the file by padded CIK with at most one entry per issuer. Include cik, accession and end for the matching earnings filing, description, a public SEC source for that issuer, positive whole-dollar usd deduction, and kind. Use net for an identified after-tax amount, gross stress to test full removal before tax relief, or risk stress for an explicit hypothetical cost. Review the amount, period, tax character and overlap against the filing before granting access. The digest pins that choice. It cannot validate the economic judgment.
 
 The deduction changes only the trailing income numerator in the alternative case. Earnings use the same rolling shares and book stays unchanged. No additional historical growth extrapolation is applied to the sensitivity. In cases.csv compare reported and alternative rows by CIK and hurdle. Nonpositive sensitivity earnings suppress capitalization and inversion. Read candidates.csv for reported price holds and the reported comparison. Both grants are required. Missing or disabled authority produces an empty current study and changed evidence fails validation. Archived outputs remain private. No financial default or recommendation changes.
+
+## Quarterly full-roster review
+
+Run locally on a frozen roster with one or more **exclusive** filing cutoffs in ascending order. Choose dates on which a close is available when comparing prices. Financial-only dates can be any calendar day. This command makes no network calls and does not schedule a job.
+
+```text
+python -m valuation.index_quarterly --config PRIVATE/periods.json --out PRIVATE/quarterly
+```
+
+A minimal private periods.json for two cutoffs looks like this. Replace the paths and dates with your own. All inputs resolve relative to the configuration file.
+
+```json
+{
+  "roster": "index/runs/ROSTER_ID",
+  "profiles": ["registry"],
+  "periods": [
+    {"cutoff": "2026-09-30", "facts": "first/companyfacts.zip"},
+    {"cutoff": "2026-12-30", "facts": "second/companyfacts.zip"}
+  ]
+}
+```
+
+1. Keep each downloaded Companyfacts archive immutable. An existing bulk archive can reconstruct earlier filing dates, subject to the limits of its vintage and roster. For a new period append the cutoff and a fresh archive. Keep the same roster for paired analysis. Start a new series for different membership.
+2. Preserve each period's registry with a period-level profiles list when rules change. Use the source and profiles digests in manifest.json as facts_sha256 and profile_digest on prior entries to reject unintended changes. Profiles are not selected by today's configuration if a period specifies its own.
+3. For market comparisons add files and permission for an approved exact-session settlement batch. Alternatively, after the first cutoff set review to a dated export grant with the roster run ID under study. Apply the raw close, next-session, filing and event checks above. For replay of a prior shortlist study only, include original and original_permission with its review grant. The frozen inputs and cohort must match. Direct comparisons exclude historical whole-claim exceptions. Never reuse one date's quotes on another date.
+4. Optionally add adjustments and adjustments_sha256 for a reviewed, CIK-keyed income file using the single-session schema above. An original shortlist replay supplies its own authorized items. Do not combine the two. Apply one documented test per issuer per cutoff. Review the item again on each filing. A prior test with no current item sets review_due, with no deduction carried forward.
+5. Rerun the command. The latest pointer identifies one immutable output directory. On failure, the last successful run can still exist. Check the dates and grants in the manifest. A disabled price grant allows financial work to continue without those quotes. Private historical outputs must remain private.
+
+### Reading a quarterly run
+
+- latest.csv and history.csv cover all roster members, including policy holds. Distinguish a positive earnings benchmark from a value supported by common book. At the 10% hurdle, flat_limit and fade_limit are the prices that would leave the configured margin under each case. These can be informative without a price.
+- The dated signals files list exact USD disclosures for the selected fiscal year and applicable current and comparative year-to-date periods. Only complete triples yield a trailing amount. A conflict or missing value never becomes a zero. Ordinary recurring income and overlapping concepts can appear. Do not add the flags together or assume absence means clean earnings. Review transaction notes, taxes and claims before using an adjustment.
+- The dated cases files retain the 8%, 10% and 12% scenarios and any alternatives. shortlist.csv uses reported earnings. tested.csv substitutes reviewed alternatives where supplied and otherwise keeps the reported case. Both use the existing research tiers and default assumptions. The adverse gross and hypothetical cases are sensitivities, not forecasts.
+- changes.csv compares neighbors and first-to-last.csv spans the window. Match by issuer and symbol. Compare filing IDs, period ends, earnings basis and holds before attributing movement. A newer filing can force a fallback to older annual earnings. A change in the flat gap equals the change in capitalized earnings minus the price change, after aligning known split units. These are price-only differences. They exclude distributions.
+- A shortlist entry or exit requires two eligible fade comparisons. Coverage changes, unit review and changes of treatment are separate. Price comparisons can remain available when the fade test is withheld. Do not infer a market move from a changed standalone threshold or treat a later roster as a historical index backtest.
