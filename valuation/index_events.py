@@ -250,6 +250,19 @@ def trailing(row, stock, doc, session):
     info["parent_per_share" if bounded else "book"] = info["equity_amount"] / shares
     source = dict(row, hold="")
     result = rec.result(dict(stock, eps=eps), source, info)
+    stress(result, info, eps, row["close"])
+    result.update(before="held", after=rec.category(result), segment=row["segment"],
+                  original_hold=row["hold_10"], reported_eps=row["eps"], route="trailing income",
+                  trailing_review="calculated", note="Historical income per latest share, not filed EPS")
+    result["next_step"] = ("report model limitation" if result["after"] == "held"
+                           else sector.next_step(result))
+    return result
+
+
+def stress(result, info, eps, close):
+    """Include common-denominator uncertainty for income per closing share."""
+    shares, method = info["shares"], info["method"]
+    cover = method.startswith("cover")
     # Both the earnings and book denominators use the same closing share count.
     # Stress that count jointly, in addition to the existing book and cent shocks.
     book = info["equity_amount"] / shares
@@ -257,7 +270,7 @@ def trailing(row, stock, doc, session):
     for n in (8, 10, 12):
         if result.get(f"hold_{n}"):
             continue
-        limits = [rec.prior.solve(book / f, eps / f, float(row["close"]), n, method)
+        limits = [rec.prior.solve(book / f, eps / f, float(close), n, method)
                   for f in (1 - width, 1 + width)]
         if any("hold" in z for z in limits):
             for k in ("growth", "residual", "low", "high"):
@@ -266,12 +279,6 @@ def trailing(row, stock, doc, session):
         else:
             result[f"low_{n}"] = min(result[f"low_{n}"], *(z["low"] for z in limits))
             result[f"high_{n}"] = max(result[f"high_{n}"], *(z["high"] for z in limits))
-    result.update(before="held", after=rec.category(result), segment=row["segment"],
-                  original_hold=row["hold_10"], reported_eps=row["eps"], route="trailing income",
-                  trailing_review="calculated", note="Historical income per latest share, not filed EPS")
-    result["next_step"] = ("report model limitation" if result["after"] == "held"
-                           else sector.next_step(result))
-    return result
 
 
 def grant_for(review, upstream, session):

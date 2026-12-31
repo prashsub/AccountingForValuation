@@ -266,6 +266,10 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R16-70 | R16-69 | auto | done | Recover supported historical comparisons and document all residual exclusions. Target 245 points and 300 combined at 10%. | [proof](docs/PROGRESS.md#r16-70-event-and-trailing-screen) |
 | R16-71 | R16-70 | review | done | Independently challenge dated adjustments, claim matching, issuer counts, permissions and repricing on the exact revision. | [proof](docs/PROGRESS.md#r16-71-independent-event-review) |
 | R16-72 | R16-71 | auto | done | Verify the installed comparison and full-roster roadmap for #10 and publish verified changes. | [proof](docs/PROGRESS.md#r16-72-installed-historical-coverage) |
+| R16-73 | R16-72 | auto | done | Replay the historical screen and triage 17 financial holds, 52 evidence gaps and 53 ranges. | [proof](docs/PROGRESS.md#r16-73-historical-replay-and-triage) |
+| R16-74 | R16-73 | auto | done | Test comparable financial interims, resolve supported filing gaps and promote substantiated common claims. Target 270 points and 325 insights at 10%. | [proof](docs/PROGRESS.md#r16-74-historical-claim-expansion) |
+| R16-75 | R16-74 | review | todo | Independently challenge evidence, scope, repricing, permissions and coverage on the pinned revision. | - |
+| R16-76 | R16-75 | auto | todo | Verify installed results, update the full-roster roadmap and publish the verified sprint for #10. | - |
 | R19-01 | R16-04, R17-03, R18-03 | auto | paused | [Batch adapter](ACCEPTANCE.md#r19-databricks-ingestion). Specify optional storage, rights, parity, cost limits and local recovery checks. | [hold](docs/PROGRESS.md#local-foundation-hold) |
 | R19-02 | R19-01 | owner | todo | [Workspace scope](ACCEPTANCE.md#r19-databricks-ingestion). Obtain explicit authorization for the workspace, inputs, operations, principals, retention, costs and cleanup. | - |
 | R19-03 | R19-02 | auto | todo | [Live persistence](ACCEPTANCE.md#r19-databricks-ingestion). Verify authorized incremental Bronze and Silver ingestion with parity, rollback, late evidence and real workspace records. | - |

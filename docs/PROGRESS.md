@@ -1492,3 +1492,11 @@ The read-only reviewer accepted 7ef00cbb225e86abcaefca40812151120bcd01f0, tree 1
 GitHub implementation 653d297767d15586a80caf8c8378a7b7c5020f75 matches the independently reviewed tree. The [installed private screen](INDEX-EVENTS.md#november-12-results) gained 25 distinct 10% insights and preserved the earlier 277. Annual evidence supports 234 points and 52 intervals. Including the separate trailing basis reaches 249 and 53, with 402 prices. Verified each settlement line, 735 point-rate cases, 156 ranges and 7,912 stress corners. All seven withdrawals suppressed financial results. Restoration reproduced seven identical files. At 8% the method added 19 issuers and lost two. At 12% it added 18 without a loss.
 
 Both source and installed wheel passed 791 tests, 16 boundary, 25 planner, 16 diagnostic, two sensitivity, 53 and 65 archive and ten knowledge checks. One existing archive warning. Wheel inspection, demo, reversal and replay passed. The scorecard remains 500/500 attempted, 349/450 histories, 348 positive EPS indications, 117/400 original book proxies and 2/375 reviewed comparisons. No change to REIT holds, forecasting or UI. Keep #10 open for the broader R16 scope. No distribution of prices or company results.
+
+## R16-73 Historical replay and triage
+
+Reproduced all seven files from the approved session and passed 69 offline index tests. Reviewed 17 financial model holds, 52 outstanding filing, share and price cases and 53 ranges. Additional paid-in capital can sometimes reconcile the complete common statement. Treat a range conversion as a gain in precision only. Apply supported interim repairs to other prior economic holds separately.
+
+## R16-74 Historical claim expansion
+
+After the initial import failure, test_expansion_senior_evidence_cannot_be_ignored and test_expansion_cover_cannot_replace_a_direct_observation protect the [opt-in review](INDEX-EXPANSION.md). The 17 financial holds supplied five new points. The 52 evidence holds supplied seven points and one range. Fifteen of 53 ranges converted. Additional comparable periods on other economic holds supplied ten points and one range. Preserved every prior 10% result. No change to earlier applications or permissions.
