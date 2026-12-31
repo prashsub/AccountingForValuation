@@ -1580,3 +1580,15 @@ GitHub implementation e02b010fe9e49194b356819761ec4010ce8c0f7c matches the indep
 At 10%, 13 repeated the required pace, 29 cleared it unevenly, 48 fell short and 103 were withheld. Of 13 repeated cases, five also met the illustrative funding test, four fell short and four lacked a comparison. These figures do not establish future performance. Preserve the original 301 points and 39 ranges, 500/500 attempts, December 349/450 histories, 348 EPS indications, 117/400 standalone book calculations and 2/375 reviewed comparisons.
 
 Each environment passed 828 tests, 16 boundary, 25 planner, 16 diagnostic, two sensitivity, 53 and 65 archive and ten knowledge checks with one existing archive warning. Wheel inspection, installation, demo, reversal and replay passed. No REIT, forecasting, UI, scheduled execution or distribution changes. Keep #10 open. Next proposed test is same-claim repricing with a separately authorized later session.
+
+## R16-89 Repricing baseline
+
+Reproduced all five files from R16-88 byte for byte. Owner requested a later private repricing using the existing approved November settlement archives. Use their final observed session and show earlier last observations separately. Freeze the original claims and exclude new filings from valuation inputs. Keep #10 open.
+
+## R16-90 Fixed claim price comparison
+
+Added an opt-in price sensitivity and research screen. The 20 focused tests passed, including test_reprice_latest_never_carries_an_earlier_close_to_target and test_reprice_weakest_year_uses_high_demand_and_preserves_sign. The first private trial found seven ordinary dividend tags mistaken for split signals. Corrected the label with test_reprice_interval_includes_both_boundary_filing_days. Independent review and final replay follow.
+
+### R16-91 Review correction
+
+The reviewer identified missing joint share sensitivity on 17 income-per-closing-share routes. Restored the original joint denominator stress and required reproduction of the previous central rate and both limits on all 579 cases. All 21 focused tests passed including test_reprice_preserves_joint_closing_share_uncertainty. Recheck the corrected tree before accepting.
