@@ -105,7 +105,7 @@ def check(db):
                            "LIMIT 1").fetchone(), "invalid price context")
 
 
-def publish(folder):
+def publish(folder, book_options=None):
     import duckdb
 
     tables = folder / "parquet"
@@ -127,16 +127,6 @@ def publish(folder):
         db.execute("INSERT INTO dim_date SELECT dt,year(dt),quarter(dt),month(dt) FROM (" +
                    dates + ") WHERE dt IS NOT NULL")
         check(db)
-        for name, (key, _) in TABLES.items():
-            dest = tables / (name + ".parquet")
-            db.execute(f"COPY (SELECT * FROM {name} ORDER BY {','.join(key.split())}) "
-                       f"TO {literal(dest)} (FORMAT PARQUET, COMPRESSION SNAPPY)")
-            query = f"SELECT * FROM read_parquet({literal(dest)})"
-            for left, right in [(f"SELECT * FROM {name}", query), (query, f"SELECT * FROM {name}")]:
-                require(not db.execute(f"({left} EXCEPT ALL {right}) LIMIT 1").fetchone(),
-                        "Parquet mismatch " + name)
-            stats[name] = dict(rows=db.execute(f"SELECT count(*) FROM {name}").fetchone()[0],
-                               key=key.split(), sha256=sha(dest))
         db.execute("""CREATE VIEW screening AS
             SELECT s.cik,s.symbol,f.cutoff,m.method_name,m.method_version,h.treatment,h.hurdle,
                    f.earnings_end,f.earnings_basis,v.eligible,v.reason,v.eps AS input_eps,v.eps/c.unit_factor AS eps_per_traded_unit,
@@ -147,5 +137,21 @@ def publish(folder):
             JOIN dim_scenario h USING(scenario_id) JOIN fact_snapshot f USING(financial_id)
             JOIN dim_security s USING(security_id) JOIN fact_comparison c USING(valuation_id)
             LEFT JOIN fact_price p USING(quote_id)""")
+        keys = {name: key for name, (key, _) in TABLES.items()}
+        if book_options is not None:
+            from . import book_review
+            db.execute("BEGIN TRANSACTION")
+            keys.update(book_review.populate(db, *book_options))
+            db.execute("COMMIT")
+        for name, key in keys.items():
+            dest = tables / (name + ".parquet")
+            db.execute(f"COPY (SELECT * FROM {name} ORDER BY {','.join(key.split())}) "
+                       f"TO {literal(dest)} (FORMAT PARQUET, COMPRESSION SNAPPY)")
+            query = f"SELECT * FROM read_parquet({literal(dest)})"
+            for left, right in [(f"SELECT * FROM {name}", query), (query, f"SELECT * FROM {name}")]:
+                require(not db.execute(f"({left} EXCEPT ALL {right}) LIMIT 1").fetchone(),
+                        "Parquet mismatch " + name)
+            stats[name] = dict(rows=db.execute(f"SELECT count(*) FROM {name}").fetchone()[0],
+                               key=key.split(), sha256=sha(dest))
         db.execute("CHECKPOINT")
     return stats

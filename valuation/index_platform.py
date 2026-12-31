@@ -190,7 +190,7 @@ def available(candidates, withdrawn, direct, stamp):
     return market.choose(candidates, stamp)
 
 
-def project(sink, panels, raw_cache, registry, supplemental=None):
+def project(sink, panels, raw_cache, registry, supplemental=None, ceilings=None):
     put = sink.put
     policy = quarterly.scenarios.Policy()
     # Members sharing a source archive are decompressed once across all cutoffs.
@@ -239,6 +239,8 @@ def project(sink, panels, raw_cache, registry, supplemental=None):
                       any(x["tag"].startswith("StockholdersEquityNoteStockSplit") and x["value"] != 1
                           for x in group)}
             link = market.link(view, quote, splits)
+            if ceilings is not None and quote and quote.get("ceiling"):
+                ceilings.add(key)
             for treatment, n, inputs, result in methods.run(snap, item, quarterly.RATES, policy, registry):
                 name = result["method"]["name"]
                 comparison = compare(put, row, result, treatment, n, inputs, quote, link, policy, item)
@@ -248,12 +250,14 @@ def project(sink, panels, raw_cache, registry, supplemental=None):
                     previous[name, n] = comparison
 
 
-def build(config, out, selection=None, supplement=None):
+def build(config, out, selection=None, supplement=None, *, book_review=False):
     registry = methods.ENGINES
     if selection is not None:
         require(selection and len(selection) == len(set(selection)) and set(selection) <= registry.keys(),
                 "unknown or repeated method")
         registry = {k: registry[k] for k in sorted(selection)}
+    if book_review:
+        require({"penman", "capitalization"} <= registry.keys(), "book review needs both methods")
     require(not out.exists() or not any(out.iterdir()) or (out / VERSION).is_file(),
             "use a dedicated private platform directory")
     quarterly.investment.refresh.persist(out / VERSION, VERSION.encode())
@@ -286,11 +290,15 @@ def build(config, out, selection=None, supplement=None):
 
         def stage():
             sink = star.Sink(folder)
+            ceilings = set() if book_review else None
             try:
-                project(sink, panels, out / "raw", registry, extra)
+                project(sink, panels, out / "raw", registry, extra, ceilings)
             finally:
                 sink.close()
-            stats.update(star.publish(folder))
+            options = None
+            if book_review:
+                options = ({p["source"]: p["spec"]["facts"] for p in panels}, ceilings)
+            stats.update(star.publish(folder, options))
 
         strict = quarterly.run(config, out / "quarterly", collect=collect, stage=stage)
         require(quarterly.bulk.parse(config.read_text(encoding="utf8")) == plan, "configuration changed")
@@ -298,6 +306,9 @@ def build(config, out, selection=None, supplement=None):
         manifest = dict(version=VERSION, roster=roster.name, roster_date=roster_date, supplement=supplemental_key,
                         quarterly=strict["id"], price_policy="dated-screen-1", tables=stats,
                         methods=sorted(registry), periods=list(strict["periods"]))
+        if book_review:
+            from .book_review import VERSION as review_version
+            manifest["book_review"] = review_version
         key = digest(encoded(manifest))
         target = out / "runs" / key
         target.parent.mkdir(exist_ok=True)
@@ -319,8 +330,10 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--methods", nargs="+", choices=sorted(methods.ENGINES))
     parser.add_argument("--supplement", type=Path)
+    parser.add_argument("--book-review", action="store_true",
+                        help="Add separately labeled book proxies, bounds and deficit sensitivities")
     args = parser.parse_args()
-    print(build(args.config, args.out, args.methods, args.supplement))
+    print(build(args.config, args.out, args.methods, args.supplement, book_review=args.book_review))
 
 
 if __name__ == "__main__":

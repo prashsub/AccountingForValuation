@@ -316,6 +316,8 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R17-09 | R17-08 | review | done | Independently check quarterly replay, filing and grant isolation, coverage and transitions. | [proof](docs/PROGRESS.md#r17-09-independent-quarterly-review) |
 | R17-10 | R17-09 | auto | done | Build the local financial foundation, shared method adapter, dated price screen and verified DuckDB and Parquet projections for #10. | [proof](docs/PROGRESS.md#r17-10-local-analytical-platform) |
 | R17-11 | R17-10 | review | done | Independently check the local financial projection, valuation parity, carry policy, lineage, replay and export boundaries. | [proof](docs/PROGRESS.md#r17-11-independent-platform-review) |
+| R17-12 | R17-11 | auto | active | Extend the private analytical release with opt-in book approximations and growth sensitivities for earnings-only cases using standardized statements for #10. | - |
+| R17-13 | R17-12 | review | todo | Independently reconcile book approximations, unresolved claims, market restrictions, private replay and unchanged historical outputs. | - |
 <!-- plan:end -->
 
 The original M0 repair rows reflect the [verified repairs](docs/PROGRESS.md#m0-repair-review) following the [independent review](docs/reviews/e38018f/AFV-Independent-Review.md). Reconcile any newer Windows work before editing. A live deployment is independent of local release readiness. A public fixture cannot substitute for a claimed real-filing trial.
