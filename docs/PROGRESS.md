@@ -1692,3 +1692,11 @@ Fourteen new tests passed. Both source and installed wheel passed 895 full tests
 2026-12-31 · Independent read-only disposition transcribed by the implementation writer. ACCEPT `fe2d9b21ab9465ea979e41a73362500d0dc0170f` for private opt-in sensitivities only. The writer verified tree equivalence to reviewed local `bd22ba473e3ea37864d1695a916a44a7c160fd3e` and confirmed installed replay. The reviewer confirmed eligibility, reconciled the dated reviews, scenario calculations, all 21 DuckDB and Parquet tables, cover evidence and permitted price links. Original tables are unchanged except for additional calendar dates. The reviewer passed 53 focused tests and checked both full-suite logs. No remaining blocker for this scope.
 
 Consolidated ceilings require a nonnegative minority assumption. Stable average shares support only conditional ceilings. Carried prices remain indicative. The review does not authorize a new default, authenticate live sources or approve investment decisions.
+
+## R17-14 Free Edition feasibility kit
+
+Implementation `27ed37acd24247c7d31b8966b91efd4ca287ea04` for #8 matches local tree `b16971757271bedbd37d907490d308e8a21936e3`. Added a [Free Edition feasibility notebook and generator](../examples/serverless/README.md#free-edition-feasibility-check). The kit uses the existing public two-date fixture, inspected project wheel and synthetic Parquet. It has no workspace defaults, credentials, market results or deployment trigger.
+
+The four kit checks and three staging checks passed. Verified all 11 generated cells compile, all three transfer file digests match, the 16 synthetic rows round-trip and a fresh offline wheel installation reproduces the full comparison twice. Both source and installed suites passed 895 tests, 16 boundary checks, 25 planner tests, 16 diagnostics, two sensitivity checks, 53 and 65 archive tests and ten knowledge checks. The longer archive has one existing pytest deprecation warning. Verified package contents, offline demo and replay.
+
+Only local readiness is complete. M6-02 remains open for separate live evidence, including workspace authentication, domain access, file transfer, package installation, bundle validation, Delta and metric parity, Genie, draft ontology, quota and cleanup. The managed local shell cannot establish Free Edition outbound connectivity. R19 remains paused.
