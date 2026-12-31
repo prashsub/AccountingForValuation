@@ -312,6 +312,8 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R17-05 | R17-04 | review | done | Verify price scope, unchanged cohort, calculation checks and installed replay. | [proof](docs/PROGRESS.md#r17-05-independent-cohort-review) |
 | R17-06 | R17-05 | auto | done | Test a common closing date and separate per-issuer earnings adjustments from reported valuation for the original research cohort. | [proof](docs/PROGRESS.md#r17-06-synchronized-earnings-tests) |
 | R17-07 | R17-06 | review | done | Independently check common prices, holds, adjustment amounts, no double counting, replay and private boundaries. | [proof](docs/PROGRESS.md#r17-07-independent-sensitivity-review) |
+| R17-08 | R17-07 | auto | active | Refresh the full frozen roster by reporting cutoff, screen earnings evidence, retain reviewed sensitivities and reconcile opportunity changes without carrying forward prices. | - |
+| R17-09 | R17-08 | review | todo | Independently check quarterly replay, filing and grant isolation, coverage and transitions. | - |
 <!-- plan:end -->
 
 The original M0 repair rows reflect the [verified repairs](docs/PROGRESS.md#m0-repair-review) following the [independent review](docs/reviews/e38018f/AFV-Independent-Review.md). Reconcile any newer Windows work before editing. A live deployment is independent of local release readiness. A public fixture cannot substitute for a claimed real-filing trial.
