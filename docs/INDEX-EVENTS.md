@@ -27,3 +27,17 @@ Use the last pre-session 10-Q, excluding amendments. Compute annual income plus 
 Divide both trailing income and interim parent equity by the same outstanding count. Use direct or issued less treasury, otherwise a same-filing cover within 60 days. Check the current mean within 5% and all three means within 15% of the closing count. Carry the previous common attribution assumption through the interim period. An unresolved parent ceiling remains a range only. The eps column on these rows is historical income per latest share. reported_eps retains the annual figure. Use interim, interim_end and interim_filed for the new balance sheet and accession. The original annual fields identify the starting record.
 
 Apply the existing 8%, 10% and 12% solver, half-cent price and earnings shocks, and 1% book stress or 5% for a cover. Additionally vary the common share denominator jointly for both quantities by 1% or 5% respectively and retain the outer envelope. Withhold if either extra solve fails. Reported trailing income can include unusual gains, restructuring, acquisitions or discontinued operations. It does not establish recurring earnings or forecast growth.
+
+## November 12 results
+
+The initial 225 points and 52 ranges at 10% were preserved. Of 62 priority issuers, ten gained a price and nine gained a point. These nine comprise three security matches, two splits, two Class A comparisons and two share-count reviews. One new price did not yield a convergent result. This brings annual coverage to **234 points and 52 ranges** before adding interim evidence.
+
+Of 66 separate model holds tested, 32 supported the trailing calculation. Fifteen of those produced new points and one produced a range. Sixteen still failed the 10% model. The remaining 34 retained their earlier annual rows. The combined display is a fallback screen selected using the prior 10% outcome. It mixes reporting periods and cannot estimate predictive accuracy or establish a uniform ranking.
+
+| Hurdle | Points | Ranges only | Distinct companies | Held | Added | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| 8% | 268 | 62 | 330 | 170 | 19 | 2 |
+| 10% | 249 | 53 | 302 | 198 | 25 | 0 |
+| 12% | 218 | 41 | 259 | 241 | 18 | 0 |
+
+Added and lost refer to issuers with any result relative to the [prior screen](INDEX-EPS.md#november-12-results) at that rate. Two 8% outcomes no longer pass under the trailing basis. Both earlier calculations remain available in the earlier run. A total of 216 issuers had points at all three hurdles. There were 402 price matches, 500 companies and 503 listings. The fully reviewed comparison count remains two. See the [remaining coverage priorities](../ROADMAP.md#sp-500-coverage-roadmap).

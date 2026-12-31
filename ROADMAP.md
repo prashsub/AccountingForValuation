@@ -4,28 +4,24 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 
 ## S&P 500 coverage roadmap
 
-Use a single frozen roster and historical close for like-for-like comparisons. The [private issuer ledger](docs/INDEX-EPS.md) assigns a result and next step to every CIK. Count a point first, a range only when no point exists, and otherwise a specific hold. Keep the 503 listing records linked to 500 issuers. Distinguish a conditional screen from the charter's independently reviewed comparisons.
+Track the same 500 issuers and 503 listings at the November 12 historical close. The [private ledger](docs/INDEX-EVENTS.md#november-12-results) contains 402 distinct price matches. At the 10% hurdle, annual evidence supports 286 indicative growth results. A separate trailing calculation adds 16, bringing coverage to 302. The reviewed scorecard remains separate.
 
-| Order | Population at 10% | Next evidence and exit condition |
-|---|---|---|
-| Maintain | 225 points | Retain the receipt, check class and event history, reprice and report every change on refresh. Promote to reviewed status only with separate evidence. |
-| 1 | 52 ranges | Identify carrying claims and exact class rights in annual equity notes. Track promotions and withdrawals separately. |
-| 2 | 29 share or event holds and 12 price identities | Reconcile dated outstanding shares, splits, spin-offs and class economics. Match only supported closes for that date. Preserve uncovered prices. |
-| 3 | 21 annual evidence holds | Recover missing annual EPS, comparable periods, amendments and earlier accessions. Record specific unresolved disclosures. |
-| 4 | 49 nonpositive or uncertain equity or earnings cases and 85 model limitations | Show the reported input, available price and reason the inverse fails. Recheck after new filings. A nonconvergent growth rate remains blank. |
-| Paused | 27 REITs | Require a separate owner decision and reviewed sector method before modeling. Keep every row visible. |
-
-The outcome is 500 explained companies. The next measurable opportunity is converting existing ranges to points and recovering cases from the 62 class, pricing and annual holds. Each cycle should report distinct priced issuers, point and range counts, new holds, changes versus the prior snapshot and uncertainty by hurdle rate. Reconcile additions, removals and class changes at each roster refresh before comparing snapshots. Keep unresolved cases in the denominator. No numerical coverage target overrides a model refusal. Forecasting and UI expansion remain on hold.
+| Population at 10% | Issuers | Next action |
+|---|---:|---|
+| Point | 249 | Retain the price receipt and filing basis. Reprice after each refresh and isolate changes in class, period and ownership. |
+| Range only | 53 | Resolve common allocations where filing evidence supports a point. Record conversions separately from new coverage. |
+| Class or event | 22 | Separate changes in share units from changes in business perimeter. Require comparable standalone statements for separations. |
+| Annual evidence | 21 | Revisit class-specific EPS, transitions, amendments and predecessor filings using a comparable annual period. |
+| Price identity | 9 | Keep the date fixed. Do not substitute a different session or class for a missing quote. |
+| Nonpositive or uncertain economics | 49 | Retain 25 earnings and 24 equity limitations. Refresh when new filings change the underlying evidence. |
+| Model limitation | 70 | Report 50 nonconvergent results and 20 uncertain residual signs. Keep the hurdle fixed. |
+| REIT policy paused | 27 | Retain every row pending a separate owner decision and sector review. |
 
 ### Where the next sprint can add coverage
 
-The [36 priced holds](docs/INDEX-CLAIMS.md#november-12-results) yielded 20 new points, one range and nine model refusals. Six still require claim or event evidence. Revisit these six only when the evidence changes. Converting one of the 52 ranges into a point improves precision without increasing the number of companies covered.
+The [latest review](docs/INDEX-EVENTS.md) reduced the original 62 evidence holds to 52. Of those, 46 lack a matched price, including 19 class or event cases, 18 annual cases and nine without a settlement match. The other six have prices but unresolved claim or event evidence. Prioritize reusable predecessor and share conversion checks. Revisit a prior hold only when new evidence or a clearly defined change in method can resolve it.
 
-The [annual EPS review](docs/INDEX-EPS.md#november-12-results) resolved six of nine previously missing observations. Five yielded new 10% points and one had no convergent solution at that rate. Three remain held. The 36 priced cases and these nine annual cases are disjoint.
-
-Of the 62 remaining evidence holds, **56 lack an accepted close**. There are 18 annual cases, 26 class or event cases and 12 price identities in that group. Start with the seven flagged splits using dated issuer disclosures. Reconcile common share units across book, earnings and the exact priced class. Then check the seven other suspected changes in share basis and the 12 price identities. Retain changes in economic perimeter as holds until supported. Measure progress on a fixed date without pooling sensitivities. Reconcile promotions and withdrawals separately.
-
-At 10%, 62 inversions have no convergent solution and 23 cannot establish a stable residual sign. Of these 85, 38 have a result at 8%. Keep the 10% refusal and show the sensitivity separately. Renew the input when the next annual is available. Do not select a hurdle to fill gaps.
+The next independent opportunity is the 17 financial issuers with a model limitation. Test comparable interim income available to common and period-end preferred deductions separately before extending the operating-company assumption to them. Of all 70 model holds, 30 have an 8% result. Preserve those sensitivities without counting them toward the 10% objective. Report additions and losses by hurdle on every refresh. Keep forecasting and UI expansion on hold.
 
 ## V1 shipping plan
 
