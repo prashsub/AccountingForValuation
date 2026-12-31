@@ -1558,3 +1558,11 @@ GitHub implementation c7ff3ff7f0611c4b7ac12997f8cf9f47e3247aee matches the indep
 The installed replay matched all eight files for 4ab581d6dece47d5809c6a24bc516c50fede364bec8be809ae758441f4d8950c and reused 500 cached records. Withdrawal produced the identical standalone benchmark file with no market data. Direct checks matched 419 raw observations, 1,305 earnings capitalizations, 1,038 residuals, 1,176 premiums and fractions, 875 growth points, 110 intervals, 387 opening-parent returns and all 13 median cases. No later accession was retained in the November outputs. The separate change ledger includes 66 issuers with new periods.
 
 Source and installed environments each passed 819 tests, 16 boundary, 25 planner, 16 diagnostic, two sensitivity, 53 and 65 archive and ten knowledge checks. One existing archive warning retained. Wheel inspection, isolated installation, demo, reversal and replay passed. The December control remains 500/500 attempts, 349/450 histories, 348 earnings indicators, 117/400 standalone book anchors and 2/375 reviewed comparisons. The distinct earlier standalone cut has 347 histories, 346 earnings indicators and 116 book anchors. Keep #10 open. Growth sustainability is the next proposed study, subject to owner direction. No distribution or deployment.
+
+## R16-85 Growth study baseline
+
+All eight pinned files reproduced for 4ab581d6dece47d5809c6a24bc516c50fede364bec8be809ae758441f4d8950c with 500 member cache hits. All 108 prior index and growth tests passed. The cohort is 193 issuers with five comparable annual records and all three growth points without median EPS. Use four opening-equity residuals over three intervals, retain all holds and distinguish cash diagnostics from financial-sector analysis.
+
+## R16-86 Historical growth challenge
+
+Added opt-in dated profitability, reinvestment, cash and per-share residual growth diagnostics across three hurdles. The first full trial selected 193 issuers. Two observed share-scale conflicts motivated test_growth_share_scale_conflict_suppresses_per_share_claim. All nine focused tests passed including test_growth_never_compounds_across_loss_or_missing_period and test_growth_withdrawal_does_not_reveal_membership. Final pinned results await independent review and installed replay.
