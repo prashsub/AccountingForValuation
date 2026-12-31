@@ -160,3 +160,17 @@ GROUP BY cutoff, approach ORDER BY cutoff, approach;
 ```
 
 For a particular case, join fact_book_review on financial_id and fact_book_case on valuation_id. Review original_hold, share_basis, senior_tags and the filing reference. The conditional upper_book and signed book are in statement units. The sensitivity uses traded units and only the permitted comparable_close. Retain the actual session and later_filing flag. A price paired with a ceiling or deficit is for sensitivity analysis only. A missing growth point does not mean zero growth.
+
+### Verify the shared wheel against a local analytical release
+
+Install the inspected project wheel into an isolated Python environment. From the repository root run the following, with `$release` pointing to the immutable release directory containing `manifest.json` and `parquet`.
+
+```powershell
+python -I tools/replay_platform.py $release
+```
+
+For a historical prefix add `--through YYYY-MM-DD` with an exact cutoff from the manifest. Run the full check after every quarterly rebuild. A successful check prints the cutoff dates, number of issuers, valuation row count and a fingerprint of the ordered results. Keep the fingerprint with the release. When a release changes, compare matching cutoffs and retain both releases. The latest roster and retrospective filing archive do not establish historical investability.
+
+The checker opens the four local Parquet inputs for securities, filings, snapshots and adjustments. It validates their hashes, column layout, counts, filing dates and roster, reconstructs each adjustment from the reviewed evidence, then runs the installed engines. Only after calculation does it open the valuation reference. It requires unique IDs and exact equality of all 14 fields, including missing amounts and hold reasons. A missing or changed column requires a compatible release or a reviewed migration. Do not fill an absent field to force a match.
+
+This is a price-independent check. It excludes optional book sensitivities, price comparisons, implied growth and shortlist tiers. It neither uploads data nor updates the active release.

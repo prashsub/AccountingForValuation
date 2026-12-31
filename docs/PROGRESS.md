@@ -1718,3 +1718,11 @@ On December 31, 2026 the owner ran the [one-shot trial](../examples/serverless/R
 A fresh local CLI calculation from the returned fixture, the original local reference and the downloaded Databricks result matched across both dates, all eight synthetic issuers, warnings, changes and withheld rows. Six values and two withholds on the first date became three values and five withholds on the second. The completion marker and content ID validated. Both result files had SHA-256 `c3e4f23c62d62b37838cfdfe9cbb8af9f0659a1721cafc6b380a14147a174961` and matched byte for byte.
 
 The runner confirmed bundle destruction and volume and schema deletion. Job and run identifiers and outputs remain in the local trial evidence. This closes the bounded wheel trial only. Direct SEC access, production-scale ingestion, Delta writes, semantic views and Genie remain untested by this run. R19 remains paused.
+
+## R17-16 Local valuation replay
+
+For #8, the [installed wheel replay](INDEX-INVESTMENT.md#verify-the-shared-wheel-against-a-local-analytical-release) matched all 14 valuation fields, including holds, across three successive cutoff prefixes. The four Parquet inputs are opened before the valuation reference. The same full result was obtained on three compatible retained releases. A historical snapshot without the share date column was rejected as intended. No earlier releases were changed.
+
+The 20 focused checks passed, including `test_cutoff_also_excludes_later_adjustments` and `test_mismatch_cannot_be_hidden_by_a_matching_row_count`. All six new tests passed in isolation against the installed package. Both full suites passed 895 tests each plus 16 boundary, 25 planner, 16 diagnostics, two sensitivity, 53 and 65 archive cases and ten knowledge checks. One existing archive deprecation warning remains. The wheel and financial methods are unchanged.
+
+This verifies price-independent local replay only. The owner authorized the personal Free Edition workspace at zero cost, with owner-only access, persistent SEC-derived financial tables and calculated valuations, temporary staging cleanup and local-only restricted prices and market comparisons. Preserve the independent R16-04 prerequisite and the R19 hold. No company data was uploaded.
