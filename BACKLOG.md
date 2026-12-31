@@ -286,6 +286,9 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R16-90 | R16-89 | auto | done | Reprice frozen claims with traceable observations and separate the common session shortlist from earlier observations, with contrary evidence and stress tests. | [proof](docs/PROGRESS.md#r16-90-fixed-claim-price-comparison) |
 | R16-91 | R16-90 | review | done | Independently check price attribution, claim integrity, shortlist logic, data withdrawal and limitations before adoption. | [proof](docs/PROGRESS.md#r16-91-independent-repricing-review) |
 | R16-92 | R16-91 | auto | done | Verify installed repricing, document aggregate results and publish verified changes for #10. | [proof](docs/PROGRESS.md#r16-92-installed-repricing-and-research-shortlist) |
+| R16-93 | R16-92 | auto | done | Connect issuer profiles and dated trailing earnings to bulk refresh. Preserve annual outputs and calculate supported Penman results independently of price for #10. | [proof](docs/PROGRESS.md#r16-93-valuation-during-refresh) |
+| R16-94 | R16-93 | review | todo | Independently verify the opt-in calculations, configuration scope, holds and market separation. | - |
+| R16-95 | R16-94 | auto | todo | Verify the installed one-command refresh, replay and private 500-company table. | - |
 | R19-01 | R16-04, R17-03, R18-03 | auto | paused | [Batch adapter](ACCEPTANCE.md#r19-databricks-ingestion). Specify optional storage, rights, parity, cost limits and local recovery checks. | [hold](docs/PROGRESS.md#local-foundation-hold) |
 | R19-02 | R19-01 | owner | todo | [Workspace scope](ACCEPTANCE.md#r19-databricks-ingestion). Obtain explicit authorization for the workspace, inputs, operations, principals, retention, costs and cleanup. | - |
 | R19-03 | R19-02 | auto | todo | [Live persistence](ACCEPTANCE.md#r19-databricks-ingestion). Verify authorized incremental Bronze and Silver ingestion with parity, rollback, late evidence and real workspace records. | - |

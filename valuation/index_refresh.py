@@ -164,7 +164,14 @@ def persist(path, raw):
         atomic(path, raw)
 
 
-def run(folder, facts, as_of, out, previous=None):
+def run(folder, facts, as_of, out, previous=None, *, value=False, profiles=(), packet=None):
+    if not value and (profiles or packet):
+        raise ValueError("profiles and market inputs require --value")
+    if value:
+        from . import index_valuation as iv
+        if not all((p / "issuers").is_dir() for p in profiles):
+            raise ValueError("missing issuer registry")
+        entries = {}
     cutoff = day(as_of)
     manifest, stocks, _ = frozen(folder)
     if (out.resolve().is_relative_to(folder.parent.parent.resolve()) or
@@ -174,8 +181,11 @@ def run(folder, facts, as_of, out, previous=None):
     if old and day(old["as_of"]) > cutoff:
         raise ValueError("cutoff went backwards")
     symbols = defaultdict(list)
+    identities = {}
     for x in stocks:
         symbols[x["cik"]].append(x["symbol"])
+        if value:
+            identities.setdefault(x["cik"], {k: x[k] for k in iv.assessment.IDENTITY})
     source = sha(facts)
     persist(out / VERSION, VERSION.encode())
     records = {}
@@ -190,6 +200,8 @@ def run(folder, facts, as_of, out, previous=None):
                 data, hit = cached(out, key, lambda: extract(doc, cutoff))
                 hits += hit
             records[cik] = dict(data, symbols=" ".join(sorted(names)), member=fingerprint)
+            if value:
+                entries[cik] = iv.financials(identities[cik], records[cik], doc, profiles, as_of)
     if sha(facts) != source:
         raise ValueError("source changed during refresh")
     raw = encoded(dict(version=VERSION, cohort=folder.name, roster_date=manifest["roster_as_of"],
@@ -199,8 +211,12 @@ def run(folder, facts, as_of, out, previous=None):
     pair = (previous.name if previous else "initial") + "-" + name
     persist(out / "runs" / name / "statements.json", raw)
     persist(out / "changes" / (pair + ".csv"), csv_bytes(tuple(changes[0]), changes))
+    result = {}
+    if value:
+        result["valuation"] = iv.publish(folder, facts, out / "runs" / name,
+                                         out / "valuations", entries, packet)
     atomic(out / "latest", (name + "\n").encode())
-    return dict(snapshot=name, comparison=pair, issuers=len(records), reused=hits,
+    return dict(**result, snapshot=name, comparison=pair, issuers=len(records), reused=hits,
                 annual=Counter(r["annual"] for r in changes), quarter=Counter(r["quarter"] for r in changes),
                 five_years=sum(bool(r.get("history")) for r in records.values()))
 
@@ -210,8 +226,12 @@ def main():
     for name in ("run", "facts", "out", "previous"):
         parser.add_argument("--" + name, type=Path, required=name != "previous")
     parser.add_argument("--as-of", required=True)
+    parser.add_argument("--value", action="store_true", help="also run indicative Penman calculations")
+    parser.add_argument("--profiles", type=Path, action="append", default=[])
+    parser.add_argument("--packet", type=Path, help="optional dated unified price packet")
     a = parser.parse_args()
-    print(json.dumps(run(a.run, a.facts, a.as_of, a.out, a.previous), indent=2))
+    print(json.dumps(run(a.run, a.facts, a.as_of, a.out, a.previous, value=a.value,
+                         profiles=a.profiles, packet=a.packet), indent=2))
 
 
 if __name__ == "__main__":
