@@ -1680,3 +1680,15 @@ Nine focused tests passed. Source and isolated wheel each passed 881 tests, 16 b
 2026-12-31 · Independent read-only reviewer disposition transcribed by the implementation writer. ACCEPT `91a7d087c30fd77fe3e8ded7bd37fbf13e9ea6cf` for private indicative screening with the reviewed supplement. The implementation writer verified tree equivalence to reviewed local `7e41d75aa1db4ce09bb833995685a664bd932d56`. The reviewer reconciled all 19 tables, native observations, eligible EPS and book inputs, cover dates and evidence, method refusals and results. They replayed the reviewed December cohort, checked withdrawal guards and distribution holds, ran 39 focused tests and checked both full-suite logs. The implementation writer confirmed installed replay. No remaining blocker for this scope.
 
 Carry checks cover known events only. A later filing can change the information set. Include the full supplemental evidence with its holds. No live authentication, investment approval or external distribution.
+
+## R17-12 Conditional book analysis
+
+Implementation `fe2d9b21ab9465ea979e41a73362500d0dc0170f` for #10 matches local tree `5537118a4567bb893a10cd97a3ad99659abf1522`. Added an optional earnings-only review, separate positive-book proxies, conditional ceilings, signed deficit diagnostics, dated filing checks and two analytical tables. See [ADR 032](ADR-032.md) and [operator notes](INDEX-INVESTMENT.md#optional-earnings-only-book-review).
+
+Fourteen new tests passed. Both source and installed wheel passed 895 full tests, 16 boundary checks, 25 planner tests, 16 diagnostics, two sensitivity checks, 53 and 65 archive tests and ten knowledge checks. The longer archive retained its existing pytest deprecation warning. Verified 217 package paths, imports, dependencies, wheel records and offline CLI replay. The private three-cutoff release reproduced under the installed package. Preserved the earlier strict run, baseline valuations, market restrictions and research ranks. No new market acquisition, publication of issuer results or deployment.
+
+## R17-13 Independent book review
+
+2026-12-31 · Independent read-only disposition transcribed by the implementation writer. ACCEPT `fe2d9b21ab9465ea979e41a73362500d0dc0170f` for private opt-in sensitivities only. The writer verified tree equivalence to reviewed local `bd22ba473e3ea37864d1695a916a44a7c160fd3e` and confirmed installed replay. The reviewer confirmed eligibility, reconciled the dated reviews, scenario calculations, all 21 DuckDB and Parquet tables, cover evidence and permitted price links. Original tables are unchanged except for additional calendar dates. The reviewer passed 53 focused tests and checked both full-suite logs. No remaining blocker for this scope.
+
+Consolidated ceilings require a nonnegative minority assumption. Stable average shares support only conditional ceilings. Carried prices remain indicative. The review does not authorize a new default, authenticate live sources or approve investment decisions.

@@ -138,3 +138,25 @@ GROUP BY cutoff ORDER BY cutoff;
 | fact_change | Neighboring valuation IDs from_id and to_id for the reported series. Inspect movement and basis changes before comparing gaps. |
 
 Filter by method, hurdle and treatment before counting companies. To substitute a reviewed treatment where available, prefer that row over reported within each security, cutoff, method and hurdle. Keep its refusal if withheld. Use price_hold, reason and growth_hold to distinguish limitations. The comparison margin is one minus price divided by value. Price effects exclude dividends. Read the session, age_band and later_filing flags alongside any apparent opportunity.
+
+## Optional earnings-only book review
+
+Use the same private quarterly plan and all of the same authorizations as the original study. Keep the reviewed supplement if one exists. Both registered methods must run.
+
+```powershell
+python -m valuation.index_platform --config $plan --out $warehouse --supplement $supplement --book-review
+```
+
+The release adds two tables and a local DuckDB view. Use `screening` for the unchanged baseline and `book_screening` to inspect the reported cases with the optional review. The latter has one row per issuer, cutoff and hurdle. A null approach means the row was outside the earnings-only review. A held row preserves the existing benchmark in the capitalization method. Review the [assumptions](ADR-032.md) before interpreting any result.
+
+```sql
+SELECT cutoff, approach, count(*) AS issuers,
+       count(anchor) AS positive_anchors, count(growth) AS growth_points,
+       count(CASE WHEN growth IS NULL THEN low_growth END) AS ranges_only,
+       count(deficit_low) AS separate_deficit_diagnostics
+FROM book_screening
+WHERE hurdle = 10
+GROUP BY cutoff, approach ORDER BY cutoff, approach;
+```
+
+For a particular case, join fact_book_review on financial_id and fact_book_case on valuation_id. Review original_hold, share_basis, senior_tags and the filing reference. The conditional upper_book and signed book are in statement units. The sensitivity uses traded units and only the permitted comparable_close. Retain the actual session and later_filing flag. A price paired with a ceiling or deficit is for sensitivity analysis only. A missing growth point does not mean zero growth.
