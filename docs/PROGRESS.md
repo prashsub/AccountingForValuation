@@ -1500,3 +1500,13 @@ Reproduced all seven files from the approved session and passed 69 offline index
 ## R16-74 Historical claim expansion
 
 After the initial import failure, test_expansion_senior_evidence_cannot_be_ignored and test_expansion_cover_cannot_replace_a_direct_observation protect the [opt-in review](INDEX-EXPANSION.md). The 17 financial holds supplied five new points. The 52 evidence holds supplied seven points and one range. Fifteen of 53 ranges converted. Additional comparable periods on other economic holds supplied ten points and one range. Preserved every prior 10% result. No change to earlier applications or permissions.
+
+## R16-75 Independent expansion review
+
+The read-only reviewer accepted feeb8ed9deab7fe269be2f6ff4617dd9a136d90d, tree f4f89751b358a22fd9375d5d85c4e3bba9d5ff3a, only for the pinned private session. All 25 focused tests and seven replay files passed. Reviewed 224 eligible cases, traced all 42 changed bases, confirmed predecessor and split evidence, checked 835 point-rate estimates and 114 intervals and rejected changed pins, incomplete cohorts and evidence overlap. Expansion and event withdrawals cleared dependent values. The reviewer relied on pinned manual evidence for one preferred deduction, two annual income supplements, printed counts, succession and conversion rights without reopening the external exhibits. No approval of a default method or distribution.
+
+## R16-76 Installed expansion coverage
+
+GitHub implementation 4e232f227d14ea761c13e2d8068b7fe256ff5725 matches the independently accepted tree. The [private installed run](INDEX-EXPANSION.md#november-12-results) reached 286 points and 40 ranges at 10% on 412 same-session prices. All 302 earlier results retained coverage. At 8% there were 18 additions and one loss. At 12% there were 17 additions without a loss. Verified 412 price lines, 835 point-rate calculations, 114 intervals and 9,448 stress corners. Source and installed results matched across all seven files. Eight separate permission withdrawals suppressed dependent data. Restoration and the unchanged prior screen reproduced.
+
+Each environment passed 800 tests, 16 boundary, 25 planner, 16 diagnostic, two sensitivity, 53 and 65 archive and ten knowledge checks. One existing archive warning retained. Wheel inspection, isolated install, demo, reversal and replay passed. Scorecard unchanged at 500/500 attempts, 349/450 histories, 348 earnings indications, 117/400 original annual book proxies and 2/375 fully reviewed comparisons. No REIT, forecast or UI expansion. Prices and company results remain private. Keep #10 open for the broader R16 scope.

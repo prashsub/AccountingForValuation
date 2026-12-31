@@ -24,3 +24,26 @@ For rolling reviews pin annual and interim accessions, end dates, filed date, in
 Read expansion, review_reason, previous_hold, prior_method, prior_route and prior_accession with the previous screen. For new income routes eps represents income per closing unit. reported_eps preserves the earlier annual figure where available. The interim fields identify the latest balance sheet. The prior annual comparison is still available even when the newer basis fails at a different hurdle. Manually selected cases can include unusual gains, losses, acquisitions and material issuance. An observed trailing amount can include months before a transaction. It does not represent a pro forma combined entity.
 
 Apply the [same inversion](INDEX-IMPLIED.md) at 8%, 10% and 12%. On income per closing unit, include [joint share stress](INDEX-EVENTS.md#trailing-income) in addition to book and half-cent shocks. Hold unstable results. An interval remains conditional on the unresolved claim. No ranking, growth forecast or promotion to reviewed status follows from these calculations.
+
+## November 12 results
+
+At the same 10% hurdle, 249 existing points were preserved and all 53 previous intervals retained coverage. Fifteen of those intervals became points. New coverage consists of 22 points and two intervals. These are distinct issuers on the same 500-company roster. There are 503 listings and 412 matched prices.
+
+| Previous group | Reviewed population | New points | New ranges | Remaining |
+|---|---:|---:|---:|---:|
+| Financial model holds | 17 | 5 | 0 | 12 held |
+| Annual, class and identity gaps | 52 | 7 | 1 | 44 held |
+| Ranges | 53 | 15 | 0 | 38 ranges |
+| Other economic holds | 102 | 10 | 1 | 91 held |
+
+The first three groups alone give 276 points and 39 ranges across 315 companies. Extending the same reported-income work to other economic holds added another 11. Manual recalculation was selective. Of 171 non-REIT holds, 27 received a new calculation and three of those still failed the 10% test. The other 144 retained the existing hold. All 27 REITs remain paused. The 77 financial companies include 50 points, four ranges and 23 holds.
+
+| Hurdle | Points | Ranges | Distinct results | Held | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| 8% | 301 | 46 | 347 | 153 | 18 | 1 |
+| 10% | 286 | 40 | 326 | 174 | 24 | 0 |
+| 12% | 248 | 28 | 276 | 224 | 17 | 0 |
+
+Gains and losses are relative to the [previous run](INDEX-EVENTS.md#november-12-results) at each hurdle. A price overlapped the new cover-based book range in one earlier 8% case. Retain the previous comparison separately. There are 246 points common to all three hurdles. The 10% total includes 253 points and 37 intervals using annual evidence, plus 33 points and three intervals using trailing evidence. A conversion is conditional. One annual replacement has positive year-end equity followed by negative interim equity. The dated fiscal comparison does not represent its later balance sheet.
+
+The original annual screen and the count of two fully reviewed growth comparisons remain unchanged. See the [roadmap](../ROADMAP.md#sp-500-coverage-roadmap) for the remaining groups.

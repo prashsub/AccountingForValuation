@@ -4,24 +4,24 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 
 ## S&P 500 coverage roadmap
 
-Track the same 500 issuers and 503 listings at the November 12 historical close. The [private ledger](docs/INDEX-EVENTS.md#november-12-results) contains 402 distinct price matches. At the 10% hurdle, annual evidence supports 286 indicative growth results. A separate trailing calculation adds 16, bringing coverage to 302. The reviewed scorecard remains separate.
+Track 500 issuers and 503 listings using the November 12 historical close. The [private ledger](docs/INDEX-EXPANSION.md#november-12-results) includes 412 matched prices. The 10% growth screen covers 326 companies. Of those, 290 use annual evidence and 36 use trailing periods. Keep the detailed reviewed scorecard separate.
 
 | Population at 10% | Issuers | Next action |
 |---|---:|---|
-| Point | 249 | Retain the price receipt and filing basis. Reprice after each refresh and isolate changes in class, period and ownership. |
-| Range only | 53 | Resolve common allocations where filing evidence supports a point. Record conversions separately from new coverage. |
-| Class or event | 22 | Separate changes in share units from changes in business perimeter. Require comparable standalone statements for separations. |
-| Annual evidence | 21 | Revisit class-specific EPS, transitions, amendments and predecessor filings using a comparable annual period. |
-| Price identity | 9 | Keep the date fixed. Do not substitute a different session or class for a missing quote. |
-| Nonpositive or uncertain economics | 49 | Retain 25 earnings and 24 equity limitations. Refresh when new filings change the underlying evidence. |
-| Model limitation | 70 | Report 50 nonconvergent results and 20 uncertain residual signs. Keep the hurdle fixed. |
-| REIT policy paused | 27 | Retain every row pending a separate owner decision and sector review. |
+| Point | 286 | Reproduce the original price and document changes in period, split basis, claims and capital at refresh. |
+| Range only | 40 | Seek carrying values and claim allocations. Count conversions as precision gains only. |
+| Class or event | 20 | Resolve changed units separately from changed business scope. Preserve the hold when no comparable statements exist. |
+| Annual evidence | 15 | Revisit transitions, amendments, timing and missing class-specific disclosures. |
+| Price identity | 9 | Require a compatible approved quote on the same date. |
+| Nonpositive or uncertain economics | 45 | Keep 22 earnings and 23 equity limitations visible. Recheck on refresh. |
+| Model limitation | 58 | Show 42 nonconvergent results, 15 uncertain residual signs and one price overlapping book. |
+| REIT policy paused | 27 | Preserve exclusions until separate owner approval and sector review. |
 
 ### Where the next sprint can add coverage
 
-The [latest review](docs/INDEX-EVENTS.md) reduced the original 62 evidence holds to 52. Of those, 46 lack a matched price, including 19 class or event cases, 18 annual cases and nine without a settlement match. The other six have prices but unresolved claim or event evidence. Prioritize reusable predecessor and share conversion checks. Revisit a prior hold only when new evidence or a clearly defined change in method can resolve it.
+Of 44 remaining evidence gaps, 39 lack a matching price on the current basis. Eighteen require share or event evidence, 12 require annual evidence and nine have no settlement match. The other five have prices. Start with the availability of comparable post-transaction and transition periods. Do not retry the same evidence without a defined reason.
 
-The next independent opportunity is the 17 financial issuers with a model limitation. Test comparable interim income available to common and period-end preferred deductions separately before extending the operating-company assumption to them. Of all 70 model holds, 30 have an 8% result. Preserve those sensitivities without counting them toward the 10% objective. Report additions and losses by hurdle on every refresh. Keep forecasting and UI expansion on hold.
+The remaining 58 model holds include 12 financials. Of all 58, 23 have an 8% result. Preserve that information without counting it toward the 10% objective. A nonconvergent solution or economically unsuitable book is a useful outcome. A subsequent dated refresh should reconcile the roster, show additions and losses by hurdle, and report how many holds change through new disclosures alone. Keep forecasting and UI expansion on hold.
 
 ## V1 shipping plan
 
