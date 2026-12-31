@@ -270,6 +270,10 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R16-74 | R16-73 | auto | done | Test comparable financial interims, resolve supported filing gaps and promote substantiated common claims. Target 270 points and 325 insights at 10%. | [proof](docs/PROGRESS.md#r16-74-historical-claim-expansion) |
 | R16-75 | R16-74 | review | done | Independently challenge evidence, scope, repricing, permissions and coverage on the pinned revision. | [proof](docs/PROGRESS.md#r16-75-independent-expansion-review) |
 | R16-76 | R16-75 | auto | done | Verify installed results, update the full-roster roadmap and publish the verified sprint for #10. | [proof](docs/PROGRESS.md#r16-76-installed-expansion-coverage) |
+| R16-77 | R16-76 | auto | done | Reproduce the 326-company session and identify refresh and evidence gaps. | [proof](docs/PROGRESS.md#r16-77-session-replay) |
+| R16-78 | R16-77 | auto | done | Add a repeatable dated statement refresh, change ledger and same-session coverage extension targeting 300 points and 340 growth insights. | [proof](docs/PROGRESS.md#r16-78-statement-refresh-and-sensitivity) |
+| R16-79 | R16-78 | review | todo | Independently review the pinned refresh, historical assumptions, coverage and withdrawal behavior. | - |
+| R16-80 | R16-79 | auto | todo | Verify the installed replay, document remaining holds and publish verified changes for #10. | - |
 | R19-01 | R16-04, R17-03, R18-03 | auto | paused | [Batch adapter](ACCEPTANCE.md#r19-databricks-ingestion). Specify optional storage, rights, parity, cost limits and local recovery checks. | [hold](docs/PROGRESS.md#local-foundation-hold) |
 | R19-02 | R19-01 | owner | todo | [Workspace scope](ACCEPTANCE.md#r19-databricks-ingestion). Obtain explicit authorization for the workspace, inputs, operations, principals, retention, costs and cleanup. | - |
 | R19-03 | R19-02 | auto | todo | [Live persistence](ACCEPTANCE.md#r19-databricks-ingestion). Verify authorized incremental Bronze and Silver ingestion with parity, rollback, late evidence and real workspace records. | - |
