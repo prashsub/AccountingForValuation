@@ -10,7 +10,7 @@ The first deliverable is one local, repeatable assessment per issuer across a da
 
 Lead with the number of distinct issuers for which each investor question can be answered. Show where the same company has enough evidence for multiple answers. At 10%, assign one evidence category per issuer. A has a point growth estimate, B a conditional interval only, C an earnings benchmark without supported growth, D reported diagnostics only and E insufficient evidence or a policy hold. Categories describe answer availability. They carry no investment recommendation. Report optional median cases, price matches, standalone book calculations, sensitivity to hurdles and verified reviews separately. Preserve original holds and disclose when the model cannot invert a price.
 
-Track sustainability and two-date attribution as separate outcomes, unmeasured until demonstrated. No new numerical quota applies to consolidation. Keep the following original breadth targets and the detailed acceptance gates intact.
+Track historical growth consistency separately from a claim of future sustainability. Report the comparable population, evidence for and against the required pace, and every reason for withholding a comparison. Two-date attribution remains unmeasured. No new numerical quota applies to consolidation. Keep the following original breadth targets and the detailed acceptance gates intact.
 
 | Outcome | Target per 500 companies |
 |---|---:|

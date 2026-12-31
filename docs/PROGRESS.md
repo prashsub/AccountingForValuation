@@ -1566,3 +1566,17 @@ All eight pinned files reproduced for 4ab581d6dece47d5809c6a24bc516c50fede364bec
 ## R16-86 Historical growth challenge
 
 Added opt-in dated profitability, reinvestment, cash and per-share residual growth diagnostics across three hurdles. The first full trial selected 193 issuers. Two observed share-scale conflicts motivated test_growth_share_scale_conflict_suppresses_per_share_claim. All nine focused tests passed including test_growth_never_compounds_across_loss_or_missing_period and test_growth_withdrawal_does_not_reveal_membership. Final pinned results await independent review and installed replay.
+
+## R16-87 Independent growth study review
+
+Independent read-only review accepted local e06ea52dcc0fd7b217432e69bfaa344086dcba46, tree df598e5bbb4812bbc5ae443ce4e5fdef931fe9b6, for the pinned historical study only. No blockers. The 21 focused tests passed. Verified both receipts, 193 unique issuers, 965 filings before the session, 579 hurdle cases and all six additional tags against the raw archive. Independent Decimal checks passed opening charges, both residual series, repricing, clearing counts, compound growth, incremental return, cash payout and retention. The 32 financials were excluded from industrial cash diagnostics. Omitting the packet or individually omitting or emptying any of 16 inputs suppressed the cohort and dependent results.
+
+The weighted share charge, parent return and gross cash retention are proxies. Three companies switched dividend scope, including one retention comparison. Two shortfalls have small EPS allocation differences. Two issuers cleared negative requirements. This disposition does not approve forecasts, persistence conclusions, changed defaults, installation or distribution.
+
+## R16-88 Installed growth study replay
+
+GitHub implementation e02b010fe9e49194b356819761ec4010ce8c0f7c matches the independently reviewed workstation tree. The [private replay procedure](INDEX-SUSTAINABILITY.md) produced 1a878feea7e09a46da53ea5930834c8a69abb0337c6e10b7cd53e59c4a24899c, five identical source and installed files. Withdrawal suppressed the cohort and all dependent values. Direct checks covered 965 observations, 755 positive-opening ROE calculations, 579 price inversions, 271 comparable growth windows, 150 cash conversions, 110 cash retention ratios and 168 retention comparisons across hurdles.
+
+At 10%, 13 repeated the required pace, 29 cleared it unevenly, 48 fell short and 103 were withheld. Of 13 repeated cases, five also met the illustrative funding test, four fell short and four lacked a comparison. These figures do not establish future performance. Preserve the original 301 points and 39 ranges, 500/500 attempts, December 349/450 histories, 348 EPS indications, 117/400 standalone book calculations and 2/375 reviewed comparisons.
+
+Each environment passed 828 tests, 16 boundary, 25 planner, 16 diagnostic, two sensitivity, 53 and 65 archive and ten knowledge checks with one existing archive warning. Wheel inspection, installation, demo, reversal and replay passed. No REIT, forecasting, UI, scheduled execution or distribution changes. Keep #10 open. Next proposed test is same-claim repricing with a separately authorized later session.

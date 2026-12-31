@@ -11,7 +11,7 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 5. **Remaining coverage.** Prioritize missing answers that affected actual reviews. Keep specialist and class changes behind their existing decisions. REITs stay paused.
 6. **Productization.** Revisit the governed application, interface and distribution only after their existing gates and new owner decisions. Preserve local use throughout.
 
-Only the first step is in the current implementation scope. Later steps describe direction. The backlog determines eligibility. Forecasting and UI expansion remain paused.
+The first two steps now have local screening evidence. The [growth study](docs/INDEX-SUSTAINABILITY.md) compares 90 of the 193 candidates at 10% and preserves 103 holds. The next proposed test is longitudinal valuation with a separately approved later price session. Later steps describe direction. The backlog determines eligibility. Forecasting and UI expansion remain paused.
 
 ## S&P 500 coverage roadmap
 
