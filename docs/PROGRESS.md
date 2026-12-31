@@ -1544,3 +1544,17 @@ The private trial preserved 301 points and 39 intervals at 10%. It kept 52 price
 R16-82 correction during independent review. test_unified_comparison_excludes_retrospective_metadata reproduced leakage of later filing references in the initial derivative. Restricted comparison evidence to dated inputs and removed retrospective review text from the assessment. Kept original close precision. No historical calculation changed.
 
 R16-82 second review correction. test_unified_empty_price_does_not_count_as_a_match reproduced an empty-string regression in the aggregate price count after preserving literal prices. Missing quotes are null internally. Keep the 419 observed matches separate from 392 comparable claims.
+
+## R16-83 Independent assessment review
+
+Independent read-only reviewer accepted local 98820db62762367fe66b1a109ce2d93c9c58496f, tree b132164751ac379e81641c3b645bf35b8e7fb0bd, for the pinned November 12, 2026 private assessment. Both review findings were resolved. The reviewer reprojected the pinned history in memory, checked the cutoff, 419 literal price matches and 81 blanks, 503 listings, 500 issuers, 2,438 fiscal records, 27 REIT holds and 66 new periods. The 19 focused tests passed. Each of 16 omitted and 16 empty packet inputs prevented market replay. The standalone result contained no price or inversion.
+
+Independent arithmetic matched 1,176 gaps, 875 growth points, 110 intervals and 387 opening-parent returns. Original pre-sensitivity holds remain available in the prior receipt. The reviewer did not repeat the installation or approve any default, ranking or distribution change.
+
+## R16-84 Unified installed replay
+
+GitHub implementation c7ff3ff7f0611c4b7ac12997f8cf9f47e3247aee matches the independently reviewed workstation tree. The [assessment guide](INDEX-ASSESSMENT.md) describes the local private workflow. The 500 issuers include 301 points, 39 conditional intervals, 95 additional benchmarks, 35 diagnostic-only rows and 30 exclusions or insufficient cases. At 10%, 392 price gaps include 52 retained despite a failed inversion. The 419 observations include 27 without compatible comparison inputs. Of 228 point cases with usable November history, 193 have points at all three hurdles without a median proxy. No change to the 27 REIT holds, forecasts or UI.
+
+The installed replay matched all eight files for 4ab581d6dece47d5809c6a24bc516c50fede364bec8be809ae758441f4d8950c and reused 500 cached records. Withdrawal produced the identical standalone benchmark file with no market data. Direct checks matched 419 raw observations, 1,305 earnings capitalizations, 1,038 residuals, 1,176 premiums and fractions, 875 growth points, 110 intervals, 387 opening-parent returns and all 13 median cases. No later accession was retained in the November outputs. The separate change ledger includes 66 issuers with new periods.
+
+Source and installed environments each passed 819 tests, 16 boundary, 25 planner, 16 diagnostic, two sensitivity, 53 and 65 archive and ten knowledge checks. One existing archive warning retained. Wheel inspection, isolated installation, demo, reversal and replay passed. The December control remains 500/500 attempts, 349/450 histories, 348 earnings indicators, 117/400 standalone book anchors and 2/375 reviewed comparisons. The distinct earlier standalone cut has 347 histories, 346 earnings indicators and 116 book anchors. Keep #10 open. Growth sustainability is the next proposed study, subject to owner direction. No distribution or deployment.

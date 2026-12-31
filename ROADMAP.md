@@ -15,6 +15,8 @@ Only the first step is in the current implementation scope. Later steps describe
 
 ## S&P 500 coverage roadmap
 
+The unified dataset adds 52 usable price gaps to the 340 growth cases. Of the 160 held inversions, 95 have an earnings benchmark, 35 have financial diagnostics only and 30 are paused or lack evidence. Use the intersection of 228 growth points and usable five-year histories as a starting pool for the sustainability study. Within that pool, 193 have points at all three rates without the median treatment. This uses histories reselected from filings available before November 12. Check common claims, measurement periods and economic comparability before drawing conclusions.
+
 Track 500 issuers and 503 listings using the November 12 historical close. The [private ledger](docs/INDEX-REFRESH.md#november-12-results) includes 419 indicative prices. Of 340 results at 10%, 290 use annual evidence, 37 use trailing periods and 13 use the separate five-year median sensitivity. The first two groups alone cover 327. Keep the detailed reviewed scorecard separate.
 
 | Population at 10% | Issuers | Next action |
