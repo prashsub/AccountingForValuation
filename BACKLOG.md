@@ -262,6 +262,10 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R16-66 | R16-65 | auto | done | Check the nine absent basic EPS cases against the annual earnings notes and existing settlement session. | [proof](docs/PROGRESS.md#r16-66-annual-eps-recovery) |
 | R16-67 | R16-66 | review | done | Independently challenge the annual EPS supplement and permission chain on the reviewed revision. | [proof](docs/PROGRESS.md#r16-67-independent-eps-review) |
 | R16-68 | R16-67 | auto | done | Replay the installed supplement, reconcile all 500 outcomes and update the 275-company objective for #10. | [proof](docs/PROGRESS.md#r16-68-installed-eps-extension) |
+| R16-69 | R16-68 | auto | done | Replay November 12 coverage and investigate all 62 outstanding share, identity and filing cases. | [proof](docs/PROGRESS.md#r16-69-review-remaining-cases) |
+| R16-70 | R16-69 | auto | done | Recover supported historical comparisons and document all residual exclusions. Target 245 points and 300 combined at 10%. | [proof](docs/PROGRESS.md#r16-70-event-and-trailing-screen) |
+| R16-71 | R16-70 | review | todo | Independently challenge dated adjustments, claim matching, issuer counts, permissions and repricing on the exact revision. | - |
+| R16-72 | R16-71 | auto | todo | Verify the installed comparison and full-roster roadmap for #10 and publish verified changes. | - |
 | R19-01 | R16-04, R17-03, R18-03 | auto | paused | [Batch adapter](ACCEPTANCE.md#r19-databricks-ingestion). Specify optional storage, rights, parity, cost limits and local recovery checks. | [hold](docs/PROGRESS.md#local-foundation-hold) |
 | R19-02 | R19-01 | owner | todo | [Workspace scope](ACCEPTANCE.md#r19-databricks-ingestion). Obtain explicit authorization for the workspace, inputs, operations, principals, retention, costs and cleanup. | - |
 | R19-03 | R19-02 | auto | todo | [Live persistence](ACCEPTANCE.md#r19-databricks-ingestion). Verify authorized incremental Bronze and Silver ingestion with parity, rollback, late evidence and real workspace records. | - |

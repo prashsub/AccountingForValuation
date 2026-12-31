@@ -1474,3 +1474,11 @@ The independent read-only reviewer accepted 264d20f4637ab9fee9ea8053cfdbd67ea4f9
 The installed [November 12 run](INDEX-EPS.md#november-12-results) reached 392 prices, 225 points and 52 additional ranges at 10% across 500 issuers. Targets of 220 and 275 met. All 392 settlement lines, 677 point-rate estimates, 154 intervals and 6,648 stress corners checked. Six withdrawals suppressed values and restoration reproduced all seven files. GitHub claims checkpoint c1a467bb7680cb792bcfe9ffe16048fbdced0c02 and EPS implementation 967bc3f63e4f4641626123c1546010098e779895 verified on the shared branch.
 
 Each environment passed 783 tests, 16 boundary, 25 planner, 16 diagnostics, two sensitivity, 53 and 65 archive and ten knowledge checks. Existing archive parameterization warning retained. Wheel inspection, isolated install, demo, reversal and replay passed. Manual evidence and the [remaining priorities](../ROADMAP.md#sp-500-coverage-roadmap) are documented. No REIT, forecast or UI expansion. No company results distributed. Keep #10 open with the unchanged scorecard of 500/500 attempted, 349/450 histories, 348 positive basic EPS indications, 117/400 annual book proxies and 2/375 reviewed growth comparisons.
+
+## R16-69 Review remaining cases
+
+Reproduced the prior seven-file screen and 61 offline index tests. Across 62 held issuers, 29 have class or event questions, 21 require filing review and 12 have price identity gaps. Nine have no same-session match. Preserve the original economics and test a separate trailing-period sensitivity for eligible operating-company model holds after this review.
+
+## R16-70 Event and trailing screen
+
+After reproducing the missing import, test_event_split_requires_dated_post_distribution_confirmation and test_event_primary_listing_checked_in_either_order guard [the separate comparison](INDEX-EVENTS.md). Reviewed 65 listings across 62 issuers. Ten matched and nine produced new 10% points. Separately considered 66 prior model holds, calculated 32 trailing cases and recovered 15 points and one range. Manual identity and event decisions remain conditional. No earlier 10% results lost.
