@@ -259,6 +259,9 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R16-63 | R16-62 | auto | done | Recover eligible share and common claims from dated filings, preserving holds and all earlier estimates. | [proof](docs/PROGRESS.md#r16-63-annual-claim-evidence) |
 | R16-64 | R16-63 | review | done | Independently test dated claims, evidence, permission withdrawal and unchanged hurdle checks at the implementation SHA. | [proof](docs/PROGRESS.md#r16-64-independent-claims-review) |
 | R16-65 | R16-64 | auto | done | Verify installed results for #10 against the 220 point and 275 combined objectives and update the full-roster roadmap. | [proof](docs/PROGRESS.md#r16-65-installed-priced-holds) |
+| R16-66 | R16-65 | auto | done | Check the nine absent basic EPS cases against the annual earnings notes and existing settlement session. | [proof](docs/PROGRESS.md#r16-66-annual-eps-recovery) |
+| R16-67 | R16-66 | review | todo | Independently challenge the annual EPS supplement and permission chain on the reviewed revision. | - |
+| R16-68 | R16-67 | auto | todo | Replay the installed supplement, reconcile all 500 outcomes and update the 275-company objective for #10. | - |
 | R19-01 | R16-04, R17-03, R18-03 | auto | paused | [Batch adapter](ACCEPTANCE.md#r19-databricks-ingestion). Specify optional storage, rights, parity, cost limits and local recovery checks. | [hold](docs/PROGRESS.md#local-foundation-hold) |
 | R19-02 | R19-01 | owner | todo | [Workspace scope](ACCEPTANCE.md#r19-databricks-ingestion). Obtain explicit authorization for the workspace, inputs, operations, principals, retention, costs and cleanup. | - |
 | R19-03 | R19-02 | auto | todo | [Live persistence](ACCEPTANCE.md#r19-databricks-ingestion). Verify authorized incremental Bronze and Silver ingestion with parity, rollback, late evidence and real workspace records. | - |
