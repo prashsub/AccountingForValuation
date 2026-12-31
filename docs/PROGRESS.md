@@ -1668,3 +1668,15 @@ Reproduced the prior private sensitivity. Confirmed all three cutoffs, a separat
 ## R17-09 Independent quarterly review
 
 2026-12-31 R17-09 independent read-only review — ACCEPT for the private retrospective panel on the frozen roster. Planner confirmed eligibility. Reviewed local 36fdf375393dc1a164aa3c5e291a72501f56df4d, tree 30807031acbe179248a1dd452d7e7743b04b1572, matched by the implementer to public a9c1a2716b8ce3d338ac80233b97fd0b90ffb87c. Reconciled 1,500 dated records, 1,926 filing signals, 4,530 reported and alternative cases and 1,500 transitions. Of 234 November fade comparisons, 15 retained their tier and 219 lost coverage, with zero exits. The private wheel reproduced all 16 files byte-for-byte in memory. Missing grants withheld affected market evidence. Thirty focused tests passed and both full-suite logs show 872 passes. No blocker. Earlier periods use a later roster. Manual source authentication, new defaults and investment decisions remain outside scope.
+
+## R17-10 Local analytical platform
+
+Implementation `91a7d087c30fd77fe3e8ded7bd37fbf13e9ea6cf` for #10 matches local tree `2225d23e58c8557aeb410b243d18bbcb64b56aef`. Added a reusable filing projection, two price-independent method adapters, a separate dated comparison policy and 19 verified local tables. See [ADR 031](ADR-031.md) and the [operator guide](INDEX-INVESTMENT.md#local-statement-and-valuation-tables).
+
+Nine focused tests passed. Source and isolated wheel each passed 881 tests, 16 boundary checks, 25 planner tests, 16 diagnostics, two sensitivity tests, 53 and 65 archive tests and ten knowledge tests. The longer archive has one existing pytest deprecation warning. Verified 216 package paths and wheel records, imports, dependencies, offline CLI reversals and replay. The installed three-cutoff replay reproduced the same release and strict quarterly run. Only code, tests and documentation go to the feature branch. No live acquisition, cloud execution or distribution.
+
+## R17-11 Independent platform review
+
+2026-12-31 · Independent read-only reviewer disposition transcribed by the implementation writer. ACCEPT `91a7d087c30fd77fe3e8ded7bd37fbf13e9ea6cf` for private indicative screening with the reviewed supplement. The implementation writer verified tree equivalence to reviewed local `7e41d75aa1db4ce09bb833995685a664bd932d56`. The reviewer reconciled all 19 tables, native observations, eligible EPS and book inputs, cover dates and evidence, method refusals and results. They replayed the reviewed December cohort, checked withdrawal guards and distribution holds, ran 39 focused tests and checked both full-suite logs. The implementation writer confirmed installed replay. No remaining blocker for this scope.
+
+Carry checks cover known events only. A later filing can change the information set. Include the full supplemental evidence with its holds. No live authentication, investment approval or external distribution.

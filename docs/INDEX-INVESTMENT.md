@@ -100,3 +100,41 @@ A minimal private periods.json for two cutoffs looks like this. Replace the path
 - The dated cases files retain the 8%, 10% and 12% scenarios and any alternatives. shortlist.csv uses reported earnings. tested.csv substitutes reviewed alternatives where supplied and otherwise keeps the reported case. Both use the existing research tiers and default assumptions. The adverse gross and hypothetical cases are sensitivities, not forecasts.
 - changes.csv compares neighbors and first-to-last.csv spans the window. Match by issuer and symbol. Compare filing IDs, period ends, earnings basis and holds before attributing movement. A newer filing can force a fallback to older annual earnings. A change in the flat gap equals the change in capitalized earnings minus the price change, after aligning known split units. These are price-only differences. They exclude distributions.
 - A shortlist entry or exit requires two eligible fade comparisons. Coverage changes, unit review and changes of treatment are separate. Price comparisons can remain available when the fade test is withheld. Do not infer a market move from a changed standalone threshold or treat a later roster as a historical index backtest.
+
+## Local statement and valuation tables
+
+With DuckDB installed, run the following command from the repository root using a private quarterly plan. Use a separate output directory. Include the supplement argument when the study has a reviewed supplemental export.
+
+```powershell
+python -m valuation.index_platform --config $plan --out $warehouse --supplement $supplement
+```
+
+Both methods run by default. Select one with `--methods penman` or `--methods capitalization`. This command also runs the strict quarterly analysis under the output root. That analysis retains its exact-session rules. The new screening view applies the [dated research policy](ADR-031.md) separately. A plan with no reviewed supplement can omit that argument. Keep all known review blocks for an existing study.
+
+A supplemental JSON control requires private and enabled both true, roster equal to the frozen run directory name, items and grants paths relative to the control, and items_hash and grants_hash containing the respective SHA-256 file digests. Supply one reviewed SEC export per security using the existing market receipt format. Review availability and the actual trading date both matter. This command does not acquire prices or grant reuse rights.
+
+Read the release ID in `latest`. Open `runs/<id>/platform.duckdb` read-only or use the matching `parquet` folder and `manifest.json`. For example, this query counts each issuer once per cutoff at the reported 10% hurdle.
+
+```sql
+SELECT cutoff, count(*) AS issuers, count(flat) AS anchors,
+       count(flat_margin) AS comparisons, count(growth) AS growth_estimates,
+       count(CASE WHEN age_days <= 30 THEN flat_margin END) AS within_30_days
+FROM screening
+WHERE method_name = 'penman' AND treatment = 'reported' AND hurdle = 10
+GROUP BY cutoff ORDER BY cutoff;
+```
+
+### How to join the tables
+
+| Relation | Grain and joins |
+|---|---|
+| dim_issuer, dim_security, dim_date | CIK, roster listing, and distinct observed date. Use the calendar for cutoff, filing, session or period dates separately. |
+| fact_snapshot | One selected security and filing cutoff. Join dim_source by source_id and dim_security by security_id. |
+| fact_statement | One line for a snapshot, period slot and metric. Join dim_metric, dim_period and dim_filing. The same filing can inform several cutoffs. |
+| bridge_evidence, fact_observation | From line_id to each observation_id and its original tag and value. Use the snapshot source to locate the archive member. |
+| fact_signal, fact_adjustment | Disclosure checks by snapshot and tag, and any explicit earnings treatment by snapshot. Never sum overlapping disclosure flags. |
+| fact_valuation | One result or refusal per financial_id, dim_method version and dim_scenario. The scenario distinguishes earnings treatment and hurdle. |
+| fact_price, fact_comparison | One raw authorized observation per quote_id and one comparison status per valuation_id. Use the comparison for the aligned per-unit value and permitted price. |
+| fact_change | Neighboring valuation IDs from_id and to_id for the reported series. Inspect movement and basis changes before comparing gaps. |
+
+Filter by method, hurdle and treatment before counting companies. To substitute a reviewed treatment where available, prefer that row over reported within each security, cutoff, method and hurdle. Keep its refusal if withheld. Use price_hold, reason and growth_hold to distinguish limitations. The comparison margin is one minus price divided by value. Price effects exclude dividends. Read the session, age_band and later_filing flags alongside any apparent opportunity.
