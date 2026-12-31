@@ -84,3 +84,12 @@ def test_configuration_rejects_mixed_sources_and_unpinned_adjustments(tmp_path):
     source.write_text("{}")
     with pytest.raises(ValueError, match="income evidence"):
         quarterly.evidence(None, dict(spec, review=None, permission=None, adjustments=source), {}, "id")
+
+
+def test_signal_artifact_does_not_depend_on_cache_key_order():
+    fresh = dict(cik="0000001234", symbol="A", annual=1, tag="test")
+    cached = dict(sorted(fresh.items()))
+    expected = quarterly.assessment.table([cached])
+    assert quarterly.signal_table({"A": [fresh]}) == expected
+    assert quarterly.signal_table({"A": [cached]}) == expected
+    assert quarterly.signal_table({"A": []}) == quarterly.assessment.table([])

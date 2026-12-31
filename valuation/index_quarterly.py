@@ -16,6 +16,11 @@ assessment = investment.iv.assessment
 follow = sensitivity.follow
 
 
+def signal_table(flags):
+    """Match the sorted keys of cached JSON on first extraction as well."""
+    return assessment.table([dict(sorted(row.items())) for group in flags.values() for row in group])
+
+
 def movement(old, new, comparable, tested=False):
     tier = "tested_tier" if tested else "tier"
     hold = "tested_hold" if tested else "scenario_hold"
@@ -231,7 +236,7 @@ def run(config, out, *, collect=None, stage=None):
             first = rows
         history.extend(listings)
         artifacts[stamp + "-cases.csv"] = table(cases)
-        artifacts[stamp + "-signals.csv"] = table([x for group in flags.values() for x in group])
+        artifacts[stamp + "-signals.csv"] = signal_table(flags)
         artifacts[stamp + "-evidence.json"] = encoded(dict(quotes=quotes, adjustments=items))
         summaries[stamp] = dict(score(listings), source=source, approval=approval,
                                 profiles=profile_id)
