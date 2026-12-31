@@ -4,24 +4,24 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 
 ## S&P 500 coverage roadmap
 
-Track 500 issuers and 503 listings using the November 12 historical close. The [private ledger](docs/INDEX-EXPANSION.md#november-12-results) includes 412 matched prices. The 10% growth screen covers 326 companies. Of those, 290 use annual evidence and 36 use trailing periods. Keep the detailed reviewed scorecard separate.
+Track 500 issuers and 503 listings using the November 12 historical close. The [private ledger](docs/INDEX-REFRESH.md#november-12-results) includes 419 indicative prices. Of 340 results at 10%, 290 use annual evidence, 37 use trailing periods and 13 use the separate five-year median sensitivity. The first two groups alone cover 327. Keep the detailed reviewed scorecard separate.
 
 | Population at 10% | Issuers | Next action |
 |---|---:|---|
-| Point | 286 | Reproduce the original price and document changes in period, split basis, claims and capital at refresh. |
-| Range only | 40 | Seek carrying values and claim allocations. Count conversions as precision gains only. |
+| Point | 301 | Reproduce the original price and document changes in period, split basis, claims and capital at refresh. |
+| Range only | 39 | Seek carrying values and claim allocations. Count conversions as precision gains only. |
 | Class or event | 20 | Resolve changed units separately from changed business scope. Preserve the hold when no comparable statements exist. |
-| Annual evidence | 15 | Revisit transitions, amendments, timing and missing class-specific disclosures. |
+| Annual evidence | 14 | Revisit transitions, amendments, timing and missing class-specific disclosures. |
 | Price identity | 9 | Require a compatible approved quote on the same date. |
-| Nonpositive or uncertain economics | 45 | Keep 22 earnings and 23 equity limitations visible. Recheck on refresh. |
-| Model limitation | 58 | Show 42 nonconvergent results, 15 uncertain residual signs and one price overlapping book. |
+| Nonpositive or uncertain economics | 38 | Keep 15 earnings and 23 equity limitations visible. Recheck on refresh. |
+| Model limitation | 52 | Show 38 nonconvergent results, 13 uncertain residual signs and one price overlapping book. |
 | REIT policy paused | 27 | Preserve exclusions until separate owner approval and sector review. |
 
 ### Where the next sprint can add coverage
 
-Of 44 remaining evidence gaps, 39 lack a matching price on the current basis. Eighteen require share or event evidence, 12 require annual evidence and nine have no settlement match. The other five have prices. Start with the availability of comparable post-transaction and transition periods. Do not retry the same evidence without a defined reason.
+Start with the 18 held companies with new periods in the December cut. Six have model limitations, six have nonpositive or uncertain inputs, three have annual evidence issues, two lack usable prices and one needs a class or event review. Use a later approved price session to test them. Keep the November comparison fixed. Also revalidate the 46 existing points and two ranges with new statements. For each hurdle distinguish new information from changing price, changing membership and changes in method.
 
-The remaining 58 model holds include 12 financials. Of all 58, 23 have an 8% result. Preserve that information without counting it toward the 10% objective. A nonconvergent solution or economically unsuitable book is a useful outcome. A subsequent dated refresh should reconcile the roster, show additions and losses by hurdle, and report how many holds change through new disclosures alone. Keep forecasting and UI expansion on hold.
+Of the 43 remaining evidence gaps, 39 lack a matching price on the current basis. Eighteen require share or event evidence, 12 require annual evidence and nine have no settlement match. The other four have prices. Of the 52 model holds, 22 have an 8% result. Keep them separate from the 10% objective. Preserve nonconvergent results as model limitations. Keep forecasting and UI expansion on hold.
 
 ## V1 shipping plan
 
