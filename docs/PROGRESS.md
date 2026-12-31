@@ -1618,3 +1618,11 @@ The [refresh command](INDEX-REFRESH.md#value-the-refreshed-statements) reproduce
 The separate November 12 run a75df1d72535626ce8bfd259e6f26b13672de00f6da84cd09c473b90557b7981 linked 334 prices and returned 217 growth points and 19 intervals at 10%. The earlier assisted extensions retain 301 points and 39 intervals on their own inputs. Neither replaces the reviewed ledger. Missing market inputs suppressed dependent outputs on all 500 rows. Original coverage remains 349/450 histories, 348 preliminary EPS, 117/400 strict anchors and 2/375 reviewed comparisons. Keep #10 open.
 
 Source and installed gates each passed 842 tests, 16 boundary, 25 planner, 16 diagnostic, two sensitivity, 53 and 65 archive and ten knowledge tests. One existing archive warning. Checked wheel contents, demo, reversal and replay. No new data provider, deployment, UI, REIT method or forecasting changes.
+
+## R16-96 Dated market comparisons
+
+The November 12 workstation run matched 488 distinct issuers and 405 positive earnings comparisons. Of those, 381 use the refreshed statements and 24 reproduce a complete same-session historical exception. No median substitutions. 330 have book-based anchors and 247 have growth points at 10%. These are indicative. See test_unit_and_event_holds_are_independent_of_flat_earnings and test_historical_exception_cannot_hide_losses_or_change_session. Separate December financial rows matched the previous 500 inputs.
+
+## R16-97 Research sensitivities
+
+The opt-in five-year case returned 234 priced fade comparisons at 10% on November 12. The 19 research rows split 2 / 1 / 16 across the three margin tiers. See test_excess_returns_fade_and_bounded_growth, test_margin_thresholds_and_history_holds and test_conditional_ceiling_never_makes_shortlist. The history comparison is directional. No changes to the default model.

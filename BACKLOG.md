@@ -289,6 +289,10 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R16-93 | R16-92 | auto | done | Connect issuer profiles and dated trailing earnings to bulk refresh. Preserve annual outputs and calculate supported Penman results independently of price for #10. | [proof](docs/PROGRESS.md#r16-93-valuation-during-refresh) |
 | R16-94 | R16-93 | review | done | Independently verify the opt-in calculations, configuration scope, holds and market separation. | [proof](docs/PROGRESS.md#r16-94-independent-bulk-valuation-review) |
 | R16-95 | R16-94 | auto | done | Verify the installed one-command refresh, replay and private 500-company table. | [proof](docs/PROGRESS.md#r16-95-installed-bulk-refresh-verification) |
+| R16-96 | R16-95 | auto | done | Sprint 1. Match approved closes to dated financials, preserve compatibility holds and count distinct companies for #10. | [proof](docs/PROGRESS.md#r16-96-dated-market-comparisons) |
+| R16-97 | R16-96 | auto | done | Sprint 2. Add opt-in residual scenarios, safety margins and an evidence-based research list for #10. | [proof](docs/PROGRESS.md#r16-97-research-sensitivities) |
+| R16-98 | R16-97 | auto | active | Sprint 3. Deliver one-command acquisition and incremental runs, stable tables, method selection and change reporting for #10. | - |
+| R16-99 | R16-98 | review | todo | Independently check the three sprints, installed evidence, economic assumptions, privacy and replay on the implementation revision. | - |
 | R19-01 | R16-04, R17-03, R18-03 | auto | paused | [Batch adapter](ACCEPTANCE.md#r19-databricks-ingestion). Specify optional storage, rights, parity, cost limits and local recovery checks. | [hold](docs/PROGRESS.md#local-foundation-hold) |
 | R19-02 | R19-01 | owner | todo | [Workspace scope](ACCEPTANCE.md#r19-databricks-ingestion). Obtain explicit authorization for the workspace, inputs, operations, principals, retention, costs and cleanup. | - |
 | R19-03 | R19-02 | auto | todo | [Live persistence](ACCEPTANCE.md#r19-databricks-ingestion). Verify authorized incremental Bronze and Silver ingestion with parity, rollback, late evidence and real workspace records. | - |
