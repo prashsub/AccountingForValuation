@@ -1532,3 +1532,15 @@ The reviewed local implementation tree is identical to GitHub checkpoint 74fe2ea
 All seven private comparison files matched between source and installation. Nine separate withdrawals suppressed dependent values and restoration reproduced run e898f1b420f6488251d210a389d5325ae8eea386f9758ec6319d1c346418cc0d. The installed refresh reproduced both snapshots and the corrected change ledger, then reused all 500 records with no new changes. Both cutoffs used the same SEC archive on a fixed cohort. The [roadmap](../ROADMAP.md#sp-500-coverage-roadmap) identifies 18 held issuers with new statements for a later approved session. November prices remain frozen.
 
 Each environment passed 807 offline tests, 16 boundary, 25 planner, 16 diagnostic, two sensitivity, 53 and 65 archive and ten knowledge checks. One existing archive warning remains. Wheel contents, isolated installation, demo, reversal and replay passed. The scorecard remains 500/500 attempted, 349/450 histories, 348 earnings indications, 117/400 original annual book proxies and 2/375 fully reviewed comparisons. At 10% the separate historical screen covers 327 before the median experiment and 340 including it. REITs, forecasting and UI expansion remain on hold. No distribution or scheduled execution. Keep #10 open for broader R16 work.
+
+## R16-81 Unified assessment baseline
+
+Replayed e898f1b420f6488251d210a389d5325ae8eea386f9758ec6319d1c346418cc0d with seven identical files. All 85 prior index regressions passed. Re-selecting statements before November 12 yields 347 usable five-year histories. December evidence belongs to refresh only. The charter preserves prior gates and now measures answer availability.
+
+## R16-82 Unified Penman Investment Assessment
+
+The private trial preserved 301 points and 39 intervals at 10%. It kept 52 price gaps with a held inverse. The dated standalone screen has 346 EPS indicators and 116 book anchors. The combined output has 435 benchmarks and 392 price comparisons. All 95 index tests passed, including test_unified_held_inverse_keeps_anchor_and_signed_price_gap and test_unified_standalone_remains_when_close_unlinked. Independent review and installed verification follow.
+
+R16-82 correction during independent review. test_unified_comparison_excludes_retrospective_metadata reproduced leakage of later filing references in the initial derivative. Restricted comparison evidence to dated inputs and removed retrospective review text from the assessment. Kept original close precision. No historical calculation changed.
+
+R16-82 second review correction. test_unified_empty_price_does_not_count_as_a_match reproduced an empty-string regression in the aggregate price count after preserving literal prices. Missing quotes are null internally. Keep the 419 observed matches separate from 392 comparable claims.

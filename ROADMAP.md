@@ -2,6 +2,17 @@
 
 Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTANCE.md) for proof. The [research vision](VISION.md) sets the investment question and the limits of forecasting. Milestones express outcomes. Independent tasks may proceed while a decision is pending. A milestone remains open until all its rows have evidence.
 
+## From screening to an investment review
+
+1. **Unified Penman Investment Assessment.** One dated record per issuer joins reported history to the standalone earnings screen and separately identified, permission-dependent market comparison. Preserve each prior result, explain differences and provide A–E availability counts. [Reproduce the assessment](docs/INDEX-ASSESSMENT.md).
+2. **Growth sustainability.** Examine historical profitability, reinvestment, cash conversion and residual earnings. Explain evidence both for and against the growth required by price. Avoid forecasts and verdicts where the evidence is sparse.
+3. **Longitudinal valuation.** Obtain a separately approved later price session and compare the same claims at two dates. Attribute changes to filings, price, assumptions, membership and method. Preserve the original assessment and any unexplained remainder.
+4. **Investor validation.** Use a representative private portfolio sample, including a justified refusal. Measure question coverage, operator effort and repeatability. Preserve sealed evaluation samples.
+5. **Remaining coverage.** Prioritize missing answers that affected actual reviews. Keep specialist and class changes behind their existing decisions. REITs stay paused.
+6. **Productization.** Revisit the governed application, interface and distribution only after their existing gates and new owner decisions. Preserve local use throughout.
+
+Only the first step is in the current implementation scope. Later steps describe direction. The backlog determines eligibility. Forecasting and UI expansion remain paused.
+
 ## S&P 500 coverage roadmap
 
 Track 500 issuers and 503 listings using the November 12 historical close. The [private ledger](docs/INDEX-REFRESH.md#november-12-results) includes 419 indicative prices. Of 340 results at 10%, 290 use annual evidence, 37 use trailing periods and 13 use the separate five-year median sensitivity. The first two groups alone cover 327. Keep the detailed reviewed scorecard separate.
@@ -17,7 +28,7 @@ Track 500 issuers and 503 listings using the November 12 historical close. The [
 | Model limitation | 52 | Show 38 nonconvergent results, 13 uncertain residual signs and one price overlapping book. |
 | REIT policy paused | 27 | Preserve exclusions until separate owner approval and sector review. |
 
-### Where the next sprint can add coverage
+### Candidates for the later two-date review
 
 Start with the 18 held companies with new periods in the December cut. Six have model limitations, six have nonpositive or uncertain inputs, three have annual evidence issues, two lack usable prices and one needs a class or event review. Use a later approved price session to test them. Keep the November comparison fixed. Also revalidate the 46 existing points and two ranges with new statements. For each hurdle distinguish new information from changing price, changing membership and changes in method.
 

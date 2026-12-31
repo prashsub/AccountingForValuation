@@ -1,10 +1,16 @@
-# Screen the S&P 500 from public filings
+# Unified Penman Investment Assessment
 
-**Product charter · December 30, 2026** · [Implementation queue](BACKLOG.md) · [Screening method](docs/INDEX-SCREEN.md)
+**Product charter · December 30, 2026** · [Implementation queue](BACKLOG.md) · [Assessment guide](docs/INDEX-ASSESSMENT.md)
 
-The first deliverable is a repeatable table covering the entire dated S&P 500 roster. An investor can see five annual observations, a no-growth earnings benchmark at three required returns, the assumptions behind it and any reason to investigate further. Keep companies with missing data in the table. Measure progress in distinct companies served.
+An investor should be able to select a company and a date and understand what existing earnings support, what part of the price depends on growth, how demanding those expectations are and what changed since the prior review. Use reported facts first. Preserve every defensible answer when another question cannot be answered.
+
+The first deliverable is one local, repeatable assessment per issuer across a dated S&P 500 roster, with source references and recoverable limitations. Show up to five reported years, distinguish actual earnings from historical proxies and supported normalization, and compare a compatible price with flat earnings at 8%, 10% and 12%. Separate the price-independent calculation from the historical extensions. Label unresolved claims, assumptions, measurement dates, sensitivity and price quality. Keep data and company results private.
 
 ## Product scorecard
+
+Lead with the number of distinct issuers for which each investor question can be answered. Show where the same company has enough evidence for multiple answers. At 10%, assign one evidence category per issuer. A has a point growth estimate, B a conditional interval only, C an earnings benchmark without supported growth, D reported diagnostics only and E insufficient evidence or a policy hold. Categories describe answer availability. They carry no investment recommendation. Report optional median cases, price matches, standalone book calculations, sensitivity to hurdles and verified reviews separately. Preserve original holds and disclose when the model cannot invert a price.
+
+Track sustainability and two-date attribution as separate outcomes, unmeasured until demonstrated. No new numerical quota applies to consolidation. Keep the following original breadth targets and the detailed acceptance gates intact.
 
 | Outcome | Target per 500 companies |
 |---|---:|
