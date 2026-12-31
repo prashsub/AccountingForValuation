@@ -1606,3 +1606,15 @@ Each environment passed 835 tests plus 16 boundary, 25 planner, 16 diagnostic, t
 ## R16-93 Valuation during refresh
 
 Reproduced 500 issuers, 348 annual earnings screens and 117 strict book anchors. Added optional bulk valuation to the existing refresh. All 33 focused tests passed including test_refresh_bridge_requires_matched_ytd_and_retains_a_loss, test_refresh_profile_scopes_tag_fallback_and_forbids_unrelated_amounts and test_refresh_ceiling_never_promoted_and_quote_cannot_change_anchor. Preserved historical evidence and default screening. Independent review and installed verification follow.
+
+## R16-94 Independent bulk valuation review
+
+Independent review accepted local 838bbcc08d4726136e128f7abc7ccce067db34bf, tree 18fe6426a8505f1eefe973180959436cacf30c7f matching GitHub implementation d4c314ca5f7dd4a7f069b52c85b4d0fae19d9d4f, for the opt-in screen only. The 26 focused tests passed. Verified both 500-company statement and strict annual baselines, 21 scoped identity matches without bulk overrides, 370 December trailing bridges, 5,680 November stress corners and withdrawal of individual market inputs. Restored ceiling holds and rejected unresolved preferred claims. No promotion to reviewed findings or current price claims.
+
+## R16-95 Installed bulk refresh verification
+
+The [refresh command](INDEX-REFRESH.md#value-the-refreshed-statements) reproduced both four-file valuation outputs and the unchanged statement snapshots. December run 6e58aba819b1670898e42f016971e0d7dfc24dbe798839c4851da97a7e3fb9de covered 500 issuers, 370 trailing periods, 415 EPS capitalizations and 322 book anchors. Of the 117 strict annual anchors, 106 still have a selected-period anchor. Another 216 gained one. Of 322, 298 are tagged proxy including trailing estimates. No December prices. A temporary profile restriction withheld a parent proxy while preserving earnings and reversed cleanly.
+
+The separate November 12 run a75df1d72535626ce8bfd259e6f26b13672de00f6da84cd09c473b90557b7981 linked 334 prices and returned 217 growth points and 19 intervals at 10%. The earlier assisted extensions retain 301 points and 39 intervals on their own inputs. Neither replaces the reviewed ledger. Missing market inputs suppressed dependent outputs on all 500 rows. Original coverage remains 349/450 histories, 348 preliminary EPS, 117/400 strict anchors and 2/375 reviewed comparisons. Keep #10 open.
+
+Source and installed gates each passed 842 tests, 16 boundary, 25 planner, 16 diagnostic, two sensitivity, 53 and 65 archive and ten knowledge tests. One existing archive warning. Checked wheel contents, demo, reversal and replay. No new data provider, deployment, UI, REIT method or forecasting changes.

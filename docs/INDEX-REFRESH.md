@@ -2,7 +2,29 @@
 
 [Decision](ADR-025.md) · [Annual intake](INDEX-SCREEN.md) · [Earlier historical comparison](INDEX-EXPANSION.md)
 
-Use the refresh to see which companies have new financial information before reviewing prices. It runs locally on demand with an SEC Company Facts ZIP and a frozen annual run. It does not download anything, schedule a job, carry quotes forward or authorize a new market comparison.
+Use the refresh to see which companies have new financial information before reviewing prices. It runs locally on demand with an SEC Company Facts ZIP and a frozen annual run. It does not download anything, schedule a job, carry quotes forward or authorize a new market comparison. Add the optional valuation flag below for the same-run Penman table.
+
+## Value the refreshed statements
+
+Add `--value` to the existing command to generate a private issuer table in the same run. The financial calculation needs no market packet or earlier assessment. It is a preliminary [opt-in screen](ADR-029.md). Leave the flag off for the original statement-only behavior.
+
+```text
+python -m valuation.index_refresh --run ANNUAL_RUN --facts FACTS_ZIP --as-of 2026-12-30 --out PRIVATE_REFRESH --value --profiles REGISTRY
+```
+
+The cutoff excludes filings on that date. The original run supplies the roster. Replace the ZIP to refresh statements, or specify a new annual run for a new universe. The returned valuation ID identifies `PRIVATE_REFRESH/valuations/runs/ID/valuations.csv`, one row per CIK. The adjacent inputs, coverage and manifest identify the statement snapshot, method and financial inputs. Use only the ID printed by a successful command. Original outputs remain private. Repeated commands with unchanged evidence and policy should have identical valuation IDs.
+
+- **Earnings.** Read earnings_basis, earnings_end and eps together. A subsequent quarter must support matching current and comparative YTD periods. Annual plus current YTD less comparative YTD gives trailing income. Use common earnings or net income consistent with available common amounts, tied to each basic EPS within half a cent plus 0.5%. Divide by the corresponding day-weighted basic share count. When that tie fails, use the same bridge on reported basic EPS only if the smallest of the three average counts is at least 95% of the largest. Flag this approximation. Report losses without positive capitalization. A failed bridge preserves an explicitly dated annual fallback and suppresses price pairing.
+- **Period.** The snapshot_quarter fields retain the original extraction. When an unrelated later fact obscures the quarter end, a unique fiscal YTD EPS end with corresponding assets can identify selected_quarter_end. The selected book and earnings periods must agree. Inspect the annual and quarter accessions, ttm_hold, earnings_hold and book_hold.
+- **Equity.** Deduct identified preferred carrying amounts. Retain supported common components, reported zero preferred share evidence or an explicit parent proxy. Prefer fiscal shares or issued less treasury. Label near-filing cover shares and weighted averages separately. An interim weighted-average proxy uses the current YTD count. Conflicting counts, inadequate share comparability or unresolved senior evidence restrict dependent outputs. The end-book ROE proxy is EPS divided by estimated closing book per share.
+- **Valuation.** The EPS capitalization and the flat residual anchor are equal by construction when both are supported. The anchor additionally requires book value. Do not add the two figures. The annual_screen columns preserve the strict annual calculation. Quality distinguishes provisional inputs, including rolling estimates. Rates are decimals, amounts per share in USD, and the column suffix is the equity hurdle in percent.
+- **Prices.** Only for the matching historical session, supply the optional [packet](INDEX-ASSESSMENT.md#local-replay) with `--packet`. Replay its permissions on the same archive, cutoff and claim. Do not roll an old price forward. A previously conditional ceiling cannot support a point growth estimate here. Read low and high together. Price-dependent columns remain empty without authorized compatible inputs. Stop using old exports after withdrawal. A changed or incompatible receipt may abort a run.
+
+### Issuer settings
+
+Omit `--profiles` for standard mappings or repeat it for distinct private stores containing `issuers/<CIK>.json`. Supply each issuer once. The existing versioned issuer reader checks the history. Only the latest matching pre-cutoff security case applies. An identity match alone leaves defaults intact. Historical ledger decisions remain specific to their original evidence.
+
+Use the existing `issuer_profiles.update` and `rollback` operations on a private copy for changes. The optional `classification.bulk` dictionary requires the exact symbol, security and inclusive since and through dates. Optional boolean hold, allow_parent and allow_average restrict the standard screen. The aliases dictionary accepts only the equivalent combined captions listed in `index_valuation.ALIASES` and only as fallback for absent standard facts. Never edit the history hashes or enter financial values in the configuration.
 
 ## Refresh procedure
 
