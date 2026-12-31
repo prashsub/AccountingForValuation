@@ -1700,3 +1700,13 @@ Implementation `27ed37acd24247c7d31b8966b91efd4ca287ea04` for #8 matches local t
 The four kit checks and three staging checks passed. Verified all 11 generated cells compile, all three transfer file digests match, the 16 synthetic rows round-trip and a fresh offline wheel installation reproduces the full comparison twice. Both source and installed suites passed 895 tests, 16 boundary checks, 25 planner tests, 16 diagnostics, two sensitivity checks, 53 and 65 archive tests and ten knowledge checks. The longer archive has one existing pytest deprecation warning. Verified package contents, offline demo and replay.
 
 Only local readiness is complete. M6-02 remains open for separate live evidence, including workspace authentication, domain access, file transfer, package installation, bundle validation, Delta and metric parity, Genie, draft ontology, quota and cleanup. The managed local shell cannot establish Free Edition outbound connectivity. R19 remains paused.
+
+## R17-15 Free Edition job runner
+
+For #8, [run the trial](../examples/serverless/README.md#one-shot-wheel-parity-trial) with an inspected, installed wheel. The offline CLI comparison, two invocations of the wheel entry point and the runner in a separate installation agreed on every field for all 16 synthetic rows across two dates, including two then five withheld. The reference ID was `d65c3c8c6e0a72793df2558413e915d3c15e43c4bb2c568ac41ce170f1b4ef57`. No financial or package changes.
+
+All 17 targeted tests passed. Ten runner tests including `test_trial_evidence` and `test_cli_isolation` also passed against the installed package. The workspace responses in these tests were simulated. Both source and installed suites passed 895 tests each, 16 boundary checks, 25 planner tests, 16 diagnostics, two sensitivity checks, 53 and 65 archive checks (one existing deprecation warning) and ten knowledge checks. Dependency checks passed.
+
+## M6-02 Free Edition authentication
+
+The owner authorized a bounded Free Edition wheel trial. The managed shell could not open the workspace network connection (Windows 10013), and workstation CLI OAuth was unavailable. Resume with an interactive OAuth login to the personal Free Edition workspace and the one-shot runner. Collect the job and run IDs, full comparison, quota observations and cleanup evidence. No live deployment, parity, usage or cleanup verified. R19 remains paused.

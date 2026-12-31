@@ -1,6 +1,6 @@
 # Optional serverless packaging trial
 
-**Local only.** The [bundle](databricks.yml) describes a single unscheduled wheel task using JSON-compatible YAML. Its location is separate from the checkout root. This configuration was checked structurally against the [bundle resource reference](https://docs.databricks.com/aws/en/dev-tools/bundles/resources) and [wheel task documentation](https://docs.databricks.com/aws/en/jobs/tasks/python-wheel). No workspace validation, upload, remote execution, entitlement, cost or parity claim is implied.
+**Local by default.** The [bundle](databricks.yml) describes a single unscheduled wheel task using JSON-compatible YAML. Its location is separate from the checkout root. This configuration was checked structurally against the [bundle resource reference](https://docs.databricks.com/aws/en/dev-tools/bundles/resources) and [wheel task documentation](https://docs.databricks.com/aws/en/jobs/tasks/python-wheel). No workspace validation, upload, remote execution, entitlement, cost or parity claim is implied.
 
 ## Offline parity
 
@@ -15,6 +15,31 @@ python -m pytest -q tests/test_staging.py
 ```
 
 Use the same wheel for both paths. Build with `python -m pip wheel . --no-deps --wheel-dir dist`. Deterministic report IDs include the implementation revision. The equality check covers numerical values, thresholds, warnings, withheld cases and provenance. The stage accepts explicit filesystem paths. It publishes a full JSON result before marking the run complete. Read through `staging.read`. An interrupted write with an intact result can resume. Treat inconsistent or partially corrupted output as a failed trial. Preserve it and use a new destination. Assume a single writer.
+
+## One-shot wheel parity trial
+
+For M6-02, use a clean checkout and a fresh Python environment. Build and inspect the wheel as above, then install **that file** with pip in the environment. Install the current Databricks CLI separately for the live step. The runner checks the pip installation digest, imports the installed package in isolated mode and rejects changes to the public two-date input. No source downloads or credentials are needed for the local command.
+
+```powershell
+$wheel = (Get-Item 'dist/accounting_for_valuation-*.whl').FullName
+python -I -m pip install $wheel
+python -I tools/run_free_edition.py --wheel $wheel --out private/afv-reference
+```
+
+Use a new output directory for each attempt. The local step compares the direct valuation with two staged invocations on the same path. The following **live** step requires a separately authorized personal Free Edition workspace, its bare AWS URL in `$workspaceUrl`, a dedicated CLI OAuth profile and an existing writable catalog in `$catalog`. Verify the edition yourself. A workspace URL does not establish the billing tier. Do not use a paid or employer workspace.
+
+```powershell
+databricks auth login --host $workspaceUrl --profile AFV_FREE
+python -I tools/run_free_edition.py --wheel $wheel --out private/afv-trial --free-workspace $workspaceUrl --profile AFV_FREE --catalog $catalog --cleanup
+```
+
+The runner repeats the local calculation and validates a separate copy of the bundle with a unique name and a 20-minute job timeout. It creates a fresh schema and managed volume, uploads only the wheel and fixture, and checks both downloads before deploying one unscheduled serverless job on environment 4. The job runs once. The runner checks the job identity and success state, downloads the completion marker and full JSON, validates their content ID and compares all fields against the reference. No local results are uploaded. This trial covers the synthetic comparison only. It does not test live filings, full-universe coverage or downstream analytics.
+
+Read `events.jsonl` in the output directory. Only the `parity` event establishes a match after a successful live run. The subsequent three cleanup events separately record destruction of the isolated bundle and deletion of the trial volume and empty schema. Keep CLI output and quota observations locally. Record any remaining assets, including run history. Free Edition quotas and retention are workspace controls.
+
+On failure the runner stops and retains evidence. Review the last event, the unique name and the actual workspace inventory before removing anything. In the same profile, restore the seven `BUNDLE_VAR_` values from `variables.json`, change to the generated `bundle` directory and inspect `databricks bundle summary`. For a confirmed disposable deployment with no active run, use interactive `databricks bundle destroy`, then delete only its confirmed trial volume and empty schema. Never use cascading deletion. An interrupted cleanup does not invalidate an already recorded parity match. An interrupted comparison does not establish one.
+
+References include [bundle commands](https://docs.databricks.com/aws/en/dev-tools/cli/bundle-commands), [volume transfers](https://docs.databricks.com/aws/en/dev-tools/cli/reference/fs-commands) and [environment 4](https://docs.databricks.com/aws/en/release-notes/serverless/environment-version/four).
 
 ## Outstanding owner gate
 
