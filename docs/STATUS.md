@@ -1,5 +1,7 @@
 # Implementation status
 
+**Investment attractiveness and repricing** · [Reproduce the private comparison](INDEX-REPRICING.md). Of 193 original cases, 107 reached the November 27 price comparison, 70 used separately dated earlier observations, nine had intervening reports and seven lacked a later quote. At 10%, three passed on the common date. Two more passed on earlier dates. This fixed-claim sensitivity leaves filing attribution, durability and investment decisions open.
+
 **Growth sustainability** · The [November 12 historical study](INDEX-SUSTAINABILITY.md) retains 193 issuers and tests the past pace of per-share residual earnings. At 10%, 13 cleared the stressed requirement every year, 29 cleared it unevenly, 48 fell short and 103 were not comparable. Nine cleared every step at all three rates. These are historical tests. The unified reader and its market estimates remain unchanged. No future persistence or two-date attribution is established.
 
 **Unified Penman Investment Assessment** · [Read and reproduce the November 12 screen](INDEX-ASSESSMENT.md). The 500 issuers include 435 earnings benchmarks, 346 supported book anchors across methods, 392 comparable prices and 340 growth results at 10%. Of the 301 point cases, 228 have usable five-year histories before the session. The 39 conditional intervals are separate. Another 52 compatible price gaps remain available despite a withheld inverse. Of 419 dated prices, 27 are unlinked. This private experiment preserves the narrower annual and reviewed scorecards.

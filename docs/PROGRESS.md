@@ -1592,3 +1592,13 @@ Added an opt-in price sensitivity and research screen. The 20 focused tests pass
 ### R16-91 Review correction
 
 The reviewer identified missing joint share sensitivity on 17 income-per-closing-share routes. Restored the original joint denominator stress and required reproduction of the previous central rate and both limits on all 579 cases. All 21 focused tests passed including test_reprice_preserves_joint_closing_share_uncertainty. Recheck the corrected tree before accepting.
+
+## R16-91 Independent repricing review
+
+Independent read-only review accepted workstation 4f0965656f3adcd9c80eae0aa752b5364bdad3fe, tree 1bc463e2f0809a1ed1ae08ffe419d77ff82cff88 for the pinned November sensitivity. GitHub implementation 7d5829ec45292ca3caeba45bbba26ad23c2f9f37 has the identical tree. The joint share correction changed 48 pairs of bounds. No shortlist changes. All 16 review tests passed. Independently verified both settlement archives, calendar, security and line identity, filing holds, 579 prior intervals, 531 updated inversions, 253 historical spreads and both selection lists. The independent reconstruction matched 57d18787acf6205f228ec0bf149e33f3ce1223265ae9b1ce88dab78b8335152a. An absent packet and 16 omitted or individually empty inputs suppressed membership and derived data. No recertification of claims or corporate actions and no forecast or distribution approval.
+
+## R16-92 Installed repricing and research shortlist
+
+The [replay](INDEX-REPRICING.md) produced six identical files in source and installed environments, matching the independently reconstructed R16-91 run. Removing authorization suppressed all dependent rows. 107 common-date observations include 64 lower and 43 higher growth requirements at 10%. Of 41 comparable histories, seven cleared all three years and three also met the funding and quality screens. Keep 70 other dates separately identified, including two additional research candidates. Nine periodic filings and seven missing later quotes remain outside repricing.
+
+Each environment passed 835 tests plus 16 boundary, 25 planner, 16 diagnostic, two sensitivity, 53 and 65 archive and ten knowledge tests. One existing archive parametrization warning. Verified wheel contents, installation, demo, decision reversal, replay and withdrawal. Keep #10 open, 500/500 attempts, 349/450 histories, 348 EPS indications, 117/400 standalone book calculations, 301 points, 39 ranges and 2/375 reviewed comparisons. No new provider, REITs, forecasts, UI, scheduled process or distribution. Next proposed step is a filing bridge for the nine intervening reports with validated claim continuity.
