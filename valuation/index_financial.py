@@ -282,6 +282,10 @@ def run(folder, facts, paths, session, review, grant, consent, approval, sector,
                 consent=digest(encoded(consent)), approval=digest(encoded(approval)),
                 sector=digest(encoded(sector)), permission=digest(encoded(permission)),
                 warning="Private historical sensitivities. Conditional allocations and event assumptions.")
+    return export(rows, items, summary, meta, out, VERSION)
+
+
+def export(rows, items, summary, meta, out, version, extra_columns=()):
     for row in rows:
         if "parent_per_share" in row:
             row["ceiling_per_share"] = row.pop("parent_per_share")
@@ -292,13 +296,14 @@ def run(folder, facts, paths, session, review, grant, consent, approval, sector,
                 "parent_amount", "preferred_amount", "eps_difference", "share_check", "cover_count",
                 "cover_date", "method", "annual_issue", "price_hold", "industry", "cik", "end",
                 "filed", "accession", "superseding", "file", "line", "settlement", "note", "sources"]
+    columns.extend(extra_columns)
     files = {"coverage.json": encoded(summary), "manifest.json": encoded(meta),
              "companies.csv": csv_bytes(columns, rows), "issuers.csv": csv_bytes(columns, items),
              "financials.csv": csv_bytes(columns, [r for r in items if r["segment"] == "financial"])}
     for status, name in (("point", "growth"), ("range", "bounds")):
         files[name + ".csv"] = csv_bytes(columns, [r for r in items if r["after"] == status])
     key = digest(encoded({k: digest(v) for k, v in files.items()}))
-    atomic(out / VERSION, b"private\n")
+    atomic(out / version, b"private\n")
     for name, data in files.items():
         dest = out / "runs" / key / name
         if dest.exists():

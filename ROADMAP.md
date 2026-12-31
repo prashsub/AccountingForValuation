@@ -4,26 +4,26 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 
 ## S&P 500 coverage roadmap
 
-Use a single frozen roster and historical close for like-for-like comparisons. The [private issuer ledger](docs/INDEX-FINANCIAL.md) assigns a result and next step to every CIK. Count a point first, a range only when no point exists, and otherwise a specific hold. Keep the 503 listing records linked to 500 issuers. Distinguish a conditional screen from the charter's independently reviewed comparisons.
+Use a single frozen roster and historical close for like-for-like comparisons. The [private issuer ledger](docs/INDEX-CLAIMS.md) assigns a result and next step to every CIK. Count a point first, a range only when no point exists, and otherwise a specific hold. Keep the 503 listing records linked to 500 issuers. Distinguish a conditional screen from the charter's independently reviewed comparisons.
 
 | Order | Population at 10% | Next evidence and exit condition |
 |---|---|---|
-| Maintain | 200 points | Retain the receipt, check class and event history, reprice and report every change on refresh. Promote to reviewed status only with separate evidence. |
-| 1 | 51 ranges and 6 unresolved senior allocations | Identify carrying claims and exact class rights in annual equity notes. Track promotions and withdrawals separately. |
-| 2 | 48 share or event holds and 12 price identities | Reconcile dated outstanding shares, splits, spin-offs and class economics. Match only supported closes for that date. Preserve uncovered prices. |
-| 3 | 32 annual evidence holds | Recover missing annual EPS, comparable periods, amendments and earlier accessions. Record specific unresolved disclosures. |
-| 4 | 49 nonpositive or uncertain equity or earnings cases and 75 model limitations | Show the reported input, available price and reason the inverse fails. Recheck after new filings. A nonconvergent growth rate remains blank. |
+| Maintain | 220 points | Retain the receipt, check class and event history, reprice and report every change on refresh. Promote to reviewed status only with separate evidence. |
+| 1 | 52 ranges | Identify carrying claims and exact class rights in annual equity notes. Track promotions and withdrawals separately. |
+| 2 | 29 share or event holds and 12 price identities | Reconcile dated outstanding shares, splits, spin-offs and class economics. Match only supported closes for that date. Preserve uncovered prices. |
+| 3 | 27 annual evidence holds | Recover missing annual EPS, comparable periods, amendments and earlier accessions. Record specific unresolved disclosures. |
+| 4 | 49 nonpositive or uncertain equity or earnings cases and 84 model limitations | Show the reported input, available price and reason the inverse fails. Recheck after new filings. A nonconvergent growth rate remains blank. |
 | Paused | 27 REITs | Require a separate owner decision and reviewed sector method before modeling. Keep every row visible. |
 
-The outcome is 500 explained companies. The next measurable opportunity is converting existing ranges to points and recovering cases from the 98 class, pricing, annual and senior holds. Each cycle should report distinct priced issuers, point and range counts, new holds, changes versus the prior snapshot and uncertainty by hurdle rate. Reconcile additions, removals and class changes at each roster refresh before comparing snapshots. Keep unresolved cases in the denominator. No numerical coverage target overrides a model refusal. Forecasting and UI expansion remain on hold.
+The outcome is 500 explained companies. The next measurable opportunity is converting existing ranges to points and recovering cases from the 68 class, pricing and annual holds. Each cycle should report distinct priced issuers, point and range counts, new holds, changes versus the prior snapshot and uncertainty by hurdle rate. Reconcile additions, removals and class changes at each roster refresh before comparing snapshots. Keep unresolved cases in the denominator. No numerical coverage target overrides a model refusal. Forecasting and UI expansion remain on hold.
 
 ### Where the next sprint can add coverage
 
-Of the 98 holds to investigate, **36 already have a dated close**. Start with the 21 missing closing share counts, nine conflicting counts and six unresolved senior allocations. Obtain fiscal share reconciliations and common-income allocation notes. Reapply the existing share, event and convergence tests. Count only genuine held-to-result changes toward broader coverage. Resolving a range into a point improves precision but adds no company to the combined total.
+The [36 priced holds](docs/INDEX-CLAIMS.md#november-12-results) yielded 20 new points, one range and nine model refusals. Six still require claim or event evidence. Revisit these six only when the evidence changes. Converting one of the 52 ranges into a point improves precision without increasing the number of companies covered.
 
-The other 62 need earlier steps before comparison. Work through the 26 remaining class or event cases, 24 annual evidence cases and 12 price identities. A price search alone cannot fix all 62. Use the same date and permission chain for comparison. Report each group's new points, ranges and remaining holds. Reconcile losses as well as gains.
+Prioritize the remaining **62 cases without an accepted close** in the evidence queues. There are 24 annual cases, 26 class or event cases and 12 price identities. Start with the nine explicitly missing basic EPS observations. Check the original earnings note, common share denominator and comparable annual period. Next address the seven flagged splits using issuer-reported adjustments and dated evidence. Then resolve the remaining cases and verify price identities on the same date. Reconcile every promotion and withdrawal. An annual correction can still leave a price or model gap.
 
-At 10%, 52 inversions have no convergent solution and 23 cannot establish a stable residual sign. Of these 75, 34 have a result at 8%. Keep the 10% refusal and show the sensitivity separately. Renew the input when the next annual is available. Do not select a hurdle to fill gaps.
+At 10%, 61 inversions have no convergent solution and 23 cannot establish a stable residual sign. Of these 84, 37 have a result at 8%. Keep the 10% refusal and show the sensitivity separately. Renew the input when the next annual is available. Do not select a hurdle to fill gaps.
 
 ## V1 shipping plan
 
