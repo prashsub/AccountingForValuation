@@ -1,6 +1,6 @@
 # AccountingForValuation
 
-**Current priority** · [Screen the S&P 500](CHARTER.md), [run the SEC batch](docs/INDEX-SCREEN.md), [compare historical closes](docs/INDEX-SETTLEMENT.md), [test implied residual growth](docs/INDEX-IMPLIED.md), [recover annual evidence](docs/INDEX-RECOVERY.md), [screen financials](docs/INDEX-FINANCIAL.md), [recover priced holds](docs/INDEX-CLAIMS.md), [plan coverage of all 500 issuers](ROADMAP.md#sp-500-coverage-roadmap), [compare reviewed closes](docs/INDEX-MARKET.md) and [reproduce the annual earnings control](docs/INDEX-CONTROL.md). Report earnings-only results separately from book-based screens and detailed research.
+**Current priority** · [Screen the S&P 500](CHARTER.md), [run the SEC batch](docs/INDEX-SCREEN.md), [compare historical closes](docs/INDEX-SETTLEMENT.md), [test implied residual growth](docs/INDEX-IMPLIED.md), [recover annual evidence](docs/INDEX-RECOVERY.md), [screen financials](docs/INDEX-FINANCIAL.md), [recover priced holds](docs/INDEX-CLAIMS.md), [check missing EPS](docs/INDEX-EPS.md), [plan coverage of all 500 issuers](ROADMAP.md#sp-500-coverage-roadmap), [compare reviewed closes](docs/INDEX-MARKET.md) and [reproduce the annual earnings control](docs/INDEX-CONTROL.md). Report earnings-only results separately from book-based screens and detailed research.
 
 [Product charter](CHARTER.md) · [Milestones](ROADMAP.md#v1-shipping-plan) · [Implementation queue](BACKLOG.md)
 

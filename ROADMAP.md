@@ -4,26 +4,28 @@ Use the [backlog](BACKLOG.md) for live status and [acceptance criteria](ACCEPTAN
 
 ## S&P 500 coverage roadmap
 
-Use a single frozen roster and historical close for like-for-like comparisons. The [private issuer ledger](docs/INDEX-CLAIMS.md) assigns a result and next step to every CIK. Count a point first, a range only when no point exists, and otherwise a specific hold. Keep the 503 listing records linked to 500 issuers. Distinguish a conditional screen from the charter's independently reviewed comparisons.
+Use a single frozen roster and historical close for like-for-like comparisons. The [private issuer ledger](docs/INDEX-EPS.md) assigns a result and next step to every CIK. Count a point first, a range only when no point exists, and otherwise a specific hold. Keep the 503 listing records linked to 500 issuers. Distinguish a conditional screen from the charter's independently reviewed comparisons.
 
 | Order | Population at 10% | Next evidence and exit condition |
 |---|---|---|
-| Maintain | 220 points | Retain the receipt, check class and event history, reprice and report every change on refresh. Promote to reviewed status only with separate evidence. |
+| Maintain | 225 points | Retain the receipt, check class and event history, reprice and report every change on refresh. Promote to reviewed status only with separate evidence. |
 | 1 | 52 ranges | Identify carrying claims and exact class rights in annual equity notes. Track promotions and withdrawals separately. |
 | 2 | 29 share or event holds and 12 price identities | Reconcile dated outstanding shares, splits, spin-offs and class economics. Match only supported closes for that date. Preserve uncovered prices. |
-| 3 | 27 annual evidence holds | Recover missing annual EPS, comparable periods, amendments and earlier accessions. Record specific unresolved disclosures. |
-| 4 | 49 nonpositive or uncertain equity or earnings cases and 84 model limitations | Show the reported input, available price and reason the inverse fails. Recheck after new filings. A nonconvergent growth rate remains blank. |
+| 3 | 21 annual evidence holds | Recover missing annual EPS, comparable periods, amendments and earlier accessions. Record specific unresolved disclosures. |
+| 4 | 49 nonpositive or uncertain equity or earnings cases and 85 model limitations | Show the reported input, available price and reason the inverse fails. Recheck after new filings. A nonconvergent growth rate remains blank. |
 | Paused | 27 REITs | Require a separate owner decision and reviewed sector method before modeling. Keep every row visible. |
 
-The outcome is 500 explained companies. The next measurable opportunity is converting existing ranges to points and recovering cases from the 68 class, pricing and annual holds. Each cycle should report distinct priced issuers, point and range counts, new holds, changes versus the prior snapshot and uncertainty by hurdle rate. Reconcile additions, removals and class changes at each roster refresh before comparing snapshots. Keep unresolved cases in the denominator. No numerical coverage target overrides a model refusal. Forecasting and UI expansion remain on hold.
+The outcome is 500 explained companies. The next measurable opportunity is converting existing ranges to points and recovering cases from the 62 class, pricing and annual holds. Each cycle should report distinct priced issuers, point and range counts, new holds, changes versus the prior snapshot and uncertainty by hurdle rate. Reconcile additions, removals and class changes at each roster refresh before comparing snapshots. Keep unresolved cases in the denominator. No numerical coverage target overrides a model refusal. Forecasting and UI expansion remain on hold.
 
 ### Where the next sprint can add coverage
 
 The [36 priced holds](docs/INDEX-CLAIMS.md#november-12-results) yielded 20 new points, one range and nine model refusals. Six still require claim or event evidence. Revisit these six only when the evidence changes. Converting one of the 52 ranges into a point improves precision without increasing the number of companies covered.
 
-Prioritize the remaining **62 cases without an accepted close** in the evidence queues. There are 24 annual cases, 26 class or event cases and 12 price identities. Start with the nine explicitly missing basic EPS observations. Check the original earnings note, common share denominator and comparable annual period. Next address the seven flagged splits using issuer-reported adjustments and dated evidence. Then resolve the remaining cases and verify price identities on the same date. Reconcile every promotion and withdrawal. An annual correction can still leave a price or model gap.
+The [annual EPS review](docs/INDEX-EPS.md#november-12-results) resolved six of nine previously missing observations. Five yielded new 10% points and one had no convergent solution at that rate. Three remain held. The 36 priced cases and these nine annual cases are disjoint.
 
-At 10%, 61 inversions have no convergent solution and 23 cannot establish a stable residual sign. Of these 84, 37 have a result at 8%. Keep the 10% refusal and show the sensitivity separately. Renew the input when the next annual is available. Do not select a hurdle to fill gaps.
+Of the 62 remaining evidence holds, **56 lack an accepted close**. There are 18 annual cases, 26 class or event cases and 12 price identities in that group. Start with the seven flagged splits using dated issuer disclosures. Reconcile common share units across book, earnings and the exact priced class. Then check the seven other suspected changes in share basis and the 12 price identities. Retain changes in economic perimeter as holds until supported. Measure progress on a fixed date without pooling sensitivities. Reconcile promotions and withdrawals separately.
+
+At 10%, 62 inversions have no convergent solution and 23 cannot establish a stable residual sign. Of these 85, 38 have a result at 8%. Keep the 10% refusal and show the sensitivity separately. Renew the input when the next annual is available. Do not select a hurdle to fill gaps.
 
 ## V1 shipping plan
 

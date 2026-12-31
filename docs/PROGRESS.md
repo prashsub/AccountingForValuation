@@ -1464,3 +1464,13 @@ Both source and wheel passed 778 tests, 16 boundary, 25 planner, 16 diagnostic, 
 ## R16-66 Annual EPS recovery
 
 Following the original import failure, test_reported_eps_needs_consistent_income_and_mean and test_supplemental_cover_checks_date_totals_and_each_class exercise the [separate filing review](INDEX-EPS.md). Reviewed all nine absent EPS holds. Six had usable EPS notes, three were withheld for unequal claims, timing or nonpositive equity. The session gained six prices, five points at 10% and one model refusal. No change to the original annual or reviewed methods.
+
+## R16-67 Independent EPS review
+
+The independent read-only reviewer accepted 264d20f4637ab9fee9ea8053cfdbd67ea4f9cc5f, tree cc7b3f7522bddd4d82f207e19a01878e52482475, for this pinned private screen only. All 23 focused tests passed. Checked all nine prior cases, six parent amounts, six earnings corroborations and six settlement lines. Four means matched structured records. Two means and class equivalence rely on manual filing review. The reviewer did not independently reopen exhibits. All 494 unaffected listings retained their calculations. Decimal checks covered 677 points and 154 ranges across three rates. All seven replay files matched. Six withdrawal checks, changed pins and overlapping directory checks passed.
+
+## R16-68 Installed EPS extension
+
+The installed [November 12 run](INDEX-EPS.md#november-12-results) reached 392 prices, 225 points and 52 additional ranges at 10% across 500 issuers. Targets of 220 and 275 met. All 392 settlement lines, 677 point-rate estimates, 154 intervals and 6,648 stress corners checked. Six withdrawals suppressed values and restoration reproduced all seven files. GitHub claims checkpoint c1a467bb7680cb792bcfe9ffe16048fbdced0c02 and EPS implementation 967bc3f63e4f4641626123c1546010098e779895 verified on the shared branch.
+
+Each environment passed 783 tests, 16 boundary, 25 planner, 16 diagnostics, two sensitivity, 53 and 65 archive and ten knowledge checks. Existing archive parameterization warning retained. Wheel inspection, isolated install, demo, reversal and replay passed. Manual evidence and the [remaining priorities](../ROADMAP.md#sp-500-coverage-roadmap) are documented. No REIT, forecast or UI expansion. No company results distributed. Keep #10 open with the unchanged scorecard of 500/500 attempted, 349/450 histories, 348 positive basic EPS indications, 117/400 annual book proxies and 2/375 reviewed growth comparisons.
