@@ -93,9 +93,14 @@ def compatibility(row, point, years, counts):
             and row["as_of"] == point["session"], "incompatible identity or session")
     if point["restriction"]:
         return point["restriction"]
+    return current_claim(row, years, counts, point["session"])
+
+
+def current_claim(row, years, counts, cutoff):
+    """Check the common-share basis of a financial vintage independently of quote age."""
     if row["earnings_hold"]:
         return row["earnings_hold"]
-    if row["classes"] != 1 or row["annual_filed"] >= point["session"]:
+    if row["classes"] != 1 or row["annual_filed"] >= cutoff:
         return "listing or filing mismatch"
     # A properly dated annual EPS benchmark remains comparable if the TTM bridge fails.
     # A doubtful share basis does not. Never attach a book to an unresolved share class.
@@ -111,7 +116,7 @@ def compatibility(row, point, years, counts):
         return "annual unit basis unavailable"
     if row.get("shares") and not .75 < row["shares"] / base < 1.25:
         return "material change in share count"
-    if any(y["end"] < stamp <= filed < point["session"] and not .75 < n / base < 1.25
+    if any(y["end"] < stamp <= filed < cutoff and not .75 < n / base < 1.25
            for stamp, filed, n in counts):
         return "subsequent unit conflict"
     return ""

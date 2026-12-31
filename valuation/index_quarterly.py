@@ -182,7 +182,7 @@ def score(rows):
                 tested_tiers=Counter(str(x["tested_tier"]) for x in rows if x["tested_tier"]))
 
 
-def run(config, out):
+def run(config, out, *, collect=None, stage=None):
     raw = config.read_bytes()
     plan = bulk.parse(raw.decode("utf8"))
     folder = config.parent
@@ -222,6 +222,8 @@ def run(config, out):
             result.update(flags=len(flags[c]), review_due=c in pending and c not in items)
             rows[c] = result
             cases.extend(tests)
+        if collect:
+            collect(spec, inputs, source, quotes, items, approval, flags, rows)
         listings = list(rows.values())
         if prior:
             changes.extend(change(prior[c], row) for c, row in rows.items())
@@ -250,6 +252,8 @@ def run(config, out):
                       "latest.csv": table(list(prior.values())), "shortlist.csv": table(ranked("")),
                       "tested.csv": table(ranked("tested_")), "changes.csv": table(changes),
                       "first-to-last.csv": table(span)})
+    if stage:
+        stage()
     for path, source in {(s["facts"], key) for s, _, key, _, _ in guards}:
         require(sha(path) == source, "archive changed")
     for _, inputs, _, _, profiles in guards:
