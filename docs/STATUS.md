@@ -1,5 +1,7 @@
 # Implementation status
 
+**Dated investment refresh** · [Run locally](INDEX-INVESTMENT.md). For November 12, the optional single-source screen has 488 prices, 405 earnings comparisons, 247 implied growth points and 24 intervals at 10%. Its 19 ranked research rows use the historical session. The December 30 financial refresh has 415 earnings benchmarks and 322 book anchors, without December prices. [See the separate populations and limits](PROGRESS.md#r16-98-repeatable-private-refresh).
+
 **Investment attractiveness and repricing** · [Reproduce the private comparison](INDEX-REPRICING.md). Of 193 original cases, 107 reached the November 27 price comparison, 70 used separately dated earlier observations, nine had intervening reports and seven lacked a later quote. At 10%, three passed on the common date. Two more passed on earlier dates. This fixed-claim sensitivity leaves filing attribution, durability and investment decisions open.
 
 **Growth sustainability** · The [November 12 historical study](INDEX-SUSTAINABILITY.md) retains 193 issuers and tests the past pace of per-share residual earnings. At 10%, 13 cleared the stressed requirement every year, 29 cleared it unevenly, 48 fell short and 103 were not comparable. Nine cleared every step at all three rates. These are historical tests. The unified reader and its market estimates remain unchanged. No future persistence or two-date attribution is established.
