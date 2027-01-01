@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFV · Investment Research</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f4f6f5;color:#172f33;--ink:#10383a;--green:#006c5a;--muted:#506968;--line:#dae3e0;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:white;padding:18px 4%;display:flex;align-items:center;gap:18px}header svg{width:38px}header strong{font: bold 1.9rem Georgia;letter-spacing:-1px}
+header small{margin-left:auto;color:#b6e6d9}main{max-width:1740px;margin:auto;padding:24px 4%}
+h1,h2,h3,p{margin:0}h1,h2{font:normal 2.5rem/1.13 Georgia;letter-spacing:-.025em}h2{font-size:1.8rem}h3{font-size:1rem}p{color:var(--muted);margin:7px 0 12px}small,.meta{font-size:.86rem;color:var(--muted)}.cap{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--green)}
+button,input,select{font:inherit;color:inherit;border:1px solid #bdcecb;border-radius:7px;background:white;padding:9px 12px;min-height:42px}button,select{cursor:pointer}button:hover,tbody tr:hover{background:#ecf5f2}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #bc762a}select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1L7 7L13 1' fill='none' stroke='%23305352' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center}
+.flex,.controls,.tabs,.summary,.heading,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.heading,.row{justify-content:space-between}.controls{margin:18px 0 10px;gap:8px}.tabs{gap:2px;padding:3px;border:1px solid var(--line);border-radius:9px;background:#e6ecea;width:fit-content}
+.tabs button{font-size:.9rem;min-height:36px;background:transparent;border:0;padding:7px 13px}.tabs .on{background:white;color:var(--ink);box-shadow:0 1px 4px #153a3922;font-weight:650}
+label{display:grid;gap:5px;font-size:.88rem;font-weight:600}.summary{align-items:stretch;gap:0;border-radius:12px;background:white;border:1px solid var(--line);margin:20px 0;overflow:hidden}
+.summary button{flex:1;text-align:left;border:0;border-radius:0;padding:15px 20px;border-right:1px solid var(--line);min-width:130px;font-size:.9rem;color:var(--muted)}.summary b{display:block;font:normal 2rem Georgia;margin:4px 0;color:var(--ink)}
+.summary .on{box-shadow:inset 0 -4px #11836d;background:#e3f3ee}.summary button:last-child{border:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(385px,1fr);gap:22px;align-items:start}
+section,aside{background:white;border:1px solid var(--line);border-radius:12px;min-width:0}section{overflow:hidden}aside{padding:22px}
+.pad{padding:18px 18px 0}.controls input{flex:1;min-width:145px}.controls select{max-width:100%;flex:1;font-size:.9rem}
+.scroll{overflow:auto;max-height:680px}table{border-collapse:collapse;width:100%;font-size:.9rem;text-align:right}td,th{padding:12px;border-bottom:1px solid #e2e9e7;white-space:nowrap}td:first-child,th:first-child{text-align:left;padding-left:18px}
+th{font-size:.82rem;font-weight:600;color:var(--muted);background:#f6f8f7;position:sticky;top:0}th button,.link{background:none;border:0;border-radius:0;padding:0;min-height:26px;color:inherit;font-weight:inherit;text-align:inherit}
+tbody tr[data-id]{cursor:pointer}.selected{background:#e8f5f0;box-shadow:inset 4px 0 var(--green)}td small{display:block;max-width:190px;text-overflow:ellipsis;overflow:hidden;font-size:.84rem}
+.tag{display:inline-block;border-radius:5px;padding:3px 7px;background:#e3f4ec;color:#11604e;font-size:.82rem;font-weight:600}.hold{background:#f8ecd8;color:#84511a}.quiet{background:#edf1f3;color:#4a6065}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:14px 0}.stats b{display:block;font-size:1.28rem;font-weight:600}
+.mini td,.mini th{padding:7px 6px}.mini td:first-child,.mini th:first-child{padding-left:0}
+.plot{display:flex;gap:8px;align-items:stretch;margin:17px 0}.bar{display:flex;flex-direction:column;flex:1;align-items:center;justify-content:flex-end;gap:5px;border-bottom:1px solid var(--line)}.bar i{width:70%;border-radius:4px 4px 0 0;background:#278574}.bar small{font-size:.78rem}
+.note{font-size:.9rem;background:#f1f6f4;border-radius:6px;padding:10px 13px;margin:10px 0;color:#345551;overflow-wrap:anywhere}.warn{background:#fff5e7;color:#734822}hr{border:none;border-top:1px solid var(--line);margin:18px 0}summary{cursor:pointer;color:var(--green);font-weight:600}details{margin:15px 0}a{color:var(--green)}footer{margin-top:20px;font-size:.87rem;color:var(--muted)}.spacer{padding:12px 18px}.none{padding:30px}
+@media(max-width:1130px){.layout{grid-template-columns:1fr}.scroll{max-height:450px}main{padding:20px 3%}}@media(max-width:680px){header{gap:9px}header small{display:none}h1{font-size:2.05rem}.summary button{flex:1 1 33%;min-width:92px;padding:12px 9px;font-size:.8rem}.summary b{font-size:1.6rem}.tabs button{padding:7px 9px}.pad,aside{padding:14px}.controls input{flex-basis:100%}td,th{padding:9px}.scroll{max-height:365px}.heading{gap:15px}.stats{gap:10px}td small{max-width:120px}}
+</style></head><body>
+<header><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 33L17 6H24L37 33H30L20 13L10 33Z" fill="#91e8c7"/><path d="M14 32L20 20L26 32Z" fill="#e9c483"/></svg><strong>AFV</strong><span>Investment research</span><small id="scope"></small></header>
+<main><div class="heading"><div><div class="cap">S&amp;P 500 &nbsp; / &nbsp; Quarterly research</div><h1>Opportunity explorer</h1></div>
+<div class="flex"><label>Snapshot<select id="date"></select></label><label>Equity hurdle<span class="tabs" id="rates"></span></label></div></div>
+<div id="summary" class="summary"></div>
+<div class="layout"><section><div class="pad">
+<div class="tabs" id="mode"></div>
+<div class="controls"><input id="query" type="search" placeholder="Ticker or company" aria-label="Search ticker or company"><select id="sector" aria-label="Sector"></select>
+<select id="filter" aria-label="Result type"></select></div>
+<div class="row"><small id="count" aria-live="polite"></small><button class="link meta" id="reset">Clear filters</button></div></div>
+<div class="scroll" id="grid"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<div class="row spacer"><small id="pager"></small><div class="flex"><button id="prev">Previous</button><button id="next">Next</button></div></div></section>
+<aside id="detail"></aside></div>
+<footer><div id="foot"></div><p>Research pilot · Retrospective screen using a frozen roster. A no-growth anchor is a reference value under stated assumptions. Missing values and financial holds remain in force. No trade recommendations.</p></footer></main>
+<script>
+"use strict";
+const data=/*SNAPSHOT*/;
+const $=x=>document.getElementById(x), safe=s=>String(s??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[x]);
+const money=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}),compact=new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:1});
+const market=!data.financialOnly, periods=data.periods, usd=x=>x==null?"—":money.format(x);
+const fmt=(x,n=1)=>x==null?"—":Number(x).toFixed(n),pct=x=>x==null?"—":fmt(x*100,2)+"%",num=x=>x==null?"—":compact.format(x);
+const opt=(value,text)=>'<option value="'+safe(value)+'">'+safe(text)+'</option>';
+const val=(label,v)=>'<div><small>'+safe(label)+'</small><b>'+safe(v)+'</b></div>';
+const tbl=(headers,rs)=>'<div class="scroll"><table class="mini"><thead><tr>'+headers.map(x=>'<th>'+safe(x)+'</th>').join("")+'</tr></thead><tbody>'+rs.map(row=>'<tr>'+row.map(x=>'<td>'+safe(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+const buttons=(id,items,active,choose)=>{
+ $(id).innerHTML=items.map(([k,label])=>'<button aria-pressed="'+(k===active)+'" class="'+(k===active?'on':'')+'">'+safe(label)+'</button>').join("");
+ [...$(id).children].forEach((b,i)=>b.onclick=()=>choose(items[i][0]));
+};
+const growth=r=>r.growth!=null?pct(r.growth):r.low_growth!=null&&r.high_growth!=null?pct(r.low_growth)+" – "+pct(r.high_growth):"—";
+const meaning=r=>r.category==="A"?"Point estimate":r.category==="B"?"Conditional range":r.anchor!=null?"Anchor":r.earnings_benchmark?"Earnings only":r.category==="D"?"Diagnostics":"Withheld";
+const notes=r=>[r.baseline_hold,r.review_hold,r.scope_hold,r.ttm_hold,r.price_hold,r.growth_hold].filter(Boolean);
+const watch=new Set();try{for(const c of JSON.parse(localStorage.getItem("afv-watch")||"[]"))watch.add(c)}catch{}
+let rate=10,mode="All",page=0,sort="symbol",dir=1,pick=null;
+const sectors=[...new Set(data.rows.map(r=>r.sector))].sort();
+$("sector").innerHTML=opt("","All sectors")+sectors.map(x=>opt(x,x)).join("");
+$("date").innerHTML=[...periods].reverse().map(x=>opt(x,x)).join("");
+const filters={"":"All companies",anchor:"With anchor",held:"No anchor",history:"Five EPS years",flags:"Earnings flags"};
+if(market)Object.assign(filters,{priced:"Priced anchors",A:"Growth point",B:"Growth range",below:"Price below anchor"});
+$("filter").innerHTML=Object.entries(filters).map(([k,t])=>opt(k,t)).join("");
+$("scope").textContent=market?"Local edition · Private comparisons":"Financial edition · No market data";
+$("foot").textContent="Release "+data.release.slice(0,12)+" · "+periods.length+" reporting snapshots · "+(market?"Market comparisons stay on this device.":"Open the local edition for market prices and implied growth.");
+function render(){
+ const when=$("date").value,prior=periods[periods.indexOf(when)-1];
+ const rows=data.rows.filter(r=>r.hurdle===rate&&r.cutoff===when);
+ const older=new Map(data.rows.filter(r=>r.hurdle===rate&&r.cutoff===prior).map(r=>[r.cik,r]));
+ const delta=r=>{const o=older.get(r.cik);return o&&r.anchor!=null&&o.anchor!=null&&r.earnings_basis===o.earnings_basis&&r.approach===o.approach&&r.unit_factor===o.unit_factor?r.anchor-o.anchor:null};
+ const flag=r=>!!data.flags[r.financial_id]?.length;
+ const pass=(r,k)=>!k||({anchor:r.anchor!=null,held:r.anchor==null,history:r.five_annual_eps,flags:flag(r),priced:r.anchor!=null&&r.comparable_close!=null,below:r.anchor!=null&&r.comparable_close!=null&&r.comparable_close<r.anchor,A:r.category==="A",B:r.category==="B"})[k];
+ buttons("rates",[8,10,12].map(x=>[x,x+"%"]),rate,x=>{rate=x;refresh()});
+ buttons("mode",["All","Changes","Watchlist"].map(x=>[x,x]),mode,x=>{mode=x;sort=x==="Changes"?"delta":"symbol";dir=x==="Changes"?-1:1;refresh()});
+ const spans=["","history","anchor",...(market?["priced","A","B"]:["held","flags"])];
+ $("summary").innerHTML=spans.map(k=>'<button class="'+($("filter").value===k?'on':'')+'">'+filters[k]+'<b>'+rows.filter(r=>pass(r,k)).length+'</b></button>').join("");
+ [...$("summary").children].forEach((b,i)=>b.onclick=()=>{$("filter").value=spans[i];refresh()});
+ const term=$("query").value.trim().toLowerCase();
+ const list=rows.filter(r=>pass(r,$("filter").value)&&(!$("sector").value||r.sector===$("sector").value)&&
+  (r.symbol+" "+r.company).toLowerCase().includes(term)&&(mode!=="Watchlist"||watch.has(r.cik))&&
+  (mode!=="Changes"||older.has(r.cik)&&["anchor","category","growth","baseline_hold","earnings_basis","comparable_close"].some(k=>older.get(r.cik)[k]!==r[k])));
+ const cols=[["symbol","Company"],["anchor","Anchor"],...(market?[["comparable_close","Price"],["growth","Implied growth"]]:[["input_eps","EPS"]]),["delta","Δ anchor"],["status","Result"]];
+ const field=r=>sort==="delta"?delta(r):sort==="status"?meaning(r):r[sort];
+ list.sort((a,b)=>{const x=field(a),y=field(b);return x===y?a.symbol.localeCompare(b.symbol):x==null?1:y==null?-1:dir*(x<y?-1:1)});
+ $("head").innerHTML='<tr>'+cols.map(([k,l])=>'<th><button class="link">'+l+(sort===k?(dir===1?" ↑":" ↓"):"")+'</button></th>').join("")+'</tr>';
+ [...$("head").querySelectorAll("button")].forEach((b,i)=>b.onclick=()=>{const k=cols[i][0];dir=k===sort?-dir:k==="symbol"?1:-1;sort=k;refresh()});
+ const size=30, start=page*size, shown=list.slice(start,start+size);
+ $("count").textContent=list.length+" companies"+(prior?" · Δ since "+prior:" · First snapshot");
+ $("pager").textContent=shown.length?(start+1)+"–"+(start+shown.length)+" of "+list.length:"No results";
+ $("prev").disabled=page===0;$("next").disabled=start+size>=list.length;
+ if(!shown.some(r=>r.cik===pick))pick=shown[0]?.cik;
+ $("body").innerHTML=shown.map(r=>'<tr data-id="'+safe(r.cik)+'" class="'+(pick===r.cik?'selected':'')+'"><td><button class="link"><b>'+(watch.has(r.cik)?"★ ":"")+safe(r.symbol)+'</b></button><small>'+safe(r.company)+'</small></td><td>'+usd(r.anchor)+'</td>'+(market?'<td>'+usd(r.comparable_close)+'</td><td>'+growth(r)+'</td>':'<td>'+usd(r.input_eps)+'</td>')+'<td>'+usd(delta(r))+'</td><td><span class="tag '+(r.anchor==null?"quiet":r.category==="B"?"hold":"")+'">'+meaning(r)+'</span></td></tr>').join("");
+ [...$("body").children].forEach(el=>el.onclick=()=>{pick=el.dataset.id;render();if(innerWidth<=1130)$("detail").scrollIntoView({behavior:"smooth"})});
+ const sel=list.find(r=>r.cik===pick);
+ if(sel)detail(sel,older.get(pick));else $("detail").innerHTML='<h2>No matching companies</h2><p>'+(mode==="Watchlist"?"Use Save in a company view to add it here.":mode==="Changes"&&!prior?"Select a later snapshot for comparisons.":"Clear a filter or try another search.")+'</p>';
+}
+function detail(r,old){
+ const dates=data.rows.filter(x=>x.cik===r.cik&&x.hurdle===rate&&x.cutoff<=r.cutoff);
+ const hist=data.history[r.financial_id]||{};
+ const years=Object.values(hist).sort((a,b)=>a.end.localeCompare(b.end));
+ const max=Math.max(.01,...years.map(y=>Math.abs(y.eps||0)));
+ const plot=years.map(y=>'<div class="bar"><small>'+fmt(y.eps,2)+'</small><i style="height:'+(Math.abs(y.eps||0)*68/max)+'px;'+(Number(y.eps)<0?'background:#b65732':'')+'"></i><small>'+safe(y.end?.slice(0,4))+'</small></div>').join("");
+ const flags=data.flags[r.financial_id]||[];
+ const list=[...new Set(notes(r))];
+ const per=market&&r.unit_factor!==1?"Displayed EPS and book use the statement share basis. Market amounts use the traded unit.":"";
+ const diff=r.anchor!=null&&r.comparable_close>0?(r.anchor/r.comparable_close-1):null;
+ const annual=years.map((y,i)=>{
+  const prior=years[i-1],opening=Number(prior?.book);
+  const use=prior && opening>0 && y.income!=null && Number(y.end.slice(0,4))-Number(prior.end.slice(0,4))===1;
+  return [y.end,usd(y.eps),num(y.income),num(y.book),use?pct(y.income/opening):"—",Number(y.income)>0&&y.cash_flow!=null?fmt(y.cash_flow/y.income,2)+"×":"—"];
+ });
+ const comparable=years.filter(y=>y.income!=null&&y.cash_flow!=null&&Number(y.income)>0);
+ const covered=comparable.filter(y=>Number(y.cash_flow)>=Number(y.income)).length;
+ const sequence=years.filter(y=>y.eps!=null);
+ const first=sequence[0],last=sequence[sequence.length-1];
+ const span=sequence.length?Number(last.end.slice(0,4))-Number(first.end.slice(0,4)):0;
+ const change=span===4&&sequence.length===5&&+first.eps>0&&+last.eps>0?Math.pow(last.eps/first.eps,1/span)-1:null;
+ const context='<h3>Growth sustainability</h3><div class="stats">'+val("Reported EPS CAGR · 4 years",pct(change))+val("Cash flow covered income",comparable.length?covered+" of "+comparable.length+" yrs":"—")+'</div><p class="meta">EPS growth uses reported endpoints and can be distorted by splits. It differs from implied residual earnings growth. Cash coverage counts profitable years with both measures available.</p>';
+ const links=[r.annual,r.interim].filter(a=>/^\d{10}-\d\d-\d{6}$/.test(a)).map(a=>'<a rel="noreferrer" target="_blank" href="https://www.sec.gov/Archives/edgar/data/'+Number(r.cik)+'/'+a.replaceAll("-","")+'/'+a+'-index.html">'+a+'</a>').join(" · ");
+ $("detail").innerHTML='<div class="row"><span class="cap">'+safe(r.symbol)+' · '+safe(r.sector)+'</span><button id="watch">'+(watch.has(r.cik)?"★ Saved":"☆ Save")+'</button></div><h2>'+safe(r.company)+'</h2><p>'+safe(r.earnings_basis)+' · Earnings through '+safe(r.earnings_end||"unavailable")+'</p>'+
+ '<div class="stats">'+val("No-growth anchor",usd(r.anchor))+val("Fade scenario",usd(r.fade))+val("Statement EPS",usd(r.input_eps))+val("Book per share",usd(r.statement_book))+(market?val("Comparable price",usd(r.comparable_close))+val("Implied RE growth",growth(r)):"")+'</div>'+
+ (market&&r.comparable_close!=null?'<p class="meta">Price dated '+safe(r.session_date)+' · Anchor relative to price '+pct(diff)+(r.intervening_events_unconfirmed?" · Intervening events unconfirmed":"")+(r.later_filing?" · Later filing":"")+'</p>':'')+
+ '<div class="note">'+safe(meaning(r))+' · '+safe(r.approach||"Reported basis")+' · '+rate+'% hurdle. '+(r.anchor!=null?"The anchor assumes constant residual earnings.":"No supported point anchor.")+' '+per+'</div>'+
+ (list.length?'<div class="note warn">'+list.map(safe).join(" · ")+'</div>':'')+
+ '<hr><h3>What changed?</h3>'+(old?tbl(["Cutoff","Anchor",...(market?["Price","RE growth"]:["EPS"])],dates.map(x=>[x.cutoff,usd(x.anchor),...(market?[usd(x.comparable_close),growth(x)]:[usd(x.input_eps)])])):'<p>First available snapshot.</p>')+
+ (old&&(old.approach!==r.approach||old.earnings_basis!==r.earnings_basis||old.unit_factor!==r.unit_factor)?'<p class="meta">Basis changed. Anchor delta withheld.</p>':'')+
+ '<hr>'+context+'<h3>Annual earnings per share</h3>'+(years.length?'<div class="plot">'+plot+'</div>'+tbl(["Year end","EPS","Income","Equity","ROE","CFO / NI"],annual):'<p>Annual details unavailable.</p>')+
+ '<p class="meta">ROE uses opening positive book equity. Cash conversion uses operating cash flow and positive reported net income. These historical indicators cannot establish sustainable future residual earnings growth.</p>'+
+ '<details><summary>Reinvestment and cash flow</summary>'+tbl(["Year end","Operating cash","Dividends","Buybacks"],years.map(y=>[y.end,num(y.cash_flow),num(y.dividends_paid),num(y.buybacks)]))+'</details>'+
+ '<details><summary>Earnings checks ('+flags.length+')</summary><p class="meta">'+(flags.length?flags.map(safe).join(" · "):"No recorded earnings flags. This does not establish earnings quality.")+'</p></details>'+
+ '<details><summary>Filings and calculation</summary><p>Residual earnings (RE) equal earnings less the equity charge. The implied growth rate reflects market expectations under the model. A range is conditional. A dash indicates an unavailable result.</p><p>'+links+'</p><div class="meta" style="overflow-wrap:anywhere">Valuation ID '+safe(r.valuation_id)+'</div></details>';
+ $("watch").onclick=()=>{if(watch.has(r.cik))watch.delete(r.cik);else watch.add(r.cik);try{localStorage.setItem("afv-watch",JSON.stringify([...watch]))}catch{}if(mode==="Watchlist")refresh();else render()};
+}
+function refresh(){page=0;$("grid").scrollTop=0;render()}
+for(const k of ["filter","date","sector"])$(k).onchange=refresh;
+$("query").oninput=refresh;
+$("prev").onclick=()=>{page--;pick=null;$("grid").scrollTop=0;render()};
+$("next").onclick=()=>{page++;pick=null;$("grid").scrollTop=0;render()};
+$("reset").onclick=()=>{$("query").value=$("filter").value=$("sector").value="";mode="All";sort="symbol";dir=1;refresh()};
+render();
+</script></body></html>

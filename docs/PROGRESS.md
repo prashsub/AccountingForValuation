@@ -1796,3 +1796,9 @@ Two local rehearsals recalculated 9,060 exact records with the installed wheel f
 ## R17-23 Research pilot
 
 Owner approved the separate personal Free Edition research pilot, including retained financial and valuation tables. The managed terminal denied CLI execution and outbound workspace access before submission. Resume with the workstation runner and verify its new run ID, full fingerprint, Delta readback and staging cleanup. This does not close R19.
+
+## R17-24 Research pilot
+
+The [quarterly research pilot](QUARTERLY-PILOT.md) has a standalone local app and a separate owner-only Site build for #8. The cached rebuild reproduced the original release and the private research file byte for byte. Node checks exercised the panel, all 4,500 company-date-hurdle views in both builds, filters, watchlist and five read-only worker tools. No market data or generated builds are included here.
+
+Live publication remains blocked. The managed terminal could not reach the Site Git service or browser preview. Resume the same private Site from its existing identity, verify the financial-only build and audience, publish and test the live tools. The workstation disconnected before collection of the full regression and cold rebuild results. Keep the Databricks receipt and hosting checks independent of local proof. The historical acceptance results and financial holds stand.
