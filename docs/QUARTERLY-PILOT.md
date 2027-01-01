@@ -30,6 +30,20 @@ For the separately authorized personal Free Edition workspace only, set `AFV_PIL
 
 The job recomputes price-independent method results in the driver. It retains the financial tables and recomputed valuations under `workspace.afv_quarterly_research` with a content-based pilot release column. For each table it compares both multiset differences and the schema after Delta readback. Full valuation rows read back from Delta must reproduce the local fingerprint. A retry verifies existing data for that release. A partial run is never an accepted version. Query only a release with a matching local completion receipt. To roll back, select the last verified release ID. Preserve failed run folders for diagnosis. After success only that run's temporary volume directory is removed. A local proof, a bundle validation or a successful job without a matching receipt cannot establish parity.
 
+## Deployment checks and recovery
+
+The runner builds a fresh bundle outside Git worktrees with only the configuration, `pilot_job.py` and `replay_platform.py`. It checks the personal identity and schema and reads the shared wheel back from `incoming/artifacts/<sha256>/<wheel>` before deployment. The artifact stays available when staging is removed. No grants, schedules or run identity overrides are added.
+
+Before any financial copy, the runner checks the deployed job ID, effective run identity, workspace path, parameters and dependencies. It downloads both scripts as that user and requires byte equality. The manifest and 14 allowed Parquet inputs then go to `incoming/<token>/`. The job writes a temporary valuation Parquet and verification receipt there. Only the exact run ID returned for this token is followed. The runner saves the deployment configuration, script copies and progress under the local run token. Use `events.jsonl` to distinguish an early stop from a submitted run. On timeout inspect that run before starting another.
+
+A match writes `parity.json` locally. Only a completed cleanup produces `complete.json`. If a previous attempt left a stage, first verify a fresh successful retry for the same release. With the same interpreter, paths, owner and profile, use the following separate operation only for the specific failed token.
+
+```powershell
+python -E -s -B tools/run_quarterly_pilot.py --release $release --out $evidence --wheel $wheel --free-workspace $hostUrl --profile AFV_FREE --cleanup-failed $failedToken $verifiedToken
+```
+
+Recovery checks the local receipts, remote success, old deployment or stage record, manifest hash and job inactivity. It refuses unknown files or subdirectories. It removes only the named stage, including the old per-run wheel for legacy deployments. If records or the manifest are missing, preserve the folder for review. The shared artifact, Delta history, job, local evidence and other runs remain in place.
+
 ## Private research app
 
 Open the generated HTML on the workstation. The local file embeds market data and must stay on the authorized device. It works without a server. For the separate owner-only Site use the financial build below in a dedicated private checkout. Never commit either generated file to the public repository.

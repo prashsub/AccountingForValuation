@@ -5,6 +5,8 @@ import os
 from pathlib import Path
 import re
 import shutil
+import tempfile
+import time
 import uuid
 import zipfile
 
@@ -53,24 +55,164 @@ def prepare(folder, dest):
     return spec, expected
 
 
+SCRIPTS = ("pilot_job.py", "replay_platform.py")
+
+
+def stage_path(token):
+    require(re.fullmatch("[0-9a-f]{32}", token), "invalid run folder")
+    return "dbfs:" + VOLUME + "/" + token
+
+
+def wheel_path(wheel):
+    return f"{VOLUME}/artifacts/{sha(wheel)}/{wheel.name}"
+
+
 def bundle(folder, token, release, wheel):
+    root = folder.resolve()
+    require(not any((p / ".git").exists() for p in (root, *root.parents)),
+            "generate the bundle outside any Git worktree")
     folder.mkdir()
-    for script in ("pilot_job.py", "replay_platform.py"):
+    for script in SCRIPTS:
         shutil.copyfile(ROOT / script, folder / script)
     task = dict(task_key="quarterly", environment_key="research",
                 spark_python_task=dict(python_file="./pilot_job.py", parameters=[token, release]))
     env = dict(environment_key="research", spec=dict(environment_version="4",
-               dependencies=[VOLUME + "/" + token + "/" + wheel.name, "duckdb>=1.2,<3", "tzdata>=2025.1"]))
+               dependencies=[wheel_path(wheel), "duckdb>=1.2,<3", "tzdata>=2025.1"]))
     spec = dict(name="AFV quarterly research", max_concurrent_runs=1,
                 tasks=[task], environments=[env], timeout_seconds=1800)
-    config = dict(bundle=dict(name="afv_quarterly_pilot"),
+    config = dict(bundle=dict(name="afv_quarterly_pilot"), sync=dict(include=list(SCRIPTS)),
                   resources=dict(jobs=dict(quarterly=spec)))
     (folder / "databricks.yml").write_text(json.dumps(config, indent=2), encoding="utf8")
 
 
-def live(call, folder, token, wheel, spec, expected, email):
+def identity(call, email):
     me = call("current-user", "me", data=True)
-    require(me.get("userName", "").casefold() == email.casefold() and me.get("id"), "wrong user")
+    require(email and me.get("userName", "").casefold() == email.casefold() and me.get("id"),
+            "wrong workspace identity")
+
+
+def check_deployment(call, folder, jid, email, token, release, artifact):
+    info = call("jobs", "get", jid, data=True)
+    settings = info["settings"]
+    owner = email.casefold()
+    run_as = settings.get("run_as") or {}
+    identities = [name for name in (info.get("run_as_user_name"), run_as.get("user_name")) if name]
+    require(str(info["job_id"]) == jid and identities and not run_as.get("service_principal_name")
+            and all(name.casefold() == owner for name in identities), "unverified run identity")
+    task, = settings["tasks"]
+    env, = settings["environments"]
+    command = task["spark_python_task"]
+    require(task["task_key"] == "quarterly" and task["environment_key"] == env["environment_key"]
+            and command["parameters"] == [token, release]
+            and command.get("source", "WORKSPACE") == "WORKSPACE" and not settings.get("git_source")
+            and sorted(env["spec"]["dependencies"]) == sorted([artifact, "duckdb>=1.2,<3", "tzdata>=2025.1"]),
+            "different deployed job or dependency")
+    path = command["python_file"].removeprefix("/Workspace")
+    parent = path.rsplit("/", 1)[0]
+    require(path.casefold() == f"/users/{owner}/.bundle/afv_quarterly_pilot/default/files/pilot_job.py",
+            "unexpected workspace script path")
+    for script in SCRIPTS:
+        destination = folder / ("readback-" + script)
+        call("workspace", "export", parent + "/" + script, "--format", "AUTO",
+             "--file", str(destination))
+        require(destination.read_bytes() == (ROOT / script).read_bytes(),
+                "workspace script mismatch: " + script)
+
+
+def upload_wheel(call, wheel, folder):
+    target = "dbfs:" + wheel_path(wheel)
+    call("fs", "mkdir", target.rsplit("/", 1)[0])
+    # cp without --overwrite leaves any previously published object untouched.
+    call("fs", "cp", str(wheel.resolve()), target)
+    readback = folder / "wheel-readback.whl"
+    call("fs", "cp", target, str(readback))
+    require(sha(readback) == sha(wheel), "wheel readback mismatch")
+
+
+def journal(folder, **fields):
+    with (folder / "events.jsonl").open("a", encoding="utf8") as f:
+        print(json.dumps(fields, sort_keys=True), file=f, flush=True)
+        os.fsync(f.fileno())
+    print(fields["step"], folder.name, flush=True)
+
+
+def remove_stage(call, token, wheel_name=None):
+    remote = stage_path(token)
+    allowed = {n + ".parquet" for n in job.INPUTS} | {"inputs.json", "fact_valuation.parquet",
+                                                        "verified.json"}
+    if wheel_name:
+        allowed.add(wheel_name)
+    entries = call("fs", "ls", remote, data=True) or []
+    require(all(item["name"] in allowed and item["is_directory"] is False for item in entries),
+            "unexpected staging content, preserving run")
+    for item in entries:
+        call("fs", "rm", remote + "/" + item["name"])
+    call("fs", "rm", remote)
+
+
+def recover(call, root, token, proof, wheel, email):
+    """Explicit cleanup only. A matching successful retry must already exist."""
+    stage_path(token)
+    stage_path(proof)
+    require(token != proof, "expected a different verified retry")
+    old, new = root / token, root / proof
+    require(not (old / "complete.json").exists(), "already cleaned")
+    receipt = json.loads((new / "complete.json").read_bytes())
+    prior = json.loads((old / "local.json").read_bytes())
+    require(receipt["cleaned"] is True and receipt["token"] == proof and
+            all(receipt[k] == v for k, v in prior.items()) and prior["issuers"] == 500,
+            "different release or unsuccessful retry")
+    identity(call, email)
+    jid = receipt["job"]
+    run = call("jobs", "get-run", str(receipt["run"]), data=True)
+    require(str(run["job_id"]) == jid and run["run_id"] == receipt["run"]
+            and run["state"]["result_state"] == "SUCCESS",
+            "missing workspace confirmation")
+    legacy = old / "bundle/.databricks/bundle/default/resources.json"
+    if legacy.exists():
+        item = json.loads(legacy.read_bytes())["state"]["resources.jobs.quarterly"]
+        cmd = item["state"]["tasks"][0]["spark_python_task"]
+        require(str(item["__id__"]) == jid and cmd["parameters"] == [token, prior["release"]],
+                "old deployment mismatch")
+    else:
+        events = [json.loads(line) for line in (old / "events.jsonl").read_text().splitlines()]
+        require(any(e.get("job") == jid and e["step"] == "stage_created" for e in events),
+                "no matching stage record")
+    remote = stage_path(token)
+    check = old / ("remote-" + uuid.uuid4().hex + ".json")
+    call("fs", "cp", remote + "/inputs.json", str(check))
+    require(sha(check) == prior["release"] == sha(old / "stage/inputs.json"), "foreign stage")
+    active = call("jobs", "list-runs", "--job-id", jid, "--active-only", data=True)
+    require(active in ([], None, {"runs": []}), "job still active or status unknown")
+    remove_stage(call, token, wheel.name if legacy.exists() else None)
+    journal(old, step="recovered", proof=proof)
+
+
+def run_job(call, folder, jid, token):
+    submitted = call("jobs", "run-now", jid, "--idempotency-token", token, "--no-wait", data=True)
+    rid = str(int(submitted["run_id"]))
+    journal(folder, step="submitted", job=jid, run=rid)
+    deadline = time.monotonic() + 2100
+    previous = None
+    while time.monotonic() < deadline:
+        run = call("jobs", "get-run", rid, data=True)
+        require(str(run["job_id"]) == jid and str(run["run_id"]) == rid, "run identity mismatch")
+        state = run["state"]
+        status = state.get("life_cycle_state")
+        if previous != status:
+            print("Run", rid, status, flush=True)
+            previous = status
+        if state.get("result_state") or status in {"TERMINATED", "SKIPPED", "INTERNAL_ERROR"}:
+            require(state.get("result_state") == "SUCCESS", "run " + rid + " failed: " +
+                    str(state.get("state_message", status)))
+            return run["run_id"]
+        time.sleep(12)
+    raise TimeoutError("Check job run " + rid + " before retrying")
+
+
+def live(call, folder, token, wheel, spec, expected, email):
+    remote = stage_path(token)
+    identity(call, email)
     call("bundle", "validate")
     schema = job.SCHEMA.split(".")[1]
     schemas = call("schemas", "list", "workspace", data=True)
@@ -83,29 +225,34 @@ def live(call, folder, token, wheel, spec, expected, email):
     volumes = call("volumes", "list", "workspace", schema, data=True)
     if not any(v["name"] == "incoming" for v in (volumes or [])):
         call("volumes", "create", "workspace", schema, "incoming", "MANAGED", data=True)
-    remote = "dbfs:" + VOLUME + "/" + token
-    call("fs", "mkdir", remote)
-    stage = folder / "stage"
-    for path in [wheel, stage / "inputs.json", *(stage / (n + ".parquet") for n in job.INPUTS)]:
-        call("fs", "cp", str(path.resolve()), remote + "/" + path.name)
+    upload_wheel(call, wheel, folder)
     call("bundle", "deploy")
-    info = call("bundle", "summary", data=True)
-    jid = str(int(info["resources"]["jobs"]["quarterly"]["id"]))
-    call("bundle", "run", "quarterly")
-    runs = call("jobs", "list-runs", "--job-id", jid, "--limit", "1", data=True)
-    run, = (runs["runs"] if isinstance(runs, dict) else runs)
-    require(str(run["job_id"]) == jid and run["state"]["result_state"] == "SUCCESS", "job failed")
+    summary = call("bundle", "summary", data=True)
+    jid = str(int(summary["resources"]["jobs"]["quarterly"]["id"]))
+    check_deployment(call, folder, jid, email, token, expected["release"], wheel_path(wheel))
+    journal(folder, step="scripts_verified", job=jid, wheel=sha(wheel))
+    stage = folder / "stage"
+    job.check_names(spec["tables"])
+    require(sha(stage / "inputs.json") == expected["release"], "changed transfer manifest")
+    call("fs", "mkdir", remote)
+    journal(folder, step="stage_created", job=jid)
+    call("fs", "cp", str(stage / "inputs.json"), remote + "/inputs.json")
+    for name in job.INPUTS:
+        path = stage / (name + ".parquet")
+        require(sha(path) == spec["tables"][name]["sha256"], "changed input " + name)
+        call("fs", "cp", str(path), remote + "/" + path.name)
+    rid = run_job(call, folder, jid, token)
     result = folder / "verified.json"
     call("fs", "cp", remote + "/verified.json", str(result))
     counts = {name: table["rows"] for name, table in spec["tables"].items()}
     counts["fact_valuation"] = expected["count"]
     job.match(dict(expected, token=token, counts=counts), json.loads(result.read_bytes()))
-    receipt = dict(job=jid, run=run["run_id"], **expected)
+    receipt = dict(job=jid, run=rid, token=token, **expected)
     (folder / "parity.json").write_bytes(encoded(receipt))
-    # Only the nonce-specific stage created above is removed. Delta history stays.
-    require(re.fullmatch("[0-9a-f]{32}", token), "invalid run folder")
-    call("fs", "rm", remote, "--recursive")
+    journal(folder, step="parity_verified", job=jid, run=rid)
+    remove_stage(call, token)
     (folder / "complete.json").write_bytes(encoded(dict(receipt, cleaned=True)))
+    journal(folder, step="complete", job=jid, run=rid)
     print(json.dumps(receipt))
 
 
@@ -116,6 +263,7 @@ def main():
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--free-workspace")
     p.add_argument("--profile", default="AFV_FREE")
+    p.add_argument("--cleanup-failed", nargs=2, metavar=("FAILED_TOKEN", "VERIFIED_TOKEN"))
     args = p.parse_args()
     wheel = args.wheel.resolve()
     require(re.fullmatch(r"accounting_for_valuation-[a-zA-Z0-9.]+-py3-none-any\.whl", wheel.name),
@@ -129,16 +277,31 @@ def main():
         for name in names:
             if name.startswith("valuation/"):
                 require(z.read(name) == (installed / name).read_bytes(), "different local package")
+    owner = os.environ.get("AFV_PILOT_OWNER")
+    if args.free_workspace:
+        require(owner, "set expected personal workspace identity")
+    if args.cleanup_failed:
+        require(args.free_workspace, "cleanup requires the personal profile and a verified retry")
+        call = client(args.out.resolve(), args.free_workspace, args.profile, {})
+        recover(call, args.out.resolve(), *args.cleanup_failed, wheel, owner)
+        return
     token = uuid.uuid4().hex
     folder = args.out.resolve() / token
+    print("Pilot evidence:", folder, flush=True)
     spec, expected = prepare(args.release, folder / "stage")
-    bundle(folder / "bundle", token, expected["release"], wheel)
     (folder / "local.json").write_bytes(encoded(expected))
     print("Local price-free replay", token, expected, flush=True)
-    if args.free_workspace:
-        require(os.environ.get("AFV_PILOT_OWNER"), "set expected personal workspace identity")
-        call = client(folder / "bundle", args.free_workspace, args.profile, {})
-        live(call, folder, token, wheel, spec, expected, os.environ["AFV_PILOT_OWNER"])
+    with tempfile.TemporaryDirectory(prefix="afv-quarterly-") as temp:
+        work = Path(temp) / "bundle"
+        bundle(work, token, expected["release"], wheel)
+        shutil.copyfile(work / "databricks.yml", folder / "deployed-config.json")
+        if args.free_workspace:
+            call = client(work, args.free_workspace, args.profile, {})
+            try:
+                live(call, folder, token, wheel, spec, expected, owner)
+            except Exception as exc:
+                journal(folder, step="stopped", error=type(exc).__name__)
+                raise
 
 
 if __name__ == "__main__":
