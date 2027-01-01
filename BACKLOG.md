@@ -325,6 +325,10 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R17-18 | R17-17 | auto | done | Read incorporated and IFRS statements and distinguish reviewed subtotals from required method inputs for #10. Preserve economic holds. | [proof](docs/PROGRESS.md#r17-18-incorporated-statements-and-ifrs-equivalents) |
 | R17-19 | R17-18 | auto | done | Integrate indexed filing evidence with quarterly statements, separate input gaps and holds, and compare full-universe coverage against the immutable baseline for #10. | [proof](docs/PROGRESS.md#r17-19-unified-quarterly-statement-coverage) |
 | R17-20 | R17-19 | auto | done | Assess Penman applicability for book ceilings, deficits and nonpositive EPS across quarterly releases, preserving holds and rankings for #10. | [proof](docs/PROGRESS.md#r17-20-penman-applicability) |
+| R17-21 | R17-20 | auto | done | Verify repeatable local research releases and export a read-only quarterly view for #8. | [proof](docs/PROGRESS.md#r17-21-research-pilot) |
+| R17-22 | R17-21 | auto | done | Prepare a price-free research bundle and compare complete valuation records for #8. | [proof](docs/PROGRESS.md#r17-22-research-pilot) |
+| R17-23 | R17-22 | owner | blocked | Confirm the separately authorized Free Edition research pilot against local history for #8. | [proof](docs/PROGRESS.md#r17-23-research-pilot) |
+| R17-24 | R17-21 | auto | active | Build the private research app over the checked quarterly view for #8. | - |
 <!-- plan:end -->
 
 The original M0 repair rows reflect the [verified repairs](docs/PROGRESS.md#m0-repair-review) following the [independent review](docs/reviews/e38018f/AFV-Independent-Review.md). Reconcile any newer Windows work before editing. A live deployment is independent of local release readiness. A public fixture cannot substitute for a claimed real-filing trial.

@@ -1784,3 +1784,15 @@ The bounded follow-up to #10 on [3aa68a2](https://github.com/prashsub/Accounting
 To reproduce this check, start from the pinned assisted report and the original ordered requests. For each statement, take the union of security dates missing a required interim at the cutoff and those missing a separately reported required field after the reviewed exhibit and foreign filing checks. Subtract only those distinct dates from the original denominator. Compare this optimistic limit with the rounded-up requirement. Verify that none of the excluded dates already earned completion. Keep the cases, source references and measurements private. This calculation awards no credit for untested dates.
 
 The offline filing checks and 39 focused tests passed. The bound repeated exactly. The retained records still do not bridge award surrender costs to cash remittances. The migrated inventory lacks the original isolated wheel for M11-08. Resume historical acceptance with new admissible evidence or an independently reviewed treatment of reporting equivalence. Do not fill missing quarters, infer an undisclosed operating subtotal or change approvals from a successful replay.
+
+## R17-21 Research pilot
+
+The owner authorized an isolated research pilot for #8. R16 acceptance, financial refusals and the original R19 rollout hold remain unchanged. The existing installed wheel and tools/quarterly_pilot.py reproduced the three local prefixes for 500 issuers and 9,060 records. Two runs matched the complete research export. See test_pilot_rejects_missing_security_and_duplicates and test_append_is_offline_and_preserves_the_original. This uses retained inputs. It grants no new provider access.
+
+## R17-22 Research pilot
+
+Two local rehearsals recalculated 9,060 exact records with the installed wheel from 14 financial tables across 500 issuers. See test_market_data_and_local_answers_are_excluded and test_probe_rejects_a_success_for_another_run. The job is a separate owner-authorized pilot. Live execution and persisted readback require a new workspace receipt.
+
+## R17-23 Research pilot
+
+Owner approved the separate personal Free Edition research pilot, including retained financial and valuation tables. The managed terminal denied CLI execution and outbound workspace access before submission. Resume with the workstation runner and verify its new run ID, full fingerprint, Delta readback and staging cleanup. This does not close R19.
