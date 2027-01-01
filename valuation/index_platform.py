@@ -250,7 +250,12 @@ def project(sink, panels, raw_cache, registry, supplemental=None, ceilings=None)
                     previous[name, n] = comparison
 
 
-def build(config, out, selection=None, supplement=None, *, book_review=False):
+def build(config, out, selection=None, supplement=None, *, book_review=False, statements_config=None):
+    batch = None
+    if statements_config is not None:
+        from . import statement_intake, unified_statements
+        document_plan = quarterly.bulk.parse(statements_config.read_text(encoding="utf8"))
+        batch = statement_intake.build(document_plan, lambda name: (statements_config.parent / name).read_bytes())
     registry = methods.ENGINES
     if selection is not None:
         require(selection and len(selection) == len(set(selection)) and set(selection) <= registry.keys(),
@@ -298,7 +303,10 @@ def build(config, out, selection=None, supplement=None, *, book_review=False):
             options = None
             if book_review:
                 options = ({p["source"]: p["spec"]["facts"] for p in panels}, ceilings)
-            stats.update(star.publish(folder, options))
+            attachments = None
+            if batch is not None:
+                attachments = (batch, {p["source"]: p["spec"]["facts"] for p in panels})
+            stats.update(star.publish(folder, options, attachments))
 
         strict = quarterly.run(config, out / "quarterly", collect=collect, stage=stage)
         require(quarterly.bulk.parse(config.read_text(encoding="utf8")) == plan, "configuration changed")
@@ -309,6 +317,15 @@ def build(config, out, selection=None, supplement=None, *, book_review=False):
         if book_review:
             from .book_review import VERSION as review_version
             manifest["book_review"] = review_version
+        if batch is not None:
+            require(quarterly.bulk.parse(statements_config.read_text(encoding="utf8")) == document_plan,
+                    "changed statement configuration")
+            for item in document_plan["packages"].values():
+                for role, path in item["files"].items():
+                    require(sha(statements_config.parent / path) == item["spec"]["hashes"][role],
+                            "changed statement bytes")
+            manifest["statements"] = dict(version=unified_statements.VERSION,
+                                          batch=digest(encoded(batch)), supplied=len(batch["periods"]))
         key = digest(encoded(manifest))
         target = out / "runs" / key
         target.parent.mkdir(exist_ok=True)
@@ -332,8 +349,11 @@ def main():
     parser.add_argument("--supplement", type=Path)
     parser.add_argument("--book-review", action="store_true",
                         help="Add separately labeled book proxies, bounds and deficit sensitivities")
+    parser.add_argument("--statements", type=Path,
+                        help="Join a pinned statement-intake manifest and add unpriced annual sensitivities")
     args = parser.parse_args()
-    print(build(args.config, args.out, args.methods, args.supplement, book_review=args.book_review))
+    print(build(args.config, args.out, args.methods, args.supplement,
+                book_review=args.book_review, statements_config=args.statements))
 
 
 if __name__ == "__main__":

@@ -105,7 +105,7 @@ def check(db):
                            "LIMIT 1").fetchone(), "invalid price context")
 
 
-def publish(folder, book_options=None):
+def publish(folder, book_options=None, attachments=None):
     import duckdb
 
     tables = folder / "parquet"
@@ -142,6 +142,11 @@ def publish(folder, book_options=None):
             from . import book_review
             db.execute("BEGIN TRANSACTION")
             keys.update(book_review.populate(db, *book_options))
+            db.execute("COMMIT")
+        if attachments is not None:
+            from . import unified_statements
+            db.execute("BEGIN TRANSACTION")
+            keys.update(unified_statements.populate(db, *attachments))
             db.execute("COMMIT")
         for name, key in keys.items():
             dest = tables / (name + ".parquet")
