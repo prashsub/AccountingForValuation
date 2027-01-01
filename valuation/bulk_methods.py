@@ -39,6 +39,22 @@ ENGINES = {
 }
 
 
+def method_gaps(method, inputs):
+    """Only absent method inputs are missing. Zero is an observed value."""
+    return [key for key in method.required if inputs.get(key) is None]
+
+
+def input_status(method, inputs):
+    """Separate policy holds from absent amounts without changing refusal precedence."""
+    missing = method_gaps(method, inputs)
+    holds = [inputs.get("earnings_hold")]
+    if "book_per_share" in method.required:
+        holds.append(inputs.get("book_hold"))
+    holds = [reason for reason in holds if reason]
+    reason = holds[0] if holds else (f"missing {missing[0]}" if missing else None)
+    return dict(missing=missing, holds=holds, reason=reason)
+
+
 def execute(engine, snapshot, parameters, treatment="reported", adjustment_id=None):
     """Each engine receives the same statements, never prices or another method's results."""
     spec = engine.method
@@ -46,12 +62,7 @@ def execute(engine, snapshot, parameters, treatment="reported", adjustment_id=No
             "method inputs or parameters")
     require(0 < parameters["rate"] < 1, "invalid rate")
     data = snapshot["inputs"]
-    reason = data.get("earnings_hold") or None
-    if not reason and "book_per_share" in spec.required:
-        reason = data.get("book_hold") or None
-    for field in spec.required:
-        if data.get(field) is None:
-            reason = reason or f"missing {field}"
+    reason = input_status(spec, data)["reason"]
     output = None
     if not reason:
         # Built-ins are pure. Isolate any caller-supplied method from the other runs.

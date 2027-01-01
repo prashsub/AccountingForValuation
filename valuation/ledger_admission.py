@@ -78,13 +78,18 @@ def check_member(index, url, body, form=None):
 
 def validate_primary(raw, report, cik):
     """Verify original and amended inline covers before storing financial or event sources."""
+    check(report["form"] in {"10-K", "10-Q", "8-K", "10-K/A", "10-Q/A", "8-K/A"},
+          "incomplete or unsupported primary")
+    return _inline_cover(raw, report, cik)
+
+
+def _inline_cover(raw, report, cik):
     from html import unescape
     from io import BytesIO
     from xml.etree import ElementTree as ET
 
     check(
-        report["form"] in {"10-K", "10-Q", "8-K", "10-K/A", "10-Q/A", "8-K/A"}
-        and b"\x00" not in raw
+        b"\x00" not in raw
         and b"<!ENTITY" not in raw
         and (
             raw.rstrip().lower().endswith(b"</html>")

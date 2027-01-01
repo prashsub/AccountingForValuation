@@ -322,6 +322,7 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R17-15 | R17-14 | auto | done | Automate the bounded #8 DAB trial with an installed wheel baseline, isolated serverless job, full comparison and cleanup evidence. Track live execution separately under M6-02. | [proof](docs/PROGRESS.md#r17-15-free-edition-job-runner) |
 | R17-16 | R17-13, R17-15 | auto | done | Recalculate both registered methods from local price-free Parquet inputs for #8, retain holds and verify all cutoffs against the immutable local valuation facts. | [proof](docs/PROGRESS.md#r17-16-local-valuation-replay) |
 | R17-17 | R17-16 | auto | done | Make quarterly earnings signal CSV bytes and release IDs reproducible across first and cached runs for #8. | [proof](docs/PROGRESS.md#r17-17-reproducible-quarterly-signal-exports) |
+| R17-18 | R17-17 | auto | done | Read incorporated and IFRS statements and distinguish reviewed subtotals from required method inputs for #10. Preserve economic holds. | [proof](docs/PROGRESS.md#r17-18-incorporated-statements-and-ifrs-equivalents) |
 <!-- plan:end -->
 
 The original M0 repair rows reflect the [verified repairs](docs/PROGRESS.md#m0-repair-review) following the [independent review](docs/reviews/e38018f/AFV-Independent-Review.md). Reconcile any newer Windows work before editing. A live deployment is independent of local release readiness. A public fixture cannot substitute for a claimed real-filing trial.

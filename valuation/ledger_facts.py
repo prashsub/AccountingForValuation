@@ -43,12 +43,17 @@ def extract(raw, source, *, standard=False):
         "source bytes",
     )
     root = primary_xml(raw)
+    return _inventory(root, root, source, standard)
+
+
+def _inventory(root, resources, source, standard):
+    """Numeric facts belong to root. A validated document set can share resources."""
     doc = source["identity"]
     inv = dict(
         schema="inventory-1",
         accession=doc["accession"],
-        contexts=contexts(root),
-        units=units(root),
+        contexts=contexts(resources),
+        units=units(resources),
         rows=[],
     )
     for n in root.iter(IX + "nonFraction"):
