@@ -327,7 +327,7 @@ Use `todo`, `active`, `blocked`, `paused` or `done`. Use a dash for no dependenc
 | R17-20 | R17-19 | auto | done | Assess Penman applicability for book ceilings, deficits and nonpositive EPS across quarterly releases, preserving holds and rankings for #10. | [proof](docs/PROGRESS.md#r17-20-penman-applicability) |
 | R17-21 | R17-20 | auto | done | Verify repeatable local research releases and export a read-only quarterly view for #8. | [proof](docs/PROGRESS.md#r17-21-research-pilot) |
 | R17-22 | R17-21 | auto | done | Prepare a price-free research bundle and compare complete valuation records for #8. | [proof](docs/PROGRESS.md#r17-22-research-pilot) |
-| R17-23 | R17-22 | owner | blocked | Confirm the separately authorized Free Edition research pilot against local history for #8. | [proof](docs/PROGRESS.md#r17-23-research-pilot) |
+| R17-23 | R17-22 | owner | done | Confirm the separately authorized Free Edition research pilot against local history for #8. | [proof](docs/PROGRESS.md#r17-23-research-pilot) |
 | R17-24 | R17-21 | auto | blocked | Build the private research app over the checked quarterly view for #8. | [proof](docs/PROGRESS.md#r17-24-research-pilot) |
 | R17-25 | R17-22 | auto | done | Isolate the research bundle, verify deployed scripts and preserve the wheel across recoverable staging cleanup for #8. | [proof](docs/PROGRESS.md#r17-25-quarterly-deployment-repair) |
 | R17-26 | R17-25 | auto | done | Use Spark Connect compatible Delta creation while protecting prior research releases for #8. | [proof](docs/PROGRESS.md#r17-26-spark-connect-creation) |

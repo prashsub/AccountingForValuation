@@ -1795,7 +1795,9 @@ Two local rehearsals recalculated 9,060 exact records with the installed wheel f
 
 ## R17-23 Research pilot
 
-Owner approved the separate personal Free Edition research pilot, including retained financial and valuation tables. The first manual deployment reached the job but the task could not read its workspace script. The corrected deployment verified both scripts and the wheel. Both task attempts then rejected the explicit errorifexists mode during Spark Connect write planning. The managed terminal cannot launch the CLI. Resume with the workstation runner and verify its new run ID, full fingerprint, Delta readback and staging cleanup. This does not close R19.
+Owner approved the separate personal Free Edition research pilot, including retained financial and valuation tables. The first manual deployment reached the job but the task could not read its workspace script. The corrected deployment verified both scripts and the wheel. Both task attempts then rejected the explicit errorifexists mode during Spark Connect write planning.
+
+On 2027-01-02 the owner ran the corrected pilot from the workstation using the deployment code at `4f0d965`. The job verified schema and row equality in both directions after Delta readback for 14 financial tables and the valuation table. The matching completion receipt confirms cleanup of that run's staging directory. Earlier failed stages are separate. The shared wheel and deployed scripts matched the source. A fresh local replay of the staged inputs matched all 9,060 records and the persisted valuation fingerprint, including withheld results, for 500 issuers on each of three dates. This verifies the price-free research pilot only. Market comparisons, live app hosting, scheduling, R16 acceptance and R19 production rollout remain outside this check.
 
 ## R17-24 Research pilot
 
