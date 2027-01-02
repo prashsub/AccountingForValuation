@@ -1795,7 +1795,7 @@ Two local rehearsals recalculated 9,060 exact records with the installed wheel f
 
 ## R17-23 Research pilot
 
-Owner approved the separate personal Free Edition research pilot, including retained financial and valuation tables. The first manual deployment reached the job but the task could not read its workspace script. The managed terminal cannot launch the CLI. Resume with the workstation runner and verify its new run ID, full fingerprint, Delta readback and staging cleanup. This does not close R19.
+Owner approved the separate personal Free Edition research pilot, including retained financial and valuation tables. The first manual deployment reached the job but the task could not read its workspace script. The corrected deployment verified both scripts and the wheel. Both task attempts then rejected the explicit errorifexists mode during Spark Connect write planning. The managed terminal cannot launch the CLI. Resume with the workstation runner and verify its new run ID, full fingerprint, Delta readback and staging cleanup. This does not close R19.
 
 ## R17-24 Research pilot
 
@@ -1806,3 +1806,7 @@ Live publication remains blocked. The managed terminal could not reach the Site 
 ## R17-25 Quarterly deployment repair
 
 The ignored-directory regression failed before the fix. See test_isolated_bundle_never_deploys_below_ignored_private_directory, test_live_requires_readback_before_first_financial_copy, test_run_cannot_be_substituted_by_latest_success and test_cleanup_requires_same_release_and_idle_job. The isolated bundle verifies both scripts, the job identity and the retained wheel. Stage recovery requires a verified retry. The installed launcher reproduced all 9,060 local records across 500 issuers and three dates with the same fingerprint. Remote operations in the deployment tests are simulated. See R17-23 for live acceptance.
+
+## R17-26 Spark Connect creation
+
+For #8 the Delta writer uses the default fail-on-existence behavior on first creation. The append and readback paths are unchanged. test_connect_delta_writes_preserve_history failed on the previously explicit mode and now checks creation, append and same-release retries across all 15 tables with a simulated writer. An isolated local replay with the retrieved wheel matched 9,060 full records, including refusals. R17-23 requires separate live Delta confirmation.

@@ -65,7 +65,8 @@ def persist(spark, folder, spec, result):
         table = SCHEMA + "." + name
         tagged = incoming.withColumn("pilot_release", fn.lit(release))
         if not spark.catalog.tableExists(table):
-            tagged.write.format("delta").mode("errorifexists").saveAsTable(table)
+            # The default fails on collisions. Connect rejects the errorifexists alias.
+            tagged.write.format("delta").saveAsTable(table)
         elif not spark.table(table).where(fn.col("pilot_release") == release).take(1):
             tagged.write.format("delta").mode("append").saveAsTable(table)
         saved = spark.table(table).where(fn.col("pilot_release") == release).drop("pilot_release")
